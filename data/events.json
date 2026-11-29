@@ -440,7 +440,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217589/magic-seminar-yizhen-zhao-queen-mary/",
-    "image": "data/images/512d103d5423a9c7.jpg"
+    "image": "data/images/1a84b406c80838f1.jpg"
   },
   {
     "id": "ic:212960",
@@ -487,6 +487,27 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/216366/berlin-masters-one-to-ones/",
     "image": "data/images/8573de399d2a1992.jpg"
+  },
+  {
+    "id": "ic:217627",
+    "sourceEventId": "217627",
+    "title": "GATP Seminar – Jordi Daura Serrano (Cyprus)",
+    "desc": "Quaternionic Kähler manifolds are Riemannian manifolds of dimension 4n with holonomy contained in Sp(n)Sp(1). A remarkable class of these manifolds consists of the compact, simply connected symmetric spaces of positive scalar curvature, called Wolf spaces. The LeBrun–Salamon conjecture asserts that the only closed, connected quaternionic Kähler manifolds of positive scalar curvature are Wolf spaces. The conjecture was previously known to hold up to dimension 16. In this talk, we will show that it holds up to dimension 56. This is joint work with Aron Gohr, Marie-Amélie Lawn, and Travis Schedler.",
+    "source": "IC",
+    "date": "2026-12-01T11:00:00+00:00",
+    "durationMin": 120,
+    "venue": "Huxley 658, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217627/gatp-seminar-jordi-daura-lebrun-salamon-56/",
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:213177",
@@ -596,7 +617,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/215884/dynamical-systems-seminar-tresnia-berah-imperial/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/5f47d88be043d445.jpg"
   },
   {
     "id": "ic:213999",
@@ -617,7 +638,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213999/finance-and-stochastics-seminar-dan-lenote/",
-    "image": "data/images/5378b299790f4be0.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:216284",
@@ -638,7 +659,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/216284/astrophysics-weekly-seminar-ryan-macdonald-2/",
-    "image": "data/images/5378b299790f4be0.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:217166",
@@ -659,7 +680,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217166/stochastic-analysis-seminar-kohei-suzuki-durham-university/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:214872",
@@ -681,7 +702,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/214872/san-francisco-alumni-gathering-at-the-battery/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:214623",
@@ -724,7 +745,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213754/control-and-optimisation-seminar-phd-research-presentations-2026/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:214954",
@@ -791,28 +812,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217282/spc-seminar-space-dr-niklas-grimmich-imperial/",
-    "image": "data/images/b86d11f01e230b11.jpg"
-  },
-  {
-    "id": "ic:217352",
-    "sourceEventId": "217352",
-    "title": "Mathematical Physics Seminar (December 2nd) – David Dean (Bordeaux) – Destruction of Van der Waals screening in driven electrolytes",
-    "desc": "Abstract: Two dielectric bodies separated by water interact through long-range Van der Waals forces, which have both quantum and thermal components. Adding an electrolyte to the water screens the long-range thermal component, substantially reducing the interaction. In this talk, I will first explain how screening arises at equilibrium through a surprising cancellation between contributions from dipole fluctuations in the dielectrics and charge and image-charge fluctuations associated with the electrolyte. I will then describe how an electric field applied parallel to the dielectric plates destroys this screening, giving rise to a long-range repulsive force, and explain this behaviour in terms of a novel mechanism involving the decoupling of charge fluctuations.\n\nLocation : Huxley 144,…",
-    "source": "IC",
-    "date": "2026-12-02T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "Huxley 144, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217352/mathematical-physics-seminar-december-2nd-david-dean-bordeaux-destruction-of-van-der-waals-screening-in-driven-electrolytes/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/5f47d88be043d445.jpg"
   },
   {
     "id": "lse:ai-democracy",
