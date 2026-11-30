@@ -440,7 +440,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217589/magic-seminar-yizhen-zhao-queen-mary/",
-    "image": "data/images/1a84b406c80838f1.jpg"
+    "image": "data/images/b4f3c036c0b69eb4.jpg"
   },
   {
     "id": "ic:212960",
@@ -507,7 +507,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217627/gatp-seminar-jordi-daura-lebrun-salamon-56/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "ic:213177",
@@ -551,7 +551,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213347/mohn-centre-phd-programme-careers-beyond-academia/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:216612",
@@ -601,8 +601,8 @@
   {
     "id": "ic:215884",
     "sourceEventId": "215884",
-    "title": "Dynamical Systems Seminar – Tresnia Berah (Imperial)",
-    "desc": "Speaker : Tresnia Berah\n\nTitle : Selection principles for quasi-stationary distributions and reinforcement processes\n\nAbstract : (https://arxiv.org/abs/2606.25857) Let P be a sub-Markov matrix on a finite set S. We study a reinforced process that evolves according to P until absorption and is then resurrected at a point sampled from its weighted past occupation measure ??, with positive weights w? and cumulative weights W? = w? + ? + w?. Whereas the irreducible case leads to almost sure convergence towards the unique quasi-stationary distribution (QSD), we consider reducible kernels, for which several QSDs may coexist. Under generic assumptions on P and suitable assumptions on the weights and initial condition, there are finitely many QSDs and the asymptotic selection is governed by the…",
+    "title": "Dynamical Systems Seminar – Anna Shalova (University of Amsterdam)",
+    "desc": "Speaker : Anna Shalova\n\nTitle : Gradient flow of a random quadratic functional: an RDS perspective\n\nAbstract : In this talk I will discuss the Random Quadratic Form (RQF): a stochastic differential equation which formally corresponds to the gradient flow of a random quadratic functional on a sphere, and show how the properties of the deterministic gradient flow translate into the random setting. In particular, in a recent work we have shown that the random attractor of the RQF inherits the structure of the minimisers of its deterministic counterpart. We will then consider the RQF model perturbed by a random independent forcing which exhibits a multi-scale synchronising behaviour and illustrates the ‘metastable synchronisation by noise’ phenomenon. The RQF model is motivated by the study…",
     "source": "IC",
     "date": "2026-12-01T13:00:00+00:00",
     "durationMin": 60,
@@ -641,6 +641,27 @@
     "image": "data/images/263a03c01b826444.jpg"
   },
   {
+    "id": "ic:217641",
+    "sourceEventId": "217641",
+    "title": "CCMI Seminar: Erin Carson",
+    "desc": "Speaker: Erin Claire Carson (Charles University, Prague)\n\nTitle: Mixed-precision Computing: High Accuracy With Low Precision\n\nAbstract: Mixed-precision algorithms have launched an era in which efficiency and accuracy are no longer mutually exclusive. Rather than rely entirely on high-precision formats like double (64-bit) precision, mixed-precision algorithms apply lower precisions such as single (32-bit) or half (16-bit) precision whenever possible, reserving higher precision only for critical steps. Doing so can drastically reduce memory requirements, improve performance, and lessen energy consumption on modern computer hardware without sacrificing accuracy or stability. In this talk, we discuss the challenges of using low/mixed precision, and present five cases, common in scientific…",
+    "source": "IC",
+    "date": "2026-12-01T14:00:00+00:00",
+    "durationMin": 60,
+    "venue": "Function space, UCL AI Centre",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217641/ccmi-seminar-eric-carson/",
+    "image": "data/images/b86d11f01e230b11.jpg"
+  },
+  {
     "id": "ic:216284",
     "sourceEventId": "216284",
     "title": "Astrophysics Weekly Seminar: Ryan MacDonald – The Diversity of Worlds Revealed by the James Webb Space Telescope",
@@ -659,7 +680,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/216284/astrophysics-weekly-seminar-ryan-macdonald-2/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:217166",
@@ -680,7 +701,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217166/stochastic-analysis-seminar-kohei-suzuki-durham-university/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:214872",
@@ -690,7 +711,7 @@
     "source": "IC",
     "date": "2026-12-01T17:00:00-08:00",
     "durationMin": 180,
-    "venue": "The Battery ",
+    "venue": "The Battery",
     "area": "South Kensington",
     "price": 0,
     "tags": [
@@ -702,7 +723,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/214872/san-francisco-alumni-gathering-at-the-battery/",
-    "image": "data/images/5378b299790f4be0.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:214623",
@@ -745,7 +766,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213754/control-and-optimisation-seminar-phd-research-presentations-2026/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:214954",
@@ -790,29 +811,6 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/215858/digital-foundry-seminar-series-i-scientist-evidence-deception-and-conflict-in-automated-science/",
     "image": "data/images/c1ec00cd19294e9e.jpg"
-  },
-  {
-    "id": "ic:217282",
-    "sourceEventId": "217282",
-    "title": "SPC Seminar – Space – Dr. Niklas Grimmich (Imperial)",
-    "desc": "Title: Insights into the magnetopause: A comparison of models and observations of the dynamic boundary between the solar wind and the Earth’s magnetic field\n\nSpeaker: Dr. Niklas Grimmich (Imperial)\n\nAbstract: The planetary magnetic field surrounds the Earth like an invisible shield. It forms a barrier to the stream of high-energy particles emanating from the Sun, known as solar wind. Similar to a river flowing around a rock, the solar wind is slowed down and diverted around the Earth’s magnetic field in what is known as the magnetosheath. The boundary between this flow region and the sphere of influence of the planetary magnetic field, called the magnetosphere, is the magnetopause. Satellite observations and simulations can be used to model the shape and location of the boundary, as well…",
-    "source": "IC",
-    "date": "2026-12-02T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "711c, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "The Space, Plasma and Climate Community",
-      "Space",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217282/spc-seminar-space-dr-niklas-grimmich-imperial/",
-    "image": "data/images/5f47d88be043d445.jpg"
   },
   {
     "id": "lse:ai-democracy",
@@ -894,6 +892,27 @@
     "match": 78,
     "url": "https://wellcomecollection.org/events/gazing-back-at-the-gaze",
     "image": "data/images/0170d39b82f9cd55.avif"
+  },
+  {
+    "id": "wc:schools-workshops-on-tenderness-and-rage",
+    "sourceEventId": "schools-workshops-on-tenderness-and-rage",
+    "title": "'Tenderness and Rage' Workshops for Schools",
+    "desc": "A schools workshop exploring the themes in the 'Tenderness and Rage' exhibition",
+    "source": "WC",
+    "date": "2027-03-03T11:00:00+00:00",
+    "durationMin": 180,
+    "venue": "The Studio",
+    "area": "Euston",
+    "price": 0,
+    "tags": [
+      "Workshop",
+      "Exhibition",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 78,
+    "url": "https://wellcomecollection.org/events/schools-workshops-on-tenderness-and-rage",
+    "image": "data/images/bad4e65e619cb75a.avif"
   },
   {
     "id": "rs:2026-12-crossing-barriers",
@@ -1123,7 +1142,7 @@
     "format": "In person",
     "match": 70,
     "url": "https://royalsociety.org/science-events-and-lectures/2027/05/ultrafine-particles/",
-    "image": "data/images/f3792b0d5836ca7c.jpg"
+    "image": "data/images/5d41c711f267d68a.jpg"
   },
   {
     "id": "rs:2026-12-see-christmas-differently",
