@@ -1,98 +1,49 @@
 # CLAUDE.md
 
-## Project Context
-This project is called Signal.
+Keep `AGENTS.md` identical to this file except for its first heading (it is the copy Codex reads).
 
-Signal is a cross-platform event discovery app.
-It helps users discover relevant public events across fragmented sources such as:
-- Eventbrite
-- Meetup
-- university event pages
-- cultural institutions
-- public event listings
+## What Signal is
 
-The current project direction is a mobile app prototype based on a Material Design 3 style system.
+Signal helps people decide what is worth their time. It has two strands:
 
-## Current Stage
-We are no longer working on the earlier event-scout scraping project.
+1. **Events (live).** London public events from university and institution sites, normalised by per-source connectors in `scripts/connectors/` and refreshed twice a day by GitHub Actions. Front end: `index.html`, `styles.css`, `script.js` (vanilla JS, mobile web).
+2. **AI content evidence cards (in planning).** For Chinese AI videos (Bilibili first), a card listing what the transcript actually contains, with timestamps, so a reader can judge a video before watching it. Not a summary, not a score.
 
-The current project is now focused on:
-- front-end app prototype work
-- product structure
-- search / filter / saved / detail flows
-- using a standalone HTML export as the starting point
+Signal is not a ticketing platform and does not rank creators.
 
-## Current Source
-The current visual starting point is an exported standalone HTML prototype.
+## Current stage
 
-This file should be treated as:
-- the visual reference
-- the current UI baseline
-- a starting point for refactoring into a cleaner front-end structure
+Milestone **M0** of [`docs/prd-v0.md`](docs/prd-v0.md): hand-made sample cards and user tests, no pipeline code yet. Read the PRD before any evidence-card work; it is the source of truth for scope, fields and rules. Transcript findings and their limits are in [`docs/spikes/`](docs/spikes/).
 
-## Main Goal
-Refactor the standalone prototype into a cleaner and more maintainable project structure, then gradually add real interactions.
+## Evidence-card rules (summary of PRD §6 and §8)
 
-## Immediate Priorities
-1. Inspect the standalone HTML file
-2. Preserve the current Material-3-like visual design as much as possible
-3. Refactor it into a cleaner structure:
-   - index.html
-   - styles.css
-   - script.js
-4. Keep the app easy to preview locally
-5. After structure is stable, add interactions
+- **Only what the transcript says.** Every fact and quote carries a timestamp that matches the transcript within 10 seconds. Never add details the source lacks (units, versions, paraphrases of unclear words). If a field has nothing, write that the transcript does not mention it.
+- **Transcript corrections** go in square brackets and must be sound-alike corrections, not paraphrases. Log the original in the review log.
+- **Three layers:** facts (extracted), inference (marked as AI judgement, with the quote it rests on, reviewed by a human), conclusion (left to the user; never on the card).
+- **Provenance** takes one of four values: citable source / mentioned but not findable / no source / not applicable (own experiment, demo or tutorial). For mixed videos, use the part with the longest running time and state the time ranges.
+- **Promotion info** is a fact field: invite codes, discounts, perks, sign-up or purchase prompts, from transcript and description. Perks traded for engagement (comment, like, follow to get materials) count as promotion. Record a creator's own "no ads" claim as a quote. A personal recommendation alone is not promotion. Never infer "paid" or "advert".
+- No scores, stars, rankings, or words like "low quality".
+- Cards are published only after human review.
 
-## Product Scope
-Signal is an event discovery app, not a ticketing platform.
+## Privacy and copyright
 
-Core product features include:
-- onboarding / interest selection
-- home feed
-- search
-- filtering
-- event detail
-- saved events
-- relevance explanation
-- link out to original source
+- This repository is **public**.
+- `research/` is git-ignored and holds private material that names real creators and quotes their videos (M0 cards, transcripts, review logs). Never move it into tracked paths, never quote it in commits, issues or PRs.
+- Do not store audio; delete it after transcription. Show only short quotes with timestamp links, never full transcripts.
 
-## Interaction Priorities
-After refactoring, the most important interactions are:
-- onboarding interest selection
-- screen or tab switching
-- search input behavior
-- filter chip toggling
-- saved / unsaved state
-- opening event detail
-- link out CTA
-- basic relevance / filter logic
+## Technical notes
 
-## Design Direction
-The current preferred design direction is:
-- Material 3 influenced
-- clean
-- product-like
-- consistent
-- readable
-- mobile-first
+- Bilibili subtitles need login; the working path is anonymous audio + local Whisper with a glossary prompt. Some CDN nodes return HTTP 567 without a `Range` header. Details in the spike doc.
+- The planned pipeline is a fixed workflow (transcribe → correct names → extract → review), not an agent; only a later "trace the English source" step may need an agent loop.
+- Planned stack for the pipeline: TypeScript, Claude SDK, zod-validated structured output, per-step logs, a hand-labelled eval set.
 
-Avoid:
-- overly editorial styling
-- unnecessary visual experiments
-- adding many decorative patterns
-- redesigning the product concept from scratch
+## Running the events app
 
-## Coding Preferences
-- keep structure simple
-- explain major changes before doing them
-- avoid overengineering
-- preserve visual fidelity during refactoring
-- prefer small, clear steps over large rewrites
+`npm run serve` (static) or `npm run dev` (serves and refreshes sources). Must be served over HTTP; `file://` breaks `fetch`. Details in `README.md`.
 
-## Working Style
-Before making large changes:
-1. inspect files
-2. explain plan
-3. explain what will be preserved
-4. explain what will change
-5. then proceed
+## Working style
+
+- Inspect files, explain the plan, and say what will be preserved and what will change before any large change.
+- Prefer small, clear steps over rewrites; avoid overengineering.
+- Do not redesign the existing UI or change the product concept without asking.
+- Write user-facing project docs in Chinese unless asked otherwise; code, commits and PR descriptions in English.
