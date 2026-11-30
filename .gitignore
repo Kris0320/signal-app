@@ -4,3 +4,6 @@
 *.pem
 node_modules/
 data/sources/*.raw.json
+
+# Private research material: names real creators and quotes their videos; never publish
+research/
