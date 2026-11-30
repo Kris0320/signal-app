@@ -21,7 +21,8 @@ Milestone **M0** of [`docs/prd-v0.md`](docs/prd-v0.md): hand-made sample cards a
 - **Transcript corrections** go in square brackets and must be sound-alike corrections, not paraphrases. Log the original in the review log.
 - **Three layers:** facts (extracted), inference (marked as AI judgement, with the quote it rests on, reviewed by a human), conclusion (left to the user; never on the card).
 - **Provenance** takes one of four values: citable source / mentioned but not findable / no source / not applicable (own experiment, demo or tutorial). For mixed videos, use the part with the longest running time and state the time ranges.
-- **Promotion info** is a fact field: invite codes, discounts, perks, sign-up or purchase prompts, from transcript and description. Perks traded for engagement (comment, like, follow to get materials) count as promotion. Record a creator's own "no ads" claim as a quote. A personal recommendation alone is not promotion. Never infer "paid" or "advert".
+- **Promotion info** is a fact field: invite codes, discounts, perks, sign-up or purchase prompts, from transcript and description. Perks traded for engagement (comment, like, follow to get materials) count as promotion. Record a creator's own "no ads" claim as a quote. A personal recommendation alone is not promotion, nor is content from a brand-named account without such prompts. Never infer "paid" or "advert".
+- **Publisher** is the account name only; never infer whether it is official, an institution or a brand.
 - No scores, stars, rankings, or words like "low quality".
 - Cards are published only after human review.
 
