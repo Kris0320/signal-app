@@ -1,6 +1,7 @@
-// Export the hand-made M0 video cards and M0.5 article cards into the feed's data format, for local development only.
+// Export the hand-made M0 video cards, M0.5 article cards and M0.6 YouTube cards into the feed's data format, for local development only.
 //
-// Reads the private, git-ignored material in research/m0-cards/ and research/m0-articles/ and writes
+// Reads the private, git-ignored material in research/m0-cards/, research/m0-articles/ and research/m0.6-youtube/,
+// and writes
 // data/videos.local.json (one list; the page shows videos and articles in two tabs),
 // which is also git-ignored. Never commit the output: it quotes real creators and is not reviewed.
 // The format is described in docs/plan-videos-tab.md §5; data/videos.sample.json is a public example.
@@ -14,6 +15,7 @@ import path from "node:path";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const CARDS_DIR = path.join(ROOT, "research/m0-cards");
 const ARTICLES = path.join(ROOT, "research/m0-articles/cards.md");
+const YOUTUBE = path.join(ROOT, "research/m0.6-youtube/cards.md");
 const OUT = path.join(ROOT, "data/videos.local.json");
 
 const SECTIONS = {
@@ -24,10 +26,11 @@ const SECTIONS = {
 const PROVENANCE = ["给了可查的出处", "提到了但查不到", "没给出处", "不适用"];
 const NO_ADS = /无广|不含任何商业推广|无任何商业推广|不是广告|没有对任何一方的商业偏好/;
 
-// Bilibili timestamp links become {t:seconds}; the "原视频" link is dropped; [corrections] and **bold** stay.
+// Bilibili and YouTube timestamp links become {t:seconds}; the "原视频" link is dropped; [corrections] and **bold** stay.
 const inline = s => s
-  .replace(/\s*·?\s*\[原视频\]\(https:\/\/www\.bilibili\.com\/video\/BV\w+\)/g, "")
+  .replace(/\s*·?\s*\[原视频\]\(https:\/\/www\.(bilibili\.com\/video\/BV\w+|youtube\.com\/watch\?v=[\w-]+)\)/g, "")
   .replace(/\[(\d\d):(\d\d)\]\(https:\/\/www\.bilibili\.com\/video\/BV\w+\?t=(\d+)\)/g, "{t:$3}")
+  .replace(/\(?\[(\d+):(\d\d)\]\(https:\/\/www\.youtube\.com\/watch\?v=[\w-]+&t=(\d+)s\)\)?/g, "{t:$3}")
   .trim();
 
 const seconds = mmss => { const [m, s] = mmss.split(":").map(Number); return m * 60 + s; };
@@ -46,9 +49,9 @@ function tableRows(rows) {
 }
 
 function parseCard(part) {
-  const id = part.match(/^## (A?\d+)\./)[1];  // "3" for a video card, "A2" for an article card
+  const id = part.match(/^## ([AY]?\d+)\./)[1];  // "3" Bilibili card, "A2" article card, "Y1" YouTube card
   const n = /^\d+$/.test(id) ? Number(id) : id;
-  const title = part.split("\n", 1)[0].replace(/^## A?\d+\.\s*/, "");
+  const title = part.split("\n", 1)[0].replace(/^## [AY]?\d+\.\s*/, "");
   const body = part.split("\n").slice(1).join("\n").split("\n---")[0];
   const card = { n, title, fields: {}, notes: [] };
   let cur = null, table = [];
@@ -99,19 +102,23 @@ function toVideo(card, sums) {
   const f = card.fields;
   const info = (f.info || [""])[0];
   const [publisher, duration, date, viewText] = info.split(/\s*·\s*/);
-  const bvid = (readFileSync(path.join(CARDS_DIR, "cards.md"), "utf8").split(/\n(?=## \d+\. )/)
+  const youtube = (info.match(/youtube\.com\/watch\?v=([\w-]+)/) || [])[1] || null;
+  const bvid = youtube ? null : (readFileSync(path.join(CARDS_DIR, "cards.md"), "utf8").split(/\n(?=## \d+\. )/)
     .find(p => p.startsWith(`## ${card.n}.`)).match(/video\/(BV\w+)/) || [])[1] || null;
   const text = e => (typeof e === "string" ? e : e.p);
   const prov = (f.provenance || []).map(text);
   const value = PROVENANCE.find(v => (prov[0] || "").startsWith(v)) || null;
   return {
     bvid,
+    ...(youtube ? { youtube } : {}),
     title: card.title,
     publisher,
     duration_s: duration ? seconds(duration) : null,
     published: (date || "").slice(0, 10),
     views: views(viewText || ""),
-    summary: sums[card.n] || [],
+    summary: f.summary  // YouTube cards keep the guide summary in the card
+      ? f.summary.map(text).map(s => ({ text: s.replace(/\s*\{t:\d+\}/g, "").trim(), t: [...s.matchAll(/\{t:(\d+)\}/g)].map(m => Number(m[1])) }))
+      : sums[card.n] || [],
     type: text((f.type || [""])[0]),
     tools: (f.tools || []).map(text),
     content: (f.content || []).map(e => (typeof e === "string" ? e : { p: e.p })),
@@ -122,7 +129,7 @@ function toVideo(card, sums) {
     }),
     provenance: { value, detail: [prov[0] && value ? prov[0].slice(value.length).replace(/^[。：:\s]+/, "") : prov[0], ...prov.slice(1)].filter(Boolean) },
     audience: (f.audience || []).map(text),
-    notes: card.notes,
+    notes: [...card.notes, ...(f.note || []).map(text).map(n => `注意：${n}`)],
   };
 }
 
@@ -188,13 +195,16 @@ function check(v) {
 const md = readFileSync(path.join(CARDS_DIR, "cards.md"), "utf8");
 const wanted = process.argv.slice(2).map(Number);
 const sums = summaries();
+const yts = existsSync(YOUTUBE)  // YouTube first (PRD v1.1), then the Bilibili cards kept for usability tests
+  ? readFileSync(YOUTUBE, "utf8").split(/\n(?=## Y\d+\. )/).slice(1).map(parseCard).map(c => ({ n: c.n, ...toVideo(c, sums) }))
+  : [];
 const vids = md.split(/\n(?=## \d+\. )/).slice(1).map(parseCard)
   .filter(c => !wanted.length || wanted.includes(c.n))
   .map(c => ({ n: c.n, ...toVideo(c, sums) }));
 const arts = existsSync(ARTICLES)
   ? readFileSync(ARTICLES, "utf8").split(/\n(?=## A\d+\. )/).slice(1).map(parseCard).map(c => ({ n: c.n, ...toArticle(c) }))
   : [];
-const videos = [...vids, ...arts];  // articles are told apart by kind: "article"
+const videos = [...yts, ...vids, ...arts];  // articles are told apart by kind: "article"
 
 for (const v of videos) {
   const w = check(v);
@@ -205,4 +215,4 @@ writeFileSync(OUT, JSON.stringify({
   note: "Local export of private M0 and M0.5 cards. Git-ignored; never commit or publish.",
   week: "M0", videos,
 }, null, 2) + "\n");
-console.log(`wrote ${path.relative(ROOT, OUT)} (${vids.length} videos, ${arts.length} articles)`);
+console.log(`wrote ${path.relative(ROOT, OUT)} (${yts.length} YouTube + ${vids.length} Bilibili videos, ${arts.length} articles)`);

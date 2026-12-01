@@ -109,7 +109,7 @@
     const chip = promo ? `<button class="vchip" data-to-promo>推广 ${promo}</button>`
       : noAds ? `<button class="vchip vchip--quiet" data-to-promo>UP 主说无广</button>` : "";
     const months = v.published ? monthsAgo(v.published) : null;
-    const video = v.bvid
+    const video = hasVideo(v)
       ? `<div class="vvideo" data-play><div class="vplay">▶</div><span>点击播放视频</span></div>${IOS ? "" : `<div class="vshield"></div>`}`
       : `<div class="vvideo"><span>示例条目，没有视频</span></div>`;
     return `<article class="vitem" data-i="${i}">
@@ -138,10 +138,12 @@
   }
 
   // ----------------------------------------------------------
-  // Playback. Another site's player cannot be told to seek, so a jump loads a new player at that time.
+  // Playback. Bilibili's player cannot be told to seek, so a jump there loads a new player at that time.
+  // YouTube's embed takes commands by postMessage (enablejsapi=1), so a jump there seeks in place.
   // ----------------------------------------------------------
   const itemEl = i => feed.children[i];
   const videoOf = i => data.videos[i];
+  const hasVideo = v => !!(v.bvid || v.youtube);
   function stopAll(except = -1) {
     $$(".vitem").forEach((el, i) => {
       if (i === except) return;
@@ -149,11 +151,26 @@
       if (box && box.querySelector("iframe")) box.innerHTML = `<div class="vplay">▶</div><span>点击播放视频</span>`;
     });
   }
+  const ytCommand = (frame, func, args = []) =>
+    frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "https://www.youtube-nocookie.com");
   function playAt(i, t = 0) {
     const v = videoOf(i);
     const box = itemEl(i).querySelector("[data-play]");
-    if (!v.bvid || !box) return;
+    if (!hasVideo(v) || !box) return;
     stopAll(i);
+    const live = box.querySelector("iframe[data-yt-ready]");
+    if (v.youtube && live) {  // already loaded: seek without reloading
+      ytCommand(live, "seekTo", [+t, true]);
+      ytCommand(live, "playVideo");
+      return;
+    }
+    if (v.youtube) {
+      const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?start=${+t}&autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+      box.innerHTML = `<iframe allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen src="${src}"></iframe>`;
+      const frame = box.querySelector("iframe");
+      frame.onload = () => { frame.dataset.ytReady = "1"; ytCommand(frame, "addEventListener", ["onReady"]); };
+      return;
+    }
     box.innerHTML = `<iframe allow="autoplay; fullscreen" allowfullscreen src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(v.bvid)}&t=${t}&autoplay=1&danmaku=0"></iframe>`;
     if (+t > 0) {  // cover the player's loading screen with where we are going
       const note = document.createElement("div");
@@ -169,7 +186,7 @@
   // ----------------------------------------------------------
   let current = -1, settleTimer;
   function settle() {
-    if (LAND.matches || !screen.classList.contains("is-active") || !data?.videos?.length) return;
+    if (LAND.matches || !screen.classList.contains("is-active") || !data?.videos?.length || !feed.clientHeight) return;  // hidden pane: no height yet
     const i = Math.max(0, Math.min(data.videos.length - 1, Math.round(feed.scrollTop / feed.clientHeight)));
     $("#videos-count").textContent = `${i + 1}/${data.videos.length}`;
     if (i === current) return;
@@ -236,7 +253,7 @@
       ${list("提到的工具", v.tools, false)}
       <div class="vp__foot">
         ${(v.notes || []).map(n => `<p>${rich(n, v)}</p>`).join("")}
-        <p>${esc(v.publisher)}${art ? ` · ${esc(v.platform || "")}` : ""} · ${esc(v.published)}${months != null ? `（${agoText(months)}）` : ""}${v.bvid ? ` · <a href="https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}" target="_blank" rel="noopener">原视频 ↗</a>` : ""}${art && v.url ? ` · <a href="${esc(v.url)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}</p>
+        <p>${esc(v.publisher)}${art ? ` · ${esc(v.platform || "")}` : ""} · ${esc(v.published)}${months != null ? `（${agoText(months)}）` : ""}${v.bvid ? ` · <a href="https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}" target="_blank" rel="noopener">原视频 ↗</a>` : ""}${v.youtube ? ` · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">YouTube 原视频 ↗</a>` : ""}${art && v.url ? ` · <a href="${esc(v.url)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}</p>
         <p>${art
           ? "点「原文↗」会打开原文，并尽量停在那一句。有的网站做不到，在微信里打开公众号文章时也会停在开头，这时按 § 后面的小节名找。"
           : "方括号 [ ] 里的词是按读音校对过的转写。时间轴上每一段从这里的一条内容开始，橙色是推广。"}</p>

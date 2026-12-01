@@ -12,7 +12,7 @@ Signal does not rank creators and is not a news feed.
 
 ## Current stage
 
-PRD v1.1 in [`docs/prd.md`](docs/prd.md): M0 (hand-made Bilibili cards) and M0.5 (article spike) are done; next is **M0.6**, three hand-made YouTube cards (PRD §6.5). No pipeline code yet. The Articles and Videos tabs are live with sample data publicly and private cards locally ([`docs/plan-videos-tab.md`](docs/plan-videos-tab.md)). Read the PRD before any evidence-card work; it is the source of truth for scope, fields and rules. Transcript findings and their limits are in [`docs/spikes/`](docs/spikes/).
+PRD v1.1 in [`docs/prd.md`](docs/prd.md): M0 (hand-made Bilibili cards) and M0.5 (article spike) are done; next is **M0.6**, three hand-made YouTube cards (PRD §6.5). No pipeline code yet. The Articles and Videos tabs are live with sample data publicly and private cards locally ([`docs/plan-videos-tab.md`](docs/plan-videos-tab.md)). Read the PRD before any evidence-card work; it is the source of truth for scope, fields and rules. Transcript findings (Bilibili, articles, YouTube) and their limits are in [`docs/spikes/`](docs/spikes/).
 
 ## Evidence-card rules (summary of PRD §6 and §8)
 
