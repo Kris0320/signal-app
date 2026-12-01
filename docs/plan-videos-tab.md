@@ -50,22 +50,30 @@ Videos 页：进入时切到深色、隐藏底部导航，离开时恢复
 
 ## 5. 数据
 
-**文件格式**：`data/videos.json`，每周一份列表。每条视频包括：
+**文件格式**（`signal-videos/1`）：一个 JSON 文件，顶层是 `format`、`sample`（是否示例）、`note`、`week` 和 `videos` 列表。示例见 [`data/videos.sample.json`](../data/videos.sample.json)。每条视频：
 
-| 字段 | 说明 |
-|---|---|
-| `bvid`、`title`、`publisher`、`duration_s`、`published`、`views` | 基本信息；"X 个月前"在显示时按当天计算 |
-| `summary` | 两三句话的导读；每句附它依据的时间戳（只存不显示） |
-| `type`、`tools`、`content`、`quotes`、`promotion`、`provenance`、`audience` | 证据卡字段，按 PRD 6.2；每条事实带 `t`（秒） |
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `bvid` | 字符串或 null | B 站视频号；示例数据里是 null，页面显示占位 |
+| `title`、`publisher` | 字符串 | 发布者只写账号名 |
+| `duration_s`、`views` | 数字 | 时长（秒）、播放量 |
+| `published` | `YYYY-MM-DD` | "X 个月前"和超过 12 个月的提示在显示时按当天计算 |
+| `summary` | `[{text, t: [秒…]}]` | 两三句导读；`t` 是这句话依据的卡片时间戳，只存不显示，不能为空 |
+| `type` | 字符串 | 四种类型之一，可带括号补充 |
+| `tools`、`quotes`、`audience` | 文本列表 | |
+| `content` | 列表：文本，或 `{p: 文本}` | `{p}` 是不编号的说明段落（比如"视频没有演示任何工具的操作"） |
+| `promotion` | `[{text, kind}]` | `kind` 为 `promo`（推广）或 `no_ads`（UP 主自称无广）；为空表示没有推广信息 |
+| `provenance` | `{value, detail: [文本…]}` | `value` 只能是四个取值之一 |
+| `notes` | 文本列表 | 转写质量提示，显示在证据最后 |
 
-时间轴分段、"X 个月前"和超过 12 个月的提示，都在显示时根据上面的字段生成，不单独存。
+**文本里的三种标记**：`{t:秒}` 是时间戳，页面显示成可点的时间；`[词]` 是按读音校对过的词；`**…**` 是加粗。时间轴分段由所有 `{t:}` 生成，按所在字段上色。
 
 **公开和私有分开**：
 
 - 仓库是公开的，Signal 部署在公开网站上。M0 的真实卡片引用了真实 UP 主的原话，按规则只放在不进 git 的 `research/` 里，也还没有正式审核，**不能进入公开仓库或公开网站**。
 - 做法：
   - 公开仓库里放 `data/videos.sample.json`，内容是明确标为示例的虚构条目；
-  - 本地开发时用一个脚本把 `research/` 里的卡片导出成 `data/videos.local.json`，这个文件加进 `.gitignore`；
+  - 本地开发时运行 `node scripts/videos/export-m0-cards.mjs`，把 `research/` 里的卡片导出成 `data/videos.local.json`（已加进 `.gitignore`）。脚本同时检查每张卡片：基本信息是否齐全、出处是否是四个取值之一、摘要每句是否有时间戳、事实是否都带时间戳；
   - 页面先找 local 文件，找不到就用 sample。
 
 ## 6. 已定的事（2026-12-01）
@@ -78,7 +86,7 @@ Videos 页：进入时切到深色、隐藏底部导航，离开时恢复
 
 ## 7. 步骤（每步一个小 PR）
 
-1. **数据格式和示例**：写 `data/videos.sample.json`；写导出脚本，把 `research/` 的卡片转成 `data/videos.local.json`（只在本地运行）；更新 `.gitignore`。
+1. **数据格式和示例**（已完成）：写 `data/videos.sample.json`；写导出脚本，把 `research/` 的卡片转成 `data/videos.local.json`（只在本地运行）；更新 `.gitignore`。
 2. **页面骨架**：
    - 导航加 Videos（默认隐藏，`?videos=1` 打开）；
    - `index.html` 加 `section.screen--videos`；

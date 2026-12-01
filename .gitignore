@@ -7,3 +7,6 @@ data/sources/*.raw.json
 
 # Private research material: names real creators and quotes their videos; never publish
 research/
+
+# Local export of the private M0 cards for the Videos tab (scripts/videos/export-m0-cards.mjs); never publish
+data/videos.local.json
