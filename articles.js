@@ -26,9 +26,9 @@
     "少数派": { short: "少数派", cls: "src-art-sp" },
   };
   const platform = name => PLATFORMS[name] || { short: (name || "文章").slice(0, 3), cls: "src-art-other" };
-  const FORMAT_TILES = { post: { short: "帖子", cls: "src-art-post" }, blog: { short: "博客", cls: "src-art-blog" }, podcast: { short: "播客", cls: "src-art-pod" } };
+  const FORMAT_TILES = { post: { short: "帖子", cls: "src-art-post" }, blog: { short: "长文", cls: "src-art-blog" }  /* not 博客: it reads and sounds like 播客 */, podcast: { short: "播客", cls: "src-art-pod" } };
   const tile = a => FORMAT_TILES[a.format] || platform(a.platform);
-  const FILTERS = [["all", "全部"], ["post", "帖子"], ["blog", "博客"], ["podcast", "播客"], ["article", "中文文章"]];
+  const FILTERS = [["all", "全部"], ["post", "帖子"], ["blog", "长文"], ["podcast", "播客"], ["article", "中文文章"]];
   const OPEN_LABEL = { post: "在 X 上看原帖", podcast: "去节目页", blog: "读原文", article: "读原文" };
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
@@ -110,7 +110,8 @@
     $("#article-title").textContent = a.title;
     const promo = promoCount(a);
     $("#article-tags").innerHTML = [
-      `<span class="tag tag--source ${p.cls}">${esc(a.platform || "文章")}</span>`,
+      a.format && a.format !== "article" ? `<span class="tag tag--source ${p.cls}">${esc(p.short)}</span>` : "",  // say what it is
+      `<span class="tag${a.format && a.format !== "article" ? "" : ` tag--source ${p.cls}`}">${esc(a.platform || "文章")}</span>`,
       promo ? `<span class="tag art-tag--promo">推广 ${promo}</span>` : "",
     ].join("");
     $("#article-who").textContent = a.publisher || "";

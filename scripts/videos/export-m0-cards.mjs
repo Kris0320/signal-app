@@ -17,7 +17,7 @@ const CARDS_DIR = path.join(ROOT, "research/m0-cards");
 const ARTICLES = path.join(ROOT, "research/m0-articles/cards.md");
 const YOUTUBE = path.join(ROOT, "research/m0.6-youtube/cards.md");
 const ENGLISH = path.join(ROOT, "research/m0.7-english/cards.md");  // English post, blog and podcast for the Articles tab
-const FORMATS = { "帖子": "post", "博客": "blog", "播客": "podcast" };
+const FORMATS = { "帖子": "post", "博客": "blog", "长文": "blog", "播客": "podcast" };
 const OUT = path.join(ROOT, "data/videos.local.json");
 
 const SECTIONS = {

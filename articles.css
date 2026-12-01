@@ -30,7 +30,7 @@
 /* The evidence card from videos.js, in Discover's light colours (videos.css styles it through these variables) */
 .art-evidence {
   --v-text: var(--on-surface);
-  --v-body: var(--on-surface-variant);
+  --v-body: var(--on-surface);   /* evidence is reading text: same dark as the summary, not grey */
   --v-muted: var(--outline);
   --v-line: var(--surface-container);
   --v-accent: var(--primary);
@@ -64,3 +64,16 @@
 .art-trans { margin: 12px 4px 0; padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-container); font-size: 15px; line-height: 1.7; color: var(--on-surface); }
 .art-trans__label { font-size: 12px; color: var(--on-surface-variant); margin-bottom: 4px; }
 .art-trans p { margin: 6px 0; }
+
+/* Reading scale on the article page (2026-12-01 review): three sizes only.
+   Body 15px dark for everything the reader reads (summary, evidence items, quotes);
+   section headings the same 15px but semibold, so they mark structure without shrinking;
+   12.5px grey only for labels the reader does not need to read closely (AI labels, the footer). */
+.screen--article .art-evidence { font-size: 15px; line-height: 1.75; }
+.screen--article .art-evidence h3 { font-size: 15px; font-weight: 600; color: var(--on-surface); margin: 22px 0 6px; letter-spacing: 0; }
+.screen--article .art-evidence .vp__ai,
+.screen--article .art-evidence .vp__type { font-size: 12.5px; color: var(--on-surface-variant); }
+.screen--article .art-evidence .vp__none { color: var(--on-surface-variant); }
+.screen--article .art-evidence .vp__foot { font-size: 12.5px; color: var(--on-surface-variant); }
+.screen--article .art-evidence li { margin: 8px 0; }
+.screen--article .vts, .screen--article .vsrc { font-size: 12.5px; }
