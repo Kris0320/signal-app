@@ -22,6 +22,9 @@
     RSA: { name: "RSA House",              cls: "src-RSA", url: "https://www.thersa.org/events" },
     WH:  { name: "Wired Health",           cls: "src-WH",  url: "https://wiredhealth.com/" },
     LH:  { name: "Lutyens Hall",           cls: "src-LH",  url: "https://www.google.com/search?q=Lutyens+Hall+London+events" },
+    // Hand-curated events for other cities (data/events.curated.json)
+    HDX:  { name: "活动行", short: "活动行", cls: "src-HDX",  url: "https://www.huodongxing.com/" },
+    LUMA: { name: "Luma",   short: "Luma",   cls: "src-LUMA", url: "https://luma.com/" },
   };
 
   // ISO date strings so "today / this week" can be computed against a fixed
@@ -47,7 +50,7 @@
     savedView: "date",                // date | match | source
     recentSearches: loadRecentSearches(),
     currentEventId: null,
-    city: "London",
+    city: (() => { try { const c = localStorage.getItem("signal.city"); return ["Beijing", "Shanghai", "Shenzhen", "Hangzhou", "London", "NewYork", "SiliconValley"].includes(c) ? c : "Beijing";  /* CITIES is declared below */ } catch { return "Beijing"; } })(),
   };
 
   function loadRecentSearches() {
@@ -64,9 +67,12 @@
     localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(state.recentSearches.slice(0, 5)));
   }
 
-  // Only cities whose AI events someone actually curates are listed (PRD v1.1: London first).
-  const CITIES = ["London"];
-  const CITY_ZH = { London: "伦敦" };
+  // Only cities whose AI events someone actually collects are listed (PRD v1.1). London comes from the automatic
+  // fetch; the others from data/events.curated.json, gathered by hand from public listings.
+  const CITIES = ["Beijing", "Shanghai", "Shenzhen", "Hangzhou", "London", "NewYork", "SiliconValley"];
+  const CITY_ZH = { Beijing: "北京", Shanghai: "上海", Shenzhen: "深圳", Hangzhou: "杭州", London: "伦敦", NewYork: "纽约", SiliconValley: "硅谷" };
+  const CITY_KEY = "signal.city";
+  const cityOf = ev => ev.city || "London";  // the automatic fetch only covers London
   const cityLabel = c => `${CITY_ZH[c] || c} · AI 活动`;
 
   const FEED_QUICK_FILTERS = [
@@ -124,7 +130,7 @@
   function badgeHTML(srcKey, size) {
     const s = sourceMeta(srcKey);
     const cls = size === "lg" ? " source-badge--lg" : (size === "xs" ? " source-badge--xs" : "");
-    return `<span class="source-badge${cls} ${s.cls}">${srcKey}</span>`;
+    return `<span class="source-badge${cls} ${s.cls}">${s.short || srcKey}</span>`;
   }
 
   function escapeAttr(s) {
@@ -202,7 +208,7 @@
     if (ev.image) {
       return `<span class="event-card__thumb event-card__thumb--img"><img src="${escapeAttr(ev.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"${imageStyle(ev)} onerror="this.closest('.event-card__thumb').classList.remove('event-card__thumb--img');this.closest('.event-card__thumb').classList.add('${s.cls}');this.closest('.event-card__thumb').textContent='${ev.source}'"></span>`;
     }
-    return `<span class="event-card__thumb ${s.cls}">${ev.source}</span>`;
+    return `<span class="event-card__thumb ${s.cls}">${s.short || ev.source}</span>`;
   }
 
   function eventDate(ev) { return new Date(ev.date); }
@@ -213,6 +219,7 @@
   // "MSc ... & AI", or "data science" / "algorithms" alone do not count.
   const AI_TERMS = /\b(AI|A\.I\.|artificial intelligence|machine learning|deep learning|LLMs?|large language models?|generative|GenAI|ChatGPT|neural networks?|chatbots?|AI agents?)\b/gi;
   function isAIEvent(ev) {
+    if (ev.curated) return true;  // collected by hand from AI listings
     if ((ev.title || "").match(AI_TERMS)) return true;
     if ((ev.tags || []).some(t => /^(AI|artificial intelligence)$/i.test(String(t).trim()))) return true;
     return ((ev.desc || "").match(AI_TERMS) || []).length >= 2;
@@ -236,7 +243,12 @@
   // ----------------------------------------------------------
   // Filtering
   // ----------------------------------------------------------
+  // A listing that gave only a date: say so instead of showing midnight.
+  const timeText = ev => (ev.timeKnown === false ? "时间见活动页" : fmtTime(eventDate(ev)));
+  const priceText = ev => (ev.price == null ? "价格见活动页" : priceLabel(ev.price));
+
   function matchesFeedFilters(ev) {
+    if (cityOf(ev) !== state.city) return false;
     const d = eventDate(ev);
     if (state.feedFilters.has("today") && !isSameDay(d, TODAY)) return false;
     if (state.feedFilters.has("week") && !isThisWeek(d)) return false;
@@ -343,9 +355,8 @@
             <span class="dot"></span>
             <span>${fmtShortDay(d)}</span>
             <span class="dot"></span>
-            <span>${fmtTime(d)}</span>
-            <span class="dot"></span>
-            <span class="event-card__price${priceClass}">${priceLabel(ev.price)}</span>
+            <span>${timeText(ev)}</span>
+            ${ev.price == null ? "" : `<span class="dot"></span><span class="event-card__price${priceClass}">${priceLabel(ev.price)}</span>`}
           </div>
         </div>
         <button class="event-card__save${saved ? " is-saved" : ""}" data-action="toggle-save" data-event="${ev.id}" aria-label="${saved ? "Unsave" : "Save"}" aria-pressed="${saved}">
@@ -460,11 +471,11 @@
           <div class="saved-item__meta">
             ${badgeHTML(ev.source)}
             <span class="dot"></span>
-            <span>${fmtTime(d)}</span>
+            <span>${timeText(ev)}</span>
             <span class="dot"></span>
             <span>${ev.area}</span>
             <span class="dot"></span>
-            <span class="event-card__price${priceClass}">${priceLabel(ev.price)}</span>
+            <span class="event-card__price${priceClass}">${priceText(ev)}</span>
           </div>
         </div>
         <button class="saved-item__save" data-action="toggle-save" data-event="${ev.id}" aria-label="Unsave">
@@ -571,7 +582,7 @@
     } else {
       media.classList.remove("detail-media--has-image");
       media.classList.add("detail-media--source", s.cls);
-      media.textContent = ev.source;
+      media.textContent = s.short || ev.source;
     }
 
     $("#detail-title").textContent = ev.title;
@@ -580,9 +591,9 @@
     const tagHTML = detailTagItems(ev.tags).map(t => `<span class="tag" title="${escapeAttr(t)}">${escapeHTML(t)}</span>`).join("");
     $("#detail-tags").innerHTML = `${sourceTag}${tagHTML}`;
     $("#detail-date").textContent = fmtShortDay(d);
-    $("#detail-duration").textContent = `${fmtTime(d)} · ${durationLabel(ev.durationMin)}`;
+    $("#detail-duration").textContent = ev.timeKnown === false ? "具体时间以活动页为准" : `${fmtTime(d)} · ${durationLabel(ev.durationMin)}`;
     $("#detail-venue").textContent = ev.venue;
-    $("#detail-price").textContent = priceLabel(ev.price);
+    $("#detail-price").textContent = priceText(ev);
     $("#detail-open-label").textContent = `去 ${s.name} 报名`;
 
     const openBtn = $("#detail-open-btn");
@@ -718,7 +729,9 @@
 
   function setCity(city) {
     state.city = city;
+    try { localStorage.setItem(CITY_KEY, city); } catch { /* private mode */ }
     $("#location-label").textContent = cityLabel(city);
+    renderFeed();
     closeCityDrawer();
   }
 
@@ -1106,13 +1119,19 @@
     const res = await fetch("data/events.json", { cache: "no-cache" });
     if (!res.ok) throw new Error(`Failed to load events.json: ${res.status}`);
     const text = await res.text();
+    let curated = [], curatedText = "";
+    try {  // other cities; optional, so a missing file never blocks London
+      const c = await fetch("data/events.curated.json", { cache: "no-cache" });
+      if (c.ok) { curatedText = await c.text(); curated = (JSON.parse(curatedText).events || []).map(e => ({ ...e, curated: true, match: e.match || "high" })); }
+    } catch { /* keep London only */ }
     return {
-      events: JSON.parse(text),
-      signature: text,
+      events: [...JSON.parse(text), ...curated],
+      signature: text + curatedText,
     };
   }
 
   function renderAfterEventsChange() {
+    $("#location-label").textContent = cityLabel(state.city);
     renderFeedChips();
     renderFeed();
     renderSegmented();
@@ -1142,6 +1161,7 @@
   }
 
   async function init() {
+    $("#location-label").textContent = cityLabel(state.city);  // the saved or default city, before events arrive
     try {
       const initial = await loadEvents();
       EVENTS = initial.events.filter(isRealEvent).filter(isAIEvent);

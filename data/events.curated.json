@@ -1,0 +1,113 @@
+{
+  "note": "Hand-curated AI events for cities without an automatic source. Collected 2026-12-02 from public listings (活动行 for Chinese cities, Luma for New York and the Bay Area). Times are local wall-clock times. timeKnown=false means the listing gave only the date; price=null means the listing did not show it. Check the event page before relying on any detail.",
+  "events": [
+    {
+      "id": "hdx:9889554902500", "city": "Shenzhen", "source": "HDX", "url": "https://www.huodongxing.com/event/9889554902500",
+      "title": "GAIC 全球人工智能大会・深圳峰会", "desc": "活动行上的 AI 活动。主办方在活动行上的名称：数汇财经。",
+      "date": "2026-12-22T00:00:00", "timeKnown": false, "durationMin": null, "venue": "大中华喜来登酒店", "area": "深圳", "price": null,
+      "tags": ["大会"], "format": "In person"
+    },
+    {
+      "id": "hdx:2871844488300", "city": "Shenzhen", "source": "HDX", "url": "https://www.huodongxing.com/event/2871844488300",
+      "title": "OFweek 2026（第十一届）中国人工智能与物联网技术创新大会", "desc": "活动行上的 AI 活动。主办方在活动行上的名称：OFweek维科网。",
+      "date": "2026-12-18T00:00:00", "timeKnown": false, "durationMin": null, "venue": "深圳达实大厦2楼会议中心报告厅", "area": "深圳", "price": null,
+      "tags": ["大会"], "format": "In person"
+    },
+    {
+      "id": "hdx:3882063218400", "city": "Shenzhen", "source": "HDX", "url": "https://www.huodongxing.com/event/3882063218400",
+      "title": "AIZQ2026 第二届粤港澳大湾区 AI 硬件千人嘉年华", "desc": "活动行上的 AI 活动。主办方在活动行上的名称：AIZQ知穹传媒/AI硬件圈。",
+      "date": "2026-12-29T00:00:00", "timeKnown": false, "durationMin": null, "venue": "南山 夫子国际会议中心（海岸城店）鹏润达广场11楼", "area": "深圳", "price": null,
+      "tags": ["AI 硬件"], "format": "In person"
+    },
+    {
+      "id": "hdx:8887579063700", "city": "Hangzhou", "source": "HDX", "url": "https://www.huodongxing.com/event/8887579063700",
+      "title": "「具身智“临” 开放无界」2026 长三角具身智能产业开放合作大会", "desc": "活动行上的 AI 活动。主办方在活动行上的名称：36氪。",
+      "date": "2026-12-04T00:00:00", "timeKnown": false, "durationMin": null, "venue": "中国（杭州）算力小镇C幢2楼报告厅（临平区科城街180号）", "area": "杭州", "price": null,
+      "tags": ["具身智能"], "format": "In person"
+    },
+    {
+      "id": "hdx:5888395873300", "city": "Hangzhou", "source": "HDX", "url": "https://www.huodongxing.com/event/5888395873300",
+      "title": "12.6 coffeechat：AI+私域社群运营，一个人，从0到500人的私域网络怎么搭？", "desc": "活动行上的 AI 活动。",
+      "date": "2026-12-06T00:00:00", "timeKnown": false, "durationMin": null, "venue": "丁香中心T1幢7楼", "area": "杭州", "price": null,
+      "tags": ["交流会"], "format": "In person"
+    },
+    {
+      "id": "hdx:8887894429100", "city": "Hangzhou", "source": "HDX", "url": "https://www.huodongxing.com/event/8887894429100",
+      "title": "诺丁汉大学校友人工智能论坛·2026 杭州名校校友科创交流会", "desc": "活动行上的 AI 活动。",
+      "date": "2026-12-12T00:00:00", "timeKnown": false, "durationMin": null, "venue": "杭州城北文澜大酒店", "area": "杭州", "price": null,
+      "tags": ["论坛"], "format": "In person"
+    },
+    {
+      "id": "hdx:2889702738411", "city": "Beijing", "source": "HDX", "url": "https://www.huodongxing.com/event/2889702738411",
+      "title": "codex 实操工作坊丨第14期", "desc": "活动行上的 AI 活动。主办方在活动行上的名称：智能向前科技。",
+      "date": "2026-12-20T00:00:00", "timeKnown": false, "durationMin": null, "venue": "朝阳 国贸CBD", "area": "北京", "price": null,
+      "tags": ["工作坊"], "format": "In person"
+    },
+    {
+      "id": "hdx:8889454224400", "city": "Beijing", "source": "HDX", "url": "https://www.huodongxing.com/event/8889454224400",
+      "title": "AI工具-属于你的 Grok Bot 新媒体工作室！", "desc": "活动行上的 AI 活动。主办方在活动行上的名称：氪空间 原生增长。",
+      "date": "2026-12-05T00:00:00", "timeKnown": false, "durationMin": null, "venue": "海淀 中关村创业大街社区39号2号楼3层", "area": "北京", "price": null,
+      "tags": ["工作坊"], "format": "In person"
+    },
+    {
+      "id": "hdx:8887832519200", "city": "Beijing", "source": "HDX", "url": "https://www.huodongxing.com/event/8887832519200",
+      "title": "AI 重塑创意生产力——OPC 模式与智能体应用交流会", "desc": "活动行上的 AI 活动。主办方在活动行上的名称：北京数字创意产业协会。",
+      "date": "2026-12-02T00:00:00", "timeKnown": false, "durationMin": null, "venue": "海淀 中关村AI北纬社区D2-1三层路演厅", "area": "北京", "price": null,
+      "tags": ["交流会"], "format": "In person"
+    },
+    {
+      "id": "hdx:6888139615711", "city": "Shanghai", "source": "HDX", "url": "https://www.huodongxing.com/event/6888139615711",
+      "title": "数创新境·智启万象｜卓特视觉 × MiniMax × Yea野了 AI 产品分享会【上海站】", "desc": "活动行上的 AI 活动。主办方在活动行上的名称：卓特视觉。",
+      "date": "2026-12-18T00:00:00", "timeKnown": false, "durationMin": null, "venue": "虹口 四川北路1318号盛邦国际大厦3001景观厅", "area": "上海", "price": null,
+      "tags": ["分享会"], "format": "In person"
+    },
+    {
+      "id": "hdx:7885713545700", "city": "Shanghai", "source": "HDX", "url": "https://www.huodongxing.com/event/7885713545700",
+      "title": "AI × SI 定向专题课：基于飞书 × OpenClaw × 模型的智能体构建", "desc": "活动行上的 AI 活动。",
+      "date": "2026-12-06T00:00:00", "timeKnown": false, "durationMin": null, "venue": "闵行 黎康路398号 阡集・莘社区", "area": "上海", "price": null,
+      "tags": ["课程"], "format": "In person"
+    },
+    {
+      "id": "hdx:1886988596300", "city": "Shanghai", "source": "HDX", "url": "https://www.huodongxing.com/event/1886988596300",
+      "title": "2026 国际数据中心展：AI 大模型及能源发展论坛", "desc": "活动行上的 AI 活动。地址在报名成功后告知。主办方在活动行上的名称：智九人工智能梦想社区。",
+      "date": "2026-12-03T00:00:00", "timeKnown": false, "durationMin": null, "venue": "浦东（报名后告知具体地址）", "area": "上海", "price": null,
+      "tags": ["论坛"], "format": "In person"
+    },
+    {
+      "id": "luma:xnwkdjz5", "city": "NewYork", "source": "LUMA", "url": "https://luma.com/xnwkdjz5",
+      "title": "dev/ai/nyc", "desc": "Fireside chat with NYU professor Charlton D. McIlwain on AI, race, and who gets to build the future. Hosted by Automattic Events.",
+      "date": "2026-12-10T17:30:00", "timeKnown": true, "durationMin": 150, "venue": "166 Crosby St, 11th floor", "area": "Manhattan", "price": 0,
+      "tags": ["Talk"], "format": "In person"
+    },
+    {
+      "id": "luma:lww8gmtp", "city": "NewYork", "source": "LUMA", "url": "https://luma.com/lww8gmtp",
+      "title": "NYC AI Builder Nights: Pizza & Prompts", "desc": "Casual evening for people building with AI at Fabrik in Tribeca, hosted by Vonage. No presentations or workshops.",
+      "date": "2026-12-15T17:30:00", "timeKnown": true, "durationMin": 180, "venue": "Fabrik NYC", "area": "Tribeca", "price": 0,
+      "tags": ["Meetup"], "format": "In person"
+    },
+    {
+      "id": "luma:anyscale-zykf", "city": "NewYork", "source": "LUMA", "url": "https://luma.com/anyscale-zykf",
+      "title": "RL Meetup - NYC", "desc": "Meetup on post-training and scaling reinforcement learning runs. Hosted by Anyscale with Datadog.",
+      "date": "2026-12-16T17:30:00", "timeKnown": true, "durationMin": 150, "venue": "New York, NY", "area": "Midtown South", "price": 0,
+      "tags": ["Meetup"], "format": "In person"
+    },
+    {
+      "id": "luma:jrphacta", "city": "SiliconValley", "source": "LUMA", "url": "https://luma.com/jrphacta",
+      "title": "Agent37: Agent Builder Demo Night", "desc": "Early-stage founders building AI agents; ten founders pitch what they are building. Hosted by YC founders.",
+      "date": "2026-12-10T17:00:00", "timeKnown": true, "durationMin": 180, "venue": "San Francisco", "area": "San Francisco", "price": 0,
+      "tags": ["Demo night"], "format": "In person"
+    },
+    {
+      "id": "luma:hv2l9g51", "city": "SiliconValley", "source": "LUMA", "url": "https://luma.com/hv2l9g51",
+      "title": "VentureBeat AI Impact Series - The Context Layer: Where Inference Gets Won or Lost in 2027", "desc": "VentureBeat evening session on inference cost and the context layer.",
+      "date": "2026-12-10T17:00:00", "timeKnown": true, "durationMin": 180, "venue": "Menlo Park, CA", "area": "Menlo Park", "price": 0,
+      "tags": ["Talk"], "format": "In person"
+    },
+    {
+      "id": "luma:ryonl5pn", "city": "SiliconValley", "source": "LUMA", "url": "https://luma.com/ryonl5pn",
+      "title": "Devin Community Meetup", "desc": "Live demos, building with Devin, pizza and meeting other developers.",
+      "date": "2026-12-10T18:30:00", "timeKnown": true, "durationMin": 150, "venue": "San Francisco, CA", "area": "San Francisco", "price": 0,
+      "tags": ["Meetup"], "format": "In person"
+    }
+  ]
+}
