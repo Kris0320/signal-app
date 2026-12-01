@@ -1,6 +1,7 @@
-// Export the hand-made M0 evidence cards into the Videos data format, for local development only.
+// Export the hand-made M0 video cards and M0.5 article cards into the feed's data format, for local development only.
 //
-// Reads the private, git-ignored material in research/m0-cards/ and writes data/videos.local.json,
+// Reads the private, git-ignored material in research/m0-cards/ and research/m0-articles/ and writes
+// data/videos.local.json (videos and articles alternate, one list),
 // which is also git-ignored. Never commit the output: it quotes real creators and is not reviewed.
 // The format is described in docs/plan-videos-tab.md §5; data/videos.sample.json is a public example.
 //
@@ -12,14 +13,16 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const CARDS_DIR = path.join(ROOT, "research/m0-cards");
+const ARTICLES = path.join(ROOT, "research/m0-articles/cards.md");
 const OUT = path.join(ROOT, "data/videos.local.json");
 
 const SECTIONS = {
   "基本信息": "info", "类型": "type", "提到的工具": "tools", "提到的工具和概念": "tools",
   "具体内容": "content", "关键原话": "quotes", "推广信息": "promotion", "出处": "provenance", "适合谁": "audience",
+  "导读": "summary", "注意": "note",  // article cards keep the guide summary and notes inside the card
 };
 const PROVENANCE = ["给了可查的出处", "提到了但查不到", "没给出处", "不适用"];
-const NO_ADS = /无广|不含任何商业推广|无任何商业推广|不是广告/;
+const NO_ADS = /无广|不含任何商业推广|无任何商业推广|不是广告|没有对任何一方的商业偏好/;
 
 // Bilibili timestamp links become {t:seconds}; the "原视频" link is dropped; [corrections] and **bold** stay.
 const inline = s => s
@@ -43,8 +46,9 @@ function tableRows(rows) {
 }
 
 function parseCard(part) {
-  const n = Number(part.match(/^## (\d+)\./)[1]);
-  const title = part.split("\n", 1)[0].replace(/^## \d+\.\s*/, "");
+  const id = part.match(/^## (A?\d+)\./)[1];  // "3" for a video card, "A2" for an article card
+  const n = /^\d+$/.test(id) ? Number(id) : id;
+  const title = part.split("\n", 1)[0].replace(/^## A?\d+\.\s*/, "");
   const body = part.split("\n").slice(1).join("\n").split("\n---")[0];
   const card = { n, title, fields: {}, notes: [] };
   let cur = null, table = [];
@@ -122,9 +126,54 @@ function toVideo(card, sums) {
   };
 }
 
+// An article card: {a:phrase} marks stay in the text and become "原文 ↗" links that jump to that sentence (PRD §6.4).
+function toArticle(card) {
+  const f = card.fields;
+  const text = e => (typeof e === "string" ? e : e.p);
+  const [who, platform, date, length] = (f.info || [""])[0].split(/\s*·\s*/);
+  const url = ((f.info || [""])[0].match(/\[原文\]\((https?:[^)]+)\)/) || [])[1] || null;
+  const prov = (f.provenance || []).map(text);
+  const value = PROVENANCE.find(v => (prov[0] || "").startsWith(v)) || null;
+  return {
+    kind: "article",
+    url,
+    title: card.title,
+    publisher: (who || "").replace(/（[^）]*）$/, ""),  // account name only; a byline is not the publisher
+    platform,
+    length: (length || "").replace(/^正文/, ""),
+    published: (date || "").slice(0, 10),
+    summary: (f.summary || []).map(text).map(s => ({
+      text: s.replace(/\{a:[^}]*\}/g, "").trim(),
+      a: [...s.matchAll(/\{a:([^}]*)\}/g)].map(m => m[1]),
+    })),
+    type: text((f.type || [""])[0]),
+    tools: (f.tools || []).map(text).flatMap(s => s.split("、")),
+    content: (f.content || []).map(e => (typeof e === "string" ? e : { p: e.p })),
+    quotes: (f.quotes || []).map(text),
+    promotion: (f.promotion || []).flatMap(e => {
+      const s = text(e);
+      return /没有推广信息/.test(s) ? [] : [{ text: s, kind: NO_ADS.test(s) ? "no_ads" : "promo" }];
+    }),
+    provenance: { value, detail: [prov[0] && value ? prov[0].slice(value.length).replace(/^[。：:\s]+/, "") : prov[0], ...prov.slice(1)].filter(Boolean) },
+    audience: (f.audience || []).map(text),
+    notes: (f.note || []).map(text).map(n => `注意：${n}`),
+  };
+}
+
 function check(v) {
   // Problems worth fixing in the card before it could be published (PRD §6 and §8).
   const warn = [];
+  if (v.kind === "article") {
+    const missing = ["url", "publisher", "platform", "published", "type"].filter(k => !v[k]);
+    if (missing.length) warn.push(`missing ${missing.join(", ")}`);
+    if (!v.provenance.value) warn.push("provenance is not one of the four values");
+    if (!v.summary.length) warn.push("no summary");
+    else if (v.summary.some(s => !s.a.length)) warn.push("summary sentences without an anchor");
+    const facts = [...v.content.map(e => (typeof e === "string" ? e : "")), ...v.quotes].filter(Boolean);
+    const loose = facts.filter(s => !/\{a:[^}]+\}/.test(s));
+    if (loose.length) warn.push(`${loose.length} fact(s) without an anchor`);
+    return warn;
+  }
   const missing = ["publisher", "duration_s", "published", "type"].filter(k => !v[k]);
   if (missing.length) warn.push(`missing ${missing.join(", ")}`);
   if (!v.provenance.value) warn.push("provenance is not one of the four values");
@@ -139,9 +188,18 @@ function check(v) {
 const md = readFileSync(path.join(CARDS_DIR, "cards.md"), "utf8");
 const wanted = process.argv.slice(2).map(Number);
 const sums = summaries();
-const videos = md.split(/\n(?=## \d+\. )/).slice(1).map(parseCard)
+const vids = md.split(/\n(?=## \d+\. )/).slice(1).map(parseCard)
   .filter(c => !wanted.length || wanted.includes(c.n))
   .map(c => ({ n: c.n, ...toVideo(c, sums) }));
+const arts = existsSync(ARTICLES)
+  ? readFileSync(ARTICLES, "utf8").split(/\n(?=## A\d+\. )/).slice(1).map(parseCard).map(c => ({ n: c.n, ...toArticle(c) }))
+  : [];
+// One weekly list: a video, an article, a video… then whatever is left.
+const videos = [];
+for (let i = 0; i < Math.max(vids.length, arts.length); i++) {
+  if (vids[i]) videos.push(vids[i]);
+  if (arts[i]) videos.push(arts[i]);
+}
 
 for (const v of videos) {
   const w = check(v);
@@ -149,7 +207,7 @@ for (const v of videos) {
 }
 writeFileSync(OUT, JSON.stringify({
   format: "signal-videos/1", sample: false,
-  note: "Local export of private M0 cards. Git-ignored; never commit or publish.",
+  note: "Local export of private M0 and M0.5 cards. Git-ignored; never commit or publish.",
   week: "M0", videos,
 }, null, 2) + "\n");
-console.log(`wrote ${path.relative(ROOT, OUT)} (${videos.length} videos)`);
+console.log(`wrote ${path.relative(ROOT, OUT)} (${vids.length} videos, ${arts.length} articles)`);
