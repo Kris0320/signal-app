@@ -1,7 +1,7 @@
 /* Signal · Videos tab (PRD §6.3, docs/plan-videos-tab.md).
  *
  * One video per screen, like a short-video feed: title and meta, the video, a segmented timeline built from the
- * evidence card's timestamps, a guide summary, and the evidence card in a sheet under the timeline.
+ * evidence card's timestamps, and the evidence itself under it (guide summary first), scrolling on its own.
  * Kept apart from script.js so the events app is untouched: script.js already switches any section.screen by its
  * data-screen and any .nav-btn by its data-nav. Data format: docs/plan-videos-tab.md §5.
  */
@@ -15,9 +15,6 @@
   const $$ = sel => [...screen.querySelectorAll(sel)];
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const feed = $("#videos-feed");
-  const sheet = $("#videos-sheet");
-  const backdrop = $("#videos-backdrop");
-  const sheetBody = $("#videos-sheet-body");
 
   // iOS never autoplays Bilibili's embed and a page cannot tap inside another site's player, so on iOS there is no
   // shield over the video: the viewer's one tap lands on the player's own play button (swipes work on the text).
@@ -101,8 +98,8 @@
       }));
     const promo = (v.promotion || []).filter(p => p.kind === "promo").length;
     const noAds = (v.promotion || []).some(p => p.kind === "no_ads");
-    const chip = promo ? `<button class="vchip" data-ev data-at="promo">推广 ${promo}</button>`
-      : noAds ? `<button class="vchip vchip--quiet" data-ev data-at="promo">UP 主说无广</button>` : "";
+    const chip = promo ? `<button class="vchip" data-to-promo>推广 ${promo}</button>`
+      : noAds ? `<button class="vchip vchip--quiet" data-to-promo>UP 主说无广</button>` : "";
     const months = v.published ? monthsAgo(v.published) : null;
     const video = v.bvid
       ? `<div class="vvideo" data-play><div class="vplay">▶</div><span>点击播放视频</span></div>${IOS ? "" : `<div class="vshield"></div>`}`
@@ -116,9 +113,7 @@
       </div>
       <div class="vwrap">${video}<div class="vtip hidden"></div></div>
       <div class="vtl"><div class="vtl__in">${segs.join("")}</div></div>
-      <div class="vsummary">${(v.summary || []).map(s => esc(s.text)).join("")}</div>
-      <button class="vev" data-ev>查看证据 · ${markers(v).length} 处 ›</button>
-      ${i === 0 ? `<div class="vnext">上滑看下一条</div>` : ""}
+      <div class="vpanel">${evidenceHtml(v)}</div>
     </article>`;
   }
 
@@ -188,24 +183,31 @@
   };
   let lastWheel = 0;
   feed.addEventListener("wheel", e => {
-    if (!sheet.classList.contains("hidden") || !data?.videos?.length) return;
+    if (!data?.videos?.length) return;
+    const panel = e.target.closest?.(".vpanel");
+    if (panel) {  // read the evidence first; page only once it cannot scroll further that way
+      const room = e.deltaY > 0 ? panel.scrollHeight - panel.clientHeight - panel.scrollTop : panel.scrollTop;
+      if (room > 1) { lastWheel = Date.now(); return; }
+    }
     e.preventDefault();
     const t = Date.now(), fresh = t - lastWheel > 250;
     lastWheel = t;
     if (fresh && Math.abs(e.deltaY) >= 4) go(e.deltaY > 0 ? 1 : -1);
   }, { passive: false });
   document.addEventListener("keydown", e => {
-    if (!screen.classList.contains("is-active") || !sheet.classList.contains("hidden") || !data?.videos?.length) return;
+    if (!screen.classList.contains("is-active") || !data?.videos?.length) return;
     if (e.key === "ArrowDown") { e.preventDefault(); go(1); }
     if (e.key === "ArrowUp") { e.preventDefault(); go(-1); }
   });
 
   // ----------------------------------------------------------
-  // Evidence sheet: rises from under the timeline, so the video and its segments stay in view.
+  // Evidence, shown under the timeline without a tap (PRD §6.3). The guide summary comes first, then the fields
+  // that decide whether a video is worth the time. The panel scrolls on its own; once it is at the end, the next
+  // swipe turns the page (iOS chains scrolling only on a new gesture, so reading never flips the page).
   // ----------------------------------------------------------
   function evidenceHtml(v) {
     const list = (title, items, ordered) => {
-      if (!items?.length) return `<p><b>${title}</b>：没有提到。</p>`;
+      if (!items?.length) return `<h3>${title}</h3><p class="vp__none">没有提到。</p>`;
       const rows = items.filter(e => typeof e === "string").map(e => `<li>${rich(e)}</li>`);
       const paras = items.filter(e => typeof e !== "string").map(e => `<p>${rich(e.p)}</p>`);
       const tag = ordered ? "ol" : "ul";
@@ -213,46 +215,20 @@
     };
     const months = v.published ? monthsAgo(v.published) : null;
     const promos = v.promotion || [];
-    return `<div class="vsheet__full">${esc(v.title)}</div>
-      <div class="vsheet__info">${esc(v.publisher)} · ${v.duration_s ? mmss(v.duration_s) : ""} · ${esc(v.published)}${months != null ? `（${agoText(months)}）` : ""} · ${esc(viewsText(v.views))}${v.bvid ? ` · <a href="https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}" target="_blank" rel="noopener">原视频 ↗</a>` : ""}</div>
-      <div class="vsheet__legend">时间轴上每一段从卡片里一条内容开始；<i></i>橙色是推广</div>
-      <div class="vsheet__how">方括号 [ ] 里的词是按读音校对过的转写。点时间，上面的视频跳到那里。</div>
-      ${months != null && months > 12 ? `<div class="vsheet__old">${OLD_NOTICE}</div>` : ""}
-      <p><b>类型</b>（AI 建议）：${rich(v.type || "")}</p>
-      ${list("提到的工具", v.tools, false)}
+    return `<div class="vp__type">${esc(v.type || "")}<span>AI 建议的类型</span></div>
+      <div class="vp__summary">${(v.summary || []).map(s => esc(s.text)).join("")}</div>
+      <h3 data-anchor="promo">推广信息</h3>${promos.length ? `<ul>${promos.map(p => `<li>${rich(p.text)}</li>`).join("")}</ul>` : `<p class="vp__none">文字稿和简介里没有推广信息。</p>`}
       ${list("具体内容", v.content, true)}
       ${list("关键原话", v.quotes, false)}
-      <h3 data-anchor="promo">推广信息</h3>${promos.length ? `<ul>${promos.map(p => `<li>${rich(p.text)}</li>`).join("")}</ul>` : `<p>文字稿和简介里没有推广信息。</p>`}
-      <p><b>出处</b>（AI 判断）：${esc(v.provenance?.value || "")}${(v.provenance?.detail || []).map(d => `。${rich(d)}`).join("")}</p>
-      <p><b>适合谁</b>（AI 建议）：${(v.audience || []).map(rich).join("")}</p>
-      ${(v.notes || []).map(n => `<p class="vsheet__note">${rich(n)}</p>`).join("")}`;
+      <h3>出处 <span class="vp__ai">AI 判断</span></h3><p><b>${esc(v.provenance?.value || "")}</b>${(v.provenance?.detail || []).map(d => `。${rich(d)}`).join("")}</p>
+      <h3>适合谁 <span class="vp__ai">AI 建议</span></h3><p>${(v.audience || []).map(rich).join("")}</p>
+      ${list("提到的工具", v.tools, false)}
+      <div class="vp__foot">
+        ${(v.notes || []).map(n => `<p>${rich(n)}</p>`).join("")}
+        <p>${esc(v.publisher)} · ${esc(v.published)}${months != null ? `（${agoText(months)}）` : ""}${v.bvid ? ` · <a href="https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}" target="_blank" rel="noopener">原视频 ↗</a>` : ""}</p>
+        <p>方括号 [ ] 里的词是按读音校对过的转写。时间轴上每一段从这里的一条内容开始，橙色是推广。</p>
+      </div>`;
   }
-  function openSheet(i, at) {
-    const el = itemEl(i);
-    sheetBody.innerHTML = evidenceHtml(videoOf(i));
-    const top = el.querySelector(".vtl").getBoundingClientRect().bottom - screen.getBoundingClientRect().top;
-    sheet.style.top = backdrop.style.top = `${top}px`;
-    backdrop.classList.remove("hidden");
-    sheet.classList.remove("hidden");
-    feed.style.overflow = "hidden";  // no paging while the evidence is open
-    sheetBody.scrollTop = 0;
-    if (at === "promo") {
-      const h = sheetBody.querySelector('[data-anchor="promo"]');
-      if (h) sheetBody.scrollTop = h.offsetTop - 8;
-    }
-    sheetBody.querySelectorAll(".vts").forEach(b => b.addEventListener("click", () => {
-      sheetBody.querySelectorAll(".vts.is-on").forEach(x => x.classList.remove("is-on"));
-      b.classList.add("is-on");
-      playAt(i, b.dataset.t);
-    }));
-  }
-  function closeSheet() {
-    backdrop.classList.add("hidden");
-    sheet.classList.add("hidden");
-    feed.style.overflow = "";
-  }
-  $("#videos-sheet-close").addEventListener("click", closeSheet);
-  backdrop.addEventListener("click", closeSheet);
 
   // ----------------------------------------------------------
   // Per-screen interactions
@@ -265,7 +241,16 @@
       });
       el.querySelector(".vshield")?.addEventListener("click", e => e.currentTarget.classList.add("hidden"));
       el.querySelector(".vtitle").addEventListener("click", e => e.currentTarget.classList.toggle("is-open"));
-      el.querySelectorAll("[data-ev]").forEach(b => b.addEventListener("click", () => openSheet(i, b.dataset.at)));
+      const panel = el.querySelector(".vpanel");
+      el.querySelector("[data-to-promo]")?.addEventListener("click", () => {
+        const h = panel.querySelector('[data-anchor="promo"]');
+        if (h) panel.scrollTo({ top: h.offsetTop - panel.offsetTop - 8, behavior: "smooth" });
+      });
+      panel.querySelectorAll(".vts").forEach(b => b.addEventListener("click", () => {
+        panel.querySelectorAll(".vts.is-on").forEach(x => x.classList.remove("is-on"));
+        b.classList.add("is-on");
+        playAt(i, b.dataset.t);
+      }));
       const tip = el.querySelector(".vtip");
       const show = seg => {
         const k = +seg.dataset.k, c = v._cl[k];
@@ -297,7 +282,7 @@
     toast._t = setTimeout(() => toast.classList.add("hidden"), 1600);
   }));
 
-  // Entering Videos loads data once and resumes; leaving stops the video and closes the sheet.
+  // Entering Videos loads data once and resumes; leaving stops the video.
   new MutationObserver(async () => {
     if (screen.classList.contains("is-active")) {
       if (!data) { data = await load(); render(); return; }
@@ -305,7 +290,6 @@
       const back = Math.max(0, current);
       requestAnimationFrame(() => { feed.scrollTop = back * feed.clientHeight; current = -1; settle(); });
     } else {
-      closeSheet();
       if (data) stopAll();
     }
   }).observe(screen, { attributes: true, attributeFilter: ["class"] });
