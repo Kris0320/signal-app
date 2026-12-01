@@ -14,8 +14,8 @@
   if (!screen || !kinds || !host || !window.SignalStore) return;
 
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const KINDS = [["events", "Events"], ["articles", "Articles"], ["videos", "Videos"]];
-  let kind = "events";
+  const KINDS = [["articles", "文章"], ["videos", "视频"], ["events", "活动"]];  // same order as the bottom nav
+  let kind = "articles";
 
   const count = k => window.SignalStore.list(k).length;
   function renderKinds() {

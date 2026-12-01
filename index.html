@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Signal · Event discovery</title>
+  <title>Signal · 前沿 AI 精选</title>
   <link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css?v=20260513-1" />
   <link rel="stylesheet" href="videos.css?v=20261201-10" />
-  <link rel="stylesheet" href="articles.css?v=20261201-8" />
+  <link rel="stylesheet" href="articles.css?v=20261201-9" />
 </head>
 <body>
   <div class="device">
     <!-- ============ FEED ============ -->
-    <section class="screen screen--feed is-active" data-screen="feed">
+    <section class="screen screen--feed" data-screen="feed">
       <header class="topbar topbar--feed">
-        <button class="location-switcher" data-action="open-city" aria-label="Change location">
+        <button class="location-switcher" data-action="open-city" aria-label="切换城市">
           <svg class="location-switcher__pin" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 21s-7-6.4-7-11.5a7 7 0 1 1 14 0c0 5.1-7 11.5-7 11.5Z"/>
             <circle cx="12" cy="9.5" r="2.5"/>
           </svg>
-          <span class="location-switcher__label" id="location-label">London</span>
+          <span class="location-switcher__label" id="location-label">伦敦 · AI 活动</span>
           <svg class="location-switcher__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
       </header>
@@ -31,16 +31,16 @@
           <circle cx="11" cy="11" r="7"/>
           <path d="M20 20l-3.5-3.5"/>
         </svg>
-        <span class="search-trigger__text">Search events, speakers, venues</span>
+        <span class="search-trigger__text">搜索活动、讲者、场地</span>
       </div>
 
-      <div class="chip-row" id="feed-chips" role="tablist" aria-label="Quick filters"></div>
+      <div class="chip-row" id="feed-chips" role="tablist" aria-label="快捷筛选"></div>
 
       <div class="feed-scroll">
         <div id="feed-list" class="feed-list"></div>
         <div id="feed-empty" class="empty hidden">
-          <p>No events match these filters.</p>
-          <button class="text-btn" data-action="reset-feed-filters">Reset filters</button>
+          <p>没有符合这些条件的 AI 活动。</p>
+          <button class="text-btn" data-action="reset-feed-filters">清除筛选</button>
         </div>
       </div>
     </section>
@@ -48,11 +48,11 @@
     <!-- ============ SEARCH ============ -->
     <section class="screen screen--search" data-screen="search">
       <header class="search-bar">
-        <button class="icon-btn" data-action="close-search" aria-label="Back">
+        <button class="icon-btn" data-action="close-search" aria-label="返回">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <input id="search-input" class="search-input" type="search" placeholder="Search events, speakers, venues" autocomplete="off" />
-        <button class="icon-btn" aria-label="Voice search" disabled>
+        <input id="search-input" class="search-input" type="search" placeholder="搜索活动、讲者、场地" autocomplete="off" />
+        <button class="icon-btn" aria-label="语音搜索" disabled>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="3" width="6" height="11" rx="3"/>
             <path d="M5 11a7 7 0 0 0 14 0"/>
@@ -64,19 +64,19 @@
       <div class="chip-row chip-row--scroll" id="search-chips"></div>
 
       <div class="search-scroll">
-        <h2 class="section-label">Recent searches</h2>
+        <h2 class="section-label">最近搜索</h2>
         <ul id="recent-list" class="recent-list"></ul>
 
-        <h2 class="section-label">Sources</h2>
+        <h2 class="section-label">来源</h2>
         <div id="source-chips" class="chip-grid"></div>
 
-        <h2 class="section-label" id="search-results-label" hidden>Results</h2>
+        <h2 class="section-label" id="search-results-label" hidden>结果</h2>
         <div id="search-results" class="feed-list"></div>
       </div>
     </section>
 
     <!-- ============ ARTICLES (logic in articles.js, styles in articles.css; layout copied from Discover) ============ -->
-    <section class="screen screen--articles" data-screen="articles" lang="zh-CN">
+    <section class="screen screen--articles is-active" data-screen="articles" lang="zh-CN">
       <header class="topbar topbar--saved">
         <h1 class="page-title">本周精选文章</h1>
       </header>
@@ -171,8 +171,8 @@
     <!-- ============ SAVED ============ -->
     <section class="screen screen--saved" data-screen="saved">
       <header class="topbar topbar--saved">
-        <h1 class="page-title">Saved</h1>
-        <button class="icon-btn" data-action="open-search" aria-label="Search">
+        <h1 class="page-title">收藏</h1>
+        <button class="icon-btn" data-action="open-search" aria-label="搜索">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/>
             <path d="M20 20l-3.5-3.5"/>
@@ -180,9 +180,9 @@
         </button>
       </header>
 
-      <nav class="saved-tabs" id="saved-kinds" role="tablist" aria-label="Saved kind"></nav>
+      <nav class="saved-tabs" id="saved-kinds" role="tablist" aria-label="收藏分类"></nav>
 
-      <button class="info-card" id="clash-card" data-action="open-saved-calendar" aria-label="Open saved calendar">
+      <button class="info-card" id="clash-card" data-action="open-saved-calendar" aria-label="打开收藏日历">
         <span class="info-card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="5" width="16" height="15" rx="2"/>
@@ -190,22 +190,22 @@
           </svg>
         </span>
         <div class="info-card__text">
-          <div class="info-card__title" id="clash-title">No clashes across your saved events</div>
-          <div class="info-card__sub" id="clash-sub">You're all set for this period.</div>
+          <div class="info-card__title" id="clash-title">收藏的活动没有时间冲突</div>
+          <div class="info-card__sub" id="clash-sub">这段时间都安排得开。</div>
         </div>
         <span class="info-card__chev" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
         </span>
       </button>
 
-      <div class="segmented" id="saved-segmented" role="tablist" aria-label="Saved view"></div>
+      <div class="segmented" id="saved-segmented" role="tablist" aria-label="活动排列方式"></div>
 
       <div class="saved-scroll">
         <div id="saved-list" class="saved-list"></div>
         <div id="saved-media" class="feed-list saved-media" lang="zh-CN"></div>
         <div id="saved-empty" class="empty hidden">
-          <p>Nothing saved yet.</p>
-          <button class="text-btn" data-action="go-feed">Browse the feed</button>
+          <p>还没有收藏活动。</p>
+          <button class="text-btn" data-action="go-feed">去看活动</button>
         </div>
       </div>
     </section>
@@ -213,11 +213,11 @@
     <!-- ============ DETAIL ============ -->
     <section class="screen screen--detail" data-screen="detail">
       <header class="detail-bar">
-        <button class="icon-btn" data-action="close-detail" aria-label="Back">
+        <button class="icon-btn" data-action="close-detail" aria-label="返回">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
         <span class="detail-bar__spacer"></span>
-        <button class="icon-btn" data-action="share-detail" aria-label="Share">
+        <button class="icon-btn" data-action="share-detail" aria-label="分享">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 4v12"/>
             <path d="M8 8l4-4 4 4"/>
@@ -227,7 +227,7 @@
       </header>
 
       <div class="detail-scroll">
-        <div class="detail-media" id="detail-media">event media</div>
+        <div class="detail-media" id="detail-media">活动图片</div>
 
         <h2 class="detail-title" id="detail-title"></h2>
         <p class="detail-desc" id="detail-desc"></p>
@@ -263,11 +263,11 @@
       </div>
 
       <div class="detail-cta">
-        <button class="icon-btn icon-btn--surface" data-action="toggle-save-detail" aria-label="Save event">
+        <button class="icon-btn icon-btn--surface" data-action="toggle-save-detail" aria-label="收藏活动">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>
         </button>
         <button class="primary-btn" id="detail-open-btn" data-action="open-source">
-          <span id="detail-open-label">Open on source</span>
+          <span id="detail-open-label">去活动页面</span>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 4h6v6"/>
             <path d="M20 4l-9 9"/>
@@ -279,21 +279,21 @@
 
     <!-- Calendar drawer (opened from a saved item's date block) -->
     <div class="drawer-backdrop hidden" id="drawer-backdrop" data-action="close-drawer"></div>
-    <aside class="drawer hidden" id="calendar-drawer" aria-hidden="true" aria-label="Event date">
+    <aside class="drawer hidden" id="calendar-drawer" aria-hidden="true" aria-label="活动日期">
       <div class="drawer__handle" aria-hidden="true"></div>
       <header class="drawer__head">
         <div>
-          <div class="drawer__eyebrow" id="drawer-eyebrow">Event date</div>
+          <div class="drawer__eyebrow" id="drawer-eyebrow">活动日期</div>
           <div class="drawer__title" id="drawer-title"></div>
         </div>
-        <button class="icon-btn" data-action="close-drawer" aria-label="Close">
+        <button class="icon-btn" data-action="close-drawer" aria-label="关闭">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </header>
       <div class="cal">
         <div class="cal__month" id="cal-month"></div>
         <div class="cal__dow" aria-hidden="true">
-          <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
         </div>
         <div class="cal__grid" id="cal-grid"></div>
       </div>
@@ -301,13 +301,13 @@
 
     <!-- City picker drawer (opened from the Discover location switcher) -->
     <div class="drawer-backdrop hidden" id="city-backdrop" data-action="close-city"></div>
-    <aside class="drawer hidden" id="city-drawer" aria-hidden="true" aria-label="Choose location">
+    <aside class="drawer hidden" id="city-drawer" aria-hidden="true" aria-label="选择城市">
       <div class="drawer__handle" aria-hidden="true"></div>
       <header class="drawer__head">
         <div>
-          <div class="drawer__title">Choose city</div>
+          <div class="drawer__title">选择城市</div>
         </div>
-        <button class="icon-btn" data-action="close-city" aria-label="Close">
+        <button class="icon-btn" data-action="close-city" aria-label="关闭">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </header>
@@ -316,25 +316,25 @@
 
     <!-- Saved calendar drawer (opened from the clash info-card) -->
     <div class="drawer-backdrop hidden" id="saved-cal-backdrop" data-action="close-saved-calendar"></div>
-    <aside class="drawer drawer--tall hidden" id="saved-calendar-drawer" aria-hidden="true" aria-label="Saved calendar">
+    <aside class="drawer drawer--tall hidden" id="saved-calendar-drawer" aria-hidden="true" aria-label="收藏日历">
       <div class="drawer__handle" aria-hidden="true"></div>
       <header class="drawer__head">
         <div class="drawer__title" id="saved-cal-month"></div>
         <div class="drawer__head-actions">
-          <button class="icon-btn" data-action="saved-cal-prev" aria-label="Previous month">
+          <button class="icon-btn" data-action="saved-cal-prev" aria-label="上个月">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
-          <button class="icon-btn" data-action="saved-cal-next" aria-label="Next month">
+          <button class="icon-btn" data-action="saved-cal-next" aria-label="下个月">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </button>
-          <button class="icon-btn" data-action="close-saved-calendar" aria-label="Close">
+          <button class="icon-btn" data-action="close-saved-calendar" aria-label="关闭">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
       </header>
       <div class="cal">
         <div class="cal__dow" aria-hidden="true">
-          <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
         </div>
         <div class="cal__grid cal__grid--interactive" id="saved-cal-grid"></div>
       </div>
@@ -345,32 +345,32 @@
     </aside>
 
     <!-- Bottom nav -->
-    <nav class="bottom-nav" id="bottom-nav" aria-label="Primary">
-      <button class="nav-btn is-active" data-nav="feed" aria-label="Discover">
+    <nav class="bottom-nav" id="bottom-nav" aria-label="主导航">
+      <button class="nav-btn is-active" data-nav="articles" aria-label="文章" id="nav-articles">
+        <span class="nav-btn__icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path class="nav-ic__detail" d="M9 11h7M9 15h7M9 7h3"/></svg>
+        </span>
+        <span class="nav-btn__label">文章</span>
+      </button>
+      <button class="nav-btn" data-nav="videos" aria-label="视频" id="nav-videos">
+        <span class="nav-btn__icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path class="nav-ic__detail" d="M10 9.5v5l4.5-2.5z"/></svg>
+        </span>
+        <span class="nav-btn__label">视频</span>
+      </button>
+      <button class="nav-btn" data-nav="feed" aria-label="活动">
         <span class="nav-btn__icon">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5z"/>
           </svg>
         </span>
-        <span class="nav-btn__label">Discover</span>
+        <span class="nav-btn__label">活动</span>
       </button>
-      <button class="nav-btn" data-nav="articles" aria-label="Articles" id="nav-articles">
-        <span class="nav-btn__icon">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path class="nav-ic__detail" d="M9 11h7M9 15h7M9 7h3"/></svg>
-        </span>
-        <span class="nav-btn__label">Articles</span>
-      </button>
-      <button class="nav-btn" data-nav="videos" aria-label="Videos" id="nav-videos">
-        <span class="nav-btn__icon">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path class="nav-ic__detail" d="M10 9.5v5l4.5-2.5z"/></svg>
-        </span>
-        <span class="nav-btn__label">Videos</span>
-      </button>
-      <button class="nav-btn" data-nav="saved" aria-label="Saved">
+      <button class="nav-btn" data-nav="saved" aria-label="收藏">
         <span class="nav-btn__icon">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>
         </span>
-        <span class="nav-btn__label">Saved</span>
+        <span class="nav-btn__label">收藏</span>
       </button>
     </nav>
 
@@ -378,9 +378,9 @@
   </div>
 
   <script src="saved-store.js?v=20261201-1"></script>
-  <script src="script.js?v=20261201-2"></script>
-  <script src="videos.js?v=20261201-12"></script>
-  <script src="articles.js?v=20261201-5"></script>
-  <script src="saved.js?v=20261201-3"></script>
+  <script src="script.js?v=20261201-3"></script>
+  <script src="videos.js?v=20261201-13"></script>
+  <script src="articles.js?v=20261201-6"></script>
+  <script src="saved.js?v=20261201-4"></script>
 </body>
 </html>
