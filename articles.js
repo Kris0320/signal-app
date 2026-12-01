@@ -313,11 +313,14 @@
   };
 
   // Entering the tab loads the data once.
-  new MutationObserver(async () => {
+  // Articles is the landing tab, so it may already be showing when this script runs.
+  const enter = async () => {
     if (list.classList.contains("is-active")) {
       if (!data) data = await load();
       returnTo = null;
       renderList();
     }
-  }).observe(list, { attributes: true, attributeFilter: ["class"] });
+  };
+  new MutationObserver(enter).observe(list, { attributes: true, attributeFilter: ["class"] });
+  enter();
 })();

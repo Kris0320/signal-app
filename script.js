@@ -38,7 +38,7 @@
   // State
   // ----------------------------------------------------------
   const state = {
-    screen: "feed",
+    screen: "articles",
     feedFilters: new Set(),           // quick filters: today, week, free, inperson
     searchTagFilters: new Set(),      // tag/source filters from search chips
     searchSources: new Set(),         // source filter keys
@@ -64,27 +64,30 @@
     localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(state.recentSearches.slice(0, 5)));
   }
 
-  const CITIES = ["London", "Manchester", "Edinburgh", "Bristol", "Cambridge"];
+  // Only cities whose AI events someone actually curates are listed (PRD v1.1: London first).
+  const CITIES = ["London"];
+  const CITY_ZH = { London: "伦敦" };
+  const cityLabel = c => `${CITY_ZH[c] || c} · AI 活动`;
 
   const FEED_QUICK_FILTERS = [
-    { id: "today",    label: "Today" },
-    { id: "week",     label: "This week" },
-    { id: "free",     label: "Free" },
-    { id: "inperson", label: "In person" },
-    { id: "online",   label: "Online" },
+    { id: "today",    label: "今天" },
+    { id: "week",     label: "本周" },
+    { id: "free",     label: "免费" },
+    { id: "inperson", label: "线下" },
+    { id: "online",   label: "线上" },
   ];
 
   const SEARCH_CATEGORY_CHIPS = [
-    { id: "thisweek", label: "This week" },
-    { id: "format",   label: "Format" },
-    { id: "price",    label: "Price" },
-    { id: "free",     label: "Free" },
+    { id: "thisweek", label: "本周" },
+    { id: "format",   label: "形式" },
+    { id: "price",    label: "价格" },
+    { id: "free",     label: "免费" },
   ];
 
   const SAVED_VIEWS = [
-    { id: "date",   label: "By date" },
-    { id: "match",  label: "By match" },
-    { id: "source", label: "By source" },
+    { id: "date",   label: "按日期" },
+    { id: "match",  label: "按匹配度" },
+    { id: "source", label: "按来源" },
   ];
 
   // ----------------------------------------------------------
@@ -96,11 +99,9 @@
   function fmtTime(d) {
     return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
   }
-  function fmtShortDay(d) {
-    const wk = d.toLocaleDateString("en-GB", { weekday: "short" });
-    const day = d.getDate();
-    const mon = d.toLocaleDateString("en-GB", { month: "short" });
-    return `${wk}, ${mon} ${day}`;
+  const WEEKDAY = "日一二三四五六";
+  function fmtShortDay(d) {  // 12月1日 周二
+    return `${d.getMonth() + 1}月${d.getDate()}日 周${WEEKDAY[d.getDay()]}`;
   }
   function isSameDay(a, b) {
     return a.getFullYear() === b.getFullYear()
@@ -111,12 +112,12 @@
     const diff = Math.floor((d - TODAY) / 86400000);
     return diff >= 0 && diff < 7;
   }
-  function priceLabel(p) { return p === 0 ? "Free" : `£${p}`; }
+  function priceLabel(p) { return p === 0 ? "免费" : `£${p}`; }
   function durationLabel(m) {
-    if (m < 60) return `${m}m`;
+    if (m < 60) return `${m} 分钟`;
     const h = Math.floor(m / 60);
     const rem = m % 60;
-    return rem ? `${h}h ${rem}m` : `${h}h`;
+    return rem ? `${h} 小时 ${rem} 分钟` : `${h} 小时`;
   }
   function sourceMeta(key) { return SOURCES[key] || { name: key, cls: "" }; }
 
@@ -206,6 +207,17 @@
 
   function eventDate(ev) { return new Date(ev.date); }
 
+  // The events tab shows AI-related events only (PRD v1.1, 2026-12-01). The data pipeline is unchanged; this
+  // filter decides. An event counts if its title names AI, or one of its tags is exactly AI / Artificial
+  // intelligence, or its description names AI at least twice. One passing mention, a programme name such as
+  // "MSc ... & AI", or "data science" / "algorithms" alone do not count.
+  const AI_TERMS = /\b(AI|A\.I\.|artificial intelligence|machine learning|deep learning|LLMs?|large language models?|generative|GenAI|ChatGPT|neural networks?|chatbots?|AI agents?)\b/gi;
+  function isAIEvent(ev) {
+    if ((ev.title || "").match(AI_TERMS)) return true;
+    if ((ev.tags || []).some(t => /^(AI|artificial intelligence)$/i.test(String(t).trim()))) return true;
+    return ((ev.desc || "").match(AI_TERMS) || []).length >= 2;
+  }
+
   // ----------------------------------------------------------
   // Ranking
   // ----------------------------------------------------------
@@ -280,7 +292,7 @@
     const selectedCount = state.searchTagFilters.size + state.searchSources.size;
     const filtersChip = {
       id: "__filtersbadge",
-      label: selectedCount > 0 ? `Filters · ${selectedCount}` : "Filters",
+      label: selectedCount > 0 ? `筛选 · ${selectedCount}` : "筛选",
     };
     const chips = [filtersChip, ...SEARCH_CATEGORY_CHIPS];
     host.innerHTML = chips.map(c => {
@@ -372,7 +384,7 @@
     const list = EVENTS.filter(matchesSearch).sort(compareEvents);
     label.hidden = false;
     if (list.length === 0) {
-      host.innerHTML = `<div class="empty"><p>No events match this search.</p></div>`;
+      host.innerHTML = `<div class="empty"><p>没有符合这次搜索的 AI 活动。</p></div>`;
       return;
     }
     host.innerHTML = list.map(renderEventCard).join("");
@@ -475,7 +487,7 @@
       const weekEnd = new Date(weekStart);
       weekEnd.setDate(weekStart.getDate() + 6);
       const key = `${weekStart.toISOString().slice(0,10)}`;
-      const label = `${weekStart.toLocaleDateString("en-GB", { month: "short" })} ${weekStart.getDate()}–${weekEnd.getDate()}`;
+      const label = `${weekStart.getMonth() + 1}月${weekStart.getDate()}日–${weekEnd.getMonth() + 1}月${weekEnd.getDate()}日`;
       if (!buckets.has(key)) buckets.set(key, { label, items: [] });
       buckets.get(key).items.push(ev);
     }
@@ -501,9 +513,9 @@
       else low.push(ev);
     }
     const groups = [];
-    if (high.length) groups.push({ label: "Strong match", items: high });
-    if (mid.length)  groups.push({ label: "Good match",   items: mid });
-    if (low.length)  groups.push({ label: "Lower match",  items: low });
+    if (high.length) groups.push({ label: "很匹配", items: high });
+    if (mid.length)  groups.push({ label: "比较匹配", items: mid });
+    if (low.length)  groups.push({ label: "一般",     items: low });
     return groups;
   }
 
@@ -511,18 +523,18 @@
     const title = $("#clash-title");
     const sub = $("#clash-sub");
     if (count === 0) {
-      title.textContent = "Nothing saved yet";
-      sub.textContent = "Tap the bookmark on any event to save it.";
+      title.textContent = "还没有收藏活动";
+      sub.textContent = "点活动右边的书签就能收藏。";
       return;
     }
     const items = EVENTS.filter(ev => state.saved.has(ev.id));
     const clash = detectClash(items);
     if (clash) {
-      title.textContent = `Time clash on ${clash}`;
-      sub.textContent = "Two saved events overlap.";
+      title.textContent = `${clash} 有时间冲突`;
+      sub.textContent = "有两个收藏的活动时间重叠。";
     } else {
-      title.textContent = `No clashes across ${count} saved event${count === 1 ? "" : "s"}`;
-      sub.textContent = "You're all set for this period.";
+      title.textContent = `收藏的 ${count} 个活动没有时间冲突`;
+      sub.textContent = "这段时间都安排得开。";
     }
   }
 
@@ -571,7 +583,7 @@
     $("#detail-duration").textContent = `${fmtTime(d)} · ${durationLabel(ev.durationMin)}`;
     $("#detail-venue").textContent = ev.venue;
     $("#detail-price").textContent = priceLabel(ev.price);
-    $("#detail-open-label").textContent = `Open on ${s.name}`;
+    $("#detail-open-label").textContent = `去 ${s.name} 报名`;
 
     const openBtn = $("#detail-open-btn");
     const openUrl = ev.url || s.url || null;
@@ -615,8 +627,8 @@
     if (!ev) return;
     const d = eventDate(ev);
 
-    $("#drawer-title").textContent = `${d.toLocaleDateString("en-GB", { weekday: "long" })}, ${d.toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`;
-    $("#cal-month").textContent = d.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    $("#drawer-title").textContent = `${d.getMonth() + 1}月${d.getDate()}日 星期${WEEKDAY[d.getDay()]}`;
+    $("#cal-month").textContent = `${d.getFullYear()}年${d.getMonth() + 1}月`;
     $("#cal-grid").innerHTML = renderMonthGrid(d);
 
     $("#drawer-backdrop").classList.remove("hidden");
@@ -681,7 +693,7 @@
                 <circle cx="12" cy="9.5" r="2.5"/>
               </svg>
             </span>
-            <span class="city-row__label">${city}</span>
+            <span class="city-row__label">${CITY_ZH[city] || city}</span>
             <span class="city-row__check" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
             </span>
@@ -706,7 +718,7 @@
 
   function setCity(city) {
     state.city = city;
-    $("#location-label").textContent = city;
+    $("#location-label").textContent = cityLabel(city);
     closeCityDrawer();
   }
 
@@ -781,15 +793,15 @@
     const label = $("#saved-cal-day-label");
     const host = $("#saved-cal-day-list");
     if (!selectedDay) {
-      label.textContent = "Select a date";
+      label.textContent = "选一天看看";
       host.innerHTML = "";
       return;
     }
     const d = new Date(year, month, selectedDay);
-    label.textContent = `Events on ${d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}`;
+    label.textContent = `${d.getMonth() + 1}月${d.getDate()}日 周${WEEKDAY[d.getDay()]}的活动`;
     const items = savedItemsForDay(year, month, selectedDay);
     if (items.length === 0) {
-      host.innerHTML = `<div class="saved-cal-day__empty">No saved events on this day.</div>`;
+      host.innerHTML = `<div class="saved-cal-day__empty">这一天没有收藏的活动。</div>`;
       return;
     }
     host.innerHTML = items.map(renderSavedItem).join("");
@@ -1066,9 +1078,9 @@
 
     try {
       await navigator.clipboard.writeText(url);
-      showToast("Link copied");
+      showToast("链接已复制");
     } catch (_) {
-      showToast("Unable to share");
+      showToast("分享失败");
     }
   }
 
@@ -1120,10 +1132,10 @@
     try {
       const next = await loadEvents();
       if (next.signature === eventsSignature) return;
-      EVENTS = next.events.filter(isRealEvent);
+      EVENTS = next.events.filter(isRealEvent).filter(isAIEvent);
       eventsSignature = next.signature;
       renderAfterEventsChange();
-      showToast("Events updated");
+      showToast("活动已更新");
     } catch (err) {
       console.warn("Event refresh failed:", err);
     }
@@ -1132,13 +1144,13 @@
   async function init() {
     try {
       const initial = await loadEvents();
-      EVENTS = initial.events.filter(isRealEvent);
+      EVENTS = initial.events.filter(isRealEvent).filter(isAIEvent);
       eventsSignature = initial.signature;
     } catch (err) {
       console.error(err);
       const host = $("#feed-list");
       if (host) {
-        host.innerHTML = `<div class="empty"><p>Couldn't load events. Try refreshing.</p></div>`;
+        host.innerHTML = `<div class="empty"><p>活动加载失败，请刷新再试。</p></div>`;
       }
       return;
     }
@@ -1150,7 +1162,7 @@
     renderRecent();
     renderSaved();
     wireEvents();
-    showScreen("feed");
+    showScreen(state.screen);  // articles first (PRD v1.1); the events tab is third
     setInterval(refreshEvents, EVENTS_REFRESH_MS);
   }
 

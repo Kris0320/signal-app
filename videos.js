@@ -365,7 +365,7 @@
   // ----------------------------------------------------------
   let returnTo = null, pendingId = null;  // set when the Saved page opens a video
   $("[data-videos-back]").addEventListener("click", () => {
-    const to = returnTo || "feed";
+    const to = returnTo || "articles";  // the first tab
     returnTo = null;
     document.querySelector(`.nav-btn[data-nav="${to}"]`)?.click();  // script.js handles the switch
   });
