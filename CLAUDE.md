@@ -6,7 +6,7 @@ Keep `AGENTS.md` identical to this file except for its first heading (it is the 
 
 Signal helps people decide what is worth their time. From PRD v1.1 it serves **Chinese-first readers who want frontier AI content and can reach the open web** (in China or abroad), with four tabs: articles, videos, events (AI-related offline events) and saved. Articles and videos are a **curated weekly selection of AI content, mainly English first-hand sources** (YouTube first for video); the Chinese articles and Bilibili videos already carded are kept for usability testing. Each item gets a short Chinese guide summary plus an evidence card listing what the source actually contains, with links to the exact place (timestamps for videos, sentences for articles), so a reader can judge it before spending time on it (PRD §6.3–§6.5). No score.
 
-The events tab shows **AI-related London events only** (filtered in `script.js`; the fetching pipeline is unchanged). Other cities are listed only when someone curates their AI events. Tab order: articles, videos, events, saved; the whole UI is in Chinese. Do not add event sources without asking.
+The events tab shows **AI-related London events only** (filtered in `script.js`; the fetching pipeline is unchanged). Other cities (Beijing, Shanghai, Shenzhen, Hangzhou, New York, Silicon Valley) come from hand-curated `data/events.curated.json` (活动行 and Luma listings; only what the listing shows, no guessed times or prices). Tab order: articles, videos, events, saved; the whole UI is in Chinese. Do not add event sources without asking.
 
 Signal does not rank creators and is not a news feed.
 
