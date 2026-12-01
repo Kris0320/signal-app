@@ -4,16 +4,15 @@ Keep `AGENTS.md` identical to this file except for its first heading (it is the 
 
 ## What Signal is
 
-Signal helps people decide what is worth their time. It has two strands:
+Signal helps people decide what is worth their time. From PRD v1 it is a **curated weekly selection of Chinese AI content, articles and videos** (Bilibili first). Each item gets a short guide summary plus an evidence card listing what the source actually contains, with links to the exact place (timestamps for videos, paragraphs for articles), so a reader can judge it before spending time on it. Shown one item per screen (PRD §6.3, §6.4). No score.
 
-1. **Events (live).** London public events from university and institution sites, normalised by per-source connectors in `scripts/connectors/` and refreshed twice a day by GitHub Actions. Front end: `index.html`, `styles.css`, `script.js` (vanilla JS, mobile web).
-2. **AI content evidence cards (in planning).** For Chinese AI videos (Bilibili first): a short guide summary plus an evidence card listing what the transcript actually contains, with timestamps, so a reader can judge a video before watching it. Shown one video per screen with a marked timeline (PRD §6.3). No score.
+The original strand, **London public events**, is being paused: it stays live until the home screen switches to AI content, then leaves the UI and its twice-daily GitHub Actions refresh stops. Its code (`scripts/connectors/`, `index.html`, `styles.css`, `script.js`) is kept until a separate decision. Do not add event sources.
 
-Signal is not a ticketing platform and does not rank creators.
+Signal does not rank creators and is not a news feed.
 
 ## Current stage
 
-Milestone **M0** of [`docs/prd-v0.md`](docs/prd-v0.md): hand-made sample cards and a private prototype, no pipeline code yet. The Videos tab in Signal is planned in [`docs/plan-videos-tab.md`](docs/plan-videos-tab.md). Read the PRD before any evidence-card work; it is the source of truth for scope, fields and rules. Transcript findings and their limits are in [`docs/spikes/`](docs/spikes/).
+Milestone **M0** of [`docs/prd.md`](docs/prd.md) (PRD v1): hand-made video cards and a private prototype, no pipeline code yet; next is **M0.5**, an article spike (three hand-made article cards, including WeChat articles). The Videos tab is planned in [`docs/plan-videos-tab.md`](docs/plan-videos-tab.md); its skeleton is live with sample data. Read the PRD before any evidence-card work; it is the source of truth for scope, fields and rules. Transcript findings and their limits are in [`docs/spikes/`](docs/spikes/).
 
 ## Evidence-card rules (summary of PRD §6 and §8)
 
@@ -40,9 +39,9 @@ Milestone **M0** of [`docs/prd-v0.md`](docs/prd-v0.md): hand-made sample cards a
 - The planned pipeline is a fixed workflow (transcribe → correct names → verify names → extract → check quotes → review), not an agent; only a later "trace the English source" step may need an agent loop.
 - Planned stack for the pipeline: TypeScript, Claude SDK, zod-validated structured output, per-step logs, a hand-labelled eval set.
 
-## Running the events app
+## Running the app
 
-`npm run serve` (static) or `npm run dev` (serves and refreshes sources). Must be served over HTTP; `file://` breaks `fetch`. Details in `README.md`.
+`npm run serve` (static) or `npm run dev` (serves and refreshes event sources, while events are still live). Must be served over HTTP; `file://` breaks `fetch`. Details in `README.md`.
 
 ## Working style
 

@@ -4,6 +4,8 @@ Event discovery for London, from many sources in one feed.
 
 **[Live demo](https://signal-app-blush.vercel.app)** · Prototype, mobile layout
 
+> **Changing direction (December 2026).** Signal is becoming a curated weekly selection of Chinese AI content (articles and videos), each with a short summary and an evidence card that links to the exact place in the source. A Videos tab with sample data is already in the app. The London events below stay live until the home screen switches, then they are paused. Plan: [docs/prd.md](docs/prd.md) (in Chinese).
+
 ![Signal screens: home feed, search and filters, event detail, saved list with calendar](assets/screenshot-home.webp)
 
 ## Why I built it
