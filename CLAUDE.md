@@ -31,7 +31,7 @@ PRD v1.1 in [`docs/prd.md`](docs/prd.md): M0 (hand-made Bilibili cards), M0.5 (a
 
 - This repository is **public**.
 - `research/` is git-ignored and holds private material that names real creators and quotes their videos (M0 cards, transcripts, review logs). Never move it into tracked paths, never quote it in commits, issues or PRs.
-- Do not store audio; delete it after transcription. Show only short quotes with timestamp links, never full transcripts.
+- Do not store audio; delete it after transcription. Show only short quotes with timestamp links, never full transcripts. One exception: a post of 300 words or fewer may carry a full Chinese translation, marked as AI translation, only when the original is shown on the same page through the platform's official embed (PRD §6.4).
 
 ## Technical notes
 

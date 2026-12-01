@@ -59,3 +59,8 @@
 /* Bottom nav: a selected icon is filled, so its inner lines are drawn in the background colour to stay visible */
 .nav-btn.is-active .nav-ic__detail { stroke: var(--surface); fill: none; }
 .nav-btn.is-active .nav-btn__icon svg path.nav-ic__detail[d^="M10 9.5"] { fill: var(--surface); }
+
+/* Full translation of a short post, under the embedded original */
+.art-trans { margin: 12px 4px 0; padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-container); font-size: 15px; line-height: 1.7; color: var(--on-surface); }
+.art-trans__label { font-size: 12px; color: var(--on-surface-variant); margin-bottom: 4px; }
+.art-trans p { margin: 6px 0; }
