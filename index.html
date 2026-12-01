@@ -8,7 +8,8 @@
   <link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css?v=20260513-1" />
-  <link rel="stylesheet" href="videos.css?v=20261201-7" />
+  <link rel="stylesheet" href="videos.css?v=20261201-8" />
+  <link rel="stylesheet" href="articles.css?v=20261201-1" />
 </head>
 <body>
   <div class="device">
@@ -74,15 +75,86 @@
       </div>
     </section>
 
+    <!-- ============ ARTICLES (logic in articles.js, styles in articles.css; layout copied from Discover) ============ -->
+    <section class="screen screen--articles" data-screen="articles" lang="zh-CN">
+      <header class="topbar topbar--saved">
+        <h1 class="page-title">本周精选文章</h1>
+      </header>
+
+      <div class="search-trigger" data-art-soon="搜索文章" role="button" tabindex="0">
+        <svg class="search-trigger__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <span class="search-trigger__text">搜索文章、账号</span>
+      </div>
+
+      <div class="chip-row" id="articles-chips" role="tablist" aria-label="按平台筛选"></div>
+
+      <div class="feed-scroll" id="articles-scroll">
+        <p class="art-sample hidden" id="articles-sample">示例数据，只用来展示界面</p>
+        <div id="articles-list" class="feed-list"></div>
+        <div id="articles-empty" class="empty hidden"><p>这周还没有精选文章。</p></div>
+      </div>
+    </section>
+
+    <section class="screen screen--detail screen--article" data-screen="article" lang="zh-CN">
+      <header class="detail-bar">
+        <button class="icon-btn" data-art-back aria-label="返回">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <span class="detail-bar__spacer"></span>
+      </header>
+
+      <div class="detail-scroll" id="article-scroll">
+        <div class="detail-media detail-media--source" id="article-media"></div>
+        <h2 class="detail-title" id="article-title"></h2>
+        <div class="tag-row" id="article-tags"></div>
+        <div class="detail-meta">
+          <div class="detail-meta__row">
+            <span class="detail-meta__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            </span>
+            <div>
+              <div class="detail-meta__primary" id="article-who"></div>
+              <div class="detail-meta__secondary" id="article-platform"></div>
+            </div>
+          </div>
+          <div class="detail-meta__row">
+            <span class="detail-meta__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+            </span>
+            <div>
+              <div class="detail-meta__primary" id="article-date"></div>
+              <div class="detail-meta__secondary" id="article-length"></div>
+            </div>
+          </div>
+        </div>
+        <p class="art-old hidden" id="article-old"></p>
+        <p class="detail-desc" id="article-summary"></p>
+        <div class="art-evidence vpanel" id="article-evidence"></div>
+      </div>
+
+      <div class="detail-cta">
+        <a class="primary-btn" id="article-open" target="_blank" rel="noopener">
+          <span>读原文</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4h6v6"/>
+            <path d="M20 4l-9 9"/>
+            <path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
     <!-- ============ VIDEOS (logic in videos.js, styles in videos.css) ============ -->
     <section class="screen screen--videos" data-screen="videos" lang="zh-CN">
       <header class="vtop">
         <button class="vtop__ic" data-videos-back aria-label="返回">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <nav class="vtabs" aria-label="本周精选">
-          <button class="vtab is-on" data-vtab="feed" aria-current="page">视频 <small id="videos-count"></small></button>
-          <button class="vtab" data-vtab="articles">文章 <small id="articles-count"></small></button>
+        <nav class="vtabs" aria-label="视频分类">
+          <button class="vtab is-on" aria-current="page">本周 <small id="videos-count"></small></button>
           <button class="vtab" data-soon="往期精选">往期</button>
           <button class="vtab" data-soon="收藏的视频">收藏</button>
         </nav>
@@ -91,7 +163,6 @@
         </button>
       </header>
       <div class="vfeed" id="videos-feed"></div>
-      <div class="alist hidden" id="videos-articles"></div>
       <div class="vtoast hidden" id="videos-toast" role="status" aria-live="polite"></div>
     </section>
 
@@ -278,6 +349,12 @@
         </span>
         <span class="nav-btn__label">Discover</span>
       </button>
+      <button class="nav-btn" data-nav="articles" aria-label="Articles" id="nav-articles">
+        <span class="nav-btn__icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg>
+        </span>
+        <span class="nav-btn__label">Articles</span>
+      </button>
       <button class="nav-btn" data-nav="videos" aria-label="Videos" id="nav-videos">
         <span class="nav-btn__icon">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
@@ -295,7 +372,8 @@
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="script.js?v=20260513-1"></script>
-  <script src="videos.js?v=20261201-7"></script>
+  <script src="script.js?v=20261201-1"></script>
+  <script src="videos.js?v=20261201-8"></script>
+  <script src="articles.js?v=20261201-1"></script>
 </body>
 </html>

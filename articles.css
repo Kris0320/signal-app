@@ -1,0 +1,40 @@
+/* ============================================================
+   Signal · Articles tab (PRD §6.4). Reuses Discover's light layout from styles.css
+   (topbar, search-trigger, chip-row, event-card, detail-*); only article-specific bits live here.
+   ============================================================ */
+
+/* Platform tiles, from the same palette as event sources */
+.src-art-wx    { background: var(--tag-green);  color: var(--tag-green-on); }
+.src-art-jj    { background: var(--tag-blue);   color: var(--tag-blue-on); }
+.src-art-sp    { background: var(--tag-coral);  color: var(--tag-coral-on); }
+.src-art-other { background: var(--tag-violet); color: var(--tag-violet-on); }
+
+/* No save button yet, so the card has two columns instead of three */
+.art-card { grid-template-columns: 64px 1fr; }
+.art-card .event-card__thumb { font-size: 13px; letter-spacing: 0; }
+.art-card .event-card__meta { flex-wrap: wrap; }
+.art-promo { color: var(--tag-coral-on); font-weight: 500; }
+.art-sample { font-size: 12.5px; color: var(--on-surface-variant); padding: 0 8px 8px; }
+
+/* Detail page */
+.screen--article .detail-title { font-family: var(--font-sans), "PingFang SC", sans-serif; font-weight: 600; font-size: 22px; line-height: 1.35; }
+.screen--article .detail-desc { color: var(--on-surface); font-size: 15.5px; line-height: 1.7; padding-bottom: 8px; }
+.art-tag--promo { background: var(--tag-coral); color: var(--tag-coral-on); }
+.art-old { margin: 0 24px 12px; font-size: 12.5px; color: var(--tag-amber-on); background: var(--tag-amber); padding: 6px 10px; border-radius: 8px; }
+.screen--article .primary-btn { text-decoration: none; }
+.screen--article .primary-btn.is-off { background: var(--surface-container-high); color: var(--on-surface-variant); pointer-events: none; }
+
+/* The evidence card from videos.js, in Discover's light colours (videos.css styles it through these variables) */
+.art-evidence {
+  --v-text: var(--on-surface);
+  --v-body: var(--on-surface-variant);
+  --v-muted: var(--outline);
+  --v-line: var(--surface-container);
+  --v-accent: var(--primary);
+  margin: 0 24px;
+  padding: 4px 0 16px !important;
+  overflow: visible !important;
+  border-top: 1px solid var(--surface-container);
+}
+.art-evidence .vp__summary { display: none; }   /* the summary is shown above */
+.screen--article .vsrc { background: var(--surface-container); color: var(--primary); }

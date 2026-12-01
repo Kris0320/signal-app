@@ -95,24 +95,6 @@
 .screen--videos .vseg.is-active { background: #fff; top: 8px; height: 6px; }
 .screen--videos .vseg--promo.is-active { background: var(--v-promo-soft); }
 
-/* ---------- Articles tab: a list; the original is one tap away, the evidence opens in place ---------- */
-.alist { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 32px; }
-.alist .vsample { padding: 0 18px; }
-.aitem { padding: 14px 18px 16px; border-bottom: 1px solid var(--v-line); }
-.aitem__title { font-size: 16.5px; font-weight: 600; line-height: 1.45; color: var(--v-text); }
-.aitem__meta { font-size: 12.5px; color: var(--v-muted); margin-top: 4px; }
-.aitem__meta .vchip { margin-left: 8px; white-space: nowrap; display: inline-block; }
-.aitem__sum { font-size: 14.5px; line-height: 1.7; color: var(--v-body); margin: 8px 0 10px; }
-.aitem__act { display: flex; align-items: center; gap: 16px; }
-.screen--videos .aitem__read { font-size: 14px; padding: 7px 16px; border-radius: 18px; background: var(--v-accent); color: var(--v-bg); text-decoration: none; font-weight: 600; }
-.screen--videos .aitem__read.is-off { background: rgba(255, 255, 255, 0.08); color: var(--v-muted); font-weight: 400; }
-.screen--videos .aitem__ev { font-size: 13.5px; color: var(--v-muted); }
-.vpanel.vpanel--inline { overflow: visible; padding: 4px 0 0; }
-.vpanel--inline .vp__summary { display: none; }   /* the summary is already shown above the buttons */
-.screen--videos .vsrc { font-size: 12px; margin-left: 3px; padding: 0 5px; border-radius: 6px; background: rgba(140, 158, 255, 0.14); text-decoration: none; white-space: nowrap; }
-
-.vempty { font-size: 13px; color: var(--v-muted); padding: 24px 18px; }
-
 /* ---------- Evidence under the timeline, shown without a tap; scrolls on its own ---------- */
 .vpanel {
   flex: 1 1 auto;
@@ -138,6 +120,7 @@
 .vpanel a { color: var(--v-accent); }
 .vp__none { color: var(--v-muted); }
 .vp__foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--v-line); font-size: 12px; color: #7E7E88; }
+.screen--videos .vsrc, .screen--article .vsrc { font-size: 12px; margin-left: 3px; padding: 0 5px; border-radius: 6px; background: rgba(140, 158, 255, 0.14); text-decoration: none; white-space: nowrap; }
 .screen--videos .vts { font-size: 12.5px; padding: 0 5px; border-radius: 6px; background: rgba(140, 158, 255, 0.18); color: var(--v-accent); }
 .screen--videos .vts.is-on { background: var(--v-accent); color: var(--v-bg); }
 
@@ -148,13 +131,13 @@
 
 /* ---------- Phone turned sideways: the current video fills the screen ---------- */
 @media (orientation: landscape) and (max-height: 520px) {
-  .screen--videos.is-active:not(.is-articles) .vtop { display: none !important; }
-  .screen--videos.is-active:not(.is-articles) .vfeed { overflow: hidden; }
-  .screen--videos.is-active:not(.is-articles) .vitem { display: none; }
-  .screen--videos.is-active:not(.is-articles) .vitem.is-current { display: block; }
-  .screen--videos.is-active:not(.is-articles) .vitem.is-current > :not(.vwrap) { display: none; }
-  .screen--videos.is-active:not(.is-articles) .vitem.is-current .vwrap { position: fixed; inset: 0; z-index: 20; background: #000; }
-  .screen--videos.is-active:not(.is-articles) .vitem.is-current .vvideo { width: 100%; height: 100%; aspect-ratio: auto; }
-  .screen--videos.is-active:not(.is-articles) .vitem.is-current .vshield,
-  .screen--videos.is-active:not(.is-articles) .vitem.is-current .vtip { display: none; }
+  .screen--videos.is-active .vtop { display: none !important; }
+  .screen--videos.is-active .vfeed { overflow: hidden; }
+  .screen--videos.is-active .vitem { display: none; }
+  .screen--videos.is-active .vitem.is-current { display: block; }
+  .screen--videos.is-active .vitem.is-current > :not(.vwrap) { display: none; }
+  .screen--videos.is-active .vitem.is-current .vwrap { position: fixed; inset: 0; z-index: 20; background: #000; }
+  .screen--videos.is-active .vitem.is-current .vvideo { width: 100%; height: 100%; aspect-ratio: auto; }
+  .screen--videos.is-active .vitem.is-current .vshield,
+  .screen--videos.is-active .vitem.is-current .vtip { display: none; }
 }

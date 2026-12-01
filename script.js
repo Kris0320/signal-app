@@ -809,13 +809,14 @@
     const navHighlight =
       (name === "feed" || name === "search") ? "feed"
       : (name === "saved") ? "saved"
+      : (name === "articles" || name === "article") ? "articles"
       : null;
     $$(".nav-btn").forEach(b => {
       b.classList.toggle("is-active", b.dataset.nav === navHighlight);
     });
 
     // Hide bottom nav on detail
-    $("#bottom-nav").style.display = (name === "detail") ? "none" : "";
+    $("#bottom-nav").style.display = (name === "detail" || name === "article") ? "none" : "";
 
     // Refresh dynamic content on enter
     if (name === "feed") renderFeed();
