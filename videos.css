@@ -95,32 +95,31 @@
 .screen--videos .vseg.is-active { background: #fff; top: 8px; height: 6px; }
 .screen--videos .vseg--promo.is-active { background: var(--v-promo-soft); }
 
-.vsummary { padding: 14px 18px 0; font-size: 15px; line-height: 1.75; color: var(--v-body); }
-.screen--videos .vev { margin: auto 18px 0; height: 44px; border-radius: 22px; border: 1px solid #3A3A44; color: var(--v-accent); font-size: 14px; flex: 0 0 auto; }
-.vnext { text-align: center; font-size: 11.5px; color: #6E6E78; margin-top: 8px; }
 .vempty { font-size: 13px; color: var(--v-muted); padding: 24px 18px; }
 
-/* ---------- Evidence sheet (top is set in videos.js to sit under the timeline) ---------- */
-.vbackdrop { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); z-index: 10; }
-.vsheet {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 11;
-  display: flex; flex-direction: column;
-  background: #1C1C22; color: var(--v-text); border-radius: 16px 16px 0 0; padding: 10px 16px 12px;
+/* ---------- Evidence under the timeline, shown without a tap; scrolls on its own ---------- */
+.vpanel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 18px 24px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--v-body);
 }
-.vsheet__head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 4px 0 8px; }
-.screen--videos .vsheet__close { color: var(--v-accent); font-size: 14px; }
-.vsheet__body { overflow-y: auto; font-size: 14px; line-height: 1.65; color: var(--v-body); }
-.vsheet__body h3 { font-size: 14px; font-weight: 600; color: var(--v-text); margin: 12px 0 4px; }
-.vsheet__body p { margin: 8px 0; }
-.vsheet__body b { color: var(--v-text); }
-.vsheet__body ul, .vsheet__body ol { padding-left: 20px; margin: 4px 0; }
-.vsheet__body li { margin: 4px 0; }
-.vsheet__body a { color: var(--v-accent); }
-.vsheet__full { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--v-text); }
-.vsheet__info, .vsheet__legend, .vsheet__how { font-size: 12.5px; color: #A0A0AB; margin-top: 6px; }
-.vsheet__legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--v-promo); margin: 0 4px 0 2px; }
-.vsheet__old { background: #F5E1B8; color: #4A3300; font-size: 13px; padding: 6px 10px; border-radius: 8px; margin-top: 8px; }
-.vsheet__note { font-size: 12.5px; color: #A0A0AB; }
+.vp__type { font-size: 12px; color: var(--v-muted); }
+.vp__type span { margin-left: 6px; opacity: 0.7; }
+.vp__summary { font-size: 15px; line-height: 1.75; color: var(--v-text); margin: 6px 0 4px; }
+.vpanel h3 { font-size: 13px; font-weight: 600; color: var(--v-muted); margin: 16px 0 4px; letter-spacing: 0.02em; }
+.vp__ai { font-weight: 400; font-size: 11px; color: #6E6E78; margin-left: 4px; }
+.vpanel p { margin: 6px 0; }
+.vpanel b { color: var(--v-text); }
+.vpanel ul, .vpanel ol { padding-left: 20px; margin: 4px 0; }
+.vpanel li { margin: 5px 0; }
+.vpanel a { color: var(--v-accent); }
+.vp__none { color: var(--v-muted); }
+.vp__foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--v-line); font-size: 12px; color: #7E7E88; }
 .screen--videos .vts { font-size: 12.5px; padding: 0 5px; border-radius: 6px; background: rgba(140, 158, 255, 0.18); color: var(--v-accent); }
 .screen--videos .vts.is-on { background: var(--v-accent); color: var(--v-bg); }
 
@@ -131,9 +130,7 @@
 
 /* ---------- Phone turned sideways: the current video fills the screen ---------- */
 @media (orientation: landscape) and (max-height: 520px) {
-  .screen--videos.is-active .vtop,
-  .screen--videos.is-active .vsheet,
-  .screen--videos.is-active .vbackdrop { display: none !important; }
+  .screen--videos.is-active .vtop { display: none !important; }
   .screen--videos.is-active .vfeed { overflow: hidden; }
   .screen--videos.is-active .vitem { display: none; }
   .screen--videos.is-active .vitem.is-current { display: block; }
