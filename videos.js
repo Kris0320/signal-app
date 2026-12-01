@@ -2,6 +2,8 @@
  *
  * One video per screen, like a short-video feed: title and meta, the video, a segmented timeline built from the
  * evidence card's timestamps, and the evidence itself under it (guide summary first), scrolling on its own.
+ * Articles (PRD §6.4) sit in the same weekly list: instead of the video and timeline they get a small card that opens
+ * the original, and each fact links to its sentence there ({a:phrase} → a text-fragment link).
  * Kept apart from script.js so the events app is untouched: script.js already switches any section.screen by its
  * data-screen and any .nav-btn by its data-nav. Data format: docs/plan-videos-tab.md §5.
  */
@@ -50,10 +52,17 @@
   const viewsText = v => (v == null ? "" : v >= 10000 ? `${+(v / 10000).toFixed(1)}万播放` : `${v}播放`);
   const OLD_NOTICE = "发布已超过 12 个月，里面的数据和产品情况可能已经变化。";
 
-  // Inline marks in card text: {t:seconds} → tappable time, [term] → corrected word (kept as is), **bold**.
-  const rich = s => esc(s)
-    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-    .replace(/\{t:(\d+)\}/g, (_, t) => `<button class="vts" data-t="${t}">${mmss(+t)}</button>`);
+  // Inline marks in card text: {t:seconds} → tappable time, {a:phrase} → link to that sentence in the original
+  // article, [term] → corrected word (kept as is), **bold**. A link that cannot find the sentence (some sites, and
+  // WeChat articles opened inside WeChat) still opens the article; the "§section" next to it says where to look.
+  const fragment = (url, phrase) => `${url}#:~:text=${encodeURIComponent(phrase).replace(/-/g, "%2D")}`;
+  const rich = (s, v) => String(s ?? "").split(/(\{a:[^}]*\})/).map(part => {
+    const a = part.match(/^\{a:([^}]*)\}$/);
+    if (a) return v?.url ? `<a class="vsrc" href="${esc(fragment(v.url, a[1]))}" target="_blank" rel="noopener">原文↗</a>` : "";
+    return esc(part)
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/\{t:(\d+)\}/g, (_, t) => `<button class="vts" data-t="${t}">${mmss(+t)}</button>`);
+  }).join("");
   // Plain label for the timeline tip: no time marks, no empty brackets left behind.
   const plain = s => s.replace(/（约?\s*(\{t:\d+\}[–、\s]*)+）/g, "").replace(/约?\s*\{t:\d+\}[–、\s]*/g, "").replace(/\*\*/g, "").trim();
 
@@ -89,6 +98,7 @@
   // Render one screen per video
   // ----------------------------------------------------------
   function item(v, i) {
+    if (v.kind === "article") return articleItem(v, i);
     const cl = (v._cl = v.duration_s ? clusters(v) : []);
     const pct = x => Math.min(100, (x / v.duration_s) * 100).toFixed(2);
     const segs = (cl.length && cl[0].t > 0 ? [`<span class="vseg vseg--empty" style="left:0;width:calc(${pct(cl[0].t)}% - 2px)"></span>`] : [])
@@ -113,6 +123,27 @@
       </div>
       <div class="vwrap">${video}<div class="vtip hidden"></div></div>
       <div class="vtl"><div class="vtl__in">${segs.join("")}</div></div>
+      <div class="vpanel">${evidenceHtml(v, i === data.videos.length - 1)}</div>
+    </article>`;
+  }
+
+  function articleItem(v, i) {
+    const promo = (v.promotion || []).filter(p => p.kind === "promo").length;
+    const noAds = (v.promotion || []).some(p => p.kind === "no_ads");
+    const chip = promo ? `<button class="vchip" data-to-promo>推广 ${promo}</button>`
+      : noAds ? `<button class="vchip vchip--quiet" data-to-promo>作者有声明</button>` : "";
+    const months = v.published ? monthsAgo(v.published) : null;
+    return `<article class="vitem vitem--article" data-i="${i}">
+      <div class="vhead">
+        ${i === 0 && data.sample ? `<p class="vsample">示例数据，只用来展示界面</p>` : ""}
+        <h2 class="vtitle">${esc(v.title)}</h2>
+        <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· 文章${months != null ? ` · ${agoText(months)}` : ""}</span>${chip}</div>
+        ${months != null && months > 12 ? `<div class="vold">${OLD_NOTICE}</div>` : ""}
+      </div>
+      <div class="vart">
+        <div class="vart__src"><b>${esc(v.platform || "文章")}</b><span>${esc(v.length || "")}</span></div>
+        ${v.url ? `<a class="vart__open" href="${esc(v.url)}" target="_blank" rel="noopener">打开原文 ↗</a>` : `<span class="vart__open is-off">示例条目，没有原文</span>`}
+      </div>
       <div class="vpanel">${evidenceHtml(v, i === data.videos.length - 1)}</div>
     </article>`;
   }
@@ -210,25 +241,28 @@
   function evidenceHtml(v, last) {
     const list = (title, items, ordered) => {
       if (!items?.length) return `<h3>${title}</h3><p class="vp__none">没有提到。</p>`;
-      const rows = items.filter(e => typeof e === "string").map(e => `<li>${rich(e)}</li>`);
-      const paras = items.filter(e => typeof e !== "string").map(e => `<p>${rich(e.p)}</p>`);
+      const rows = items.filter(e => typeof e === "string").map(e => `<li>${rich(e, v)}</li>`);
+      const paras = items.filter(e => typeof e !== "string").map(e => `<p>${rich(e.p, v)}</p>`);
       const tag = ordered ? "ol" : "ul";
       return `<h3>${title}</h3>${rows.length ? `<${tag}>${rows.join("")}</${tag}>` : ""}${paras.join("")}`;
     };
     const months = v.published ? monthsAgo(v.published) : null;
     const promos = v.promotion || [];
+    const art = v.kind === "article";
     return `<div class="vp__type">${esc(v.type || "")}<span>AI 建议的类型</span></div>
       <div class="vp__summary">${(v.summary || []).map(s => esc(s.text)).join("")}</div>
-      <h3 data-anchor="promo">推广信息</h3>${promos.length ? `<ul>${promos.map(p => `<li>${rich(p.text)}</li>`).join("")}</ul>` : `<p class="vp__none">文字稿和简介里没有推广信息。</p>`}
+      <h3 data-anchor="promo">推广信息</h3>${promos.length ? `<ul>${promos.map(p => `<li>${rich(p.text, v)}</li>`).join("")}</ul>` : `<p class="vp__none">${art ? "原文里没有推广信息。" : "文字稿和简介里没有推广信息。"}</p>`}
       ${list("具体内容", v.content, true)}
       ${list("关键原话", v.quotes, false)}
-      <h3>出处 <span class="vp__ai">AI 判断</span></h3><p><b>${esc(v.provenance?.value || "")}</b>${(v.provenance?.detail || []).map(d => `。${rich(d)}`).join("")}</p>
-      <h3>适合谁 <span class="vp__ai">AI 建议</span></h3><p>${(v.audience || []).map(rich).join("")}</p>
+      <h3>出处 <span class="vp__ai">AI 判断</span></h3><p><b>${esc(v.provenance?.value || "")}</b>${(v.provenance?.detail || []).map(d => `。${rich(d, v)}`).join("")}</p>
+      <h3>适合谁 <span class="vp__ai">AI 建议</span></h3><p>${(v.audience || []).map(a => rich(a, v)).join("")}</p>
       ${list("提到的工具", v.tools, false)}
       <div class="vp__foot">
-        ${(v.notes || []).map(n => `<p>${rich(n)}</p>`).join("")}
-        <p>${esc(v.publisher)} · ${esc(v.published)}${months != null ? `（${agoText(months)}）` : ""}${v.bvid ? ` · <a href="https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}" target="_blank" rel="noopener">原视频 ↗</a>` : ""}</p>
-        <p>方括号 [ ] 里的词是按读音校对过的转写。时间轴上每一段从这里的一条内容开始，橙色是推广。</p>
+        ${(v.notes || []).map(n => `<p>${rich(n, v)}</p>`).join("")}
+        <p>${esc(v.publisher)}${art ? ` · ${esc(v.platform || "")}` : ""} · ${esc(v.published)}${months != null ? `（${agoText(months)}）` : ""}${v.bvid ? ` · <a href="https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}" target="_blank" rel="noopener">原视频 ↗</a>` : ""}${art && v.url ? ` · <a href="${esc(v.url)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}</p>
+        <p>${art
+          ? "点「原文↗」会打开原文，并尽量停在那一句。有的网站做不到，在微信里打开公众号文章时也会停在开头，这时按 § 后面的小节名找。"
+          : "方括号 [ ] 里的词是按读音校对过的转写。时间轴上每一段从这里的一条内容开始，橙色是推广。"}</p>
       </div>
       ${last ? `<div class="vp__end">已经是本周最后一条</div>` : `<button class="vp__end" data-next>继续上滑看下一条 ↑</button>`}`;
   }
