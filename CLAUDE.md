@@ -4,7 +4,7 @@ Keep `AGENTS.md` identical to this file except for its first heading (it is the 
 
 ## What Signal is
 
-Signal helps people decide what is worth their time. From PRD v1.1 it serves **Chinese-speaking users who live outside China**, with four tabs: Discover (London public events), Articles, Videos and Saved (later a personal area for saved items). Articles and videos are a **curated weekly selection of AI content, mainly English first-hand sources** (YouTube first for video); the Chinese articles and Bilibili videos already carded are kept for usability testing. Each item gets a short Chinese guide summary plus an evidence card listing what the source actually contains, with links to the exact place (timestamps for videos, sentences for articles), so a reader can judge it before spending time on it (PRD §6.3–§6.5). No score.
+Signal helps people decide what is worth their time. From PRD v1.1 it serves **Chinese-first readers who want frontier AI content and can reach the open web** (in China or abroad), with four tabs: Discover (London public events), Articles, Videos and Saved (later a personal area for saved items). Articles and videos are a **curated weekly selection of AI content, mainly English first-hand sources** (YouTube first for video); the Chinese articles and Bilibili videos already carded are kept for usability testing. Each item gets a short Chinese guide summary plus an evidence card listing what the source actually contains, with links to the exact place (timestamps for videos, sentences for articles), so a reader can judge it before spending time on it (PRD §6.3–§6.5). No score.
 
 **London public events** stay live (v1 had planned to pause them; v1.1 keeps them). Do not add event sources without asking.
 
