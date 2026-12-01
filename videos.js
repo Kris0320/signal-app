@@ -113,7 +113,7 @@
       </div>
       <div class="vwrap">${video}<div class="vtip hidden"></div></div>
       <div class="vtl"><div class="vtl__in">${segs.join("")}</div></div>
-      <div class="vpanel">${evidenceHtml(v)}</div>
+      <div class="vpanel">${evidenceHtml(v, i === data.videos.length - 1)}</div>
     </article>`;
   }
 
@@ -202,10 +202,12 @@
 
   // ----------------------------------------------------------
   // Evidence, shown under the timeline without a tap (PRD §6.3). The guide summary comes first, then the fields
-  // that decide whether a video is worth the time. The panel scrolls on its own; once it is at the end, the next
-  // swipe turns the page (iOS chains scrolling only on a new gesture, so reading never flips the page).
+  // that decide whether a video is worth the time. The panel scrolls on its own. iOS does not hand a finished inner
+  // scroll on to the snapping feed, so paging from the panel is done here: a swipe that starts with the panel at
+  // its end (or start) turns to the next (or previous) video. Native chaining is off (overscroll-behavior) so the
+  // two never add up.
   // ----------------------------------------------------------
-  function evidenceHtml(v) {
+  function evidenceHtml(v, last) {
     const list = (title, items, ordered) => {
       if (!items?.length) return `<h3>${title}</h3><p class="vp__none">没有提到。</p>`;
       const rows = items.filter(e => typeof e === "string").map(e => `<li>${rich(e)}</li>`);
@@ -227,7 +229,8 @@
         ${(v.notes || []).map(n => `<p>${rich(n)}</p>`).join("")}
         <p>${esc(v.publisher)} · ${esc(v.published)}${months != null ? `（${agoText(months)}）` : ""}${v.bvid ? ` · <a href="https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}" target="_blank" rel="noopener">原视频 ↗</a>` : ""}</p>
         <p>方括号 [ ] 里的词是按读音校对过的转写。时间轴上每一段从这里的一条内容开始，橙色是推广。</p>
-      </div>`;
+      </div>
+      ${last ? `<div class="vp__end">已经是本周最后一条</div>` : `<button class="vp__end" data-next>继续上滑看下一条 ↑</button>`}`;
   }
 
   // ----------------------------------------------------------
@@ -246,6 +249,20 @@
         const h = panel.querySelector('[data-anchor="promo"]');
         if (h) panel.scrollTo({ top: h.offsetTop - panel.offsetTop - 8, behavior: "smooth" });
       });
+      panel.querySelector("[data-next]")?.addEventListener("click", () => go(1));
+      let startY = null, atEnd = false, atStart = false;
+      panel.addEventListener("touchstart", e => {
+        startY = e.touches[0].clientY;
+        atEnd = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2;
+        atStart = panel.scrollTop <= 0;
+      }, { passive: true });
+      panel.addEventListener("touchend", e => {
+        if (startY == null) return;
+        const dy = startY - e.changedTouches[0].clientY;  // > 0: finger moved up
+        startY = null;
+        if (atEnd && dy > 50) go(1);
+        else if (atStart && dy < -50) go(-1);
+      }, { passive: true });
       panel.querySelectorAll(".vts").forEach(b => b.addEventListener("click", () => {
         panel.querySelectorAll(".vts.is-on").forEach(x => x.classList.remove("is-on"));
         b.classList.add("is-on");
