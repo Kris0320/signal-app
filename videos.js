@@ -2,8 +2,7 @@
  *
  * One video per screen, like a short-video feed: title and meta, the video, a segmented timeline built from the
  * evidence card's timestamps, and the evidence itself under it (guide summary first), scrolling on its own.
- * Articles (PRD §6.4) have their own tab, a plain list: people read articles in the original, so each entry leads
- * with "读原文" and keeps the evidence one tap away; each fact links to its sentence ({a:phrase} → text fragment).
+ * Articles live in their own screen (articles.js), which borrows evidenceHtml from here via window.SignalEvidence.
  * Kept apart from script.js so the events app is untouched: script.js already switches any section.screen by its
  * data-screen and any .nav-btn by its data-nav. Data format: docs/plan-videos-tab.md §5.
  */
@@ -127,7 +126,6 @@
   }
 
   function render() {
-    renderArticles();
     const vids = data.videos || [];
     if (!vids.length) {
       feed.innerHTML = `<p class="vempty">这周还没有精选视频。</p>`;
@@ -171,7 +169,7 @@
   // ----------------------------------------------------------
   let current = -1, settleTimer;
   function settle() {
-    if (tab !== "feed" || LAND.matches || !screen.classList.contains("is-active") || !data?.videos?.length) return;
+    if (LAND.matches || !screen.classList.contains("is-active") || !data?.videos?.length) return;
     const i = Math.max(0, Math.min(data.videos.length - 1, Math.round(feed.scrollTop / feed.clientHeight)));
     $("#videos-count").textContent = `${i + 1}/${data.videos.length}`;
     if (i === current) return;
@@ -298,55 +296,8 @@
     });
   }
 
-  // ----------------------------------------------------------
-  // Articles tab: a list. "读原文" opens the original in a new tab, so this list is still where it was on return.
-  // ----------------------------------------------------------
-  const alist = $("#videos-articles");
-  function renderArticles() {
-    const arts = data.articles || [];
-    $("#articles-count").textContent = arts.length || "";
-    if (!arts.length) { alist.innerHTML = `<p class="vempty">这周还没有精选文章。</p>`; return; }
-    alist.innerHTML = (data.sample ? `<p class="vsample">示例数据，只用来展示界面</p>` : "") + arts.map((v, i) => {
-      const promo = (v.promotion || []).filter(p => p.kind === "promo").length;
-      const months = v.published ? monthsAgo(v.published) : null;
-      return `<article class="aitem">
-        <h2 class="aitem__title">${esc(v.title)}</h2>
-        <div class="aitem__meta">${esc(v.publisher)} · ${esc(v.platform || "")}${v.length ? ` · ${esc(v.length.split("，")[0])}` : ""}${months != null ? ` · ${agoText(months)}` : ""}${promo ? `<span class="vchip">推广 ${promo}</span>` : ""}</div>
-        ${months != null && months > 12 ? `<div class="vold">${OLD_NOTICE}</div>` : ""}
-        <p class="aitem__sum">${(v.summary || []).map(x => esc(x.text)).join("")}</p>
-        <div class="aitem__act">
-          ${v.url ? `<a class="aitem__read" href="${esc(v.url)}" target="_blank" rel="noopener">读原文 ↗</a>` : `<span class="aitem__read is-off">示例条目，没有原文</span>`}
-          <button class="aitem__ev" data-ev="${i}" aria-expanded="false">看证据</button>
-        </div>
-        <div class="vpanel vpanel--inline hidden"></div>
-      </article>`;
-    }).join("");
-    alist.querySelectorAll("[data-ev]").forEach(b => b.addEventListener("click", () => {
-      const box = b.closest(".aitem").querySelector(".vpanel");
-      if (!box.innerHTML) box.innerHTML = evidenceHtml(data.articles[+b.dataset.ev], false, true);  // built on first open
-      const open = !box.classList.toggle("hidden");
-      b.textContent = open ? "收起证据" : "看证据";
-      b.setAttribute("aria-expanded", open);
-    }));
-  }
-
-  let tab = "feed";
-  $$("[data-vtab]").forEach(b => b.addEventListener("click", () => {
-    if (b.dataset.vtab === tab) return;
-    tab = b.dataset.vtab;
-    $$("[data-vtab]").forEach(x => {
-      x.classList.toggle("is-on", x === b);
-      x.toggleAttribute("aria-current", x === b);
-    });
-    feed.classList.toggle("hidden", tab !== "feed");
-    alist.classList.toggle("hidden", tab !== "articles");
-    screen.classList.toggle("is-articles", tab === "articles");  // landscape full-screen video is for the feed only
-    if (tab === "articles") stopAll();
-    else {  // back to the same video, playing again
-      const back = Math.max(0, current);
-      requestAnimationFrame(() => { feed.scrollTop = back * feed.clientHeight; current = -1; settle(); });
-    }
-  }));
+  // The article screens use the same evidence layout (light-themed there).
+  window.SignalEvidence = { evidenceHtml: v => evidenceHtml(v, false, true) };
 
   // ----------------------------------------------------------
   // Header
@@ -367,12 +318,10 @@
     if (screen.classList.contains("is-active")) {
       if (!data) {
         data = await load();
-        data.articles = (data.videos || []).filter(v => v.kind === "article");  // one exported list, two tabs
-        data.videos = (data.videos || []).filter(v => v.kind !== "article");
+        data.videos = (data.videos || []).filter(v => v.kind !== "article");  // articles are shown by articles.js
         render();
         return;
       }
-      if (tab === "articles") return;
       // Showing a snapping scroller again lets the browser re-snap it (it drifted one item); put it back exactly.
       const back = Math.max(0, current);
       requestAnimationFrame(() => { feed.scrollTop = back * feed.clientHeight; current = -1; settle(); });
