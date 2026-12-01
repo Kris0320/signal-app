@@ -8,7 +8,7 @@
   <link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css?v=20260513-1" />
-  <link rel="stylesheet" href="videos.css?v=20261201-2" />
+  <link rel="stylesheet" href="videos.css?v=20261201-3" />
 </head>
 <body>
   <div class="device">
@@ -90,6 +90,11 @@
         </button>
       </header>
       <div class="vfeed" id="videos-feed"></div>
+      <div class="vbackdrop hidden" id="videos-backdrop"></div>
+      <div class="vsheet hidden" id="videos-sheet" role="dialog" aria-label="证据">
+        <div class="vsheet__head"><b>证据</b><button class="vsheet__close" id="videos-sheet-close">关闭</button></div>
+        <div class="vsheet__body" id="videos-sheet-body"></div>
+      </div>
       <div class="vtoast hidden" id="videos-toast" role="status" aria-live="polite"></div>
     </section>
 
@@ -294,6 +299,6 @@
   </div>
 
   <script src="script.js?v=20260513-1"></script>
-  <script src="videos.js?v=20261201-2"></script>
+  <script src="videos.js?v=20261201-3"></script>
 </body>
 </html>
