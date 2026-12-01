@@ -98,3 +98,18 @@
 .src-vid-bili { background: var(--tag-blue);   color: var(--tag-blue-on); }
 .screen--saved.is-empty-events #clash-card,
 .screen--saved.is-empty-events #saved-segmented { display: none !important; }
+
+/* Articles list: single-column guide cards (format · source, title, the start of the Chinese guide summary) */
+#articles-list { gap: 12px; padding: 4px 4px 8px; }
+.art-fcard { background: var(--surface-container-lowest, #fff); border: 1px solid var(--surface-container-high); border-radius: var(--radius-lg); padding: 12px 14px 14px; cursor: pointer; }
+.art-fcard:active { background: var(--surface-container-low); }
+.art-fcard__top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.art-fcard__fmt { flex: 0 0 auto; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.art-fcard__src { flex: 1 1 auto; min-width: 0; font-size: 12.5px; color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.art-fcard__top .art-promo { flex: 0 0 auto; font-size: 12.5px; }
+.art-fcard__save { flex: 0 0 auto; width: 32px; height: 32px; margin: -6px -8px -6px 0; display: inline-flex; align-items: center; justify-content: center; color: var(--on-surface-variant); background: none; border: 0; cursor: pointer; }
+.art-fcard__save.is-saved { color: var(--primary); }
+.art-fcard__title { font-size: 16.5px; font-weight: 600; line-height: 1.4; color: var(--on-surface); margin: 8px 0 6px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.art-fcard__sum { font-size: 15px; line-height: 1.65; color: var(--on-surface);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
