@@ -2,7 +2,10 @@
  *
  * Laid out like Discover: a list of cards, a filter row, and a detail page with one main button. People read
  * articles in the original, so the detail page leads with "读原文" and the evidence card sits under the summary.
- * No images from the articles: the thumbnail is a platform tile, like an event without a picture.
+ * No images from the articles: the thumbnail is a tile, like an event without a picture.
+ * The top of the detail page depends on the format (PRD §6.4): a post shows the post itself (X's official embed),
+ * a blog or article shows nothing there, and a podcast shows an audio player with a segmented timeline whose
+ * segments, like the times in the evidence, start playback at that point.
  * Data: the same file as Videos (items with kind: "article"); the evidence layout comes from videos.js.
  * script.js switches screens by data-screen / data-nav, so this file only renders and handles its own clicks.
  */
@@ -23,6 +26,11 @@
     "少数派": { short: "少数派", cls: "src-art-sp" },
   };
   const platform = name => PLATFORMS[name] || { short: (name || "文章").slice(0, 3), cls: "src-art-other" };
+  const FORMAT_TILES = { post: { short: "帖子", cls: "src-art-post" }, blog: { short: "博客", cls: "src-art-blog" }, podcast: { short: "播客", cls: "src-art-pod" } };
+  const tile = a => FORMAT_TILES[a.format] || platform(a.platform);
+  const FILTERS = [["all", "全部"], ["post", "帖子"], ["blog", "博客"], ["podcast", "播客"], ["article", "中文文章"]];
+  const OPEN_LABEL = { post: "在 X 上看原帖", podcast: "去节目页", blog: "读原文", article: "读原文" };
+  const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
   function monthsAgo(iso, today = new Date()) {  // PRD §6.2: whole months, counted on the display day
     const [y, m, d] = iso.split("-").map(Number);
@@ -61,7 +69,7 @@
   }
 
   function card(a, i) {
-    const p = platform(a.platform);
+    const p = tile(a);
     const promo = promoCount(a);
     return `<article class="event-card art-card" data-art="${i}">
       <span class="event-card__thumb ${p.cls}">${esc(p.short)}</span>
@@ -69,6 +77,7 @@
         <h3 class="event-card__title">${esc(a.title)}</h3>
         <div class="event-card__meta">
           <span>${esc(a.publisher)}</span>
+          ${a.format && a.format !== "article" && a.platform ? `<span class="dot"></span><span>${esc(a.platform)}</span>` : ""}
           ${a.published ? `<span class="dot"></span><span>${agoText(monthsAgo(a.published))}</span>` : ""}
           ${a.length ? `<span class="dot"></span><span>${esc(a.length.split("，")[0])}</span>` : ""}
           ${promo ? `<span class="dot"></span><span class="art-promo">推广 ${promo}</span>` : ""}
@@ -79,9 +88,10 @@
 
   function renderList() {
     const arts = data.articles;
-    const names = [...new Set(arts.map(a => a.platform).filter(Boolean))];
-    $("#articles-chips").innerHTML = chip("all", "全部", filter === "all") + names.map(n => chip(n, platform(n).short, filter === n)).join("");
-    const shown = arts.map((a, i) => [a, i]).filter(([a]) => filter === "all" || a.platform === filter);
+    const fmt = a => a.format || "article";
+    $("#articles-chips").innerHTML = FILTERS.filter(([id]) => id === "all" || arts.some(a => fmt(a) === id))
+      .map(([id, label]) => chip(id, label, filter === id)).join("");
+    const shown = arts.map((a, i) => [a, i]).filter(([a]) => filter === "all" || fmt(a) === filter);
     $("#articles-list").innerHTML = shown.map(([a, i]) => card(a, i)).join("");
     $("#articles-empty").classList.toggle("hidden", shown.length > 0);
     $("#articles-sample").classList.toggle("hidden", !data.sample);
@@ -93,10 +103,9 @@
   function openArticle(i) {
     const a = data.articles[i];
     if (!a) return;
-    const p = platform(a.platform);
-    const media = $("#article-media");
-    media.className = `detail-media detail-media--source ${p.cls}`;
-    media.textContent = p.short;
+    const p = tile(a);
+    stopAudio();
+    renderTop(a);
     $("#article-title").textContent = a.title;
     const promo = promoCount(a);
     $("#article-tags").innerHTML = [
@@ -117,7 +126,7 @@
     if (a.url) {
       open.href = a.url;
       open.classList.remove("is-off");
-      open.querySelector("span").textContent = "读原文";
+      open.querySelector("span").textContent = OPEN_LABEL[a.format] || "读原文";
     } else {
       open.removeAttribute("href");
       open.classList.add("is-off");
@@ -126,6 +135,82 @@
     $("#article-scroll").scrollTop = 0;
     showScreen("article");
   }
+
+  // ----------------------------------------------------------
+  // Top of the detail page, by format
+  // ----------------------------------------------------------
+  const media = $("#article-media");
+  function renderTop(a) {
+    media.className = "art-top";
+    media.innerHTML = "";
+    if (a.format === "post" && a.embed) {
+      // X's official embed shows the post itself; if X's script is blocked, the link stays usable.
+      media.classList.add("art-top--post");
+      media.innerHTML = `<blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><a href="${esc(a.embed.replace("//x.com/", "//twitter.com/"))}">在 X 上看原帖</a></blockquote>`;
+      loadX().then(tw => tw?.widgets?.load(media)).catch(() => {});
+    } else if (a.format === "podcast" && a.audio) {
+      media.classList.add("art-top--pod");
+      const segs = segments(a);
+      const pct = x => Math.min(100, (x / a.duration_s) * 100).toFixed(2);
+      media.innerHTML = `<audio controls preload="metadata" src="${esc(a.audio)}"></audio>
+        <div class="art-tl">${segs.map((g, k) => {
+          const end = k + 1 < segs.length ? segs[k + 1].t : a.duration_s;
+          return `<button class="art-seg${g.promo ? " art-seg--promo" : ""}" data-t="${g.t}" style="left:${pct(g.t)}%;width:calc(${pct(end - g.t)}% - 2px)" aria-label="${mmss(g.t)}"></button>`;
+        }).join("")}</div>
+        <p class="art-tip" aria-live="polite">点一段或证据里的时间，从那里开始播。橙色是推广。</p>`;
+    } else if (a.format === "post" || a.format === "blog" || a.format === "podcast") {
+      media.classList.add("hidden");  // nothing to show: no empty placeholder (owner's feedback, 2026-12-01)
+    } else {  // the M0.5 Chinese articles keep their platform tile
+      const p = tile(a);
+      media.className = `detail-media detail-media--source ${p.cls}`;
+      media.textContent = p.short;
+    }
+  }
+
+  // Segments for the podcast timeline: every timestamp on the card starts one; starts closer than 2% merge.
+  function segments(a) {
+    const out = [];
+    const add = (s, promo) => { for (const m of String(s).matchAll(/\{t:(\d+)\}/g)) out.push({ t: +m[1], promo }); };
+    (a.content || []).forEach(e => add(typeof e === "string" ? e : e.p, false));
+    (a.quotes || []).forEach(q => add(q, false));
+    (a.promotion || []).forEach(p => add(p.text, p.kind === "promo"));
+    (a.provenance?.detail || []).forEach(d => add(d, false));
+    const merged = [];
+    for (const g of out.sort((x, y) => x.t - y.t)) {
+      const last = merged[merged.length - 1];
+      if (last && (g.t - last.t) / a.duration_s < 0.02) last.promo = last.promo || g.promo;
+      else merged.push({ ...g });
+    }
+    return merged;
+  }
+
+  let xScript = null;
+  const loadX = () => xScript || (xScript = new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = "https://platform.twitter.com/widgets.js";
+    s.async = true;
+    s.onload = () => ok(window.twttr);
+    s.onerror = fail;
+    document.head.appendChild(s);
+  }));
+
+  const audioEl = () => media.querySelector("audio");
+  function playFrom(t) {
+    const au = audioEl();
+    if (!au) return;
+    au.currentTime = +t;
+    au.play().catch(() => {});  // a phone may still want its own tap on the player
+    media.querySelectorAll(".art-seg").forEach(b => b.classList.toggle("is-on", +b.dataset.t === +t));
+    const tip = media.querySelector(".art-tip");
+    if (tip) tip.textContent = `从 ${mmss(+t)} 开始播`;
+  }
+  function stopAudio() { audioEl()?.pause(); }
+  detail.addEventListener("click", e => {
+    const seg = e.target.closest(".art-seg, .vts");
+    if (!seg || !audioEl()) return;
+    playFrom(seg.dataset.t);
+    if (seg.classList.contains("vts")) media.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   // script.js owns screen switching; a nav button click is the public way in.
   const showScreen = name => {
@@ -148,6 +233,7 @@
     if (e.target.closest("[data-art-soon]")) toast("搜索还没开放");
   }, true);
   detail.querySelector("[data-art-back]").addEventListener("click", () => {
+    stopAudio();
     showScreen("articles");
     requestAnimationFrame(() => { $("#articles-scroll").scrollTop = listTop; });
   });

@@ -1,6 +1,6 @@
-// Export the hand-made M0 video cards, M0.5 article cards and M0.6 YouTube cards into the feed's data format, for local development only.
+// Export the hand-made M0 video cards, M0.5 article cards, M0.6 YouTube cards and M0.7 English samples into the feed's data format, for local development only.
 //
-// Reads the private, git-ignored material in research/m0-cards/, research/m0-articles/ and research/m0.6-youtube/,
+// Reads the private, git-ignored material in research/m0-cards/, m0-articles/, m0.6-youtube/ and m0.7-english/,
 // and writes
 // data/videos.local.json (one list; the page shows videos and articles in two tabs),
 // which is also git-ignored. Never commit the output: it quotes real creators and is not reviewed.
@@ -16,12 +16,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const CARDS_DIR = path.join(ROOT, "research/m0-cards");
 const ARTICLES = path.join(ROOT, "research/m0-articles/cards.md");
 const YOUTUBE = path.join(ROOT, "research/m0.6-youtube/cards.md");
+const ENGLISH = path.join(ROOT, "research/m0.7-english/cards.md");  // English post, blog and podcast for the Articles tab
+const FORMATS = { "帖子": "post", "博客": "blog", "播客": "podcast" };
 const OUT = path.join(ROOT, "data/videos.local.json");
 
 const SECTIONS = {
   "基本信息": "info", "类型": "type", "提到的工具": "tools", "提到的工具和概念": "tools",
   "具体内容": "content", "关键原话": "quotes", "推广信息": "promotion", "出处": "provenance", "适合谁": "audience",
-  "导读": "summary", "注意": "note",  // article cards keep the guide summary and notes inside the card
+  "导读": "summary", "注意": "note", "形式": "form",  // article cards keep the guide summary and notes inside the card
 };
 const PROVENANCE = ["给了可查的出处", "提到了但查不到", "没给出处", "不适用"];
 const NO_ADS = /无广|不含任何商业推广|无任何商业推广|不是广告|没有对任何一方的商业偏好/;
@@ -49,9 +51,9 @@ function tableRows(rows) {
 }
 
 function parseCard(part) {
-  const id = part.match(/^## ([AY]?\d+)\./)[1];  // "3" Bilibili card, "A2" article card, "Y1" YouTube card
+  const id = part.match(/^## ([AYE]?\d+)\./)[1];  // "3" Bilibili, "A2" article, "Y1" YouTube, "E1" English sample
   const n = /^\d+$/.test(id) ? Number(id) : id;
-  const title = part.split("\n", 1)[0].replace(/^## [AY]?\d+\.\s*/, "");
+  const title = part.split("\n", 1)[0].replace(/^## [AYE]?\d+\.\s*/, "");
   const body = part.split("\n").slice(1).join("\n").split("\n---")[0];
   const card = { n, title, fields: {}, notes: [] };
   let cur = null, table = [];
@@ -137,21 +139,31 @@ function toVideo(card, sums) {
 function toArticle(card) {
   const f = card.fields;
   const text = e => (typeof e === "string" ? e : e.p);
-  const [who, platform, date, length] = (f.info || [""])[0].split(/\s*·\s*/);
-  const url = ((f.info || [""])[0].match(/\[原文\]\((https?:[^)]+)\)/) || [])[1] || null;
+  const info = (f.info || [""])[0];
+  const [who, platform, date, length] = info.split(/\s*·\s*/);
+  const link = label => (info.match(new RegExp(`\\[${label}\\]\\((https?:[^)]+)\\)`)) || [])[1] || null;
+  const url = link("原文");
+  const format = FORMATS[text((f.form || [""])[0])] || "article";  // M0.5 cards have no 形式 line
+  const audio = link("音频");
+  const youtube = ((link("原视频") || "").match(/v=([\w-]+)/) || [])[1] || null;
   const prov = (f.provenance || []).map(text);
   const value = PROVENANCE.find(v => (prov[0] || "").startsWith(v)) || null;
   return {
     kind: "article",
+    format,
     url,
+    ...(format === "post" ? { embed: url } : {}),  // shown with X's official embed
+    ...(audio ? { audio, duration_s: /^\d+:\d\d(:\d\d)?$/.test(length || "") ? length.split(":").reduce((a, b) => a * 60 + Number(b), 0) : null } : {}),
+    ...(youtube ? { youtube } : {}),
     title: card.title,
     publisher: (who || "").replace(/（[^）]*）$/, ""),  // account name only; a byline is not the publisher
     platform,
     length: (length || "").replace(/^正文/, ""),
     published: (date || "").slice(0, 10),
     summary: (f.summary || []).map(text).map(s => ({
-      text: s.replace(/\{a:[^}]*\}/g, "").trim(),
+      text: s.replace(/\s*\{[at]:[^}]*\}/g, "").trim(),
       a: [...s.matchAll(/\{a:([^}]*)\}/g)].map(m => m[1]),
+      t: [...s.matchAll(/\{t:(\d+)\}/g)].map(m => Number(m[1])),
     })),
     type: text((f.type || [""])[0]),
     tools: (f.tools || []).map(text).flatMap(s => s.split("、")),
@@ -175,10 +187,13 @@ function check(v) {
     if (missing.length) warn.push(`missing ${missing.join(", ")}`);
     if (!v.provenance.value) warn.push("provenance is not one of the four values");
     if (!v.summary.length) warn.push("no summary");
-    else if (v.summary.some(s => !s.a.length)) warn.push("summary sentences without an anchor");
+    if (v.format === "post") return warn;  // a short post is shown whole above the card; no anchors needed
+    const mark = v.format === "podcast" ? /\{t:\d+\}/ : /\{a:[^}]+\}/;
+    const what = v.format === "podcast" ? "timestamp" : "anchor";
+    if (v.summary.length && v.summary.some(s => !(v.format === "podcast" ? s.t : s.a).length)) warn.push(`summary sentences without ${what === "anchor" ? "an" : "a"} ${what}`);
     const facts = [...v.content.map(e => (typeof e === "string" ? e : "")), ...v.quotes].filter(Boolean);
-    const loose = facts.filter(s => !/\{a:[^}]+\}/.test(s));
-    if (loose.length) warn.push(`${loose.length} fact(s) without an anchor`);
+    const loose = facts.filter(s => !mark.test(s));
+    if (loose.length) warn.push(`${loose.length} fact(s) without ${what === "anchor" ? "an" : "a"} ${what}`);
     return warn;
   }
   const missing = ["publisher", "duration_s", "published", "type"].filter(k => !v[k]);
@@ -204,7 +219,10 @@ const vids = md.split(/\n(?=## \d+\. )/).slice(1).map(parseCard)
 const arts = existsSync(ARTICLES)
   ? readFileSync(ARTICLES, "utf8").split(/\n(?=## A\d+\. )/).slice(1).map(parseCard).map(c => ({ n: c.n, ...toArticle(c) }))
   : [];
-const videos = [...yts, ...vids, ...arts];  // articles are told apart by kind: "article"
+const engl = existsSync(ENGLISH)  // English first in the Articles tab (PRD v1.1); the Chinese ones stay for usability tests
+  ? readFileSync(ENGLISH, "utf8").split(/\n(?=## E\d+\. )/).slice(1).map(parseCard).map(c => ({ n: c.n, ...toArticle(c) }))
+  : [];
+const videos = [...yts, ...vids, ...engl, ...arts];  // articles are told apart by kind: "article"
 
 for (const v of videos) {
   const w = check(v);
@@ -215,4 +233,4 @@ writeFileSync(OUT, JSON.stringify({
   note: "Local export of private M0 and M0.5 cards. Git-ignored; never commit or publish.",
   week: "M0", videos,
 }, null, 2) + "\n");
-console.log(`wrote ${path.relative(ROOT, OUT)} (${yts.length} YouTube + ${vids.length} Bilibili videos, ${arts.length} articles)`);
+console.log(`wrote ${path.relative(ROOT, OUT)} (${yts.length} YouTube + ${vids.length} Bilibili videos, ${engl.length} English + ${arts.length} Chinese articles)`);

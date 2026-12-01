@@ -254,7 +254,11 @@
       <div class="vp__foot">
         ${(v.notes || []).map(n => `<p>${rich(n, v)}</p>`).join("")}
         <p>${esc(v.publisher)}${art ? ` · ${esc(v.platform || "")}` : ""} · ${esc(v.published)}${months != null ? `（${agoText(months)}）` : ""}${v.bvid ? ` · <a href="https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}" target="_blank" rel="noopener">原视频 ↗</a>` : ""}${v.youtube ? ` · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">YouTube 原视频 ↗</a>` : ""}${art && v.url ? ` · <a href="${esc(v.url)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}</p>
-        <p>${art
+        <p>${art && v.format === "podcast"
+          ? "点时间，音频从那里开始播。时间来自这期节目的字幕。"
+          : art && v.format === "post"
+          ? "上方就是原帖本身。"
+          : art
           ? "点「原文↗」会打开原文，并尽量停在那一句。有的网站做不到，在微信里打开公众号文章时也会停在开头，这时按 § 后面的小节名找。"
           : "方括号 [ ] 里的词是按读音校对过的转写。时间轴上每一段从这里的一条内容开始，橙色是推广。"}</p>
       </div>
