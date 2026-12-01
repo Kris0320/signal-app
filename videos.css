@@ -149,3 +149,7 @@
 .vrail { position: absolute; right: 9px; top: 58%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
 .vrail i { width: 4px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); }
 .vrail i.is-on { height: 14px; background: rgba(255, 255, 255, 0.75); }
+
+/* Save button at the end of the info line under the title */
+.screen--videos .vsave { flex: 0 0 auto; margin-left: auto; width: 32px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--v-muted); }
+.screen--videos .vsave.is-saved { color: var(--v-accent); }
