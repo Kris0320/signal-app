@@ -43,7 +43,7 @@
   const promoCount = a => (a.promotion || []).filter(p => p.kind === "promo").length;
 
   // Same data file as Videos: the git-ignored local export on a developer's machine, else the public sample.
-  let data = null, filter = "all";
+  let data = null, filter = "all", current = null;
   async function load() {
     const local = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(location.hostname);
     for (const url of [...(local ? ["data/videos.local.json"] : []), "data/videos.sample.json"]) {
@@ -104,6 +104,7 @@
     const a = data.articles[i];
     if (!a) return;
     const p = tile(a);
+    current = a;
     stopAudio();
     renderTop(a);
     $("#article-title").textContent = a.title;
@@ -148,6 +149,7 @@
       media.classList.add("art-top--post");
       media.innerHTML = `<blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><a href="${esc(a.embed.replace("//x.com/", "//twitter.com/"))}">在 X 上看原帖</a></blockquote>`;
       loadX().then(tw => tw?.widgets?.load(media)).catch(() => {});
+      if (a.translation?.length) showTranslationWhenEmbedded(a);
     } else if (a.format === "podcast" && a.audio) {
       media.classList.add("art-top--pod");
       const segs = segments(a);
@@ -165,6 +167,24 @@
       media.className = `detail-media detail-media--source ${p.cls}`;
       media.textContent = p.short;
     }
+  }
+
+  // A short post's full translation appears only once the original is on the page (PRD 6.4): if X's embed never
+  // renders, the translation stays hidden.
+  function showTranslationWhenEmbedded(a) {
+    const shownFor = a;
+    let tries = 0;
+    const tick = () => {
+      if (current !== shownFor) return;  // the reader moved on
+      const frame = media.querySelector("iframe");
+      if (frame && frame.offsetHeight > 50) {
+        const box = document.createElement("div");
+        box.className = "art-trans";
+        box.innerHTML = `<div class="art-trans__label">全文翻译 · AI 翻译</div>${a.translation.map(p => `<p>${esc(p)}</p>`).join("")}`;
+        media.appendChild(box);
+      } else if (++tries < 40) setTimeout(tick, 500);
+    };
+    tick();
   }
 
   // Segments for the podcast timeline: every timestamp on the card starts one; starts closer than 2% merge.

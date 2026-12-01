@@ -23,7 +23,7 @@ const OUT = path.join(ROOT, "data/videos.local.json");
 const SECTIONS = {
   "基本信息": "info", "类型": "type", "提到的工具": "tools", "提到的工具和概念": "tools",
   "具体内容": "content", "关键原话": "quotes", "推广信息": "promotion", "出处": "provenance", "适合谁": "audience",
-  "导读": "summary", "注意": "note", "形式": "form",  // article cards keep the guide summary and notes inside the card
+  "导读": "summary", "注意": "note", "形式": "form", "全文翻译": "translation",  // article cards keep the guide summary and notes inside the card
 };
 const PROVENANCE = ["给了可查的出处", "提到了但查不到", "没给出处", "不适用"];
 const NO_ADS = /无广|不含任何商业推广|无任何商业推广|不是广告|没有对任何一方的商业偏好/;
@@ -136,6 +136,9 @@ function toVideo(card, sums) {
 }
 
 // An article card: {a:phrase} marks stay in the text and become "原文 ↗" links that jump to that sentence (PRD §6.4).
+const words = s => { const m = String(s || "").match(/(\d+)\s*词/); return m ? Number(m[1]) : null; };
+const DROPPED = new Set();  // cards whose full translation was not allowed (reported by check())
+
 function toArticle(card) {
   const f = card.fields;
   const text = e => (typeof e === "string" ? e : e.p);
@@ -153,6 +156,9 @@ function toArticle(card) {
     format,
     url,
     ...(format === "post" ? { embed: url } : {}),  // shown with X's official embed
+    // Full translation: only for a post of 300 words or fewer, shown next to the embedded original (PRD 6.4).
+    ...(format === "post" && f.translation && words(length) != null && words(length) <= 300
+      ? { translation: f.translation.map(text) } : (f.translation && DROPPED.add(card.n), {})),
     ...(audio ? { audio, duration_s: /^\d+:\d\d(:\d\d)?$/.test(length || "") ? length.split(":").reduce((a, b) => a * 60 + Number(b), 0) : null } : {}),
     ...(youtube ? { youtube } : {}),
     title: card.title,
@@ -187,7 +193,10 @@ function check(v) {
     if (missing.length) warn.push(`missing ${missing.join(", ")}`);
     if (!v.provenance.value) warn.push("provenance is not one of the four values");
     if (!v.summary.length) warn.push("no summary");
-    if (v.format === "post") return warn;  // a short post is shown whole above the card; no anchors needed
+    if (v.format === "post") {  // the post is shown whole above the card; no anchors needed
+      if (DROPPED.has(v.n)) warn.push("translation dropped: post is over 300 words or has no word count");
+      return warn;
+    }
     const mark = v.format === "podcast" ? /\{t:\d+\}/ : /\{a:[^}]+\}/;
     const what = v.format === "podcast" ? "timestamp" : "anchor";
     if (v.summary.length && v.summary.some(s => !(v.format === "podcast" ? s.t : s.a).length)) warn.push(`summary sentences without ${what === "anchor" ? "an" : "a"} ${what}`);
