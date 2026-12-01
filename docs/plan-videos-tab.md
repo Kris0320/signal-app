@@ -87,7 +87,7 @@ Videos 页：进入时切到深色、隐藏底部导航，离开时恢复
 ## 7. 步骤（每步一个小 PR）
 
 1. **数据格式和示例**（已完成）：写 `data/videos.sample.json`；写导出脚本，把 `research/` 的卡片转成 `data/videos.local.json`（只在本地运行）；更新 `.gitignore`。
-2. **页面骨架**：
+2. **页面骨架**（已完成；`script.js` 和 `styles.css` 一行没改，新页面完全靠 `videos.js`、`videos.css`）：
    - 导航加 Videos（默认隐藏，`?videos=1` 打开）；
    - `index.html` 加 `section.screen--videos`；
    - `showScreen()` 支持新页面；
