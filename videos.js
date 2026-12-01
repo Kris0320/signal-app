@@ -1,25 +1,14 @@
 /* Signal · Videos tab (PRD §6.3, docs/plan-videos-tab.md).
  *
- * Step 2 skeleton: hidden entry, header, and a plain list of this week's videos. The one-per-screen feed,
+ * Step 2 skeleton: header and a plain list of this week's videos. The one-per-screen feed,
  * timeline and evidence sheet come in step 3. Kept apart from script.js so the events app is untouched:
  * script.js already switches any section.screen by its data-screen and any .nav-btn by its data-nav.
  */
 (() => {
   "use strict";
 
-  // ----------------------------------------------------------
-  // Hidden entry: ?videos=1 shows the tab on this device, ?videos=0 hides it again.
-  // ----------------------------------------------------------
-  const FLAG = "signal.videos";
-  const store = (() => { try { localStorage.getItem(FLAG); return localStorage; } catch { return null; } })();
-  const param = new URLSearchParams(location.search).get("videos");
-  if (store && param === "1") store.setItem(FLAG, "1");
-  if (store && param === "0") store.removeItem(FLAG);
-  const enabled = param === "1" || (param !== "0" && store?.getItem(FLAG) === "1");
-  const navBtn = document.getElementById("nav-videos");
   const screen = document.querySelector('.screen--videos');
-  if (!enabled || !navBtn || !screen) return;
-  navBtn.classList.remove("hidden");
+  if (!screen) return;
 
   const $ = sel => screen.querySelector(sel);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -29,7 +18,9 @@
   // ----------------------------------------------------------
   let data = null;
   async function load() {
-    for (const url of ["data/videos.local.json", "data/videos.sample.json"]) {
+    // The local export exists only on a developer's machine; the public site asks for the sample alone (no 404s).
+    const local = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(location.hostname);
+    for (const url of [...(local ? ["data/videos.local.json"] : []), "data/videos.sample.json"]) {
       try {
         const res = await fetch(url, { cache: "no-cache" });
         if (res.ok) return await res.json();
