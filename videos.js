@@ -121,13 +121,32 @@
       <div class="vhead">
         ${i === 0 && data.sample ? `<p class="vsample">示例数据，只用来展示界面</p>` : ""}
         <h2 class="vtitle">${esc(v.title)}</h2>
-        <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· ${v.duration_s ? mmss(v.duration_s) : ""} · ${esc(viewsText(v.views))}${months != null ? ` · ${agoText(months)}` : ""}</span>${chip}</div>
+        <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· ${v.duration_s ? mmss(v.duration_s) : ""} · ${esc(viewsText(v.views))}${months != null ? ` · ${agoText(months)}` : ""}</span>${chip}${saveBtn(v)}</div>
         ${months != null && months > 12 ? `<div class="vold">${OLD_NOTICE}</div>` : ""}
       </div>
       <div class="vpanel">${evidenceHtml(v, i === data.videos.length - 1)}</div>
       ${n > 1 ? rail : ""}
     </article>`;
   }
+
+  const vid = v => window.SignalIds.video(v);
+  const saveBtn = v => {
+    const on = !!window.SignalStore?.has("videos", vid(v));
+    return `<button class="vsave${on ? " is-saved" : ""}" data-vsave="${esc(vid(v))}" aria-label="${on ? "取消收藏" : "收藏"}" aria-pressed="${on}"><svg viewBox="0 0 24 24" width="20" height="20" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg></button>`;
+  };
+  feed.addEventListener("click", e => {
+    const b = e.target.closest("[data-vsave]");
+    if (b) window.SignalStore.toggle("videos", b.dataset.vsave);
+  });
+  window.SignalStore?.subscribe(() => {  // reflect saves made here or on the Saved page
+    $$("[data-vsave]").forEach(b => {
+      const on = window.SignalStore.has("videos", b.dataset.vsave);
+      b.classList.toggle("is-saved", on);
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", on ? "取消收藏" : "收藏");
+      b.querySelector("svg").setAttribute("fill", on ? "currentColor" : "none");
+    });
+  });
 
   function render() {
     const vids = data.videos || [];
@@ -344,9 +363,25 @@
   // ----------------------------------------------------------
   // Header
   // ----------------------------------------------------------
+  let returnTo = null, pendingId = null;  // set when the Saved page opens a video
   $("[data-videos-back]").addEventListener("click", () => {
-    document.querySelector('.nav-btn[data-nav="feed"]')?.click();  // script.js handles the switch
+    const to = returnTo || "feed";
+    returnTo = null;
+    document.querySelector(`.nav-btn[data-nav="${to}"]`)?.click();  // script.js handles the switch
   });
+  const indexOf = id => (data?.videos || []).findIndex(v => vid(v) === id);
+  // For the Saved page (saved.js): the list, and opening one video in the feed. Back returns to Saved.
+  window.SignalVideos = {
+    async all() {
+      if (!data) { data = await load(); data.videos = (data.videos || []).filter(v => v.kind !== "article"); render(); }
+      return data.videos;
+    },
+    open(id) {
+      pendingId = id;
+      returnTo = "saved";
+      document.querySelector('.nav-btn[data-nav="videos"]')?.click();
+    },
+  };
   const toast = $("#videos-toast");
   $$("[data-soon]").forEach(b => b.addEventListener("click", () => {
     toast.textContent = `「${b.dataset.soon}」还没开放`;
@@ -362,10 +397,13 @@
         data = await load();
         data.videos = (data.videos || []).filter(v => v.kind !== "article");  // articles are shown by articles.js
         render();
-        return;
+        if (pendingId == null) return;
       }
       // Showing a snapping scroller again lets the browser re-snap it (it drifted one item); put it back exactly.
-      const back = Math.max(0, current);
+      // Opened from Saved: go to that video instead.
+      const wanted = pendingId != null ? indexOf(pendingId) : -1;
+      pendingId = null;
+      const back = wanted >= 0 ? wanted : Math.max(0, current);
       requestAnimationFrame(() => { feed.scrollTop = back * feed.clientHeight; current = -1; settle(); });
     } else {
       if (data) stopAll();

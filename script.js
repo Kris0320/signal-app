@@ -43,7 +43,7 @@
     searchTagFilters: new Set(),      // tag/source filters from search chips
     searchSources: new Set(),         // source filter keys
     searchQuery: "",
-    saved: new Set(),
+    saved: new Set((window.SignalStore?.list("events") || []).map(x => x.id)),  // kept on this device (saved-store.js)
     savedView: "date",                // date | match | source
     recentSearches: loadRecentSearches(),
     currentEventId: null,
@@ -836,6 +836,7 @@
   function toggleSave(eventId) {
     if (state.saved.has(eventId)) state.saved.delete(eventId);
     else state.saved.add(eventId);
+    window.SignalStore?.toggle("events", eventId);  // persist, so saves survive a reload
 
     // Re-render any list visible
     renderFeed();

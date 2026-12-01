@@ -43,7 +43,7 @@
   const promoCount = a => (a.promotion || []).filter(p => p.kind === "promo").length;
 
   // Same data file as Videos: the git-ignored local export on a developer's machine, else the public sample.
-  let data = null, filter = "all", current = null;
+  let data = null, filter = "all", current = null, returnTo = null;
   async function load() {
     const local = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(location.hostname);
     for (const url of [...(local ? ["data/videos.local.json"] : []), "data/videos.sample.json"]) {
@@ -68,10 +68,15 @@
     </button>`;
   }
 
-  function card(a, i) {
+  const idOf = a => window.SignalIds.article(a);
+  const isSaved = a => !!window.SignalStore?.has("articles", idOf(a));
+  const BOOKMARK = saved => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>`;
+
+  function card(a, i, attr = "data-art") {
     const p = tile(a);
     const promo = promoCount(a);
-    return `<article class="event-card art-card" data-art="${i}">
+    const saved = isSaved(a);
+    return `<article class="event-card art-card" ${attr}="${i}">
       <span class="event-card__thumb ${p.cls}">${esc(p.short)}</span>
       <div class="event-card__body">
         <h3 class="event-card__title">${esc(a.title)}</h3>
@@ -83,6 +88,7 @@
           ${promo ? `<span class="dot"></span><span class="art-promo">推广 ${promo}</span>` : ""}
         </div>
       </div>
+      <button class="event-card__save${saved ? " is-saved" : ""}" data-art-save="${esc(idOf(a))}" aria-label="${saved ? "取消收藏" : "收藏"}" aria-pressed="${saved}">${BOOKMARK(saved)}</button>
     </article>`;
   }
 
@@ -134,6 +140,7 @@
       open.classList.add("is-off");
       open.querySelector("span").textContent = "示例条目，没有原文";
     }
+    updateDetailSave();
     $("#article-scroll").scrollTop = 0;
     showScreen("article");
   }
@@ -247,14 +254,33 @@
   // ----------------------------------------------------------
   let listTop = 0;  // where the list was, so coming back from an article lands on the same card
   list.addEventListener("click", e => {
+    const sv = e.target.closest("[data-art-save]");
+    if (sv) { e.stopPropagation(); window.SignalStore.toggle("articles", sv.dataset.artSave); return; }
     const c = e.target.closest("[data-art-chip]");
     if (c) { e.stopPropagation(); filter = c.dataset.artChip; renderList(); return; }
     const a = e.target.closest("[data-art]");
     if (a) { e.stopPropagation(); listTop = $("#articles-scroll").scrollTop; openArticle(+a.dataset.art); return; }
     if (e.target.closest("[data-art-soon]")) toast("搜索还没开放");
   }, true);
+  detail.querySelector("[data-art-save-detail]").addEventListener("click", () => {
+    if (current) window.SignalStore.toggle("articles", idOf(current));
+  });
+  function updateDetailSave() {
+    const b = detail.querySelector("[data-art-save-detail]");
+    const on = !!current && isSaved(current);
+    b.querySelector("path").setAttribute("fill", on ? "currentColor" : "none");
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", on ? "取消收藏" : "收藏");
+  }
+  window.SignalStore?.subscribe(() => {  // saved here or elsewhere: refresh what is on screen
+    if (data) renderList();
+    updateDetailSave();
+  });
+
   detail.querySelector("[data-art-back]").addEventListener("click", () => {
     stopAudio();
+    if (returnTo === "saved") { returnTo = null; document.querySelector('.nav-btn[data-nav="saved"]')?.click(); return; }
     showScreen("articles");
     requestAnimationFrame(() => { $("#articles-scroll").scrollTop = listTop; });
   });
@@ -272,10 +298,25 @@
     }, 1800);
   }
 
+  // For the Saved page (saved.js): the same card, and opening an article by id. Back returns to Saved.
+  window.SignalArticles = {
+    async all() { if (!data) data = await load(); return data.articles; },
+    cardHtml: (a, i) => card(a, i, "data-saved-art"),
+    async open(id) {
+      const arts = await this.all();
+      const i = arts.findIndex(a => idOf(a) === id);
+      if (i < 0) return false;
+      returnTo = "saved";
+      openArticle(i);
+      return true;
+    },
+  };
+
   // Entering the tab loads the data once.
   new MutationObserver(async () => {
-    if (list.classList.contains("is-active") && !data) {
-      data = await load();
+    if (list.classList.contains("is-active")) {
+      if (!data) data = await load();
+      returnTo = null;
       renderList();
     }
   }).observe(list, { attributes: true, attributeFilter: ["class"] });

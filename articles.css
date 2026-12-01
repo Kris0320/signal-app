@@ -12,8 +12,7 @@
 .src-art-blog  { background: var(--tag-violet); color: var(--tag-violet-on); }
 .src-art-pod   { background: var(--tag-amber);  color: var(--tag-amber-on); }
 
-/* No save button yet, so the card has two columns instead of three */
-.art-card { grid-template-columns: 64px 1fr; }
+/* Same three columns as an event card: tile, text, save button */
 .art-card .event-card__thumb { font-size: 13px; letter-spacing: 0; }
 .art-card .event-card__meta { flex-wrap: wrap; }
 .art-promo { color: var(--tag-coral-on); font-weight: 500; }
@@ -77,3 +76,14 @@
 .screen--article .art-evidence .vp__foot { font-size: 12.5px; color: var(--on-surface-variant); }
 .screen--article .art-evidence li { margin: 8px 0; }
 .screen--article .vts, .screen--article .vsrc { font-size: 12.5px; }
+
+/* Saved page: Events / Articles / Videos switch. Articles and videos hide the event-only parts. */
+#saved-kinds { padding-bottom: 4px; }
+.screen--saved.is-media #clash-card,
+.screen--saved.is-media #saved-segmented,
+.screen--saved.is-media #saved-list,
+.screen--saved.is-media #saved-empty { display: none !important; }
+.screen--saved:not(.is-media) #saved-media { display: none; }
+.saved-media { padding: 0 4px; }
+.src-vid-yt   { background: var(--tag-coral);  color: var(--tag-coral-on); }
+.src-vid-bili { background: var(--tag-blue);   color: var(--tag-blue-on); }
