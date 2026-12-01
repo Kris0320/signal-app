@@ -1,0 +1,155 @@
+// Export the hand-made M0 evidence cards into the Videos data format, for local development only.
+//
+// Reads the private, git-ignored material in research/m0-cards/ and writes data/videos.local.json,
+// which is also git-ignored. Never commit the output: it quotes real creators and is not reviewed.
+// The format is described in docs/plan-videos-tab.md §5; data/videos.sample.json is a public example.
+//
+// Usage: node scripts/videos/export-m0-cards.mjs [card numbers...]   (default: all cards)
+
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const CARDS_DIR = path.join(ROOT, "research/m0-cards");
+const OUT = path.join(ROOT, "data/videos.local.json");
+
+const SECTIONS = {
+  "基本信息": "info", "类型": "type", "提到的工具": "tools", "提到的工具和概念": "tools",
+  "具体内容": "content", "关键原话": "quotes", "推广信息": "promotion", "出处": "provenance", "适合谁": "audience",
+};
+const PROVENANCE = ["给了可查的出处", "提到了但查不到", "没给出处", "不适用"];
+const NO_ADS = /无广|不含任何商业推广|无任何商业推广|不是广告/;
+
+// Bilibili timestamp links become {t:seconds}; the "原视频" link is dropped; [corrections] and **bold** stay.
+const inline = s => s
+  .replace(/\s*·?\s*\[原视频\]\(https:\/\/www\.bilibili\.com\/video\/BV\w+\)/g, "")
+  .replace(/\[(\d\d):(\d\d)\]\(https:\/\/www\.bilibili\.com\/video\/BV\w+\?t=(\d+)\)/g, "{t:$3}")
+  .trim();
+
+const seconds = mmss => { const [m, s] = mmss.split(":").map(Number); return m * 60 + s; };
+const views = s => { const m = s.match(/([\d.]+)\s*(万)?\s*播放/); return m ? Math.round(parseFloat(m[1]) * (m[2] ? 10000 : 1)) : null; };
+
+function tableRows(rows) {
+  // A small table (e.g. numbers and who said them) becomes one entry per row: first cell, other cells in brackets.
+  const cells = rows.filter(r => !/^\|[\s\-|]+\|$/.test(r)).map(r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => inline(c.trim())));
+  const [head, ...body] = cells;
+  return body.map(r => {
+    const times = r.filter(c => /^(\{t:\d+\}[–、\s]*)+$/.test(c));
+    const rest = r.map((c, i) => [head[i], c]).filter(([, c]) => !times.includes(c));
+    const [first, ...others] = rest;
+    return `${first[1]}${others.length ? `（${others.map(([h, c]) => `${h}：${c}`).join("；")}）` : ""} ${times.join(" ")}`.trim();
+  });
+}
+
+function parseCard(part) {
+  const n = Number(part.match(/^## (\d+)\./)[1]);
+  const title = part.split("\n", 1)[0].replace(/^## \d+\.\s*/, "");
+  const body = part.split("\n").slice(1).join("\n").split("\n---")[0];
+  const card = { n, title, fields: {}, notes: [] };
+  let cur = null, table = [];
+  const push = entry => (card.fields[cur] = card.fields[cur] || []).push(entry);
+  const flushTable = () => { if (table.length) { tableRows(table).forEach(push); table = []; } };
+
+  for (const raw of body.split("\n")) {
+    const line = raw.trimEnd();
+    const note = line.match(/^\*\*(注意：[^*]*)\*\*/);  // a trailing "见审核记录" pointer is private and dropped
+    if (note) { flushTable(); card.notes.push(note[1]); continue; }
+    const head = line.match(/^\*\*([^*]+)\*\*(（[^）]*）)?(：(.*))?$/);
+    if (head && SECTIONS[head[1]]) {
+      flushTable(); cur = SECTIONS[head[1]];
+      if (head[4]) push(cur === "info" ? head[4] : { p: inline(head[4]) });
+      continue;
+    }
+    if (!cur || !line.trim() || line.startsWith("> ")) { flushTable(); continue; }  // "> " is the fixed >12-month notice, computed at display
+    if (line.startsWith("|")) { table.push(line); continue; }
+    flushTable();
+    const item = line.match(/^(?:-|\d+\.)\s+(.*)/);
+    push(item ? inline(item[1]) : { p: inline(line) });
+  }
+  flushTable();
+  return card;
+}
+
+function summaries() {
+  // Timestamped summaries (written for the prototype) win; plain ones are the fallback.
+  const out = {};
+  const plain = path.join(CARDS_DIR, "summaries.md");
+  if (existsSync(plain)) for (const part of readFileSync(plain, "utf8").split(/\n(?=## \d+\. )/).slice(1)) {
+    const n = Number(part.match(/^## (\d+)\./)[1]);
+    const text = part.split("\n").slice(2).filter(l => l.trim() && !l.startsWith("---")).join("");
+    out[n] = text.split(/(?<=。)/).filter(Boolean).map(t => ({ text: t.trim(), t: [] }));
+  }
+  const ts = path.join(CARDS_DIR, "summaries-ts.md");
+  if (existsSync(ts)) for (const part of readFileSync(ts, "utf8").split(/\n(?=## \d+\.)/).slice(1)) {
+    const n = Number(part.match(/^## (\d+)\./)[1]);
+    out[n] = part.split("\n").filter(l => l.startsWith("- ")).map(l => {
+      const t = [...l.matchAll(/\?t=(\d+)\)/g)].map(m => Number(m[1]));
+      return { text: l.slice(2).replace(/\s*\[\d\d:\d\d\]\([^)]+\)/g, "").trim(), t };
+    });
+  }
+  return out;
+}
+
+function toVideo(card, sums) {
+  const f = card.fields;
+  const info = (f.info || [""])[0];
+  const [publisher, duration, date, viewText] = info.split(/\s*·\s*/);
+  const bvid = (readFileSync(path.join(CARDS_DIR, "cards.md"), "utf8").split(/\n(?=## \d+\. )/)
+    .find(p => p.startsWith(`## ${card.n}.`)).match(/video\/(BV\w+)/) || [])[1] || null;
+  const text = e => (typeof e === "string" ? e : e.p);
+  const prov = (f.provenance || []).map(text);
+  const value = PROVENANCE.find(v => (prov[0] || "").startsWith(v)) || null;
+  return {
+    bvid,
+    title: card.title,
+    publisher,
+    duration_s: duration ? seconds(duration) : null,
+    published: (date || "").slice(0, 10),
+    views: views(viewText || ""),
+    summary: sums[card.n] || [],
+    type: text((f.type || [""])[0]),
+    tools: (f.tools || []).map(text),
+    content: (f.content || []).map(e => (typeof e === "string" ? e : { p: e.p })),
+    quotes: (f.quotes || []).map(text),
+    promotion: (f.promotion || []).flatMap(e => {
+      const s = text(e);
+      return /没有推广信息/.test(s) ? [] : [{ text: s, kind: NO_ADS.test(s) ? "no_ads" : "promo" }];
+    }),
+    provenance: { value, detail: [prov[0] && value ? prov[0].slice(value.length).replace(/^[。：:\s]+/, "") : prov[0], ...prov.slice(1)].filter(Boolean) },
+    audience: (f.audience || []).map(text),
+    notes: card.notes,
+  };
+}
+
+function check(v) {
+  // Problems worth fixing in the card before it could be published (PRD §6 and §8).
+  const warn = [];
+  const missing = ["publisher", "duration_s", "published", "type"].filter(k => !v[k]);
+  if (missing.length) warn.push(`missing ${missing.join(", ")}`);
+  if (!v.provenance.value) warn.push("provenance is not one of the four values");
+  if (!v.summary.length) warn.push("no summary");
+  else if (v.summary.some(s => !s.t.length)) warn.push("summary sentences without timestamps");
+  const facts = [...v.content.map(e => (typeof e === "string" ? e : "")), ...v.quotes].filter(Boolean);
+  const untimed = facts.filter(s => !/\{t:\d+\}/.test(s) && !/^(视频|文字稿里)?没有/.test(s));  // "the video has no X" needs no timestamp
+  if (untimed.length) warn.push(`${untimed.length} fact(s) without a timestamp`);
+  return warn;
+}
+
+const md = readFileSync(path.join(CARDS_DIR, "cards.md"), "utf8");
+const wanted = process.argv.slice(2).map(Number);
+const sums = summaries();
+const videos = md.split(/\n(?=## \d+\. )/).slice(1).map(parseCard)
+  .filter(c => !wanted.length || wanted.includes(c.n))
+  .map(c => ({ n: c.n, ...toVideo(c, sums) }));
+
+for (const v of videos) {
+  const w = check(v);
+  console.log(`card ${String(v.n).padStart(2)}  ${w.length ? "warn: " + w.join("; ") : "ok"}`);
+}
+writeFileSync(OUT, JSON.stringify({
+  format: "signal-videos/1", sample: false,
+  note: "Local export of private M0 cards. Git-ignored; never commit or publish.",
+  week: "M0", videos,
+}, null, 2) + "\n");
+console.log(`wrote ${path.relative(ROOT, OUT)} (${videos.length} videos)`);
