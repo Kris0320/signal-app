@@ -112,16 +112,20 @@
     const video = hasVideo(v)
       ? `<div class="vvideo" data-play><div class="vplay">▶</div><span>点击播放视频</span></div>${IOS ? "" : `<div class="vshield"></div>`}`
       : `<div class="vvideo"><span>示例条目，没有视频</span></div>`;
+    const n = data.videos.length;  // the rail on the right edge: one dot per item, this one marked
+    const rail = `<div class="vrail" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<i${k === i ? ' class="is-on"' : ""}></i>`).join("")}</div>`;
+    // Video first, then title and meta under it (owner's call, 2026-12-01), so the evidence gets more room.
     return `<article class="vitem" data-i="${i}">
+      <div class="vwrap">${video}<div class="vtip hidden"></div></div>
+      <div class="vtl"><div class="vtl__in">${segs.join("")}</div></div>
       <div class="vhead">
         ${i === 0 && data.sample ? `<p class="vsample">示例数据，只用来展示界面</p>` : ""}
         <h2 class="vtitle">${esc(v.title)}</h2>
         <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· ${v.duration_s ? mmss(v.duration_s) : ""} · ${esc(viewsText(v.views))}${months != null ? ` · ${agoText(months)}` : ""}</span>${chip}</div>
         ${months != null && months > 12 ? `<div class="vold">${OLD_NOTICE}</div>` : ""}
       </div>
-      <div class="vwrap">${video}<div class="vtip hidden"></div></div>
-      <div class="vtl"><div class="vtl__in">${segs.join("")}</div></div>
       <div class="vpanel">${evidenceHtml(v, i === data.videos.length - 1)}</div>
+      ${n > 1 ? rail : ""}
     </article>`;
   }
 
@@ -268,6 +272,7 @@
   // ----------------------------------------------------------
   // Per-screen interactions
   // ----------------------------------------------------------
+  const EDGE = 32;  // px from the right edge that turn the page
   function bind() {
     $$(".vitem").forEach((el, i) => {
       const v = videoOf(i);
@@ -282,8 +287,24 @@
         if (h) panel.scrollTo({ top: h.offsetTop - panel.offsetTop - 8, behavior: "smooth" });
       });
       panel.querySelector("[data-next]")?.addEventListener("click", () => go(1));
+      // Right edge: a swipe that starts within EDGE px of the right side changes the video at once, wherever the
+      // evidence is scrolled (owner's request, 2026-12-01). The left edge is left alone: iOS uses it for "back".
+      let edgeY = null;
+      el.addEventListener("touchstart", e => {
+        const t = e.touches[0];
+        edgeY = t.clientX > window.innerWidth - EDGE && !e.target.closest(".vwrap") ? t.clientY : null;
+      }, { passive: true });
+      el.addEventListener("touchmove", e => { if (edgeY != null) e.preventDefault(); }, { passive: false });
+      el.addEventListener("touchend", e => {
+        if (edgeY == null) return;
+        const dy = edgeY - e.changedTouches[0].clientY;
+        edgeY = null;
+        if (dy > 30) go(1);
+        else if (dy < -30) go(-1);
+      }, { passive: true });
       let startY = null, atEnd = false, atStart = false;
       panel.addEventListener("touchstart", e => {
+        if (e.touches[0].clientX > window.innerWidth - EDGE) { startY = null; return; }  // the edge swipe above handles it
         startY = e.touches[0].clientY;
         atEnd = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2;
         atStart = panel.scrollTop <= 0;

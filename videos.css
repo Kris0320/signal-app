@@ -48,8 +48,9 @@
   flex-direction: column;
   padding-bottom: 14px;
   overflow: hidden;
+  position: relative;   /* for the rail */
 }
-.vhead { padding: 6px 18px 10px; }
+.vhead { padding: 10px 18px 2px; }   /* under the video and its timeline */
 .vsample { font-size: 12px; color: var(--v-muted); margin-bottom: 6px; }
 .vtitle { font-size: 17px; font-weight: 600; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .vtitle.is-open { white-space: normal; }
@@ -101,7 +102,7 @@
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 12px 18px 24px;
+  padding: 8px 30px 24px 18px;   /* right side left free for the page rail */
   font-size: 14px;
   line-height: 1.65;
   color: var(--v-body);
@@ -141,3 +142,10 @@
   .screen--videos.is-active .vitem.is-current .vshield,
   .screen--videos.is-active .vitem.is-current .vtip { display: none; }
 }
+
+.vempty { font-size: 13px; color: var(--v-muted); padding: 24px 18px; }   /* "no videos this week" (restored: dropped by accident in #21) */
+
+/* Page rail on the right edge: one dot per item; a swipe that starts here changes the video (videos.js EDGE) */
+.vrail { position: absolute; right: 9px; top: 58%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.vrail i { width: 4px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); }
+.vrail i.is-on { height: 14px; background: rgba(255, 255, 255, 0.75); }
