@@ -4,15 +4,15 @@ Keep `AGENTS.md` identical to this file except for its first heading (it is the 
 
 ## What Signal is
 
-Signal helps people decide what is worth their time. From PRD v1 it is a **curated weekly selection of Chinese AI content, articles and videos** (Bilibili first). Each item gets a short guide summary plus an evidence card listing what the source actually contains, with links to the exact place (timestamps for videos, paragraphs for articles), so a reader can judge it before spending time on it. Shown one item per screen (PRD §6.3, §6.4). No score.
+Signal helps people decide what is worth their time. From PRD v1.1 it serves **Chinese-speaking users who live outside China**, with four tabs: Discover (London public events), Articles, Videos and Saved (later a personal area for saved items). Articles and videos are a **curated weekly selection of AI content, mainly English first-hand sources** (YouTube first for video); the Chinese articles and Bilibili videos already carded are kept for usability testing. Each item gets a short Chinese guide summary plus an evidence card listing what the source actually contains, with links to the exact place (timestamps for videos, sentences for articles), so a reader can judge it before spending time on it (PRD §6.3–§6.5). No score.
 
-The original strand, **London public events**, is being paused: it stays live until the home screen switches to AI content, then leaves the UI and its twice-daily GitHub Actions refresh stops. Its code (`scripts/connectors/`, `index.html`, `styles.css`, `script.js`) is kept until a separate decision. Do not add event sources.
+**London public events** stay live (v1 had planned to pause them; v1.1 keeps them). Do not add event sources without asking.
 
 Signal does not rank creators and is not a news feed.
 
 ## Current stage
 
-Milestone **M0** of [`docs/prd.md`](docs/prd.md) (PRD v1): hand-made video cards and a private prototype, no pipeline code yet; next is **M0.5**, an article spike (three hand-made article cards, including WeChat articles). The Videos tab is planned in [`docs/plan-videos-tab.md`](docs/plan-videos-tab.md); its skeleton is live with sample data. Read the PRD before any evidence-card work; it is the source of truth for scope, fields and rules. Transcript findings and their limits are in [`docs/spikes/`](docs/spikes/).
+PRD v1.1 in [`docs/prd.md`](docs/prd.md): M0 (hand-made Bilibili cards) and M0.5 (article spike) are done; next is **M0.6**, three hand-made YouTube cards (PRD §6.5). No pipeline code yet. The Articles and Videos tabs are live with sample data publicly and private cards locally ([`docs/plan-videos-tab.md`](docs/plan-videos-tab.md)). Read the PRD before any evidence-card work; it is the source of truth for scope, fields and rules. Transcript findings and their limits are in [`docs/spikes/`](docs/spikes/).
 
 ## Evidence-card rules (summary of PRD §6 and §8)
 
