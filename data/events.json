@@ -147,27 +147,6 @@
     "image": "data/images/f8e23aa43f420cc2.png"
   },
   {
-    "id": "kcl:annual-computing-schools-lecture-from-data-to-decisions-copy",
-    "sourceEventId": "6f0bee84-3e91-4667-ab49-970654fb0308",
-    "title": "Python Teaching Masterclass: Teaching Python in Secondary School with Strype",
-    "desc": "Teaching Python in Secondary School with Strype",
-    "source": "KCL",
-    "date": "2026-12-01T16:30:00",
-    "durationMin": 480,
-    "venue": "Online",
-    "area": "Online",
-    "price": 0,
-    "tags": [
-      "Technology & Science",
-      "Faculty of Natural, Mathematical & Engineering Sciences",
-      "Department of Informatics"
-    ],
-    "format": "Online",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/annual-computing-schools-lecture-from-data-to-decisions-copy",
-    "image": "data/images/7a40854441362e24.png"
-  },
-  {
     "id": "kcl:kings-law-technology-guest-lecture-generative-ai-and-the-gdprs-household-exemption",
     "sourceEventId": "edf7d5c0-6d96-4235-824e-2e9bc9e78c6a",
     "title": "King’s Law & Technology Guest Lecture: Generative AI and the GDPR’s Household Exemption",
@@ -187,6 +166,27 @@
     "match": 70,
     "url": "https://www.kcl.ac.uk/events/kings-law-technology-guest-lecture-generative-ai-and-the-gdprs-household-exemption",
     "image": "data/images/5da5c2c117afef2a.png"
+  },
+  {
+    "id": "kcl:annual-computing-schools-lecture-from-data-to-decisions-copy",
+    "sourceEventId": "6f0bee84-3e91-4667-ab49-970654fb0308",
+    "title": "Python Teaching Masterclass: Teaching Python in Secondary School with Strype",
+    "desc": "Teaching Python in Secondary School with Strype",
+    "source": "KCL",
+    "date": "2026-12-01T16:30:00",
+    "durationMin": 480,
+    "venue": "Online",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "Technology & Science",
+      "Faculty of Natural, Mathematical & Engineering Sciences",
+      "Department of Informatics"
+    ],
+    "format": "Online",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/annual-computing-schools-lecture-from-data-to-decisions-copy",
+    "image": "data/images/7a40854441362e24.png"
   },
   {
     "id": "kcl:the-david-d.-caron-praelium-copy-1",
@@ -210,27 +210,6 @@
     "image": "data/images/0eba11444221c0c1.png"
   },
   {
-    "id": "kcl:school-of-the-sacraments-at-guys-7",
-    "sourceEventId": "cc6e5680-73a2-40ee-97b7-44c8b2f5c58d",
-    "title": "School of the Sacraments at Guy's",
-    "desc": "A group for students interested in the liturgy and sacraments of the Catholic Church.",
-    "source": "KCL",
-    "date": "2026-12-01T18:00:00",
-    "durationMin": 90,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Student",
-      "International",
-      "University"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/school-of-the-sacraments-at-guys-7",
-    "image": "data/images/d9cf36757a289b06.jpg"
-  },
-  {
     "id": "kcl:the-sir-michael-howard-centre-for-the-history-of-war-annual-lecture-new-directions-in-the-history-of-the-second-world-war-in-south-asia",
     "sourceEventId": "1fb8bfc8-3beb-4b14-a44c-c989e5ea09c2",
     "title": "The Sir Michael Howard Centre for the History of War Annual Lecture - 'New Directions in the History of the Second World War in South Asia'",
@@ -250,6 +229,27 @@
     "match": 70,
     "url": "https://www.kcl.ac.uk/events/the-sir-michael-howard-centre-for-the-history-of-war-annual-lecture-new-directions-in-the-history-of-the-second-world-war-in-south-asia",
     "image": "data/images/47fbe34d8efd1f28.png"
+  },
+  {
+    "id": "kcl:school-of-the-sacraments-at-guys-7",
+    "sourceEventId": "cc6e5680-73a2-40ee-97b7-44c8b2f5c58d",
+    "title": "School of the Sacraments at Guy's",
+    "desc": "A group for students interested in the liturgy and sacraments of the Catholic Church.",
+    "source": "KCL",
+    "date": "2026-12-01T18:00:00",
+    "durationMin": 90,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Student",
+      "International",
+      "University"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/school-of-the-sacraments-at-guys-7",
+    "image": "data/images/d9cf36757a289b06.jpg"
   },
   {
     "id": "kcl:kings-alumni-reception-new-york",
@@ -309,6 +309,313 @@
     "match": 70,
     "url": "https://www.kcl.ac.uk/events/undergraduate-info-session-the-dentistry-pathway-for-medical-graduates-2-december-2026",
     "image": "data/images/4d782de7350834ef.png"
+  },
+  {
+    "id": "kcl:test-dynamics-form",
+    "sourceEventId": "5f52b3fe-385d-45bb-bed0-faca4bcf5ec0",
+    "title": "Test Event page - CRM EMC",
+    "desc": "Dynamics Form Test",
+    "source": "KCL",
+    "date": "2027-01-01T14:55:00",
+    "durationMin": 480,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Business & Finance"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/test-dynamics-form",
+    "image": "data/images/dc45e8f3deacfc47.jpg"
+  },
+  {
+    "id": "kcl:qdlca27-pre-conference-workshop-research-infrastructures-methods-and-data-for-quantitative-diachronic-linguistics",
+    "sourceEventId": "1ac31985-e4b9-4c00-830e-99496020faa2",
+    "title": "QDLCA27 Pre-conference Workshop: Research Infrastructures, Methods, and Data for Quantitative Diachronic Linguistics",
+    "desc": "The QDLCA27 pre-conference workshop, organised by Dr Andrea Farina (King's College London), is a satellite event of the Quantitative Diachronic Linguistics and Cultural Analytics 2027 (QDLCA27) conference.",
+    "source": "KCL",
+    "date": "2027-01-11T09:00:00",
+    "durationMin": 480,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Faculty of Arts & Humanities",
+      "Department of Digital Humanities",
+      "Computational Corpus Annotation for Quantitative Analysis of Latin Lexical Semantics (COALA)"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/qdlca27-pre-conference-workshop-research-infrastructures-methods-and-data-for-quantitative-diachronic-linguistics",
+    "image": "data/images/407004b88fbff890.png"
+  },
+  {
+    "id": "kcl:85th-london-vascular-biology-forum",
+    "sourceEventId": "62750b25-ac9a-4de7-80a1-583aab1f6231",
+    "title": "85th London Vascular Biology Forum",
+    "desc": "85th London Vascular Biology Forum",
+    "source": "KCL",
+    "date": "2027-01-13T13:15:00",
+    "durationMin": 285,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Technology & Science",
+      "Health",
+      "School of Cardiovascular and Metabolic Medicine & Sciences"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/85th-london-vascular-biology-forum",
+    "image": "data/images/e3a98eeb80583fdb.png"
+  },
+  {
+    "id": "kcl:the-legacy-of-the-peckham-experiment-at-100-years-pioneering-neighbourhood-health-and-wellbeing-past-present-and-future-copy",
+    "sourceEventId": "eb667272-5ef7-4c88-a613-3929f90d393d",
+    "title": "How young people talk about their mental health and why it matters",
+    "desc": "Join us for a seminar discussing the shift in how young people talk about their mental health, and to what extent this is contributing to reports of rising mental health problems.",
+    "source": "KCL",
+    "date": "2027-01-13T15:30:00",
+    "durationMin": 60,
+    "venue": "Online",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "ESRC Centre for Society and Mental Health"
+    ],
+    "format": "Online",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/the-legacy-of-the-peckham-experiment-at-100-years-pioneering-neighbourhood-health-and-wellbeing-past-present-and-future-copy",
+    "image": "data/images/6e65d106c0329965.jpg"
+  },
+  {
+    "id": "kcl:tony-allan-memorial-lecture-one-sea-separate-sectors-rethinking-water-security-from-the-northern-gulf",
+    "sourceEventId": "9d024537-391c-4441-adaf-3a085c031549",
+    "title": "Tony Allan Memorial Lecture: One Sea, Separate Sectors: Rethinking Water Security from the Northern Gulf",
+    "desc": "The 2026/27 Annual Tony Allan Memorial Lecture will be given by Prof Mohammad M. Alsahli, Department of Geography & Geographic Information Science, Kuwait University.",
+    "source": "KCL",
+    "date": "2027-01-13T16:00:00",
+    "durationMin": 90,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Department of Geography",
+      "School of Global Affairs",
+      "Faculty of Social Science & Public Policy"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/tony-allan-memorial-lecture-one-sea-separate-sectors-rethinking-water-security-from-the-northern-gulf",
+    "image": "data/images/49803199e884321c.png"
+  },
+  {
+    "id": "kcl:professor-hubertus-himmerich-inaugural-lecture",
+    "sourceEventId": "b1c35e47-6b67-4c78-89ed-0595e0417039",
+    "title": "Professor Hubertus Himmerich - Inaugural Lecture",
+    "desc": "Join us in celebrating Professor Himmerich's inaugural lecture on 'Molecules, meds and magnetism: The biological composition of eating disorders'",
+    "source": "KCL",
+    "date": "2027-01-13T17:30:00",
+    "durationMin": 60,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Public lecture",
+      "Health",
+      "Institute of Psychiatry, Psychology & Neuroscience"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/professor-hubertus-himmerich-inaugural-lecture",
+    "image": "data/images/406a603ddae66509.png"
+  },
+  {
+    "id": "kcl:quantitative-diachronic-linguistics-and-cultural-analytics-2027-qdlca27",
+    "sourceEventId": "73113dcf-af4a-453f-a7af-86a5f10bba8e",
+    "title": "Quantitative Diachronic Linguistics and Cultural Analytics 2027 (QDLCA27)",
+    "desc": "We invite submissions for the second edition of the conference Quantitative Diachronic Linguistics and Cultural Analytics 2027 (QDLCA27), to be held at King’s College London (Strand Campus, WC2R 2LS, London) on 14–15 January 2027.",
+    "source": "KCL",
+    "date": "2027-01-14T09:00:00",
+    "durationMin": 480,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Conference",
+      "Faculty of Arts & Humanities",
+      "Department of Digital Humanities"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/quantitative-diachronic-linguistics-and-cultural-analytics-2027-qdlca27",
+    "image": "data/images/407004b88fbff890.png"
+  },
+  {
+    "id": "kcl:air-and-space-careers-night-2027",
+    "sourceEventId": "9e6b808a-c28e-413a-9802-ab3f142f20b8",
+    "title": "Air and Space Careers Night 2027",
+    "desc": "Air and Space Careers Night 2027",
+    "source": "KCL",
+    "date": "2027-01-14T18:00:00",
+    "durationMin": 150,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "International",
+      "Technology & Science",
+      "Society"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/air-and-space-careers-night-2027",
+    "image": "data/images/14135aed29c55d96.png"
+  },
+  {
+    "id": "kcl:the-florence-report-reconfiguring-europe-in-a-fractured-global-economy",
+    "sourceEventId": "015fa239-e3a4-438a-96f2-0b29d646a723",
+    "title": "The Florence Report: Reconfiguring Europe in a Fractured Global Economy",
+    "desc": "A JMCE School of Diplomacy Presentation and Panel Discussion",
+    "source": "KCL",
+    "date": "2027-01-15T17:00:00",
+    "durationMin": 90,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "International",
+      "Society",
+      "Faculty of Social Science & Public Policy"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/the-florence-report-reconfiguring-europe-in-a-fractured-global-economy",
+    "image": "data/images/c79e65ee256c2956.png"
+  },
+  {
+    "id": "kcl:kaizen-collab-ai-showcase-learnhack-2027",
+    "sourceEventId": "23ef46b4-6470-4b0c-b172-d0501e46c74e",
+    "title": "KAIZEN Collab! AI Showcase & LearnHack 2027",
+    "desc": "King’s students and staff to explore the possibilities of AI in higher education.",
+    "source": "KCL",
+    "date": "2027-01-18T09:00:00",
+    "durationMin": 480,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Workshop",
+      "Technology & Science",
+      "Student"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/kaizen-collab-ai-showcase-learnhack-2027",
+    "image": "data/images/ba9b05f1dcd326c1.jpg"
+  },
+  {
+    "id": "kcl:postgraduate-virtual-open-week-2061",
+    "sourceEventId": "780f2944-4dd8-4df9-be38-e6c30379b0ae",
+    "title": "Postgraduate Virtual Open Week",
+    "desc": "Explore our campuses, get application advice, and connect with the King's community at our virtual open day.",
+    "source": "KCL",
+    "date": "2027-01-18T09:00:00",
+    "durationMin": 480,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/postgraduate-virtual-open-week-2061",
+    "image": "data/images/7d3e2a3ec8f9a786.jpg"
+  },
+  {
+    "id": "kcl:network-analysis",
+    "sourceEventId": "4510a34f-b224-4ba0-9587-54f14171e997",
+    "title": "Network Analysis: A Gentle Introduction - A Three Day Workshop",
+    "desc": "How do trade and investment ties link emerging economies to each other and to the West? Which countries anchor new multilateral coalitions? How do migrants, policies and ideas move across borders?",
+    "source": "KCL",
+    "date": "2027-01-18T10:30:00",
+    "durationMin": 480,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "King’s India Institute",
+      "King’s Global Institutes",
+      "School of Global Affairs"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/network-analysis",
+    "image": "data/images/cb718ff7432f3041.png"
+  },
+  {
+    "id": "kcl:listening-to-the-crowd",
+    "sourceEventId": "97044dc4-7de8-4281-8c2a-415b6118d7c4",
+    "title": "Listening to the Crowd: Using Online Search Data and Recurrent Neural Networks to Predict Infectious Diseases",
+    "desc": "We are pleased to welcome visiting Associate Professor of Computer Science Dr Mai Alzamel based at King Saud University who will deliver the seminar Listening to the Crowd: Using Online Search Data and Recurrent Neural Networks to Predict Infectious Diseases followed by a short workshop.",
+    "source": "KCL",
+    "date": "2027-01-19T13:00:00",
+    "durationMin": 60,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Health",
+      "Faculty of Life Sciences & Medicine"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/listening-to-the-crowd",
+    "image": "data/images/1824ff05bfc923ee.png"
+  },
+  {
+    "id": "kcl:theorising-childrens-resistance",
+    "sourceEventId": "bd38b703-34ab-436b-ba88-8d14961485ab",
+    "title": "Theorising children's resistance",
+    "desc": "This talk will present ongoing reflections shaping the current book project, Minor Revolution, introducing elements of a theory of children's resistance.",
+    "source": "KCL",
+    "date": "2027-01-19T13:00:00",
+    "durationMin": 60,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "School of Education, Communication & Society",
+      "Faculty of Social Science & Public Policy"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/theorising-childrens-resistance",
+    "image": "data/images/8ae104127e08fd51.jpg"
+  },
+  {
+    "id": "kcl:navigating-surveillance-the-experience-of-prenatal-women-who-use-or-who-are-in-treatment-for-using-drugs-copy",
+    "sourceEventId": "8f99bcd8-374b-49f6-a80e-0a3e9c9ec954",
+    "title": "Eligibility for child welfare services: Defining the needy client in an era of increasing referrals to Swedish child welfare",
+    "desc": "David Pålsson (University of Stockholm)",
+    "source": "KCL",
+    "date": "2027-01-19T14:00:00",
+    "durationMin": 75,
+    "venue": "Online",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "Society",
+      "Faculty of Social Science & Public Policy",
+      "Health and Social Care Workforce Research Unit"
+    ],
+    "format": "Online",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/navigating-surveillance-the-experience-of-prenatal-women-who-use-or-who-are-in-treatment-for-using-drugs-copy",
+    "image": "data/images/0a5c224565f6f19f.jpg"
   },
   {
     "id": "ic:215848",
@@ -401,71 +708,6 @@
     "image": "data/images/51e3aa5b6e8b95f6.jpg"
   },
   {
-    "id": "ic:216252",
-    "sourceEventId": "216252",
-    "title": "Environment & Health Research Coffee Morning",
-    "desc": "Join Small Area Health Statistics Unit (SAHSU) at Imperial College London for an informal coffee morning exploring how our environment influences our health. Learn about our research, share your perspectives and enjoy conversations over tea or coffee.",
-    "source": "IC",
-    "date": "2026-11-30T10:30:00+00:00",
-    "durationMin": 120,
-    "venue": "N/A, The Invention Rooms, White City Campus",
-    "area": "White City",
-    "price": 0,
-    "tags": [
-      "General",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216252/environment-health-research-coffee-morning/",
-    "image": "data/images/cf6382a3b19db4e9.jpg"
-  },
-  {
-    "id": "ic:217589",
-    "sourceEventId": "217589",
-    "title": "MAGIC Seminar – Yizhen Zhao (Queen Mary)",
-    "desc": "Yizhen Zhao (Queen Mary): Open r-spin Theories and Categories of Matrix Factorizations\n\nMore details can be found on https://www.imperial.ac.uk/geometry/seminars/magic-seminar/",
-    "source": "IC",
-    "date": "2026-11-30T13:00:00+00:00",
-    "durationMin": 60,
-    "venue": "658, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217589/magic-seminar-yizhen-zhao-queen-mary/",
-    "image": "data/images/b4f3c036c0b69eb4.jpg"
-  },
-  {
-    "id": "ic:212960",
-    "sourceEventId": "212960",
-    "title": "Christian Meditation: Online and In-person",
-    "desc": "Format: In person and Online (hybrid)\n\nIn Person: Chaplaincy, 15 Prince’s Gardens, South Kensington Campus, SW7 1NA (Drop-in)\n\nOnline via private Zoom Meeting invite . You can subscribe to our weekly mailing list to get the weekly Zoom Link.\n\nAnyone outside the Colleges of South Kensington who would like to attend online please contact Andrew Willson a.willson@imperial.ac.uk\n\nFacilitator: The Christian Meditation sessions are led by Andrew Willson, College Chaplain.\n\nAbout Christian Meditation\n\nChristianity has a long and rich history of meditation and contemplative prayer. These ancient Christian traditions have their roots in the monasteries of the desert hermits of the second century. Jesus himself often prayed in times of stillness and solitude. Many of these long established…",
-    "source": "IC",
-    "date": "2026-11-30T13:10:00+00:00",
-    "durationMin": 30,
-    "venue": "Chaplaincy Multi-Faith Centre, 15 Prince's Gardens, South Kensington, SW7 1NA",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "General",
-      "mental health",
-      "Education",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/212960/weekly-christian-meditation-9/",
-    "image": "data/images/3664c76b77dd16c7.jpg"
-  },
-  {
     "id": "ic:216366",
     "sourceEventId": "216366",
     "title": "Berlin | Masters’ one-to-ones",
@@ -507,7 +749,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217627/gatp-seminar-jordi-daura-lebrun-salamon-56/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:213177",
@@ -551,7 +793,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213347/mohn-centre-phd-programme-careers-beyond-academia/",
-    "image": "data/images/5378b299790f4be0.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:216612",
@@ -617,7 +859,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/215884/dynamical-systems-seminar-tresnia-berah-imperial/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:213999",
@@ -638,7 +880,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213999/finance-and-stochastics-seminar-dan-lenote/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:217641",
@@ -659,7 +901,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217641/ccmi-seminar-eric-carson/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:216284",
@@ -680,7 +922,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/216284/astrophysics-weekly-seminar-ryan-macdonald-2/",
-    "image": "data/images/5378b299790f4be0.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:217166",
@@ -701,7 +943,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217166/stochastic-analysis-seminar-kohei-suzuki-durham-university/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/5f47d88be043d445.jpg"
   },
   {
     "id": "ic:214872",
@@ -723,7 +965,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/214872/san-francisco-alumni-gathering-at-the-battery/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "ic:214623",
@@ -766,7 +1008,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213754/control-and-optimisation-seminar-phd-research-presentations-2026/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/5f47d88be043d445.jpg"
   },
   {
     "id": "ic:214954",
@@ -811,6 +1053,72 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/215858/digital-foundry-seminar-series-i-scientist-evidence-deception-and-conflict-in-automated-science/",
     "image": "data/images/c1ec00cd19294e9e.jpg"
+  },
+  {
+    "id": "ic:217282",
+    "sourceEventId": "217282",
+    "title": "SPC Seminar – Space – Dr. Niklas Grimmich (Imperial)",
+    "desc": "Title: Insights into the magnetopause: A comparison of models and observations of the dynamic boundary between the solar wind and the Earth’s magnetic field\n\nSpeaker: Dr. Niklas Grimmich (Imperial)\n\nAbstract: The planetary magnetic field surrounds the Earth like an invisible shield. It forms a barrier to the stream of high-energy particles emanating from the Sun, known as solar wind. Similar to a river flowing around a rock, the solar wind is slowed down and diverted around the Earth’s magnetic field in what is known as the magnetosheath. The boundary between this flow region and the sphere of influence of the planetary magnetic field, called the magnetosphere, is the magnetopause. Satellite observations and simulations can be used to model the shape and location of the boundary, as well…",
+    "source": "IC",
+    "date": "2026-12-02T14:00:00+00:00",
+    "durationMin": 60,
+    "venue": "711c, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "The Space, Plasma and Climate Community",
+      "Space",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217282/spc-seminar-space-dr-niklas-grimmich-imperial/",
+    "image": "data/images/263a03c01b826444.jpg"
+  },
+  {
+    "id": "ic:217352",
+    "sourceEventId": "217352",
+    "title": "Mathematical Physics Seminar (December 2nd) – David Dean (Bordeaux) – Destruction of Van der Waals screening in driven electrolytes",
+    "desc": "Abstract: Two dielectric bodies separated by water interact through long-range Van der Waals forces, which have both quantum and thermal components. Adding an electrolyte to the water screens the long-range thermal component, substantially reducing the interaction. In this talk, I will first explain how screening arises at equilibrium through a surprising cancellation between contributions from dipole fluctuations in the dielectrics and charge and image-charge fluctuations associated with the electrolyte. I will then describe how an electric field applied parallel to the dielectric plates destroys this screening, giving rise to a long-range repulsive force, and explain this behaviour in terms of a novel mechanism involving the decoupling of charge fluctuations.\n\nLocation : Huxley 144,…",
+    "source": "IC",
+    "date": "2026-12-02T14:00:00+00:00",
+    "durationMin": 60,
+    "venue": "Huxley 144, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217352/mathematical-physics-seminar-december-2nd-david-dean-bordeaux-destruction-of-van-der-waals-screening-in-driven-electrolytes/",
+    "image": "data/images/5f47d88be043d445.jpg"
+  },
+  {
+    "id": "ic:212634",
+    "sourceEventId": "212634",
+    "title": "HEP seminar: Matthew Birch (Imperial) – Searching for New Physics in b -> s mu mu transitions at the LHCb experiment",
+    "desc": "Flavour-changing neutral currents are highly suppressed in the Standard Model, making them sensitive probes of New Physics. Measurements of b -> s mu mu transitions have shown tensions with Standard Model predictions, particularly in the angular observables of B0->K*mumu, such as P5’. In this talk, I will present recent results involving these decay processes performed with the LHCb experiment at CERN. In particular, I will present a new measurement of B0->K*mumu, using data collected by LHCb in 2011-2012 and 2016-2018, corresponding to an integrated luminosity of 8.4fb^-1. The analysis uses an empirical parameterisation of the decay amplitudes to describe their dimuon invariant mass-squared dependence. This approach avoids relying on a specific theoretical model for the decay…",
+    "source": "IC",
+    "date": "2026-12-02T14:45:00+00:00",
+    "durationMin": 60,
+    "venue": "630, Blackett Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Physics of Particles",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/212634/hep-seminar-matthew-birch/",
+    "image": "data/images/89ae9f5af0cf5a61.jpg"
   },
   {
     "id": "lse:ai-democracy",
@@ -937,7 +1245,7 @@
     "id": "rs:2027-01-finding-earths",
     "sourceEventId": "2027-01-finding-earths",
     "title": "Developing a network of high-stability spectrographs to find Earth twins",
-    "desc": "Theo Murphy meeting organised by Dr Annelies Mortier and Dr Heather Cegla",
+    "desc": "Theo Murphy meeting organised by Dr Annelies Mortier and Professor Heather Cegla",
     "source": "RS",
     "date": "2027-01-25T09:00:00+01:00",
     "durationMin": 480,
