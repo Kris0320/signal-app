@@ -1,7 +1,7 @@
 // Export the hand-made M0 video cards and M0.5 article cards into the feed's data format, for local development only.
 //
 // Reads the private, git-ignored material in research/m0-cards/ and research/m0-articles/ and writes
-// data/videos.local.json (videos and articles alternate, one list),
+// data/videos.local.json (one list; the page shows videos and articles in two tabs),
 // which is also git-ignored. Never commit the output: it quotes real creators and is not reviewed.
 // The format is described in docs/plan-videos-tab.md §5; data/videos.sample.json is a public example.
 //
@@ -194,12 +194,7 @@ const vids = md.split(/\n(?=## \d+\. )/).slice(1).map(parseCard)
 const arts = existsSync(ARTICLES)
   ? readFileSync(ARTICLES, "utf8").split(/\n(?=## A\d+\. )/).slice(1).map(parseCard).map(c => ({ n: c.n, ...toArticle(c) }))
   : [];
-// One weekly list: a video, an article, a video… then whatever is left.
-const videos = [];
-for (let i = 0; i < Math.max(vids.length, arts.length); i++) {
-  if (vids[i]) videos.push(vids[i]);
-  if (arts[i]) videos.push(arts[i]);
-}
+const videos = [...vids, ...arts];  // articles are told apart by kind: "article"
 
 for (const v of videos) {
   const w = check(v);
