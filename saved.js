@@ -19,9 +19,9 @@
 
   const count = k => window.SignalStore.list(k).length;
   function renderKinds() {
-    kinds.innerHTML = KINDS.map(([id, label]) => `<button class="chip${kind === id ? " is-selected" : ""}" data-saved-kind="${id}" role="tab" aria-selected="${kind === id}">
-      <span class="chip__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
-      <span class="chip__label">${label} · ${count(id)}</span></button>`).join("");
+    // A tab bar, not chips: it switches what the page is about. The event grouping below stays chips-as-options.
+    kinds.innerHTML = KINDS.map(([id, label]) => `<button class="saved-tab${kind === id ? " is-on" : ""}" data-saved-kind="${id}" role="tab" aria-selected="${kind === id}">
+      ${label}<span class="saved-tab__n">${count(id)}</span></button>`).join("");
   }
 
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -61,6 +61,7 @@
 
   function render() {
     screen.classList.toggle("is-media", kind !== "events");
+    screen.classList.toggle("is-empty-events", count("events") === 0);  // no grouping or clash card for nothing
     renderKinds();
     renderMedia();
   }
@@ -81,7 +82,14 @@
   }, true);
 
   window.SignalStore.subscribe(() => { if (screen.classList.contains("is-active")) render(); else renderKinds(); });
-  new MutationObserver(() => { if (screen.classList.contains("is-active")) render(); })
+  // Entering Saved: if the current kind is empty but another has items, start on the first one that has some.
+  let wasActive = false;
+  new MutationObserver(() => {
+    const active = screen.classList.contains("is-active");
+    if (active && !wasActive && count(kind) === 0) kind = (KINDS.find(([id]) => count(id) > 0) || [kind])[0];
+    wasActive = active;
+    if (active) render();
+  })
     .observe(screen, { attributes: true, attributeFilter: ["class"] });
   renderKinds();
 })();

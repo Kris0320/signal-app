@@ -78,7 +78,16 @@
 .screen--article .vts, .screen--article .vsrc { font-size: 12.5px; }
 
 /* Saved page: Events / Articles / Videos switch. Articles and videos hide the event-only parts. */
-#saved-kinds { padding-bottom: 4px; }
+/* Primary: what kind of saved item (tab bar with counts, under the page title) */
+.saved-tabs { flex: 0 0 auto; display: flex; margin: 0 16px 12px; border-bottom: 1px solid var(--surface-container-high); }
+.saved-tab { flex: 1; padding: 10px 0 9px; font-size: 15px; font-weight: 500; color: var(--on-surface-variant); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.saved-tab.is-on { color: var(--on-surface); font-weight: 600; border-bottom-color: var(--primary); }
+.saved-tab__n { margin-left: 5px; font-size: 12.5px; font-weight: 500; color: var(--on-surface-variant); }
+/* Secondary: how events are grouped. Smaller and quieter than the tabs, so it reads as an option of the Events list */
+#saved-segmented { gap: 4px; padding: 0 16px 8px; }
+#saved-segmented .chip { height: 28px; padding: 0 10px; font-size: 12.5px; border-color: transparent; background: transparent; color: var(--on-surface-variant); }
+#saved-segmented .chip.is-selected { background: var(--surface-container-high); color: var(--on-surface); }
+#saved-segmented .chip__check { display: none !important; }
 .screen--saved.is-media #clash-card,
 .screen--saved.is-media #saved-segmented,
 .screen--saved.is-media #saved-list,
@@ -87,3 +96,5 @@
 .saved-media { padding: 0 4px; }
 .src-vid-yt   { background: var(--tag-coral);  color: var(--tag-coral-on); }
 .src-vid-bili { background: var(--tag-blue);   color: var(--tag-blue-on); }
+.screen--saved.is-empty-events #clash-card,
+.screen--saved.is-empty-events #saved-segmented { display: none !important; }
