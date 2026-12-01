@@ -36,7 +36,7 @@ Milestone **M0** of [`docs/prd-v0.md`](docs/prd-v0.md): hand-made sample cards a
 ## Technical notes
 
 - Bilibili subtitles need login; the working path is anonymous audio + local Whisper with a glossary prompt. Some CDN nodes return HTTP 567 without a `Range` header. Details in the spike doc.
-- The planned pipeline is a fixed workflow (transcribe → correct names → extract → review), not an agent; only a later "trace the English source" step may need an agent loop.
+- The planned pipeline is a fixed workflow (transcribe → correct names → verify names → extract → check quotes → review), not an agent; only a later "trace the English source" step may need an agent loop.
 - Planned stack for the pipeline: TypeScript, Claude SDK, zod-validated structured output, per-step logs, a hand-labelled eval set.
 
 ## Running the events app
