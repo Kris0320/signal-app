@@ -72,6 +72,28 @@
   const isSaved = a => !!window.SignalStore?.has("articles", idOf(a));
   const BOOKMARK = saved => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>`;
 
+  // The Articles list: one guide card per item (owner's choice, 2026-12-01). The Chinese guide summary is the
+  // point: a Chinese reader sees what it is about without first reading an English title. No images (rule).
+  function feedCard(a, i) {
+    const p = tile(a);
+    const promo = promoCount(a);
+    const saved = isSaved(a);
+    const plat = a.format && a.format !== "article" && a.platform && !a.platform.includes(a.publisher) && a.platform !== p.short ? a.platform : "";
+    const bits = [a.publisher, plat,
+      a.length ? a.length.split("，")[0] : "", a.published ? agoText(monthsAgo(a.published)) : ""].filter(Boolean);
+    return `<article class="art-fcard" data-art="${i}">
+      <div class="art-fcard__top">
+        <span class="art-fcard__fmt ${p.cls}">${esc(p.short)}</span>
+        <span class="art-fcard__src">${bits.map(esc).join(" · ")}</span>
+        ${promo ? `<span class="art-promo">推广 ${promo}</span>` : ""}
+        <button class="art-fcard__save${saved ? " is-saved" : ""}" data-art-save="${esc(idOf(a))}" aria-label="${saved ? "取消收藏" : "收藏"}" aria-pressed="${saved}">${BOOKMARK(saved)}</button>
+      </div>
+      <h3 class="art-fcard__title">${esc(a.title)}</h3>
+      <p class="art-fcard__sum">${esc((a.summary || []).map(s => s.text).join(""))}</p>
+    </article>`;
+  }
+
+  // The compact row, kept for the Saved page.
   function card(a, i, attr = "data-art") {
     const p = tile(a);
     const promo = promoCount(a);
@@ -98,7 +120,7 @@
     $("#articles-chips").innerHTML = FILTERS.filter(([id]) => id === "all" || arts.some(a => fmt(a) === id))
       .map(([id, label]) => chip(id, label, filter === id)).join("");
     const shown = arts.map((a, i) => [a, i]).filter(([a]) => filter === "all" || fmt(a) === filter);
-    $("#articles-list").innerHTML = shown.map(([a, i]) => card(a, i)).join("");
+    $("#articles-list").innerHTML = shown.map(([a, i]) => feedCard(a, i)).join("");
     $("#articles-empty").classList.toggle("hidden", shown.length > 0);
     $("#articles-sample").classList.toggle("hidden", !data.sample);
   }
