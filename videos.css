@@ -1,0 +1,82 @@
+/* ============================================================
+   Signal · Videos tab (PRD §6.3). Dark, immersive, Chinese UI.
+   Everything is scoped to .screen--videos so the events app keeps its light theme.
+   ============================================================ */
+.screen--videos {
+  --v-bg: #0E0E12;
+  --v-text: #ECECF1;
+  --v-muted: #9A9AA5;
+  --v-line: #2A2A32;
+  --v-promo-bg: rgba(255, 138, 80, 0.18);
+  --v-promo: #FFB38A;
+  inset: 0;                      /* full height: the bottom nav is hidden here */
+  background: var(--v-bg);
+  color: var(--v-text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", var(--font-sans);
+}
+/* Like a short-video app: no bottom nav inside Videos; the header's back button returns to Discover. */
+.screen--videos.is-active ~ .bottom-nav { display: none; }
+
+/* Header: back | 本周 · 往期 · 收藏 | search */
+.vtop {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 4px 8px;
+}
+.vtop__ic {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--v-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.vtabs { display: flex; gap: 20px; align-items: baseline; }
+.vtab {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: #8A8A95;
+  padding: 6px 0;
+}
+.vtab.is-on { color: #fff; font-weight: 600; border-bottom: 2px solid #fff; }
+.vtab small { font-size: 11px; font-weight: 400; color: var(--v-muted); margin-left: 2px; }
+
+/* Skeleton list (step 2); replaced by the one-per-screen feed in step 3 */
+.vfeed { flex: 1 1 auto; overflow-y: auto; padding: 4px 18px 24px; }
+.vrow { padding: 14px 0; border-bottom: 1px solid var(--v-line); }
+.vrow__title { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.vrow__meta { font-size: 12.5px; color: var(--v-muted); margin-top: 4px; }
+.vchip {
+  display: inline-block;
+  font-size: 11.5px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--v-promo-bg);
+  color: var(--v-promo);
+  margin-left: 4px;
+}
+.vsample, .vempty { font-size: 13px; color: var(--v-muted); padding: 10px 0; }
+
+.vtoast {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--safe-top) + 56px);
+  transform: translateX(-50%);
+  background: rgba(40, 40, 48, 0.95);
+  color: #fff;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 18px;
+  white-space: nowrap;
+  z-index: 5;
+}
