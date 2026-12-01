@@ -118,3 +118,7 @@
 .src-HDX  { background: var(--tag-coral);  color: var(--tag-coral-on); }
 .src-LUMA { background: var(--tag-violet); color: var(--tag-violet-on); }
 .event-card__thumb.src-HDX, .event-card__thumb.src-LUMA { font-size: 13px; letter-spacing: 0; }
+
+/* Events: the city as a tag on each card (the switch picks a country) */
+.event-city { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 600; padding: 1px 6px; border-radius: 6px; background: var(--surface-container-high); color: var(--on-surface); margin-right: 2px; }
+.city-row__sub { display: block; font-size: 12px; font-weight: 400; color: var(--on-surface-variant); margin-top: 2px; }

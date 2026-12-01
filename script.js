@@ -50,7 +50,8 @@
     savedView: "date",                // date | match | source
     recentSearches: loadRecentSearches(),
     currentEventId: null,
-    city: (() => { try { const c = localStorage.getItem("signal.city"); return ["Beijing", "Shanghai", "Shenzhen", "Hangzhou", "London", "NewYork", "SiliconValley"].includes(c) ? c : "Beijing";  /* CITIES is declared below */ } catch { return "Beijing"; } })(),
+    // The switch picks a country; each event shows its city as a tag (owner's call, 2026-12-02: few events per city).
+    region: (() => { try { const c = localStorage.getItem("signal.region"); return ["China", "UK", "US"].includes(c) ? c : "China";  /* REGIONS is declared below */ } catch { return "China"; } })(),
   };
 
   function loadRecentSearches() {
@@ -69,11 +70,16 @@
 
   // Only cities whose AI events someone actually collects are listed (PRD v1.1). London comes from the automatic
   // fetch; the others from data/events.curated.json, gathered by hand from public listings.
-  const CITIES = ["Beijing", "Shanghai", "Shenzhen", "Hangzhou", "London", "NewYork", "SiliconValley"];
   const CITY_ZH = { Beijing: "北京", Shanghai: "上海", Shenzhen: "深圳", Hangzhou: "杭州", London: "伦敦", NewYork: "纽约", SiliconValley: "硅谷" };
-  const CITY_KEY = "signal.city";
+  const REGIONS = ["China", "UK", "US"];
+  const REGION_ZH = { China: "中国", UK: "英国", US: "美国" };
+  const REGION_OF = { Beijing: "China", Shanghai: "China", Shenzhen: "China", Hangzhou: "China", London: "UK", NewYork: "US", SiliconValley: "US" };
+  const REGION_KEY = "signal.region";
   const cityOf = ev => ev.city || "London";  // the automatic fetch only covers London
-  const cityLabel = c => `${CITY_ZH[c] || c} · AI 活动`;
+  const regionOf = ev => REGION_OF[cityOf(ev)] || "UK";
+  const regionCities = r => Object.keys(REGION_OF).filter(c => REGION_OF[c] === r).map(c => CITY_ZH[c]).join("、");
+  const cityLabel = r => `${REGION_ZH[r] || r} · AI 活动`;
+  const cityTag = ev => `<span class="event-city">${escapeHTML(CITY_ZH[cityOf(ev)] || cityOf(ev))}</span>`;
 
   const FEED_QUICK_FILTERS = [
     { id: "today",    label: "今天" },
@@ -248,7 +254,7 @@
   const priceText = ev => (ev.price == null ? "价格见活动页" : priceLabel(ev.price));
 
   function matchesFeedFilters(ev) {
-    if (cityOf(ev) !== state.city) return false;
+    if (regionOf(ev) !== state.region) return false;
     const d = eventDate(ev);
     if (state.feedFilters.has("today") && !isSameDay(d, TODAY)) return false;
     if (state.feedFilters.has("week") && !isThisWeek(d)) return false;
@@ -351,6 +357,7 @@
         <div class="event-card__body">
           <h3 class="event-card__title">${escapeHTML(ev.title)}</h3>
           <div class="event-card__meta">
+            ${cityTag(ev)}
             ${badgeHTML(ev.source, "xs")}
             <span class="dot"></span>
             <span>${fmtShortDay(d)}</span>
@@ -589,7 +596,7 @@
     $("#detail-desc").textContent = ev.desc;
     const sourceTag = `<span class="tag tag--source src-${ev.source}">${s.name}</span>`;
     const tagHTML = detailTagItems(ev.tags).map(t => `<span class="tag" title="${escapeAttr(t)}">${escapeHTML(t)}</span>`).join("");
-    $("#detail-tags").innerHTML = `${sourceTag}${tagHTML}`;
+    $("#detail-tags").innerHTML = `<span class="tag">${escapeHTML(CITY_ZH[cityOf(ev)] || cityOf(ev))}</span>${sourceTag}${tagHTML}`;
     $("#detail-date").textContent = fmtShortDay(d);
     $("#detail-duration").textContent = ev.timeKnown === false ? "具体时间以活动页为准" : `${fmtTime(d)} · ${durationLabel(ev.durationMin)}`;
     $("#detail-venue").textContent = ev.venue;
@@ -693,8 +700,8 @@
   // ----------------------------------------------------------
   function renderCityList() {
     const host = $("#city-list");
-    host.innerHTML = CITIES.map(city => {
-      const sel = city === state.city ? " is-current" : "";
+    host.innerHTML = REGIONS.map(city => {
+      const sel = city === state.region ? " is-current" : "";
       return `
         <li>
           <button class="city-row${sel}" data-city="${city}">
@@ -704,7 +711,7 @@
                 <circle cx="12" cy="9.5" r="2.5"/>
               </svg>
             </span>
-            <span class="city-row__label">${CITY_ZH[city] || city}</span>
+            <span class="city-row__label">${REGION_ZH[city] || city}<small class="city-row__sub">${regionCities(city)}</small></span>
             <span class="city-row__check" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
             </span>
@@ -727,9 +734,9 @@
     $("#city-drawer").setAttribute("aria-hidden", "true");
   }
 
-  function setCity(city) {
-    state.city = city;
-    try { localStorage.setItem(CITY_KEY, city); } catch { /* private mode */ }
+  function setCity(city) {  // "city" in the old names; it is a country now
+    state.region = city;
+    try { localStorage.setItem(REGION_KEY, city); } catch { /* private mode */ }
     $("#location-label").textContent = cityLabel(city);
     renderFeed();
     closeCityDrawer();
@@ -1131,7 +1138,7 @@
   }
 
   function renderAfterEventsChange() {
-    $("#location-label").textContent = cityLabel(state.city);
+    $("#location-label").textContent = cityLabel(state.region);
     renderFeedChips();
     renderFeed();
     renderSegmented();
@@ -1161,7 +1168,7 @@
   }
 
   async function init() {
-    $("#location-label").textContent = cityLabel(state.city);  // the saved or default city, before events arrive
+    $("#location-label").textContent = cityLabel(state.region);  // the saved or default country, before events arrive
     try {
       const initial = await loadEvents();
       EVENTS = initial.events.filter(isRealEvent).filter(isAIEvent);

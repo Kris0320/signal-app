@@ -9,14 +9,14 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css?v=20260513-1" />
   <link rel="stylesheet" href="videos.css?v=20261201-10" />
-  <link rel="stylesheet" href="articles.css?v=20261202-1" />
+  <link rel="stylesheet" href="articles.css?v=20261202-2" />
 </head>
 <body>
   <div class="device">
     <!-- ============ FEED ============ -->
     <section class="screen screen--feed" data-screen="feed">
       <header class="topbar topbar--feed">
-        <button class="location-switcher" data-action="open-city" aria-label="切换城市">
+        <button class="location-switcher" data-action="open-city" aria-label="切换国家或地区">
           <svg class="location-switcher__pin" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 21s-7-6.4-7-11.5a7 7 0 1 1 14 0c0 5.1-7 11.5-7 11.5Z"/>
             <circle cx="12" cy="9.5" r="2.5"/>
@@ -301,11 +301,11 @@
 
     <!-- City picker drawer (opened from the Discover location switcher) -->
     <div class="drawer-backdrop hidden" id="city-backdrop" data-action="close-city"></div>
-    <aside class="drawer hidden" id="city-drawer" aria-hidden="true" aria-label="选择城市">
+    <aside class="drawer hidden" id="city-drawer" aria-hidden="true" aria-label="选择国家或地区">
       <div class="drawer__handle" aria-hidden="true"></div>
       <header class="drawer__head">
         <div>
-          <div class="drawer__title">选择城市</div>
+          <div class="drawer__title">选择国家或地区</div>
         </div>
         <button class="icon-btn" data-action="close-city" aria-label="关闭">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -378,7 +378,7 @@
   </div>
 
   <script src="saved-store.js?v=20261201-1"></script>
-  <script src="script.js?v=20261202-2"></script>
+  <script src="script.js?v=20261202-3"></script>
   <script src="videos.js?v=20261201-13"></script>
   <script src="articles.js?v=20261201-8"></script>
   <script src="saved.js?v=20261201-4"></script>
