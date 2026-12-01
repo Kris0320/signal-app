@@ -8,7 +8,7 @@
   <link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css?v=20260513-1" />
-  <link rel="stylesheet" href="videos.css?v=20261201-6" />
+  <link rel="stylesheet" href="videos.css?v=20261201-7" />
 </head>
 <body>
   <div class="device">
@@ -80,8 +80,9 @@
         <button class="vtop__ic" data-videos-back aria-label="返回">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <nav class="vtabs" aria-label="视频分类">
-          <button class="vtab is-on" aria-current="page">本周 <small id="videos-count"></small></button>
+        <nav class="vtabs" aria-label="本周精选">
+          <button class="vtab is-on" data-vtab="feed" aria-current="page">视频 <small id="videos-count"></small></button>
+          <button class="vtab" data-vtab="articles">文章 <small id="articles-count"></small></button>
           <button class="vtab" data-soon="往期精选">往期</button>
           <button class="vtab" data-soon="收藏的视频">收藏</button>
         </nav>
@@ -90,6 +91,7 @@
         </button>
       </header>
       <div class="vfeed" id="videos-feed"></div>
+      <div class="alist hidden" id="videos-articles"></div>
       <div class="vtoast hidden" id="videos-toast" role="status" aria-live="polite"></div>
     </section>
 
@@ -294,6 +296,6 @@
   </div>
 
   <script src="script.js?v=20260513-1"></script>
-  <script src="videos.js?v=20261201-6"></script>
+  <script src="videos.js?v=20261201-7"></script>
 </body>
 </html>
