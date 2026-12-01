@@ -21,88 +21,24 @@
     "image": "data/images/f6588068beb3780c.png"
   },
   {
-    "id": "kcl:morning-prayer-at-waterloo-10",
-    "sourceEventId": "b8a2a1b5-a753-4210-8200-9cf190164a7d",
-    "title": "Morning Prayer at Waterloo",
-    "desc": "A simple morning prayer in the Christian tradition to start your day.",
+    "id": "kcl:world-aids-day-national-hiv-story-trust-nhst-audio-visual-exhibition",
+    "sourceEventId": "47d4afbb-e5ec-47d2-a5ba-ac4baa0bba48",
+    "title": "World AIDS Day: National HIV Story Trust (NHST) audio visual exhibition",
+    "desc": "To mark World AIDS Day (1st December), we are delighted to invite you to an audiovisual exhibition in collaboration with the National HIV Story Trust (NHST).",
     "source": "KCL",
-    "date": "2026-12-01T09:30:00",
-    "durationMin": 20,
+    "date": "2026-12-01T10:00:00",
+    "durationMin": 480,
     "venue": "Strand",
     "area": "Strand",
     "price": 0,
     "tags": [
-      "Student",
-      "International",
-      "University"
+      "Exhibition",
+      "Health"
     ],
     "format": "In person",
     "match": 70,
-    "url": "https://www.kcl.ac.uk/events/morning-prayer-at-waterloo-10",
-    "image": "data/images/51d0f1d6416d1658.jpg"
-  },
-  {
-    "id": "kcl:morning-prayer-at-denmark-hill-14",
-    "sourceEventId": "c36f6f10-39d4-413f-be61-1a770243c324",
-    "title": "Morning Prayer at Denmark Hill",
-    "desc": "A Morning Prayer service every Tuesday morning in term time.",
-    "source": "KCL",
-    "date": "2026-12-01T09:30:00",
-    "durationMin": 20,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Student",
-      "International",
-      "University"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/morning-prayer-at-denmark-hill-14",
-    "image": "data/images/51d0f1d6416d1658.jpg"
-  },
-  {
-    "id": "kcl:international-lunch-at-waterloo-15",
-    "sourceEventId": "1bd7bf57-f3ec-4780-aca0-9697dc2e73ef",
-    "title": "International Lunch at Waterloo",
-    "desc": "Meet other members of the King's community and enjoy a (free!) lunch.",
-    "source": "KCL",
-    "date": "2026-12-01T12:00:00",
-    "durationMin": 90,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Student",
-      "International",
-      "University"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/international-lunch-at-waterloo-15",
-    "image": "data/images/3893d758d72ca4c5.jpg"
-  },
-  {
-    "id": "kcl:deans-office-book-club-at-waterloo-14",
-    "sourceEventId": "6c3e04bb-63c0-489e-93a6-69e6a23eb95e",
-    "title": "Dean's Office Book Club at Waterloo",
-    "desc": "Read & discuss 'The Left Hand of Darkness' by Ursula K. Le Guin.",
-    "source": "KCL",
-    "date": "2026-12-01T13:00:00",
-    "durationMin": 60,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Student",
-      "International",
-      "University"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/deans-office-book-club-at-waterloo-14",
-    "image": "data/images/253213817a71e924.jpg"
+    "url": "https://www.kcl.ac.uk/events/world-aids-day-national-hiv-story-trust-nhst-audio-visual-exhibition",
+    "image": "data/images/b3788b445c55c1e9.jpg"
   },
   {
     "id": "kcl:compassionate-leadership",
@@ -231,27 +167,6 @@
     "image": "data/images/47fbe34d8efd1f28.png"
   },
   {
-    "id": "kcl:school-of-the-sacraments-at-guys-7",
-    "sourceEventId": "cc6e5680-73a2-40ee-97b7-44c8b2f5c58d",
-    "title": "School of the Sacraments at Guy's",
-    "desc": "A group for students interested in the liturgy and sacraments of the Catholic Church.",
-    "source": "KCL",
-    "date": "2026-12-01T18:00:00",
-    "durationMin": 90,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Student",
-      "International",
-      "University"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/school-of-the-sacraments-at-guys-7",
-    "image": "data/images/d9cf36757a289b06.jpg"
-  },
-  {
     "id": "kcl:kings-alumni-reception-new-york",
     "sourceEventId": "234e5ba5-4033-4e5d-a69a-305b39603c51",
     "title": "King's Alumni Reception – New York",
@@ -311,6 +226,89 @@
     "image": "data/images/4d782de7350834ef.png"
   },
   {
+    "id": "kcl:mindfulness-with-jenny-online-25",
+    "sourceEventId": "3f02d878-210c-4e70-b8e8-0032f534b4ec",
+    "title": "Mindfulness with Jenny - Online",
+    "desc": "A session to explore mindfulness and how to be mindful.",
+    "source": "KCL",
+    "date": "2026-12-02T10:00:00",
+    "durationMin": 60,
+    "venue": "Online",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "University",
+      "Student",
+      "International"
+    ],
+    "format": "Online",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/mindfulness-with-jenny-online-25",
+    "image": "data/images/9a428ca7444d0e16.jpg"
+  },
+  {
+    "id": "kcl:solidarity-symposia-improving-outcomes-for-children-and-young-people",
+    "sourceEventId": "a79dae50-95bc-4208-8093-4af43e7ee76f",
+    "title": "Solidarity Symposia | Improving Outcomes for Children and Young People",
+    "desc": "Sharing research that advances wellbeing, education, and opportunities for the next generation",
+    "source": "KCL",
+    "date": "2026-12-02T10:00:00",
+    "durationMin": 360,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "School for Government",
+      "Faculty of Social Science & Public Policy"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/solidarity-symposia-improving-outcomes-for-children-and-young-people",
+    "image": "data/images/ca6cdc53bca73dd8.jpg"
+  },
+  {
+    "id": "kcl:book-launch-politics-of-the-periphery",
+    "sourceEventId": "d651bc16-c806-454d-9fdc-09d4c1bcec6e",
+    "title": "Book Launch: Politics of the Periphery, with Dr Martijn Koster",
+    "desc": "Based on over two decades of ethnographic engagement, \"Politics of the Periphery: Governance and Elections in Brazil's Urban Margins\" offers detailed insights into Brazil's urban margins.",
+    "source": "KCL",
+    "date": "2026-12-02T12:00:00",
+    "durationMin": 120,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "King’s Brazil Institute",
+      "School of Global Affairs",
+      "Faculty of Social Science & Public Policy"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/book-launch-politics-of-the-periphery",
+    "image": "data/images/8c7bf855cd7bad43.png"
+  },
+  {
+    "id": "kcl:praying-the-holy-rosary-at-guys-13",
+    "sourceEventId": "66fc2e99-90ac-445a-a601-e1ad9cf84fae",
+    "title": "Praying the Holy Rosary at Guy's",
+    "desc": "An opportunity to pray the Holy Rosary every Wednesday in term time in the Guy's Chapel.",
+    "source": "KCL",
+    "date": "2026-12-02T12:15:00",
+    "durationMin": 30,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Student",
+      "International",
+      "University"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/praying-the-holy-rosary-at-guys-13",
+    "image": "data/images/7f54eb4162a38a4b.jpg"
+  },
+  {
     "id": "kcl:test-dynamics-form",
     "sourceEventId": "5f52b3fe-385d-45bb-bed0-faca4bcf5ec0",
     "title": "Test Event page - CRM EMC",
@@ -328,6 +326,26 @@
     "match": 70,
     "url": "https://www.kcl.ac.uk/events/test-dynamics-form",
     "image": "data/images/dc45e8f3deacfc47.jpg"
+  },
+  {
+    "id": "kcl:beyond-the-classroom-student-life-community-and-career-development-at-kings-copy",
+    "sourceEventId": "80769673-3e0b-4217-ad34-ceb5b9c1266a",
+    "title": "Your Next Steps: Applications, Funding and Preparing for Success",
+    "desc": "Get ready for your journey at King's Business School. Learn about applications, scholarships, funding and how to prepare for student life.",
+    "source": "KCL",
+    "date": "2027-01-08T11:00:00",
+    "durationMin": 60,
+    "venue": "Online",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "Prospective students",
+      "King’s Business School"
+    ],
+    "format": "Online",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/beyond-the-classroom-student-life-community-and-career-development-at-kings-copy",
+    "image": "data/images/d9769d8633b7ba56.jpg"
   },
   {
     "id": "kcl:qdlca27-pre-conference-workshop-research-infrastructures-methods-and-data-for-quantitative-diachronic-linguistics",
@@ -597,27 +615,6 @@
     "image": "data/images/8ae104127e08fd51.jpg"
   },
   {
-    "id": "kcl:navigating-surveillance-the-experience-of-prenatal-women-who-use-or-who-are-in-treatment-for-using-drugs-copy",
-    "sourceEventId": "8f99bcd8-374b-49f6-a80e-0a3e9c9ec954",
-    "title": "Eligibility for child welfare services: Defining the needy client in an era of increasing referrals to Swedish child welfare",
-    "desc": "David Pålsson (University of Stockholm)",
-    "source": "KCL",
-    "date": "2027-01-19T14:00:00",
-    "durationMin": 75,
-    "venue": "Online",
-    "area": "Online",
-    "price": 0,
-    "tags": [
-      "Society",
-      "Faculty of Social Science & Public Policy",
-      "Health and Social Care Workforce Research Unit"
-    ],
-    "format": "Online",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/navigating-surveillance-the-experience-of-prenatal-women-who-use-or-who-are-in-treatment-for-using-drugs-copy",
-    "image": "data/images/0a5c224565f6f19f.jpg"
-  },
-  {
     "id": "ic:215848",
     "sourceEventId": "215848",
     "title": "Imperial Lates: Science Across Africa",
@@ -644,7 +641,7 @@
     "id": "ic:212662",
     "sourceEventId": "212662",
     "title": "Who creates, who captures? Value, power, and the future of digital ecosystems",
-    "desc": "Digital platforms have transformed how we work, create and consume. Professor Tobias Kretschmer, Professor of Strategy, Technology and Organisation at Imperial Business School, sheds light on the shifting balance of power between platforms and creators and what AI and regulation could mean for the digital economy.\n\nPlease register to attend in person. A live stream link for online attendance is available here.\n\nWe look forward to seeing you on Wednesday 2 December!\n\nImperial Inaugurals are term-time lectures that celebrate our newest Professors, recognising their academic journey and showcasing their research.\n\nAbstract\n\nDigital platforms — from app stores and music streaming to freelance marketplaces — have become the defining economic infrastructure of our time, shaping what we watch,…",
+    "desc": "Digital platforms have transformed how we work, create and consume. Professor Tobias Kretschmer, Professor of Strategy, Technology and Organisation at Imperial Business School, sheds light on the shifting balance of power between platforms and creators and what AI and regulation could mean for the digital economy.\n\nRegistration for in person attendance is now full. We welcome guests to join us on our live stream for online attendance.\n\nWe look forward to seeing you on Wednesday 2 December!\n\nImperial Inaugurals are term-time lectures that celebrate our newest Professors, recognising their academic journey and showcasing their research.\n\nAbstract\n\nDigital platforms — from app stores and music streaming to freelance marketplaces — have become the defining economic infrastructure of our…",
     "source": "IC",
     "date": "2026-12-02T17:30:00+00:00",
     "durationMin": 60,
@@ -688,7 +685,7 @@
     "id": "ic:212834",
     "sourceEventId": "212834",
     "title": "The power of placebo",
-    "desc": "What happens when a medical procedure is put to the placebo test?\n\nProfessor Rasha Al-Lamee, Clinical Professor of Cardiology at the National Heart and Lung Institute, explores the surprising results of the first placebo-controlled trial of coronary stenting for angina, the questions it raised about what drives symptom relief, and how a negative clinical trial led to positive changes.\n\nPlease register to attend in person. A live stream link for online attendance is available here.\n\nWe look forward to seeing you on Wednesday 9 December!\n\nImperial Inaugurals are term-time lectures that celebrate our newest Professors, recognising their academic journey and showcasing their research.\n\nAbstract\n\nWe hold drugs to the highest standard. Before a medicine reaches patients, it must outperform…",
+    "desc": "What happens when a medical procedure is put to the placebo test?\n\nProfessor Rasha Al-Lamee, Clinical Professor of Cardiology at the National Heart and Lung Institute, explores the surprising results of the first placebo-controlled trial of coronary stenting for angina, the questions it raised about what drives symptom relief, and how a negative clinical trial led to positive changes.\n\nRegistration to attend in person is now full. We welcome guests to join us via our live stream link for online attendance.\n\nWe look forward to seeing you on Wednesday 9 December!\n\nImperial Inaugurals are term-time lectures that celebrate our newest Professors, recognising their academic journey and showcasing their research.\n\nAbstract\n\nWe hold drugs to the highest standard. Before a medicine reaches…",
     "source": "IC",
     "date": "2026-12-09T17:30:00+00:00",
     "durationMin": 60,
@@ -708,242 +705,25 @@
     "image": "data/images/51e3aa5b6e8b95f6.jpg"
   },
   {
-    "id": "ic:216366",
-    "sourceEventId": "216366",
-    "title": "Berlin | Masters’ one-to-ones",
-    "desc": "Are you interested in an Master’s at Imperial Business School?\n\nRegister your interest for a one-to-one meeting in Berlin to meet with our Recruitment & Admissions team and discuss our programme portfolio.\n\nMeeting Imperial staff is a great way to find out if an Master’s programme is right for you. At a 30-minute one-to-one with a member of the Recruitment & Admissions team, you can discuss your personal profile and gain insights into the MSc programmes at the Business School.\n\nWe will be visiting Berlin, Germany on Tuesday 01 December and will be holding one-to-one meetings between 10.00 – 16.00 local time.\n\nIf you would like to attend any of our other events, then please look at our Meet us page for all in-person and online opportunities.\n\nKey Information\n\nWhy should I attend?\n\nHow do…",
+    "id": "ic:216931",
+    "sourceEventId": "216931",
+    "title": "The Bioengineering Christmas Seminar 2026",
+    "desc": "Join us at the Bioengineering Christmas Seminar to celebrate science and the end of the year!\n\nThis year, Dr Stefaan Verbruggen, Lecturer in Medical Technology, will conclude our Department Seminar Series for 2026.\n\nExpect engaging, entertaining research insights during the seminar, along with an opportunity to network over festive food and drinks after the event.\n\nAll staff, students, and external visitors are warmly invited.\n\nPLEASE NOTE : This event is in person only.\n\nGuest speaker : Dr Stefaan Verbruggen, Lecturer in Medical Technology at Queen Mary University of London\n\nTalk title : Predictive in vitro and in silico modelling of mechanical microenvironments\n\nAbstract : Understanding how mechanical microenvironments regulate cell behaviour is critical for advancing orthopaedic…",
     "source": "IC",
-    "date": "2026-12-01T10:00:00+01:00",
-    "durationMin": 360,
-    "venue": "Location to be confirmed",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Recruitment",
-      "MSc Business Analytics & AI",
-      "MSc Climate Change",
-      "MSc Climate Change, Management & Finance",
-      "MSc Economics & Strategy for Business"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216366/berlin-masters-one-to-ones/",
-    "image": "data/images/8573de399d2a1992.jpg"
-  },
-  {
-    "id": "ic:217627",
-    "sourceEventId": "217627",
-    "title": "GATP Seminar – Jordi Daura Serrano (Cyprus)",
-    "desc": "Quaternionic Kähler manifolds are Riemannian manifolds of dimension 4n with holonomy contained in Sp(n)Sp(1). A remarkable class of these manifolds consists of the compact, simply connected symmetric spaces of positive scalar curvature, called Wolf spaces. The LeBrun–Salamon conjecture asserts that the only closed, connected quaternionic Kähler manifolds of positive scalar curvature are Wolf spaces. The conjecture was previously known to hold up to dimension 16. In this talk, we will show that it holds up to dimension 56. This is joint work with Aron Gohr, Marie-Amélie Lawn, and Travis Schedler.",
-    "source": "IC",
-    "date": "2026-12-01T11:00:00+00:00",
-    "durationMin": 120,
-    "venue": "Huxley 658, Huxley Building, South Kensington Campus",
+    "date": "2026-12-11T15:00:00+00:00",
+    "durationMin": 60,
+    "venue": "G16, Sir Alexander Fleming Building, South Kensington Campus",
     "area": "South Kensington",
     "price": 0,
     "tags": [
       "Seminar",
-      "Event",
+      "Institutional Event",
       "Open to all"
     ],
     "format": "In person",
     "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217627/gatp-seminar-jordi-daura-lebrun-salamon-56/",
-    "image": "data/images/cdec15043aac087d.jpg"
-  },
-  {
-    "id": "ic:213177",
-    "sourceEventId": "213177",
-    "title": "Speak like a researcher 3: making expertise visible",
-    "desc": "Do you want to improve your academic speaking?\n\nSave this placeholder as a reminder of the Speak like a researcher workshops. The appointment is for the all of the sessions below so delete the occurrences of any sessions you do not wish to attend.\n\nSpeak like a researcher (SLAR) is a three-part, on-campus workshop series designed to help you communicate your research confidently in the situations that matter. You will learn how to build purposeful professional relationships, explain complex ideas clearly to different audiences, and respond credibly when your claims are questioned. Through practical activities, guided reflection and realistic speaking tasks, you will develop strategies for listening, questioning, structuring explanations and handling uncertainty. Each worksho p focuses on…",
-    "source": "IC",
-    "date": "2026-12-01T12:00:00+00:00",
-    "durationMin": 60,
-    "venue": "ASL-315 - Access through the SHERFIELD building, Sherfield Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Practice session",
-      "CfAE speaking and listening practice sessions",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/213177/speak-like-a-researcher-3-making-expertise-visible-2/",
-    "image": "data/images/ebfd3403978e3af0.jpg"
-  },
-  {
-    "id": "ic:213347",
-    "sourceEventId": "213347",
-    "title": "Mohn Centre PhD Programme – Careers Beyond Academia",
-    "desc": "Join former Mohn Centre & Imperial PhD students for a discussion of their experiences working outside of academia after their PhDs. Please come along to hear more about their personal experiences, the change from PhD life and top tips for anyone considering different options post PhD.\n\nThere will be time for questions and answers afterwards.",
-    "source": "IC",
-    "date": "2026-12-01T12:00:00+00:00",
-    "durationMin": 120,
-    "venue": "To be confirmed, School of Public Health, White City Campus",
-    "area": "White City",
-    "price": 0,
-    "tags": [
-      "Workshop",
-      "Mohn Centre for Childrens Health and Wellbeing",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/213347/mohn-centre-phd-programme-careers-beyond-academia/",
-    "image": "data/images/cdec15043aac087d.jpg"
-  },
-  {
-    "id": "ic:216612",
-    "sourceEventId": "216612",
-    "title": "Advances in the understanding and treatment of atrial fibrillation",
-    "desc": "Atrial fibrillation (AF) is the most common heart rhythm disorder, affecting millions of people worldwide. As it affects more and more people, many questions remain unanswered about why AF develops and progresses in some individuals. Improved understanding of the biological mechanisms and risk factors underlying AF is helping to drive new approaches to its prevention and treatment.\n\nIn this seminar, two experts will talk about their research on atrial fibrillation and answer your questions:\n\nProfessor Barbara Casadei is Head of the National Heart and Lung Institute (NHLI) at Imperial and a British Heart Foundation Professor of Cardiovascular Medicine. Professor Casadei will talk about her research on understanding the mechanisms and determinants of atrial fibrillation.\n\nProfessor Prapa…",
-    "source": "IC",
-    "date": "2026-12-01T12:00:00+00:00",
-    "durationMin": 60,
-    "venue": "Imperial College London",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Medicine",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216612/advances-in-the-understanding-and-treatment-of-atrial-fibrillation/",
-    "image": "data/images/717e3c074bcaf985.jpg"
-  },
-  {
-    "id": "ic:217393",
-    "sourceEventId": "217393",
-    "title": "IDE Seminar Series – Professor Kat Rock",
-    "desc": "Professor Kat Rock is a mathematical epidemiologist and scientific leader who specialises in the mathematical and dynamical modelling of infectious diseases, particularly vector-borne diseases and neglected tropical diseases. Her work combines new modelling approaches with applied research to produce evidence that informs public health policy and disease intervention strategies.\n\nSince 2017, Professor Rock has led the HAT Modelling and Economic Predictions for Policy (HAT MEPP) programme, funded by the Gates Foundation. HAT MEPP is a large international, multidisciplinary team covering mathematical modelling, statistics, health economics and data visualisation. It works closely with six national sleeping sickness control programmes, the World Health Organization and international…",
-    "source": "IC",
-    "date": "2026-12-01T12:30:00+00:00",
-    "durationMin": 60,
-    "venue": "202, School of Public Health, White City Campus",
-    "area": "White City",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Infectious diseases",
-      "MRC Centre for Global Infectious Disease Analysis",
-      "Modelling",
-      "Event"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217393/ide-seminar-series-professor-kat-rock/",
-    "image": "data/images/eb0ead32ad0aa4ec.jpg"
-  },
-  {
-    "id": "ic:215884",
-    "sourceEventId": "215884",
-    "title": "Dynamical Systems Seminar – Anna Shalova (University of Amsterdam)",
-    "desc": "Speaker : Anna Shalova\n\nTitle : Gradient flow of a random quadratic functional: an RDS perspective\n\nAbstract : In this talk I will discuss the Random Quadratic Form (RQF): a stochastic differential equation which formally corresponds to the gradient flow of a random quadratic functional on a sphere, and show how the properties of the deterministic gradient flow translate into the random setting. In particular, in a recent work we have shown that the random attractor of the RQF inherits the structure of the minimisers of its deterministic counterpart. We will then consider the RQF model perturbed by a random independent forcing which exhibits a multi-scale synchronising behaviour and illustrates the ‘metastable synchronisation by noise’ phenomenon. The RQF model is motivated by the study…",
-    "source": "IC",
-    "date": "2026-12-01T13:00:00+00:00",
-    "durationMin": 60,
-    "venue": "145, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/215884/dynamical-systems-seminar-tresnia-berah-imperial/",
-    "image": "data/images/cdec15043aac087d.jpg"
-  },
-  {
-    "id": "ic:213999",
-    "sourceEventId": "213999",
-    "title": "Finance and Stochastics Seminar – Dan Leonte",
-    "desc": "Speaker : Dan Leonte\n\nTitle : Uncertainty and Explainability in Deep Rough Volatility: A Neural Information-Theoretic Posterior Approach\n\nAbstract :",
-    "source": "IC",
-    "date": "2026-12-01T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "140, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/213999/finance-and-stochastics-seminar-dan-lenote/",
-    "image": "data/images/cdec15043aac087d.jpg"
-  },
-  {
-    "id": "ic:217641",
-    "sourceEventId": "217641",
-    "title": "CCMI Seminar: Erin Carson",
-    "desc": "Speaker: Erin Claire Carson (Charles University, Prague)\n\nTitle: Mixed-precision Computing: High Accuracy With Low Precision\n\nAbstract: Mixed-precision algorithms have launched an era in which efficiency and accuracy are no longer mutually exclusive. Rather than rely entirely on high-precision formats like double (64-bit) precision, mixed-precision algorithms apply lower precisions such as single (32-bit) or half (16-bit) precision whenever possible, reserving higher precision only for critical steps. Doing so can drastically reduce memory requirements, improve performance, and lessen energy consumption on modern computer hardware without sacrificing accuracy or stability. In this talk, we discuss the challenges of using low/mixed precision, and present five cases, common in scientific…",
-    "source": "IC",
-    "date": "2026-12-01T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "Function space, UCL AI Centre",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217641/ccmi-seminar-eric-carson/",
-    "image": "data/images/cdec15043aac087d.jpg"
-  },
-  {
-    "id": "ic:216284",
-    "sourceEventId": "216284",
-    "title": "Astrophysics Weekly Seminar: Ryan MacDonald – The Diversity of Worlds Revealed by the James Webb Space Telescope",
-    "desc": "Exoplanets are far more diverse than the planets in our solar system. A vast phase space of possible atmospheric conditions exists, from highly irradiated ultra-hot giant planets to frigid worlds around long dead stars. These worlds require detailed spectral investigation to uncover their secrets. The James Webb Space Telescope (JWST) has opened new possibilities in the characterisation of exoplanet atmospheres, including first looks at temperate worlds in the habitable zone, revealing these diverse worlds in unprecedented detail.\n\nIn this seminar, Dr Ryan MacDonald (Lecturer in Extrasolar Planets at the University of St Andrews) will present several highlights from the exotic exoplanets being revealed by JWST. He will describe how we measure properties of transiting exoplanets and offer…",
-    "source": "IC",
-    "date": "2026-12-01T14:15:00+00:00",
-    "durationMin": 60,
-    "venue": "711C, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216284/astrophysics-weekly-seminar-ryan-macdonald-2/",
-    "image": "data/images/263a03c01b826444.jpg"
-  },
-  {
-    "id": "ic:217166",
-    "sourceEventId": "217166",
-    "title": "Stochastic Analysis Seminar – Kohei Suzuki (Durham University)",
-    "desc": "Kohei Suzuki\n\nTitle:\n\nSpectral gap for logarithmic interacting Brownian motions\n\nAbstract",
-    "source": "IC",
-    "date": "2026-12-01T15:00:00+00:00",
-    "durationMin": 60,
-    "venue": "410, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217166/stochastic-analysis-seminar-kohei-suzuki-durham-university/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "url": "https://www.imperial.ac.uk/events/216931/the-bioengineering-christmas-seminar-2026/",
+    "image": "data/images/6dce13c3cde0537c.jpg"
   },
   {
     "id": "ic:214872",
@@ -965,7 +745,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/214872/san-francisco-alumni-gathering-at-the-battery/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:214623",
@@ -1008,7 +788,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213754/control-and-optimisation-seminar-phd-research-presentations-2026/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "ic:214954",
@@ -1075,7 +855,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217282/spc-seminar-space-dr-niklas-grimmich-imperial/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "ic:217352",
@@ -1096,7 +876,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217352/mathematical-physics-seminar-december-2nd-david-dean-bordeaux-destruction-of-van-der-waals-screening-in-driven-electrolytes/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "ic:212634",
@@ -1121,6 +901,225 @@
     "image": "data/images/89ae9f5af0cf5a61.jpg"
   },
   {
+    "id": "ic:216799",
+    "sourceEventId": "216799",
+    "title": "CLAW: AI in Science Seminar Series – Foundation Models as Autonomous Reaction Optimizers with Dr Gabriel Dos Passos Gomes, Carnegie Mellon University",
+    "desc": "Abstract:\n\nHow much of what a language model knows about chemistry survives contact with an experiment? This online talk explores Coscientist, which connects large language models to experimental tools, and Iron Mind, which tests reaction-optimisation strategies against fully mapped chemical datasets. These studies reveal where pre-trained knowledge helps, how performance depends on the search space, and why richer measurements of successful and failed reactions matter. The talk concludes by examining the role of provenance in making autonomous chemistry reproducible and its claims independently testable.\n\nBio:\n\nDr Gabriel dos Passos Gomes (Gabe Gomes) is a Research Scientist at X, The Moonshot Factory, and an Assistant Professor at Carnegie Mellon University, with appointments in the…",
+    "source": "IC",
+    "date": "2026-12-02T15:00:00+00:00",
+    "durationMin": 60,
+    "venue": "Imperial College London",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "maths",
+      "Artificial intelligence",
+      "Science",
+      "Event"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/216799/claw-ai-in-science-seminar-series-foundation-models-as-autonomous-reaction-optimizers-with-dr-gabriel-dos-passos-gomes-carnegie-mellon-university/",
+    "image": "data/images/ef4078037120d0ca.jpg"
+  },
+  {
+    "id": "ic:217603",
+    "sourceEventId": "217603",
+    "title": "SPC Seminar – Plasma – Dr. Sam O’Neill (UoY)",
+    "desc": "Title: Kinetic electron transport modelling for inertial fusion simulations\n\nSpeaker: Dr. Sam O’Neill (University of York)\n\nAbstract: The coupling of drive energy to the target through electron thermal conduction plays an important role in determining implosion performance for direct drive inertial confinement fusion. In this talk, I will introduce the electron Vlasov-Fokker-Planck code k2, which has recently been coupled to the magnetohydrodynamics code Gorgon. This tool provides a fully-kinetic closure for electron transport in multidimensional implosion simulations. I will introduce a number of studies carried out with k2 which aim to better understand the potential role of non-local thermal and magnetic transport. These include modelling of magnetised laser heated gas jet experiments…",
+    "source": "IC",
+    "date": "2026-12-02T15:00:00+00:00",
+    "durationMin": 60,
+    "venue": "741, Blackett Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "The Space, Plasma and Climate Community",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217603/spc-seminar-plasma-dr-sam-oneill-uoy/",
+    "image": "data/images/b86d11f01e230b11.jpg"
+  },
+  {
+    "id": "ic:216903",
+    "sourceEventId": "216903",
+    "title": "The Trajectory of Electromagnetic Metamaterials: From Basic Science to Commercial Technology",
+    "desc": "Join the Department of Physics for a keynote talk by Dr David R. Smith, James B. Duke Distinguished Professor of the Electrical and Computer Engineering Department at Duke University, and Director for the Center for Metamaterial and Integrated Plasmonics.\n\nPlease note – The lecture will run from 3:45pm-5pm in Lecture Theatre 1 followed by refreshments in the Level 8 Common Room.\n\nAbstract\n\nA pioneer in the field of metamaterials, Dr David Smith’s group (then at UCSD) reported an artificially structured medium that had the unusual property of a negative index-of-refraction in 2000 . This experimental milestone not only confirmed a nearly forty-year-old conjecture from Russian physicist Viktor Veselago but also represented the first physical realization of what is now commonly known as a…",
+    "source": "IC",
+    "date": "2026-12-02T15:45:00+00:00",
+    "durationMin": 165,
+    "venue": "Lecture Theatre 1, Blackett Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Departmental event",
+      "Physics",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/216903/the-trajectory-of-electromagnetic-metamaterials-from-basic-science-to-commercial-technology/",
+    "image": "data/images/00cb5e6472c9854e.jpg"
+  },
+  {
+    "id": "ic:217234",
+    "sourceEventId": "217234",
+    "title": "Number Theory Seminar – Yuanyang Jiang",
+    "desc": "Yuanyang Jiang : tba\n\nMore information available on the Number Theory seminar website",
+    "source": "IC",
+    "date": "2026-12-02T16:00:00+00:00",
+    "durationMin": 60,
+    "venue": "139, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217234/number-theory-seminar-yuanyang-jiang/",
+    "image": "data/images/1a84b406c80838f1.jpg"
+  },
+  {
+    "id": "ic:212559",
+    "sourceEventId": "212559",
+    "title": "College Evensong: Advent",
+    "desc": "Evensong is open to all members of the College, the RCA and RCM, alumni, and the public. The service happens every two weeks in term-time. You can engage with the service in your own way. We know that people of different faith traditions and world views find Choral Evensong a welcoming meditative time.\n\nIf you’d like to be notified of the dates of Evensongs, please subscribe to our newsletter or follow us on Twitter .\n\nYou can visit our Events pages for details of the next Evensongs services.",
+    "source": "IC",
+    "date": "2026-12-02T17:30:00+00:00",
+    "durationMin": 60,
+    "venue": "Holy Trinity Church, next to Beit Quad",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "General",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/212559/college-evensong-advent-4/",
+    "image": "data/images/364b4d487ec17852.jpg"
+  },
+  {
+    "id": "ic:213804",
+    "sourceEventId": "213804",
+    "title": "33rd Annual Roger W.H. Sargent Lecture",
+    "desc": "Direct Air Capture in support of a Circular Carbon Economy\n\nOur current liquid fossil fuel infrastructure is a linear progression from well to wheel to atmospheric CO 2 . This infrastructure is very efficient, globally interlinked and has developed over a century of practice. How can we leverage this infrastructure in the context of the energy transition from fossil resources to renewables? Where does it provide distinct advantages relative to infrastructure that moves electrons rather than hydrocarbons? In this talk I will address some of the challenges and opportunities with the integration of renewable energy and direct air carbon capture to produce synthetic hydrocarbons that circularize our technological carbon cycle.\n\nBiography\n\nProfessor Realff (BChE, Imperial College, U.K., Ph.D.…",
+    "source": "IC",
+    "date": "2026-12-02T17:30:00+00:00",
+    "durationMin": 60,
+    "venue": "ACE250 LT1, ACE Extension, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Lecture",
+      "Chemical engineering",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/213804/33rd-annual-roger-w-h-sargent-lecture/",
+    "image": "data/images/cdec15043aac087d.jpg"
+  },
+  {
+    "id": "ic:216215",
+    "sourceEventId": "216215",
+    "title": "Imperial College Chamber Choir Evensong – Advent",
+    "desc": "You are all welcome to attend Imperial College Chamber Choir’s Evensong for Advent\n\nProgramme to include works by\n\narr. Vaughan Williams – This is the Truth Sent from Above\n\nTomkins – Responses\n\nMagnificat and Nunc Dimittis in C – Charles Wood\n\nA Tender Shoot – Kerensa Briggs",
+    "source": "IC",
+    "date": "2026-12-02T17:30:00+00:00",
+    "durationMin": 60,
+    "venue": "Holy Trinity Church Prince Consort Road London SW7 2BA, Holy Trinity Church, Off campus",
+    "area": "Off",
+    "price": 0,
+    "tags": [
+      "Social",
+      "Concerts",
+      "Arts",
+      "Creative",
+      "Event"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/216215/imperial-college-chamber-choir-evensong-advent/",
+    "image": "data/images/e555dd1b1271d430.jpg"
+  },
+  {
+    "id": "ic:212792",
+    "sourceEventId": "212792",
+    "title": "Lunchtime Concert – Trio Balthasar",
+    "desc": "Trio Balthasar\n\nPeter Longworth Dufy Sketches Dvořák Piano Trio in E minor Op 90 ‘Dumky’",
+    "source": "IC",
+    "date": "2026-12-03T13:00:00+00:00",
+    "durationMin": 45,
+    "venue": "Holy Trinity Church, Prince Consort Road London, SW7 2BA, Holy Trinity Church, Off campus",
+    "area": "Off",
+    "price": 0,
+    "tags": [
+      "Social",
+      "Concerts",
+      "Arts",
+      "Creative",
+      "Event"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/212792/lunchtime-concert-trio-balthasar-2/",
+    "image": "data/images/c2300680af3bd68b.jpg"
+  },
+  {
+    "id": "ic:217595",
+    "sourceEventId": "217595",
+    "title": "COW Seminar",
+    "desc": "Schedule\n\n1:00 Tyler Kelly (Queen Mary University of London): Chern character of coherent sheaves on smooth projective hypersurfaces 2:30 Laura Schaposnik (University of Illinois Chicago): Symmetries, branes, and degenerations in the Hitchin fibration 4:00 Yiran Cheng (Imperial): Bridgeland stability conditions and Chern character inequalities\n\nMore information available on https://cow.alggeo.xyz/",
+    "source": "IC",
+    "date": "2026-12-03T13:00:00+00:00",
+    "durationMin": 240,
+    "venue": "Loughborough University",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217595/cow-seminar-10/",
+    "image": "data/images/b4f3c036c0b69eb4.jpg"
+  },
+  {
+    "id": "ic:212859",
+    "sourceEventId": "212859",
+    "title": "PDEs Seminar – Maria Westdickenberg (RWTH Aachen)",
+    "desc": "Title: Convergence and metastability of (mildly) nonconvex gradient flows\n\nAbstract: Together with Felix Otto (MPI MIS), Richard Schubert (University of Bonn), and other collaborators, we have developed different energy-based methods to capture convergence and metastability of gradient flows. Among other things, we have used these methods to better understand dynamic metastability in the 1-d Allen Cahn (second order) and Cahn Hilliard (fourth order) equations. In this talk we will give an overview of the methods, recalling the properties and challenges of the fourth order equation and highlighting the features associated to different choices of distance.",
+    "source": "IC",
+    "date": "2026-12-03T14:00:00+00:00",
+    "durationMin": 60,
+    "venue": "Huxley 130, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/212859/pdes-seminar-maria-westdickenberg-rwth-aachen/",
+    "image": "data/images/030edec8db1523e2.jpg"
+  },
+  {
     "id": "lse:ai-democracy",
     "sourceEventId": "ai-democracy",
     "title": "AI and democracy",
@@ -1139,26 +1138,6 @@
     "match": 74,
     "url": "https://www.lse.ac.uk/events/ai-democracy",
     "image": null
-  },
-  {
-    "id": "wc:world-aids-day-connecting-threads",
-    "sourceEventId": "world-aids-day-connecting-threads",
-    "title": "World AIDS Day: Connected Threads",
-    "desc": "Come along to a morning of activities marking World AIDS Day to discover more about care, connection and resistance among communities affected by HIV.",
-    "source": "WC",
-    "date": "2026-12-01T10:00:00+00:00",
-    "durationMin": 120,
-    "venue": "Throughout our building",
-    "area": "Euston",
-    "price": 0,
-    "tags": [
-      "Session",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 78,
-    "url": "https://wellcomecollection.org/events/world-aids-day-connecting-threads",
-    "image": "data/images/264a64880da91a6c.avif"
   },
   {
     "id": "wc:these-dreams-are-made-of-blue",
