@@ -8,6 +8,9 @@
 .src-art-jj    { background: var(--tag-blue);   color: var(--tag-blue-on); }
 .src-art-sp    { background: var(--tag-coral);  color: var(--tag-coral-on); }
 .src-art-other { background: var(--tag-violet); color: var(--tag-violet-on); }
+.src-art-post  { background: var(--tag-blue);   color: var(--tag-blue-on); }
+.src-art-blog  { background: var(--tag-violet); color: var(--tag-violet-on); }
+.src-art-pod   { background: var(--tag-amber);  color: var(--tag-amber-on); }
 
 /* No save button yet, so the card has two columns instead of three */
 .art-card { grid-template-columns: 64px 1fr; }
@@ -38,3 +41,17 @@
 }
 .art-evidence .vp__summary { display: none; }   /* the summary is shown above */
 .screen--article .vsrc { background: var(--surface-container); color: var(--primary); }
+
+/* Top of the detail page, by format */
+.art-top { margin: 4px 16px 12px; }
+.art-top--post { min-height: 120px; }
+.art-top--post .twitter-tweet { margin: 0 auto !important; }
+.art-top--pod { background: var(--surface-container-high); border-radius: var(--radius-lg); padding: 14px 14px 10px; }
+.art-top--pod audio { width: 100%; display: block; }
+.art-tl { position: relative; height: 22px; margin: 10px 2px 2px; }
+.art-seg { position: absolute; top: 9px; height: 5px; border-radius: 3px; background: var(--outline-variant); border: 0; padding: 0; cursor: pointer; }
+.art-seg::after { content: ""; position: absolute; left: -3px; right: -3px; top: -9px; bottom: -9px; }   /* bigger tap target */
+.art-seg--promo { background: var(--tag-coral-on); opacity: 0.55; }
+.art-seg.is-on { background: var(--primary); opacity: 1; top: 8px; height: 7px; }
+.art-tip { font-size: 12px; color: var(--on-surface-variant); margin: 2px 2px 0; }
+.screen--article .vts { font-size: 12.5px; padding: 0 5px; border-radius: 6px; border: 0; background: var(--surface-container); color: var(--primary); cursor: pointer; }
