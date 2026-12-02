@@ -75,6 +75,19 @@
   const REGION_ZH = { China: "中国", UK: "英国", US: "美国" };
   const REGION_OF = { Beijing: "China", Shanghai: "China", Shenzhen: "China", Hangzhou: "China", London: "UK", NewYork: "US", SiliconValley: "US" };
   const REGION_KEY = "signal.region";
+  // Third step of the events image ladder: a photo of the city (Wikimedia Commons, free licences; linked).
+  const CITY_IMG = {
+    Beijing: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Skyline_of_Beijing_CBD_with_B-5906_approaching_%2820211016171955%29_%281%29.jpg/330px-Skyline_of_Beijing_CBD_with_B-5906_approaching_%2820211016171955%29_%281%29.jpg",
+    Shanghai: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Huangpu_Park_20124-Shanghai_%2832208802494%29.jpg/330px-Huangpu_Park_20124-Shanghai_%2832208802494%29.jpg",
+    Shenzhen: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Commercial_area_of_futian_to_east2020.jpg/330px-Commercial_area_of_futian_to_east2020.jpg",
+    Hangzhou: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/%E6%9D%AD%E5%B7%9E%E9%92%B1%E6%B1%9F%E6%96%B0%E5%9F%8E_4_%28cropped%29.jpg/330px-%E6%9D%AD%E5%B7%9E%E9%92%B1%E6%B1%9F%E6%96%B0%E5%9F%8E_4_%28cropped%29.jpg",
+    London: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/330px-London_Skyline_%28125508655%29.jpeg",
+    NewYork: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg/330px-View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg",
+    SiliconValley: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Silicon_Valley%2C_facing_southward_towards_Downtown_San_Jose%2C_2014_%28cropped%29.jpg/330px-Silicon_Valley%2C_facing_southward_towards_Downtown_San_Jose%2C_2014_%28cropped%29.jpg",
+  };
+  // Events image ladder (owner's call, 2026-12-02): the event's own poster, then the organiser's image, then a photo
+  // of the city, and only then the date-and-city tile. Each step falls through when an image fails to load.
+  const eventImages = ev => [ev.image, ev.orgImage, CITY_IMG[cityOf(ev)]].filter(Boolean);
   const cityOf = ev => ev.city || "London";  // the automatic fetch only covers London
   const regionOf = ev => REGION_OF[cityOf(ev)] || "UK";
   const regionCities = r => Object.keys(REGION_OF).filter(c => REGION_OF[c] === r).map(c => CITY_ZH[c]).join("、");
@@ -215,10 +228,15 @@
     const d = eventDate(ev);
     return `<b class="date-tile__day">${d.getDate()}</b><small class="date-tile__sub">${d.getMonth() + 1}月 · ${escapeHTML(CITY_ZH[cityOf(ev)] || "")}</small>`;
   }
+  // <img> that walks the ladder: on error it tries the next address in data-next, then shows the date tile.
+  function ladderImg(ev, styleAttr) {
+    const [first, ...rest] = eventImages(ev);
+    const tile = escapeAttr(dateTileInner(ev)).replace(/'/g, "&#39;");
+    return `<img src="${escapeAttr(first)}" alt="" loading="lazy" referrerpolicy="no-referrer"${styleAttr} data-next="${escapeAttr(rest.join(" "))}" onerror="const n=this.dataset.next.split(' ').filter(Boolean);if(n.length){this.dataset.next=n.slice(1).join(' ');this.removeAttribute('style');this.src=n[0];}else{const t=this.parentElement;t.classList.remove('event-card__thumb--img','detail-media--has-image');t.classList.add('date-tile');t.innerHTML='${tile}';}">`;
+  }
   function thumbHTML(ev) {
-    if (ev.image) {
-      const fallback = escapeAttr(dateTileInner(ev)).replace(/'/g, "&#39;");
-      return `<span class="event-card__thumb event-card__thumb--img"><img src="${escapeAttr(ev.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"${imageStyle(ev)} onerror="const t=this.closest('.event-card__thumb');t.classList.remove('event-card__thumb--img');t.classList.add('date-tile');t.innerHTML='${fallback}'"></span>`;
+    if (eventImages(ev).length) {
+      return `<span class="event-card__thumb event-card__thumb--img">${ladderImg(ev, ev.image ? imageStyle(ev) : "")}</span>`;
     }
     return `<span class="event-card__thumb date-tile">${dateTileInner(ev)}</span>`;
   }
@@ -588,8 +606,8 @@
     const s = sourceMeta(ev.source);
 
     const media = $("#detail-media");
-    if (ev.image) {
-      media.innerHTML = `<img src="${escapeAttr(ev.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"${imageStyle(ev)} onerror="this.parentNode.classList.remove('detail-media--has-image');this.parentNode.textContent='event media'">`;
+    if (eventImages(ev).length) {
+      media.innerHTML = ladderImg(ev, ev.image ? imageStyle(ev) : "");
       media.classList.add("detail-media--has-image");
       media.classList.remove("detail-media--source");
     } else {
