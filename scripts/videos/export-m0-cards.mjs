@@ -233,7 +233,8 @@ const LOCAL = !process.env.SIGNAL_CLOUD && existsSync(path.join(CARDS_DIR, "card
 const md = LOCAL ? readFileSync(path.join(CARDS_DIR, "cards.md"), "utf8") : "";
 const daily = existsSync(DAILY_DIR)
   ? readdirSync(DAILY_DIR).filter(f => /^\d{4}-\d{2}-\d{2}\.md$/.test(f)).sort().reverse()  // newest day first
-    .flatMap(f => readFileSync(path.join(DAILY_DIR, f), "utf8").split(/\n(?=## D\d{8}-\d+\. )/).slice(1)
+    .flatMap(f => readFileSync(path.join(DAILY_DIR, f), "utf8").split(/\n(?=## D\d{8}-\d+\. )/)
+      .filter(p => /^## D\d{8}-\d+\. /.test(p))  // a header line before the first card is optional
       .map(parseCard).map(c => ({ n: c.n, issue: f.slice(0, 10), ...toArticle(c) })))
   : [];
 const wanted = process.argv.slice(2).map(Number);
