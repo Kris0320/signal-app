@@ -373,6 +373,10 @@
       .join("");
   }
 
+  // A small bookmark at the end of the meta row: filled when saved, outline when not. Information only;
+  // saving is the left swipe (swipe.js) or the detail page. Unknown details are simply left out of the row.
+  const savedMark = saved => `<span class="saved-mark${saved ? " is-saved" : ""}" title="${saved ? "已收藏" : "未收藏"}" aria-label="${saved ? "已收藏" : "未收藏"}"><svg viewBox="0 0 24 24" width="16" height="16" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg></span>`;
+
   function renderEventCard(ev) {
     const d = eventDate(ev);
     const saved = state.saved.has(ev.id);
@@ -387,10 +391,9 @@
             ${badgeHTML(ev.source, "xs")}
             <span class="dot"></span>
             <span>${fmtShortDay(d)}</span>
-            <span class="dot"></span>
-            <span>${timeText(ev)}</span>
+            ${ev.timeKnown === false ? "" : `<span class="dot"></span><span>${fmtTime(d)}</span>`}
             ${ev.price == null ? "" : `<span class="dot"></span><span class="event-card__price${priceClass}">${priceLabel(ev.price)}</span>`}
-            ${saved ? `<span class="saved-mark" title="已收藏" aria-label="已收藏"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg></span>` : ""}
+            ${savedMark(saved)}
           </div>
         </div>
       </article>
@@ -500,11 +503,11 @@
           <div class="saved-item__meta">
             ${badgeHTML(ev.source)}
             <span class="dot"></span>
-            <span>${timeText(ev)}</span>
+            ${ev.timeKnown === false ? "" : `<span>${fmtTime(d)}</span>`}
             <span class="dot"></span>
             <span>${ev.area}</span>
             <span class="dot"></span>
-            <span class="event-card__price${priceClass}">${priceText(ev)}</span>
+            ${ev.price == null ? "" : `<span class="event-card__price${priceClass}">${priceLabel(ev.price)}</span>`}
           </div>
         </div>
         <button class="saved-item__save" data-action="toggle-save" data-event="${ev.id}" aria-label="Unsave">
