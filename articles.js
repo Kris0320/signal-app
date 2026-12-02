@@ -74,26 +74,51 @@
 
   // The Articles list: one guide card per item (owner's choice, 2026-12-01). The Chinese guide summary is the
   // point: a Chinese reader sees what it is about without first reading an English title. No images (rule).
+  // Two card types, after WeChat's subscription feed (owner's call, 2026-12-02):
+  // - an item with a cover gets the big card: cover, meta, title, the start of the Chinese guide;
+  // - an item without one gets a compact row: title and meta on the left, a square thumbnail on the right.
+  //   An English title also gets one line of the Chinese guide, so the reader knows what it is about.
+  const readTime = a => {
+    if (a.format === "podcast" && a.duration_s) return `${Math.round(a.duration_s / 60)} 分钟`;
+    const w = String(a.length || "").match(/([\d,]+)\s*词/), z = String(a.length || "").match(/([\d,]+)\s*字/);
+    if (w) return `约 ${Math.max(1, Math.round(+w[1].replace(/,/g, "") / 220))} 分钟读完`;
+    if (z) return `约 ${Math.max(1, Math.round(+z[1].replace(/,/g, "") / 400))} 分钟读完`;
+    return "";
+  };
+  const hasChinese = t => /[一-鿿]/.test(t || "");
+  const img = (cls, src) => `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+
   function feedCard(a, i) {
     const p = tile(a);
     const promo = promoCount(a);
     const saved = isSaved(a);
-    const plat = a.format && a.format !== "article" && a.platform && !a.platform.includes(a.publisher) && a.platform !== p.short ? a.platform : "";
-    const bits = [a.publisher, plat,
-      a.length ? a.length.split("，")[0] : "", a.published ? agoText(monthsAgo(a.published)) : ""].filter(Boolean);
-    // The page's own share image (og:image), when it has one: linked from the publisher, never copied (PRD 6.4).
-    const cover = a.cover ? `<img class="art-fcard__cover" src="${esc(a.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
-    return `<article class="art-fcard" data-art="${i}">
-      ${cover}
-      <div class="art-fcard__top">
-        <span class="art-fcard__fmt ${p.cls}">${esc(p.short)}</span>
-        ${a.avatar ? `<img class="art-fcard__avatar" src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
-        <span class="art-fcard__src">${bits.map(esc).join(" · ")}</span>
-        ${promo ? `<span class="art-promo">推广 ${promo}</span>` : ""}
-        <button class="art-fcard__save${saved ? " is-saved" : ""}" data-art-save="${esc(idOf(a))}" aria-label="${saved ? "取消收藏" : "收藏"}" aria-pressed="${saved}">${BOOKMARK(saved)}</button>
+    const meta = [a.publisher, readTime(a), a.published ? agoText(monthsAgo(a.published)) : ""].filter(Boolean).map(esc).join(" · ");
+    const save = `<button class="art-fcard__save${saved ? " is-saved" : ""}" data-art-save="${esc(idOf(a))}" aria-label="${saved ? "取消收藏" : "收藏"}" aria-pressed="${saved}">${BOOKMARK(saved)}</button>`;
+    const promoTag = promo ? `<span class="art-promo">推广 ${promo}</span>` : "";
+    const guide = esc((a.summary || []).map(s => s.text).join(""));
+
+    if (a.cover) {  // big card; the cover is the page's own share image, linked, never copied (PRD 6.4)
+      return `<article class="art-fcard" data-art="${i}">
+        ${img("art-fcard__cover", a.cover)}
+        <div class="art-fcard__top">
+          <span class="art-fcard__fmt ${p.cls}">${esc(p.short)}</span>
+          ${a.avatar ? img("art-fcard__avatar", a.avatar) : ""}
+          <span class="art-fcard__src">${meta}</span>
+          ${promoTag}
+          ${save}
+        </div>
+        <h3 class="art-fcard__title">${esc(a.title)}</h3>
+        <p class="art-fcard__sum">${guide}</p>
+      </article>`;
+    }
+    const thumb = a.avatar ? img("art-row__thumb", a.avatar) : `<span class="art-row__thumb art-row__thumb--tile ${p.cls}">${esc(p.short)}</span>`;
+    return `<article class="art-row" data-art="${i}">
+      <div class="art-row__main">
+        <h3 class="art-row__title">${esc(a.title)}</h3>
+        ${hasChinese(a.title) ? "" : `<p class="art-row__sum">${guide}</p>`}
+        <div class="art-row__meta">${a.avatar ? `<span class="art-fcard__fmt ${p.cls}">${esc(p.short)}</span>` : ""}<span class="art-row__src">${meta}</span>${promoTag}</div>
       </div>
-      <h3 class="art-fcard__title">${esc(a.title)}</h3>
-      <p class="art-fcard__sum">${esc((a.summary || []).map(s => s.text).join(""))}</p>
+      <div class="art-row__side">${thumb}${save}</div>
     </article>`;
   }
 

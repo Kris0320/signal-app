@@ -133,3 +133,19 @@
 .date-tile__day { font-size: 22px; font-weight: 700; line-height: 1; }
 .date-tile__sub { font-size: 11px; font-weight: 500; color: var(--on-surface-variant); letter-spacing: 0; }
 .art-fcard__avatar { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; object-fit: cover; margin-right: -2px; }
+
+/* Compact row for items without a cover (WeChat-style: text left, square thumbnail right) */
+.art-row { display: flex; gap: 12px; padding: 12px 14px; background: var(--surface-container-lowest, #fff); border: 1px solid var(--surface-container-high); border-radius: var(--radius-lg); cursor: pointer; }
+.art-row:active { background: var(--surface-container-low); }
+.art-row__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.art-row__title { font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--on-surface);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.art-row__sum { font-size: 14px; line-height: 1.6; color: var(--on-surface);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.art-row__meta { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12.5px; color: var(--on-surface-variant); }
+.art-row__src { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.art-row__meta .art-promo { flex: 0 0 auto; }
+.art-row__side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; }
+.art-row__thumb { width: 76px; height: 76px; border-radius: 10px; object-fit: cover; }
+.art-row__thumb--tile { display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+.art-row__side .art-fcard__save { margin: 0; }
