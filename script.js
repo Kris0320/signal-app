@@ -29,7 +29,8 @@
 
   // ISO date strings so "today / this week" can be computed against a fixed
   // anchor — keeps the prototype deterministic regardless of the real date.
-  const TODAY = new Date("2026-05-12T00:00:00");
+  // "Today" is the real day (the prototype once pinned it to 2026-05-12, which broke 今天 / 本周 and kept past events).
+  const TODAY = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
   const RECENT_SEARCHES_KEY = "signal.recentSearches";
 
   // Event data is loaded from data/events.json at init() time.
@@ -261,9 +262,15 @@
   function isRealEvent(ev) {
     return /^[a-z]+:/i.test(ev.id || "");
   }
+  // Past events leave the lists by themselves; saved ones stay on the Saved page and its calendar.
+  function isUpcoming(ev) {
+    const d = new Date(ev.date);
+    d.setHours(0, 0, 0, 0);
+    return !(d < TODAY);
+  }
 
-  function compareEvents(a, b) {
-    return (b.match || 0) - (a.match || 0);
+  function compareEvents(a, b) {  // soonest first
+    return new Date(a.date) - new Date(b.date);
   }
 
   function activeSourceKeys() {
@@ -279,6 +286,7 @@
 
   const isHiddenEvent = ev => !!window.SignalStore?.has("hidden", "event:" + ev.id);  // 不感兴趣 (left swipe)
   function matchesFeedFilters(ev) {
+    if (!isUpcoming(ev)) return false;
     if (regionOf(ev) !== state.region) return false;
     if (isHiddenEvent(ev)) return false;
     const d = eventDate(ev);
