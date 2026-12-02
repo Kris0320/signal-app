@@ -375,7 +375,8 @@
 
   // A small bookmark at the end of the meta row: filled when saved, outline when not. Information only;
   // saving is the left swipe (swipe.js) or the detail page. Unknown details are simply left out of the row.
-  const savedMark = saved => `<span class="saved-mark${saved ? " is-saved" : ""}" title="${saved ? "已收藏" : "未收藏"}" aria-label="${saved ? "已收藏" : "未收藏"}"><svg viewBox="0 0 24 24" width="16" height="16" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg></span>`;
+  // Saved status as part of the meta text (a small icon + 已收藏), not a separate button-like icon (owner, 2026-12-02).
+  const savedMark = saved => (saved ? `<span class="dot"></span><span class="saved-tag"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>已收藏</span>` : "");
 
   function renderEventCard(ev) {
     const d = eventDate(ev);
