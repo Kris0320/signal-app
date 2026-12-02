@@ -4,13 +4,13 @@
 
 :root {
   /* M3 tonal palette (indigo accent) */
-  --primary: #4A5BA9;
+  --primary: #6A3DFF;  /* vivid violet (owner, 2026-12-03: the old dusty indigo felt dated) */
   --on-primary: #FFFFFF;
-  --primary-container: #DFE0FF;
-  --on-primary-container: #00115B;
+  --primary-container: #EDE7FF;
+  --on-primary-container: #22105E;
 
-  --secondary-container: #E1E0F9;
-  --on-secondary-container: #181830;
+  --secondary-container: #ECE8FB;
+  --on-secondary-container: #1E1838;
 
   --surface: #FBF8FD;
   --surface-dim: #DCD9DE;
@@ -866,7 +866,7 @@ input { font-family: inherit; }
   letter-spacing: 0.02em;
   position: relative;
 }
-/* Active tab: the icon fills in near-black and its inner lines show as cut-outs; no pill, no blue (owner, 2026-12-03). */
+/* Active tab: the icon fills in the accent colour and its inner lines show as cut-outs; no pill (owner, 2026-12-03). */
 .nav-btn__icon {
   width: 64px;
   height: 32px;
@@ -879,7 +879,7 @@ input { font-family: inherit; }
 .nav-btn__icon svg { width: 26px; height: 26px; transition: transform 0.2s ease; }
 .nav-btn .ic-dot { fill: currentColor; }
 .nav-btn { color: #8A8A94; }
-.nav-btn.is-active { color: var(--on-surface); }
+.nav-btn.is-active { color: var(--primary); }
 .nav-btn.is-active .nav-btn__label { font-weight: 600; }
 .nav-btn.is-active .ic-body { fill: currentColor; }
 .nav-btn.is-active .ic-line { stroke: var(--surface); }  /* cut-outs in the bar's own colour */
