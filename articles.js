@@ -219,8 +219,13 @@
     $("#article-tags").innerHTML = [
       a.format && a.format !== "article" ? `<span class="tag tag--source ${p.cls}">${esc(p.short)}</span>` : "",  // say what it is
       `<span class="tag${a.format && a.format !== "article" ? "" : ` tag--source ${p.cls}`}">${esc(a.platform || "文章")}</span>`,
-      promo ? `<span class="tag art-tag--promo">推广 ${promo}</span>` : "",
+      promo ? `<button class="tag art-tag--promo" data-art-promo aria-expanded="false">推广 ${promo} ▾</button>` : "",
     ].join("");
+    // Promotion is a fact field (PRD §6) but rarely matters to a reader: it opens from the tag instead of a section.
+    const promoBox = $("#article-promo");
+    promoBox.classList.add("hidden");
+    promoBox.innerHTML = promo ? `<p class="art-promo__title">原文里的推广信息</p><ul>${(a.promotion || []).filter(p => p.kind === "promo")
+      .map(p => `<li>${window.SignalEvidence ? window.SignalEvidence.rich(p.text, a) : esc(p.text)}</li>`).join("")}</ul>` : "";
     $("#article-who").textContent = a.publisher || "";
     $("#article-platform").textContent = a.platform || "";
     const months = a.published ? monthsAgo(a.published) : null;
@@ -337,6 +342,14 @@
   }
   function stopAudio() { audioEl()?.pause(); }
   detail.addEventListener("click", e => {
+    const tag = e.target.closest("[data-art-promo]");
+    if (!tag) return;
+    const box = $("#article-promo");
+    box.classList.toggle("hidden");
+    tag.setAttribute("aria-expanded", String(!box.classList.contains("hidden")));
+    tag.textContent = tag.textContent.replace(/[▾▴]$/, box.classList.contains("hidden") ? "▾" : "▴");
+  });
+  detail.addEventListener("click", e => {
     const seg = e.target.closest(".art-seg, .vts");
     if (!seg || !audioEl()) return;
     playFrom(seg.dataset.t);
@@ -404,7 +417,7 @@
   // Reading drawer (owner's decision, 2026-12-02)
   // ----------------------------------------------------------
   // A blog post or article opens in a bottom drawer instead of leaving Signal. The body is fetched live by
-  // api/fulltext.js and never stored. Visitors get the opening (about 300 words) and a link to continue on the
+  // api/fulltext.js and never stored. Visitors get the opening (about 500 words) and a link to continue on the
   // original site; a key (the owner's, or a guest key with an end date for interviewers) gets the whole text.
   // A key is saved once per device by opening the site with #readkey=<key>; #readkey=off removes it.
   const KEY_STORE = "signal.readkey.v1";
@@ -433,7 +446,7 @@
       toast(k.trim() ? "已开启全文阅读" : "已关闭全文阅读");
     });
   }
-  // Everyone reads in the drawer: visitors get the opening (about 300 words), a key gets the whole text.
+  // Everyone reads in the drawer: visitors get the opening (about 500 words), a key gets the whole text.
   function canRead(a) { return !!a.url && (a.format === "blog" || a.format === "article"); }
 
   const fetched = new Map();  // url → body, for this visit only

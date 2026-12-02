@@ -1,6 +1,6 @@
 // Reading drawer: an article's body, fetched live when it is opened (owner's decision, 2026-12-02).
 //
-// Everyone gets an excerpt (the opening, about 300 words) with a link to continue on the original site. The full
+// Everyone gets an excerpt (the opening, about 500 words) with a link to continue on the original site. The full
 // body needs a key: the owner's (env SIGNAL_READ_KEY) or a guest key for interviewers (env SIGNAL_GUEST_KEYS,
 // "key:YYYY-MM-DD,key2:YYYY-MM-DD", each valid through that day, Beijing time). Nothing is stored: no copy goes
 // into the repo and responses are not cached by shared caches. Only article URLs on a published card are served,
@@ -39,8 +39,8 @@ function access(given) {
   return "bad";
 }
 
-// The opening of the body: whole top-level blocks until about 300 words (a CJK character counts as half a word).
-const EXCERPT_WORDS = 300;
+// The opening of the body: whole top-level blocks until about 500 words (a CJK character counts as half a word).
+const EXCERPT_WORDS = 500;
 function excerpt(html) {
   const { document } = parseHTML(`<div id="x">${html}</div>`);
   const count = t => (t.match(/[A-Za-z0-9'’-]+/g) || []).length + (t.match(/[\u3400-\u9fff]/g) || []).length / 2;

@@ -52,7 +52,7 @@ node scripts/videos/export-m0-cards.mjs
 This writes `data/videos.local.json` (git-ignored) and `data/videos.published.json` (served on the live site), and checks each card (missing fields, provenance values, timestamps and anchors). The data format is in [docs/plan-videos-tab.md](docs/plan-videos-tab.md) §5; `data/videos.sample.json` is a fictional example.
 
 ### Reading drawer
-A blog post or article's 读原文 button opens the text in a bottom drawer instead of leaving Signal. `api/fulltext.js` (a Vercel function) fetches the original page when it is opened, extracts the body with Readability and returns it; nothing is stored. Visitors get the opening (about 300 words) and a link to continue on the original site. The full text needs a key, set in the Vercel project's environment variables:
+A blog post or article's 读原文 button opens the text in a bottom drawer instead of leaving Signal. `api/fulltext.js` (a Vercel function) fetches the original page when it is opened, extracts the body with Readability and returns it; nothing is stored. Visitors get the opening (about 500 words) and a link to continue on the original site. The full text needs a key, set in the Vercel project's environment variables:
 
 - `SIGNAL_READ_KEY`: the owner's key.
 - `SIGNAL_GUEST_KEYS`: keys for interviewers, each with its last valid day (Beijing time), e.g. `abc123:2027-01-31,def456:2027-02-15`. After that day the link falls back to the excerpt.

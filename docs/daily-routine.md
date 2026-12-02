@@ -59,7 +59,7 @@ All cards for the day go in `content/daily/YYYY-MM-DD.md`, ids `D<YYYYMMDD>-<n>`
   (or exactly: - 原文里没有推广信息。)
 
 **具体内容**
-1. <fact in Chinese, only what the text says>{a:<verbatim phrase>}（§<section heading>）
+1. <fact in Chinese, only what the text says>{a:<verbatim phrase>}（§<section heading as in the guide>）
 2. ...
 
 **关键原话**
@@ -81,7 +81,7 @@ Rules (from the PRD; these are the ones that matter most):
 - **Every fact and quote carries an anchor** `{a:phrase}`: 3 to 12 words copied exactly from the text, unique enough to find. Quotes are copied word for word.
 - **No judgement words** (值得一看, 优质, 必看, 低质量…), no scores. The guide says what it is about, not whether it is good.
 - **Publisher** is the site or account name only; never infer roles or affiliations.
-- **Promotion** is a fact field; list prompts and the author's own product claims as quotes; never write "paid" or "advert".
+- **Promotion** is a fact field; list prompts and the author's own product claims as quotes; never write "paid" or "advert". The site's standard subscribe, share or app buttons are not promotion.
 - **Provenance** takes exactly one of the four values.
 - Leave out the `[封面](…)` part if there is no og:image.
 
