@@ -224,7 +224,7 @@
     // Promotion is a fact field (PRD §6) but rarely matters to a reader: it opens from the tag instead of a section.
     const promoBox = $("#article-promo");
     promoBox.classList.add("hidden");
-    promoBox.innerHTML = promo ? `<p class="art-promo__title">原文里的推广信息</p><ul>${(a.promotion || []).filter(p => p.kind === "promo")
+    promoBox.innerHTML = promo ? `<p class="art-promo-list__title">原文里的推广信息</p><ul>${(a.promotion || []).filter(p => p.kind === "promo")
       .map(p => `<li>${window.SignalEvidence ? window.SignalEvidence.rich(p.text, a) : esc(p.text)}</li>`).join("")}</ul>` : "";
     $("#article-who").textContent = a.publisher || "";
     $("#article-platform").textContent = a.platform || "";
