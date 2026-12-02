@@ -87,6 +87,7 @@
       ${cover}
       <div class="art-fcard__top">
         <span class="art-fcard__fmt ${p.cls}">${esc(p.short)}</span>
+        ${a.avatar ? `<img class="art-fcard__avatar" src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
         <span class="art-fcard__src">${bits.map(esc).join(" · ")}</span>
         ${promo ? `<span class="art-promo">推广 ${promo}</span>` : ""}
         <button class="art-fcard__save${saved ? " is-saved" : ""}" data-art-save="${esc(idOf(a))}" aria-label="${saved ? "取消收藏" : "收藏"}" aria-pressed="${saved}">${BOOKMARK(saved)}</button>
