@@ -219,3 +219,16 @@
 .reader__body { flex: 1; min-height: 0; position: relative; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 .reader__state { padding: 32px 24px; font-size: 15px; line-height: 1.6; color: var(--on-surface-variant); text-align: center; }
 #article-open[data-reader="1"] svg { display: none; }  /* opens in the drawer, not a new page */
+
+/* Article evidence, trimmed (videos.js articleEvidence): facts under each section, provenance on one line,
+   promotion behind the tag at the top. */
+.screen--article .vp__sections > li { margin: 14px 0; }
+.screen--article .vp__sections > li > p { margin: 2px 0 0; }
+.screen--article .vp__facts { margin: 6px 0 0; padding-left: 16px; font-size: 14px; color: var(--on-surface-variant); }
+.screen--article .vp__facts li { margin: 4px 0; list-style: disc; }
+.screen--article .vp__prov { margin: 16px 0 0; font-size: 14px; }
+.screen--article .vp__prov > span { display: block; font-size: 13px; font-weight: 600; color: var(--on-surface-variant); margin-bottom: 2px; }
+button.art-tag--promo { border: 0; font: inherit; cursor: pointer; }
+.art-promo { margin: 0 16px 12px; padding: 10px 14px; border-radius: 12px; background: var(--surface-container-low); font-size: 14px; line-height: 1.6; }
+.art-promo__title { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--on-surface-variant); }
+.art-promo ul { margin: 0; padding-left: 18px; }

@@ -255,6 +255,49 @@
   // its end (or start) turns to the next (or previous) video. Native chaining is off (overscroll-behavior) so the
   // two never add up.
   // ----------------------------------------------------------
+  // Article cards (articles.js), trimmed for reading: the section guide carries the facts of each section (a fact
+  // ends with "（§heading）"), so the two do not repeat each other. Promotion sits behind the "推广 N" tag at the top
+  // of the page, and tools only show on hands-on pieces. Order: guide, quotes, audience, provenance, footer.
+  function articleEvidence(v, list, months) {
+    const SEC = /（§?([^）]+)）\s*$/;  // the daily run sometimes leaves out the §
+    const key = h => (h || "").trim().toLowerCase();
+    const facts = (v.content || []).filter(e => typeof e === "string");
+    let body;
+    if (v.sections?.length) {
+      const used = new Set();
+      const under = h => facts.filter((e, i) => {
+        const m = e.match(SEC);
+        if (m && key(m[1]) === key(h)) { used.add(i); return true; }
+        return false;
+      }).map(e => `<li>${rich(e.replace(SEC, ""), v)}</li>`).join("");
+      const rows = v.sections.map(sec => {
+        const sub = under(sec.h);
+        return `<li>${sec.h ? `<b>${esc(sec.h)}</b>` : ""}<p>${rich(sec.text, v)}</p>${sub ? `<ul class="vp__facts">${sub}</ul>` : ""}</li>`;
+      }).join("");
+      const rest = facts.filter((_, i) => !used.has(i)).map(e => `<li>${rich(e, v)}</li>`).join("");
+      body = `<h3>分节导读 <span class="vp__ai">AI 概括</span></h3><ol class="vp__sections">${rows}</ol>
+        ${rest ? `<h3>其他具体内容</h3><ul>${rest}</ul>` : ""}`;
+    } else {
+      body = list("具体内容", v.content, true);
+    }
+    const handsOn = /^实操/.test(v.type || "");
+    const tip = v.format === "podcast" ? "点时间，音频从那里开始播。时间来自这期节目的字幕。"
+      : v.format === "post" ? "上方就是原帖本身。"
+      : "点「原文↗」会在抽屉里打开原文的那一段。";
+    return `<div class="vp__type">${esc(v.type || "")}<span>AI 建议的类型</span></div>
+      <div class="vp__summary">${(v.summary || []).map(s => esc(s.text)).join("")}</div>
+      ${body}
+      ${v.quotes?.length ? list("关键原话", v.quotes, false) : ""}
+      ${v.audience?.length ? `<h3>适合谁 <span class="vp__ai">AI 建议</span></h3><p>${v.audience.map(a => rich(a, v)).join("")}</p>` : ""}
+      <p class="vp__prov"><span>出处 <span class="vp__ai">AI 判断</span></span><b>${esc(v.provenance?.value || "")}</b>${(v.provenance?.detail || []).map(d => `。${rich(d, v)}`).join("")}</p>
+      ${handsOn && v.tools?.length ? list("提到的工具", v.tools, false) : ""}
+      <div class="vp__foot">
+        ${(v.notes || []).map(n => `<p>${rich(n, v)}</p>`).join("")}
+        <p>${esc(v.publisher)} · ${esc(v.platform || "")} · ${esc(v.published)}${months != null ? `（${agoText(months)}）` : ""}</p>
+        <p>${tip}</p>
+      </div>`;
+  }
+
   function evidenceHtml(v, last, noEnd = false) {
     const list = (title, items, ordered) => {
       if (!items?.length) return `<h3>${title}</h3><p class="vp__none">没有提到。</p>`;
@@ -266,9 +309,9 @@
     const months = v.published ? monthsAgo(v.published) : null;
     const promos = v.promotion || [];
     const art = v.kind === "article";
+    if (art) return articleEvidence(v, list, months);
     return `<div class="vp__type">${esc(v.type || "")}<span>AI 建议的类型</span></div>
       <div class="vp__summary">${(v.summary || []).map(s => esc(s.text)).join("")}</div>
-      ${v.sections?.length ? `<h3>分节导读 <span class="vp__ai">AI 概括</span></h3><ol class="vp__sections">${v.sections.map(s => `<li>${s.h ? `<b>${esc(s.h)}</b>` : ""}${rich(s.text, v)}</li>`).join("")}</ol>` : ""}
       <h3 data-anchor="promo">推广信息</h3>${promos.length ? `<ul>${promos.map(p => `<li>${rich(p.text, v)}</li>`).join("")}</ul>` : `<p class="vp__none">${art ? "原文里没有推广信息。" : "文字稿和简介里没有推广信息。"}</p>`}
       ${list("具体内容", v.content, true)}
       ${list("关键原话", v.quotes, false)}
@@ -359,7 +402,7 @@
   }
 
   // The article screens use the same evidence layout (light-themed there).
-  window.SignalEvidence = { evidenceHtml: v => evidenceHtml(v, false, true) };
+  window.SignalEvidence = { evidenceHtml: v => evidenceHtml(v, false, true), rich };
 
   // ----------------------------------------------------------
   // Header
