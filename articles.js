@@ -550,7 +550,7 @@
     h2, h3, h4 { line-height: 1.4; margin: 1.6em 0 0.5em; }
     img, figure { max-width: 100%; height: auto; }
     figure { margin: 1.2em 0; } figcaption { font-size: 13px; color: #76767F; }
-    a { color: #4A5BA9; }
+    a { color: #6A3DFF; }
     pre { overflow-x: auto; background: #EFEDF1; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
     code { font-size: 0.9em; } blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid #C7C5D0; color: #46464F; }
     table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 14px; }
@@ -560,7 +560,7 @@
     .miss { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #EFEDF1; font-size: 14px; line-height: 1.6; color: #46464F; }
     .more { margin: 28px 0 0; padding: 20px 0 0; border-top: 1px solid #E3E1E6; text-align: center; }
     .more p { margin: 0 0 12px; font-size: 14px; color: #76767F; }
-    .more__btn { display: inline-block; padding: 12px 22px; border-radius: 24px; background: #4A5BA9; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }`;
+    .more__btn { display: inline-block; padding: 12px 22px; border-radius: 24px; background: #6A3DFF; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }`;
 
   function renderDoc(a, body) {
     const r = reader;
