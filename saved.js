@@ -26,15 +26,21 @@
 
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   const BOOKMARK = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>`;
+  // Video rows follow the same image order: the video's own thumbnail (YouTube publishes one per video), then the
+  // platform's icon (B 站 thumbnails need its API, which refuses scripted requests), then nothing.
+  const VIDEO_LOGO = { bili: "https://www.bilibili.com/favicon.ico" };
   function videoCard(v, id) {
-    const src = v.youtube ? ["YouTube", "src-vid-yt"] : v.bvid ? ["B 站", "src-vid-bili"] : ["视频", "src-art-other"];
-    return `<article class="event-card art-card" data-saved-video="${esc(id)}">
-      <span class="event-card__thumb ${src[1]}">${src[0]}</span>
-      <div class="event-card__body">
-        <h3 class="event-card__title">${esc(v.title)}</h3>
-        <div class="event-card__meta"><span>${esc(v.publisher)}</span>${v.duration_s ? `<span class="dot"></span><span>${mmss(v.duration_s)}</span>` : ""}</div>
+    const logo = v.bvid ? `<span class="art-row__thumb art-row__thumb--logo"><img src="${VIDEO_LOGO.bili}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></span>` : "";
+    const thumb = v.youtube
+      ? `<img class="art-row__thumb art-row__thumb--video" src="https://i.ytimg.com/vi/${esc(v.youtube)}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+      : logo;
+    const meta = [v.youtube ? "YouTube" : v.bvid ? "B 站" : "", v.publisher, v.duration_s ? mmss(v.duration_s) : ""].filter(Boolean).map(esc).join(" · ");
+    return `<article class="art-row art-row--saved" data-saved-video="${esc(id)}">
+      <div class="art-row__main">
+        <h3 class="art-row__title">${esc(v.title)}</h3>
+        <div class="art-row__meta"><span class="art-row__src">${meta}</span></div>
       </div>
-      <button class="event-card__save is-saved" data-saved-unsave="${esc(id)}" aria-label="取消收藏" aria-pressed="true">${BOOKMARK}</button>
+      <div class="art-row__side">${thumb}<button class="art-fcard__save is-saved" data-saved-unsave="${esc(id)}" aria-label="取消收藏" aria-pressed="true">${BOOKMARK}</button></div>
     </article>`;
   }
 
