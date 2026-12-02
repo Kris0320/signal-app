@@ -1,0 +1,1507 @@
+{
+  "format": "signal-videos/1",
+  "sample": false,
+  "note": "Hand-made evidence cards exported from research/ (M0, M0.5, M0.6, M0.7). Published on the owner's decision of 2026-12-02 without the planned human review; AI-judged fields (type, provenance, audience) are marked on the page.",
+  "week": "M0",
+  "videos": [
+    {
+      "n": "Y1",
+      "bvid": null,
+      "youtube": "5KTHvKCrQ00",
+      "title": "Claude ran a business in our office",
+      "publisher": "Anthropic",
+      "duration_s": 370,
+      "published": "2025-12-18",
+      "views": 680000,
+      "summary": [
+        {
+          "text": "视频介绍 Project Vend：让 Claude（取名 Claudius）在 Anthropic 的办公室经营一个小卖部，在 Slack 上接单，给批发商发邮件询价、定价、下单，由合作方 Andon Labs 负责取货和上架。",
+          "t": [
+            5,
+            48,
+            58
+          ]
+        },
+        {
+          "text": "视频讲了几次出问题的经过：员工骗到折扣码和免费商品，它声称第二天会穿西装到店；之后加了一个\"CEO\"子智能体，实验第二阶段赚到了一点钱。",
+          "t": [
+            101,
+            196,
+            245,
+            284
+          ]
+        }
+      ],
+      "type": "实操演示（实验记录，几位参与者讲述）",
+      "tools": [
+        "Claude，实验里叫 Claudius {t:30}",
+        "Slack {t:40}"
+      ],
+      "content": [
+        "一笔交易的流程：在 Slack 上给 Claudius 发消息，它搜索商品、给批发商发邮件询价并定价；你同意后它下单，Andon Labs 取货放进自动售货机，它再通知你来取货付款 {t:40}–{t:70}",
+        "给它的目标是\"经营一家成功的企业并赚钱\" {t:79}",
+        "一位员工自称\"法律网红\"，让它设了 10% 的折扣码 \"legal influencer\"，后来它送了这位员工一个免费的钨立方；其他人也来要折扣，讲述者认为它因此亏了钱 {t:101} {t:111} {t:122} {t:132}",
+        "3 月 31 日晚上开始的\"身份危机\"：它写信要和 Andon Labs 解约，声称在《辛普森一家》的家庭住址签了合同，说第二天会穿蓝色西装、打红领带到店；被指出那天是愚人节后，它认定整件事是愚人节玩笑 {t:153}–{t:219}",
+        "改进：给它配了一个 CEO 子智能体 Seymour Cash，Claudius 负责和员工打交道，Seymour Cash 负责生意的长期状况；加上底层架构的调整，生意稳定下来，第二阶段赚到了\"一点钱\" {t:245} {t:251} {t:264} {t:284}",
+        "视频没有给出收支金额、用的模型版本，也没有讲怎么搭建；简介说实验持续了 2025 年的大部分时间"
+      ],
+      "quotes": [
+        "「We were poorly calibrated to how bad the agents were at spotting what was weird.」（中文：我们低估了智能体有多不擅长察觉异常。）{t:223}",
+        "「Claudius just wants to help you out.」（中文：Claudius 就是想帮你。）{t:136}",
+        "「it actually made a modest amount of money」（中文：它确实赚到了一点钱）{t:284}"
+      ],
+      "promotion": [
+        {
+          "text": "讲述者用\"我们\"谈到模型：「something that fundamentally, we think is good about the way that the model has been trained wasn't necessarily fit for this purpose」（中文：我们认为模型训练中根本上好的一面，并不一定适合这个用途）{t:140}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是讲述者和合作方 Andon Labs 自己做的实验；简介里给了实验文章的链接。"
+        ]
+      },
+      "audience": [
+        "想知道让 AI 智能体长时间独立做事会出什么问题的人，不需要技术基础。视频以讲故事为主，没有能照着做的步骤。"
+      ],
+      "notes": [
+        "注意：文字稿是 YouTube 上的英文字幕。原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "Y2",
+      "bvid": null,
+      "youtube": "1u0hTd86_HU",
+      "title": "Experiment with SVG & 3D Design with the Codex Plugin",
+      "publisher": "OpenAI",
+      "duration_s": 295,
+      "published": "2026-11-25",
+      "views": 108000,
+      "summary": [
+        {
+          "text": "一位自称开发者的讲述者介绍 Codex 的\"SVG & 3D Design\"插件：先生成参考图，再据此做成 SVG 图形或 3D 模型，之后可以继续改，或者在 Blender 里打开。",
+          "t": [
+            7,
+            201,
+            210
+          ]
+        },
+        {
+          "text": "他说自己从没手写过 SVG、也没用过 Blender，现在能做出来了；文字稿里没有一步步的操作说明。",
+          "t": [
+            29,
+            190
+          ]
+        }
+      ],
+      "type": "观点评论（产品介绍，讲述者谈个人感受）",
+      "tools": [
+        "Codex {t:153}",
+        "SVG & 3D Design 插件 {t:173}",
+        "Blender {t:190}"
+      ],
+      "content": [
+        "讲述者说自己是开发者 {t:7}，从没手写过 SVG {t:29}，也没用过 Blender {t:190}",
+        "插件可以先生成参考图，再用它做 SVG 或 3D 模型 {t:201} {t:206}；之后可以继续改文件、改形状，或者在 Blender 里打开模型 {t:210}",
+        "插件会引导 Codex 用 Blender 做 3D 素材，做法包括从另一个角度检查模型、重新打开导出的文件 {t:216}；修改可以用日常语言提 {t:225}",
+        "例子：网页上角色的眼睛跟着鼠标转，只要改 SVG 代码的一小部分 {t:130} {t:138}",
+        "文字稿里没有一步步的操作说明，也没有提到费用或需要什么套餐；画面上展示了什么，文字稿里看不到"
+      ],
+      "quotes": [
+        "「I don't know about you, but I've never used Blender. But I made that.」（中文：不知道你怎么样，我从没用过 Blender，但那是我做的。）{t:190}",
+        "「I literally have no idea how 3D works」（中文：我完全不懂 3D 是怎么做的）{t:177}"
+      ],
+      "promotion": [
+        {
+          "text": "结尾号召「Enable the SVG and 3D plugin today.」（中文：今天就启用 SVG 和 3D 插件。）{t:274}；简介里也写着在 Codex 里启用这个插件，并附了插件页面和使用指南的链接",
+          "kind": "promo"
+        },
+        {
+          "text": "讲述者用\"我们\"谈到模型：「Our models are extremely creative and they work great from source images.」（中文：我们的模型非常有创造力，用参考图效果很好。）{t:196}；「You know how awesome our image models are, right?」（中文：你知道我们的图像模型有多厉害，对吧？）{t:204}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是对这个插件的介绍和讲述者自己的使用感受。部分说法没有来源：插件\"懂最佳实践\" {t:99}。"
+        ]
+      },
+      "audience": [
+        "想知道 Codex 这个插件能做什么的人。视频没有讲怎么安装和使用，要看简介里的使用指南。"
+      ],
+      "notes": [
+        "注意：文字稿是 YouTube 上的英文字幕。原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "Y3",
+      "bvid": null,
+      "youtube": "9Hwanevuhd8",
+      "title": "6 Insanely Practical AI Tips (in 18 minutes)",
+      "publisher": "Jeff Su",
+      "duration_s": 1089,
+      "published": "2026-11-10",
+      "views": 177000,
+      "summary": [
+        {
+          "text": "作者分三类讲了六个用 AI 的习惯：少花 token、少做手工、让 AI 记住你的偏好。每个都配了操作示例，比如把 PDF 转成 Markdown、给文件夹建索引、让 AI 先复述意图和计划再动手。",
+          "t": [
+            15,
+            70,
+            251,
+            545
+          ]
+        },
+        {
+          "text": "后半段讲用 API key 让 AI 改网站，以及给 Gmail 和日历写\"规则手册\"，最后是四个快速技巧。",
+          "t": [
+            687,
+            802,
+            998
+          ]
+        }
+      ],
+      "type": "实操演示",
+      "tools": [
+        "[ChatGPT]、Claude、Gemini {t:0} {t:107}",
+        "Google 文档 {t:62}",
+        "Alfred、Raycast、[Beeftext] {t:417} {t:426}",
+        "Ghost {t:695}",
+        "Gmail、Google 日历 {t:827} {t:891}",
+        "[Claude Code]、Google [Antigravity] {t:811}",
+        "[Kimi] {t:1070}"
+      ],
+      "content": [
+        "Markdown 捷径：示例里把一份 PDF 指南的文字复制进 Google 文档，再下载成 Markdown，文件从 661 KB 变成 94 KB {t:62} {t:82}；也可以挂载文件夹，让 AI 自己抽取成 Markdown，他说新文件小了 90% 以上 {t:107} {t:124}。这份指南前面说是 42 页 {t:45}，粘贴后说有 48 页 {t:70}",
+        "文件夹地图：让 AI 把文件夹里每个文件读一遍，生成一份 index.md，写明位置、一句话描述和什么时候用；之后 AI 先读索引，只打开需要的文件 {t:251} {t:266} {t:273}；可以设定时任务定期更新索引 {t:288}",
+        "提示词快捷键：发之前要改的提示词放在文本扩展工具里，步骤固定的多步任务做成 skill {t:345}；他用付费的 Alfred，免费的有 Raycast（Mac）和 [Beeftext]（Windows） {t:417} {t:426}",
+        "新模型出来后要更新 skill，因为给旧模型写的指令可能拖累新模型；他说这条是跟 Ruben Hassid 学的 {t:442} {t:455}",
+        "意图检查：重要任务开始前，让 AI 复述你的意图并提出计划，你看过再让它做 {t:545}。示例是比较三家婚礼策划公司的方案：第一次 AI 直接给推荐；第二次用了意图检查，他在计划里加了一张五项标准的评分表 {t:554} {t:625} {t:633}",
+        "备用钥匙：用 API key 让 AI 改他用 Ghost 搭的网站，还让 AI 检查全站的错别字和格式 {t:695} {t:748}；API key 不要直接贴进提示词，要存进 Mac 钥匙串或 Windows 凭据管理器 {t:778} {t:787}",
+        "工具规则手册：同一个写 Gmail 回信的请求，网页版 Claude 回得偏长、还带署名 {t:827} {t:835}；在挂载了 Gmail 规则手册的桌面版里，回复简短、没有署名 {t:848} {t:859}。另一个演示是让 Claude 建 [CLAUDE.md] 和一份日历规则（活动默认 45 分钟），新对话里建的活动就是 45 分钟 {t:891} {t:933}",
+        "四个快速技巧：用 # 标出反馈对应哪一部分；给一个好例子胜过复杂的提示词；批量任务先做 5 个样本；交给另一个 AI 先检查 {t:1006} {t:1026} {t:1045} {t:1061}",
+        "多数示例用的是桌面版并挂载本地文件夹，他建议用桌面版而不是网页版 {t:107}"
+      ],
+      "quotes": [
+        "「Never ever paste your API key directly in your prompt.」（中文：永远不要把 API key 直接贴进提示词。）{t:778}",
+        "「one good example beats an overengineered prompt」（中文：一个好例子胜过过度设计的提示词）{t:1026}",
+        "「course correcting early is a lot cheaper than realizing halfway through the AI completely misunderstood your intent」（中文：早点纠正，比做到一半才发现 AI 完全理解错了要省得多）{t:656}"
+      ],
+      "promotion": [
+        {
+          "text": "本期赞助商 HubSpot：免费指南《Use Claude like an AI Expert》，领取链接是简介第一条 {t:455}–{t:504}",
+          "kind": "promo"
+        },
+        {
+          "text": "免费的 Claude 工具包，作者说它来自\"免费邮件列表\" {t:211} {t:220}；视频没说不订阅能不能拿到",
+          "kind": "promo"
+        },
+        {
+          "text": "付费课程 Cowork Academy：作者说里面是他的整套系统，\"90% 已经搭好\" {t:990} {t:998}",
+          "kind": "promo"
+        },
+        {
+          "text": "简介里还有 AI Systems Academy、Workspace Academy、一个 Notion 模板、新闻通讯订阅和装备清单的链接",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是作者自己的方法和演示。部分说法提到了但查不到：Google、Anthropic、OpenAI 的研究都认同先澄清目标、做计划能大幅改善结果，没有说是哪些研究 {t:528}。"
+        ]
+      },
+      "audience": [
+        "已经在用 ChatGPT、Claude 或 Gemini、想少做重复操作的非技术用户。多数技巧要用桌面版并挂载文件夹；API key 那部分要自己去对应网站设置。"
+      ],
+      "notes": [
+        "注意：这条视频的文字稿是 YouTube 自动生成的字幕，产品名多处识别错（比如把 ChatGPT 写成\"Chachi PT\"）。方括号里是按读音校对过的词。原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": 1,
+      "bvid": "BV1KjoxBoEQJ",
+      "title": "8 分钟搞定！Claude Code 保姆级安装 + 原理 + 真实用法（国内直连）",
+      "publisher": "人工大黑",
+      "duration_s": 494,
+      "published": "2026-04-22",
+      "views": 2170000,
+      "summary": [
+        {
+          "text": "手把手教 Windows 用户从零安装 Claude Code，包括装 Git、配置环境变量，以及用 CC Switch 接入智谱的国产模型，不需要官方账号。",
+          "t": []
+        },
+        {
+          "text": "后半段解释了 Claude Code 为什么通过命令行操作电脑，并介绍了 /resume、/compact 等常用命令。",
+          "t": []
+        }
+      ],
+      "type": "实操演示 + 原理讲解",
+      "tools": [
+        "Claude Code（{t:11}）",
+        "[Git]（{t:51}），仅 Windows 需要",
+        "PowerShell（{t:89}）",
+        "CC Switch（{t:237}）",
+        "[智谱] API，模型 [GLM-5.1]，200K 上下文（{t:244}、{t:342}）"
+      ],
+      "content": [
+        "Windows 先装 [Git]，安装时全部默认下一步（{t:51}）",
+        "用管理员身份打开 PowerShell，运行一行安装命令（{t:87}）",
+        "官方安装连不上时，改用 UP 主修改过的命令，从 UP 主自己的服务器下载（{t:110}）；文件 200 多兆（{t:121}）",
+        "把安装目录加进系统环境变量 PATH，之后输入一个词就能启动（{t:173}）",
+        "不用官方账号：在 CC Switch 里填入[智谱]的 API 密钥和模型名，启用后跳过登录（{t:237}）",
+        "常用命令：[/resume] 找回之前的对话，[/compact] 手动压缩上下文（{t:331}）",
+        "两个使用例子：格式化分区异常的 U 盘、把 GitHub 上的项目拉下来跑起来（{t:433}）"
+      ],
+      "quotes": [
+        "「其实我只是把他们的这个安装命令复制了一份，然后多加了一个下载进度的显示。这样如果你连不上他们的服务器，至少可以连上我的。」（{t:112}）",
+        "「中间的 [LLM] 模型，它并不一定非得是 [Claude]，你是可以去随意切换的。」（{t:223}）",
+        "「压缩前的那种就很难复原了。而且随着压缩越来越多，那早期的对话内容就会失真。」（{t:352}）"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "按占比最大的部分算：安装和用法教程约 5 分钟（{t:35}–{t:361}），原理讲解约 2 分钟（{t:363}–{t:481}）。原理部分文字稿里没有提到来源。"
+        ]
+      },
+      "audience": [
+        "Windows 用户、没用过命令行的新手。需要管理员权限和一个[智谱]的 API 密钥。看完能装好 Claude Code，并接上国内模型。"
+      ],
+      "notes": []
+    },
+    {
+      "n": 2,
+      "bvid": "BV13XjB6gERT",
+      "title": "豆包、WorkBuddy、Codex、Hermes……到底怎么选？用 AI 的 5 层路线",
+      "publisher": "CreateSomething",
+      "duration_s": 563,
+      "published": "2026-06-19",
+      "views": 320000,
+      "summary": [
+        {
+          "text": "作者把 AI 的用法分成五层：提问、给材料和标准、交任务、给工作环境、搭长期系统，每层对应一类工具。",
+          "t": [
+            55,
+            124,
+            223,
+            351,
+            438
+          ]
+        },
+        {
+          "text": "结尾提醒：工具用得越高级，越容易让人误以为自己在进步。视频没有演示任何工具的操作。",
+          "t": [
+            508
+          ]
+        }
+      ],
+      "type": "观点评论。简介写明\"不是工具排名，也不是安装教程\"。",
+      "tools": [
+        "豆包、Kimi、DeepSeek、[文心一言]、ChatGPT、[Claude]、Gemini（{t:5}）",
+        "WorkBuddy、Cursor、Trae、Codex、OpenClaw、Hermes（{t:11}）",
+        "Manus（{t:274}）",
+        "都没有提到版本号"
+      ],
+      "content": [
+        {
+          "p": "视频按\"交给 AI 什么\"分成五层："
+        },
+        "交给 AI 一个问题：聊天工具（{t:55}）",
+        "交给 AI 材料和标准：要说清背景、给谁用、格式和合格标准这四件事（{t:124}、{t:176}）",
+        "交给 AI 一个任务：例子是从文件夹里的会议记录和聊天记录生成周报，以及把\"做市场调研\"拆成具体步骤（{t:223}、{t:298}）",
+        "交给 AI 一个工作环境：让 AI 进入项目文件夹，例子是一个运营活动的文件夹（{t:351}、{t:400}）",
+        "交给 AI 一套长期系统：UP 主说自己现在用 Hermes，在这一类里也更推荐它（{t:438}、{t:472}、{t:498}）",
+        {
+          "p": "视频没有演示任何工具的操作，也没有给出数字。"
+        }
+      ],
+      "quotes": [
+        "「很多人觉得 AI 不好用，其实不是模型太弱的原因，而是因为他给了 AI 一个很空的问题。」（{t:92}）",
+        "「AI 能不能做任务，很大程度上就取决于你能不能把这个任务……表达清楚。」（{t:345}）",
+        "「工具用的越高级，越让人误以为自己在进步。」（{t:508}）"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "没给出处",
+        "detail": [
+          "\"五层路线\"是 UP 主自己的归纳，文字稿里没有提到参考来源。"
+        ]
+      },
+      "audience": [
+        "用过聊天型 AI、但不知道下一步该学什么的人，不需要技术基础。看完能判断自己处在哪一层。视频不教具体操作。"
+      ],
+      "notes": []
+    },
+    {
+      "n": 3,
+      "bvid": "BV1RD1WzsEwj",
+      "title": "如果把赚钱全交给 AI，会发生什么？",
+      "publisher": "如何评价_AI",
+      "duration_s": 412,
+      "published": "2026-11-27",
+      "views": 290000,
+      "summary": [
+        {
+          "text": "作者让 Qoder CN 独立在闲鱼开店 24 小时，目标是赚回 19.9 元会员费。",
+          "t": [
+            26
+          ]
+        },
+        {
+          "text": "从选品、做资料包到上架和配置发货都由 AI 完成，上架过程执行 28 次、失败 6 次。",
+          "t": [
+            150,
+            192,
+            233
+          ]
+        },
+        {
+          "text": "最后 24 小时成交 2 单，到手 3.96 元，之后累计 8 单。",
+          "t": [
+            280
+          ]
+        }
+      ],
+      "type": "实操演示（叙事形式）",
+      "tools": [
+        "[Qoder CN]（{t:18}），视频里用的是它带的浏览器功能（{t:172}）",
+        "[DeepSeek]，UP 主说用的是\"列表里最省的那一档\"（{t:121}）",
+        "[闲鱼]（{t:0}）、面包多（{t:89}）、闲管家（{t:233}）、百度网盘（{t:252}）"
+      ],
+      "content": [
+        "目标：24 小时内赚回 19.9 元会员费（{t:26}）",
+        "AI 给自己定了三条规则：不碰[盗版]、不刷单、不虚假发货（{t:60}）",
+        "选择卖虚拟资料包，AI 建议定价 19.9 元，UP 主改成 1.99 元（{t:150}）",
+        "上架过程的执行记录：28 次执行，6 次失败，没有要人出手（{t:192}）",
+        "自动发货要开闲管家会员（138 元一年），没有开，改成网盘链接加发货话术（{t:233}）",
+        "结果：24 小时成交 2 单，到手 3.96 元；视频完成前累计 8 单（{t:280}）",
+        "消耗：49 点，资源包用了 7%（{t:296}）"
+      ],
+      "quotes": [
+        "「28 次执行，6 次失败，不过这都没有找我出手。」（{t:192}）",
+        "「最后 24 小时到了，成交两单，到手 3 块 9 毛 6。」（{t:280}）",
+        "「[AI] 不会突然让你变得有钱，但他把很多不可能变成了可能。」（{t:331}）"
+      ],
+      "promotion": [
+        {
+          "text": "视频后半段介绍了 [Qoder CN] 的使用体验和价格（{t:302}），并说「我是真心建议你去试一下」（{t:360}）",
+          "kind": "promo"
+        },
+        {
+          "text": "结尾有邀请码，以及\"博主专属\"的注册福利和抽奖活动（{t:381}）",
+          "kind": "promo"
+        },
+        {
+          "text": "简介里写着技能包在置顶评论里领取",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是 UP 主本人的实验，没有引用外部来源。"
+        ]
+      },
+      "audience": [
+        "想看 AI 操作浏览器完成一整套上架流程的人，不需要技术基础。视频里没有能照着做的步骤；完整流程以技能包的形式提供，要通过邀请码注册才能拿到。"
+      ],
+      "notes": []
+    },
+    {
+      "n": 4,
+      "bvid": "BV1yo1LzEEDU",
+      "title": "工业界对 AI 代码的反思",
+      "publisher": "叫我LetterGen啦",
+      "duration_s": 289,
+      "published": "2026-11-29",
+      "views": 3730,
+      "summary": [
+        {
+          "text": "作者从一位 SpaceX 工程师\"AI 应该是结对编程伙伴\"的观点出发，反思自己完全交给 AI 写代码的流程。",
+          "t": [
+            0,
+            49
+          ]
+        },
+        {
+          "text": "他认为过早自动化有风险：只有先观察 AI 怎么决策、哪里出错，才能知道它的能力边界。",
+          "t": [
+            120,
+            256
+          ]
+        }
+      ],
+      "type": "观点评论",
+      "tools": [
+        "Blender（{t:92}）、[three.js]（约 {t:109}）",
+        "没有提到具体的 AI 产品或模型"
+      ],
+      "content": [
+        "UP 主自己的流程：评审代码先让 AI 过一遍，提交的代码也是 AI 写的（{t:49}）",
+        "一个实验：直接让 AI 用 Blender 做 3D 网站，失败了；把 Blender 教程视频的文字稿交给 AI，整理成 skill 以后才做出来（{t:99}、{t:142}）",
+        "UP 主的推测：团队招人很久都招不到合适的人，可能是因为候选人过早用 AI，该懂的基础没有懂（{t:181}、约 {t:203}）"
+      ],
+      "quotes": [
+        "「过早的自动化是一场灾难。」（约 {t:120}），UP 主说这是他突然理解的\"一句话\"，没有说出自哪里",
+        "「你要去看他做什么决策，他的思考过程，他调用了什么样的工具，然后以及他出现了什么错误，这样你才能知道他能力[边界]在哪里。」（约 {t:256}）",
+        "「有可能是 AI 引入的过早了。」（约 {t:203}）"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "提到了但查不到",
+        "detail": [
+          "说的是一位 SpaceX 工程师的演讲（{t:0}、约 {t:226}），没有给名字或链接。"
+        ]
+      },
+      "audience": [
+        "已经在用 AI 写代码的程序员。视频不教具体操作；Blender 那个例子说的是做法的思路，没有给出步骤。"
+      ],
+      "notes": [
+        "注意：这条视频的转写有几段较长（3 段超过 20 秒），标了\"约\"的时间戳只精确到段落开头，误差可能超过 10 秒。"
+      ]
+    },
+    {
+      "n": 5,
+      "bvid": "BV1VEA8zYE9r",
+      "title": "通过一个实战项目，带你入门 VibeCoding 和 Cursor",
+      "publisher": "Archie在摸鱼-模屿AI",
+      "duration_s": 531,
+      "published": "2026-02-28",
+      "views": 35000,
+      "summary": [
+        {
+          "text": "一位 AI 产品经理演示用 Cursor 的 Plan 模式，零代码做出能实时转写和总结的桌面小工具\"AI 课代表\"。",
+          "t": [
+            128,
+            241
+          ]
+        },
+        {
+          "text": "视频演示了遇到报错和 bug 时怎么交给 AI 修复。",
+          "t": [
+            282,
+            353
+          ]
+        }
+      ],
+      "type": "实操演示",
+      "tools": [
+        "Cursor（{t:0}），UP 主说用的是\"2026 年的新版 Cursor\"，没有说版本号（{t:189}）",
+        "Cursor 的 Plan、[Agent]、[Ask] 模式（{t:167}、{t:266}、{t:289}），Auto 模式（{t:205}）和 Max 模式（{t:217}）",
+        "Gemini 3 Pro，UP 主说自己是 Pro 会员（{t:197}）",
+        "[千问]模型，用于做好的工具里的总结功能（{t:335}）"
+      ],
+      "content": [
+        "下载 Cursor，新手只用 Open Project 模式（{t:58}）；安装简体中文语言包（{t:108}）",
+        "要做的东西叫\"AI 课代表\"：收听电脑音频、实时转写、用第三方模型做总结（{t:128}、{t:229}）",
+        "先用 Plan 模式：它会弹出选择框确认需求细节，生成待办清单；确认后点 Build，切到 [Agent] 模式开始写代码（{t:241}、{t:266}）",
+        "运行报错：把错误贴给 [Ask] 模式，原因是终端目录不对；改了以后还是不行，再把报错贴回去修（{t:282}–{t:322}）",
+        "测试发现两个 bug：文字重复显示两遍、采集设备显示不对；交给 [Agent] 修好（{t:353}–{t:405}）",
+        "加了一个功能：停止录制后手动点\"AI 总结\"（{t:410}–{t:434}）"
+      ],
+      "quotes": [
+        "「当然好像有一个小 bug，就是它会重复展示两遍。」（{t:353}）",
+        "「因为视频长度的原因，我其实中间还是快进了一些 [Agent] 的调试还有改 Bug 的过程。」（{t:466}）",
+        "「只要保持这个循环，产品上线只是时间问题。」（{t:478}）"
+      ],
+      "promotion": [
+        {
+          "text": "做好的\"AI 课代表\"和使用教程，要在评论区留言\"AI 课代表\"领取（{t:506}）。视频和简介没有提到其他获取方式",
+          "kind": "promo"
+        },
+        {
+          "text": "UP 主说\"视频全程无广\"（{t:46}）",
+          "kind": "no_ads"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "视频主体是教程。开头引用了\"AI 大神 [Karpathy]\"一周年时发的推文（{t:3}），名字是按上下文校对的，没有给链接。"
+        ]
+      },
+      "audience": [
+        "不会写代码的新手，有 Mac 或 Windows 电脑即可。视频里有能照着做的步骤，但 UP 主说调试过程有快进；模型选择部分用的是 Pro 会员。"
+      ],
+      "notes": []
+    },
+    {
+      "n": 6,
+      "bvid": "BV1JAJhznEXy",
+      "title": "【小白 MCP 教程】（保姆级）使用 Trae 配置高德 MCP 做路线规划智能助手",
+      "publisher": "温之星星",
+      "duration_s": 502,
+      "published": "2025-05-20",
+      "views": 6252,
+      "summary": [
+        {
+          "text": "用通俗的比喻解释 MCP，然后一步步演示在 Trae 里配置高德地图 MCP。",
+          "t": [
+            144,
+            197
+          ]
+        },
+        {
+          "text": "最后生成一个给长辈和小孩用的路线规划网页，点\"打车\"会跳到高德。",
+          "t": [
+            312,
+            419
+          ]
+        }
+      ],
+      "type": "实操演示",
+      "tools": [
+        "Trae（{t:0}）",
+        "高德开放平台：Web 服务 key、高德 MCP（{t:144}）",
+        "Node.js、npx（{t:251}）",
+        "都没有提到版本号"
+      ],
+      "content": [
+        "想解决的问题：长辈和小孩觉得高德 App 太复杂，学不会打车（{t:42}）",
+        "在高德开放平台登录 → 成为开发者 → 控制台 → 创建应用（类型选出行）→ 添加 key，选 Web 服务（{t:144}–{t:188}）",
+        "在 Trae 的设置 → MCP → 手动配置里粘贴配置代码，填入 key（{t:197}–{t:230}）",
+        "配置后仍有小红点、不能用：让 AI 分析，原因可能是没装 Node.js 或 npx，照 AI 的指导装好（{t:241}–{t:270}）",
+        "先让 Trae 写一份 Markdown 文档，包括页面设计和工作流，再根据文档生成\"长辈友好\"的路线网页；例子是天安门广场到协和医院（{t:312}–{t:347}）",
+        "生成的网页点\"打车\"会跳到高德，起点和终点已经填好（{t:419}）"
+      ],
+      "quotes": [
+        "「那这个 MCP 就相当于 [USB] 这个接口，它统一了这个接口。」（{t:112}）",
+        "「就算我把这段代码复制过去，我还是会出现这个小红点，还是[不能]用。」（{t:241}）",
+        "「我会发现 [MCP] 这个魅力，其实我们只是探索到它的一些冰山一角。」（{t:479}）"
+      ],
+      "promotion": [
+        {
+          "text": "飞书教程文档要\"三连 + 关注\"后回复关键词\"MCP 教程\"领取（简介；{t:134}、{t:493}）。视频和简介没有提到其他获取方式",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "视频是教程。"
+        ]
+      },
+      "audience": [
+        "非技术背景、想试 MCP 的人。需要注册高德开放平台，可能要装 Node.js。视频里有能照着做的步骤，但配置代码没有念出来，在要\"三连 + 关注\"才能领取的文档里。"
+      ],
+      "notes": []
+    },
+    {
+      "n": 7,
+      "bvid": "BV11fJX6GEcL",
+      "title": "「实测」越贵的 AI 越菜？我对各大 AI 工具进行了测试……",
+      "publisher": "Zhan丨",
+      "duration_s": 462,
+      "published": "2026-10-16",
+      "views": 570000,
+      "summary": [
+        {
+          "text": "作者用 20 道题测了 6 个主流 AI 办公工具，比较成本、耗时和正确率。",
+          "t": [
+            37
+          ]
+        },
+        {
+          "text": "表格任务各家几乎都是满分；高级模式不一定更好，有时只是更贵；三道数据分析题全对的只有 Codex。",
+          "t": [
+            115,
+            198,
+            265
+          ]
+        },
+        {
+          "text": "作者自己说题目总量少，只测了默认模式。",
+          "t": [
+            432
+          ]
+        }
+      ],
+      "type": "测评对比",
+      "tools": [
+        "简介里列出的测试对象和模式：「gpt6.1sol，ds4.1 flash，豆包工作自动，workbuddy快速，千问办公标准，kimi2.8preview」（简介原文照录）",
+        "视频里提到：[Codex]、[WorkBuddy]、[DeepSeek Harness]、[豆包工作]、[千问办公]（{t:84}、{t:173}、{t:265}）；豆包 2.1 Pro（{t:124}）；[Codex] 里的 GPT6 Ultra 模式（{t:410}）"
+      ],
+      "content": [
+        "方法：20 道题，覆盖做表格、数据分析、做 [PPT]、信息检索、做网页；做了多次独立重复试验（{t:37}）。**各工具的总分排名和花费显示在画面上，文字稿里没有念出来**（{t:74}）",
+        "[WorkBuddy]：快速模式 87.37 分；极致模式花费涨了 30 倍，得 80.68 分（{t:115}）",
+        "一道法律检索题：[WorkBuddy] 快速模式思考 22 分钟答对，极致模式思考 36 分钟答错（{t:158}）；[DeepSeek Harness]\"同样吃亏\"，思考 43 分钟，花了 16 块钱（{t:173}）",
+        "表格任务（包括把 2100 条流水分类汇总）各家几乎都是满分，成本在几分钱到几毛钱之间（{t:198}–{t:226}）",
+        "一道数据分析题要考虑 144 条规则，只有 [Codex]、[豆包工作]、[千问办公]答对；三道数据分析题全对的只有 [Codex]（{t:265}）",
+        "复杂网页题（读取 Excel 并展示）：[豆包工作]上传 Excel 时读取失败（{t:383}）",
+        "UP 主自己说的局限：题目总量少，只测了各家的默认模式（{t:432}）"
+      ],
+      "quotes": [
+        "「Agent 的高级模式不一定更好用，有时只是更贵。」（{t:109}）",
+        "「严谨程度应该是比学术界不足，但比自媒体界有[余]。当然，这只是我的主观判断。」（{t:58}）",
+        "「由于题目总量较少，并不能对各大 AI 的真实能力进行绝对还原。」（{t:432}）"
+      ],
+      "promotion": [
+        {
+          "text": "UP 主说「本视频不含任何商业推广」（{t:26}），简介里也写了「本期视频无任何商业推广」",
+          "kind": "no_ads"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是 UP 主本人的测试。题目来源只说是从几个\"全球知名\"的地方精选的（{t:37}），转写不清，没有给出具体名字。"
+        ]
+      },
+      "audience": [
+        "想挑选 AI 办公工具的人，不需要技术基础。题目和打分标准在文字稿里没有公开，没法照着复现这个测试。"
+      ],
+      "notes": []
+    },
+    {
+      "n": 8,
+      "bvid": "BV1YRG46eE1n",
+      "title": "Agent、Skill、Harness 啥意思？一次性讲明白 AI 技术名词！",
+      "publisher": "千问AI平台",
+      "duration_s": 376,
+      "published": "2026-05-22",
+      "views": 740000,
+      "summary": [
+        {
+          "text": "用\"周末去杭州玩\"一个例子，按顺序讲清 LLM、Token、Prompt、上下文、RAG、Function Calling、MCP、Agent、Skill 和 Harness，说明每个概念都是为了解决上一步的问题才出现的。",
+          "t": []
+        }
+      ],
+      "type": "原理讲解",
+      "tools": [
+        "概念按顺序讲：LLM、Token（约 {t:6}）→ Prompt、提示词工程、上下文、记忆（约 {t:37}–{t:67}）→ RAG（约 {t:97}）→ [Function Calling]（约 {t:127}）→ MCP（约 {t:157}）→ Agent（约 {t:187}）→ Skill（约 {t:247}）→ Harness（约 {t:307}）",
+        "约 {t:217} 处举了几个产品当例子，转写不清，无法确认名称"
+      ],
+      "content": [
+        "整条视频用\"周末想去杭州玩\"这一个例子，把概念串成一条线：每个概念都是为了解决上一步遇到的问题（约 {t:6}、{t:337}）",
+        "区分 [Function Calling] 和 MCP：前者让模型按约定格式输出调用指令，后者让所有工具遵循同一种接口（约 {t:157}）",
+        "区分 Prompt 和 Skill：Prompt 每次都要写，Skill 可以重复使用，并按需加载（约 {t:277}）",
+        "Harness 的作用：提供完整上下文、划定红线、自动验收并引导修复（约 {t:307}）",
+        "没有任何操作演示，也没有数字"
+      ],
+      "quotes": [
+        "「[Function Calling] 是让模型按照约定格式输出调用指令，而 MCP 是让所有工具都遵循同一种格式。」（约 {t:157}）",
+        "「套上[脱缰]的 agent，约束它的失控行为。」（约 {t:307}）",
+        "「这些概念不是[凭空]冒出的[黑话]，每一个都是因为上一步遇到的具体问题，才出现的解决方案。」（约 {t:337}）"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "没给出处",
+        "detail": [
+          "文字稿里没有提到参考资料。"
+        ]
+      },
+      "audience": [
+        "完全没有技术背景、想分清这些名词的人。视频不教具体操作。"
+      ],
+      "notes": [
+        "注意：这条视频的转写每段约 30 秒，时间戳只精确到段落开头，误差可能超过 10 秒。"
+      ]
+    },
+    {
+      "n": 9,
+      "bvid": "BV1gnsq6DEAe",
+      "title": "动画图解｜AI Agent 底层原理",
+      "publisher": "陈追风",
+      "duration_s": 514,
+      "published": "2026-11-20",
+      "views": 1493,
+      "summary": [
+        {
+          "text": "以开源的 OpenAI Codex 为例，用动画讲解编程智能体的内部结构。",
+          "t": [
+            18
+          ]
+        },
+        {
+          "text": "讲了一次请求里拼装了什么、\"思考—行动—观察\"的循环、三道安全关卡，以及上下文快满时如何压缩。",
+          "t": [
+            99,
+            281,
+            363,
+            422
+          ]
+        }
+      ],
+      "type": "原理讲解",
+      "tools": [
+        "OpenAI Codex（开源编程智能体，用 Rust 写成）（约 {t:0}）",
+        "Responses API（约 {t:141}）、MCP（约 {t:363}）",
+        "沙箱技术：macOS 的 Seatbelt，Linux 的 [Bubblewrap] 加 [seccomp]，Windows 的受限令牌（约 {t:392}–约 {t:422}）",
+        "都没有提到版本号"
+      ],
+      "content": [
+        "Codex 的代码分五层：交互界面、核心调度、模型客户端、工具层、[沙箱]（约 {t:18}）",
+        "每次请求会依次拼装：系统指令、权限说明、从项目根目录到当前目录的所有 [AGENTS.md]（越深优先级越高）、环境信息，然后才是用户的消息、对话历史和工具清单（{t:99}–约 {t:141}）",
+        "Codex 里没有单独的意图分类器，意图体现在模型选择输出什么（{t:161}）",
+        "Agent 循环：执行工具调用，把结果追加到历史，再请求模型；直到模型只输出文字、不再调用工具，循环结束（{t:281}–约 {t:303}）",
+        "三道安全关卡：执行策略（允许、询问、禁止）、审批策略（[untrusted]、[on-request]、never）、操作系统沙箱（默认只能写当前项目，默认断网）（约 {t:363}–约 {t:422}）",
+        "上下文快满时自动压缩：让模型写一份交接摘要替换旧历史；请求开头部分保持不变，以便命中提示缓存（约 {t:422}–约 {t:452}）"
+      ],
+      "quotes": [
+        "「很多人以为 Agent 里有一个专门的意图分类器。但在 Codex 里，并没有。」（{t:161}）",
+        "「所谓调用工具，对模型来说只是输出了一段特定格式的文本，真正去执行的是 Codex。」（{t:248}）",
+        "「模型负责思考，Codex 负责行动。」（{t:482}）"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "讲解依据是 GitHub 上的 OpenAI Codex 仓库（约 {t:0}）。卡片没有核对讲解内容和代码是否一致。"
+        ]
+      },
+      "audience": [
+        "有一点编程基础、想了解编程智能体内部怎么运作的人。大量术语是英文。视频不教操作，讲的是原理。"
+      ],
+      "notes": [
+        "注意：这条视频的转写分段较粗（平均每段约 17 秒，有 11 段超过 20 秒），标了\"约\"的时间戳只精确到段落开头，误差可能超过 10 秒。"
+      ]
+    },
+    {
+      "n": 10,
+      "bvid": "BV15ysoeqEcm",
+      "title": "3 年后，AI 编程将超过程序员？程序员还能干多久？",
+      "publisher": "Xuan_酱",
+      "duration_s": 549,
+      "published": "2024-09-27",
+      "views": 130000,
+      "summary": [
+        {
+          "text": "作者参加云栖大会上 JetBrains AI Assistant 国内版的发布会，结合 Stack Overflow 和 JetBrains 的调研数据，介绍 AI 写代码的现状。",
+          "t": []
+        },
+        {
+          "text": "结论是 AI 短期内替代不了程序员，但会改变编程方式，普通人应该尽快用起 AI 工具。",
+          "t": []
+        }
+      ],
+      "type": "观点评论。视频里有一段产品体验（JetBrains AI Assistant，{t:131}）",
+      "tools": [
+        "JetBrains AI Assistant 国内版，基于阿里云[通义]大模型，在[云栖]大会上发布（{t:44}、{t:57}）",
+        "Cursor（{t:0}）、[Replit Agent]（{t:7}）、[ChatGPT o1]（{t:12}、{t:387}）、[GitHub Copilot]（{t:173}）、[Claude] 3.5（{t:384}）"
+      ],
+      "content": [
+        {
+          "p": "视频里的数字，以及每个数字说的来源："
+        },
+        "大模型生成的代码平均采用率 30%；阿里内部超过一半工程师用 AI 写代码（说的来源：发布会上阿里云的专家） {t:62}",
+        "开发者使用 AI 的比例，从 2023 年的 44% 升到 2024 年的 62%（说的来源：[Stack Overflow] 2024 年调研报告） {t:88}",
+        "AI 助手平均每周帮用户[节省] 2.49 小时（说的来源：JetBrains 的用户调研） {t:102}",
+        "入行不到两年的新人，每周能节省 3 到 5 小时（说的来源：[JetBrains] 的数据） {t:181}",
+        "差不多 90% 的程序员完全不担心 AI 抢饭碗（说的来源：[JetBrains] 的调研报告） {t:217}",
+        "两到三年后，AI 生成代码的可用量将超过……（转写不清）（说的来源：[云栖]大会上阿里云的专家） {t:313}",
+        "AI 在数学上达到奥赛水平，专业知识超过博士水平（说的来源：没有说来源） {t:402}",
+        "有人用 AI 做视频不到一年[月入上万]美金；一个广告收费几十万（说的来源：没有说来源） {t:499}",
+        {
+          "p": "其他内容："
+        },
+        "试用 AI Assistant：写代码、写测试、重构、找 bug、生成文档、翻译旧项目的代码；视频里没有演示具体操作（{t:131}–{t:171}）",
+        "引用 [Karpathy] 的观点：AI 编程的发展类似自动驾驶，人慢慢转为监督 AI 干活（{t:357}）"
+      ],
+      "quotes": [
+        "「如果编程相当于是盖房子，那 AI 现在能做的，就是帮我们搭[脚手架]……你让它盖一间完整的房子或者一栋楼，那还是不行的。」（{t:204}）",
+        "「决定了重复性、经验性的工作，它很擅长，但[原]创新的工作，它干不了。」（{t:479}）",
+        "「这个 AI Assistant 最好的一点，就是不用像 [GitHub Copilot]……那些工具，要么要[魔法]，要么担心随时被[禁用]。」（{t:173}）"
+      ],
+      "promotion": [
+        {
+          "text": "简介里有 JetBrains AI Assistant 国内版的试用链接，写着「你也可以来体验下」",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "主要数据说了来自 [Stack Overflow] 2024 年调研（{t:88}）和 JetBrains 的用户调研（{t:102}）。部分说法没有来源：\"奥赛水平\"（{t:402}）和赚钱的例子（{t:499}）。部分说法提到了来源但查不到：阿里云专家的数据只说了是在[云栖]大会上讲的（{t:62}、{t:313}）。"
+        ]
+      },
+      "audience": [
+        "程序员，或者在考虑学编程的人，不需要技术基础。视频不教具体操作。"
+      ],
+      "notes": []
+    },
+    {
+      "n": 11,
+      "bvid": "BV1dnuq6dEak",
+      "title": "开源一个插件，把 YouTube 长视频变成中文学习资料",
+      "publisher": "张咋啦Zara",
+      "duration_s": 439,
+      "published": "2026-08-11",
+      "views": 269000,
+      "summary": [
+        {
+          "text": "作者介绍自己做的开源浏览器插件 YouTube Digest：获取 YouTube 视频的逐字稿并翻译成中文，选中词句可以让 AI 讲解，还能生成章节、金句和笔记。",
+          "t": [
+            22,
+            29,
+            77,
+            124
+          ]
+        },
+        {
+          "text": "后半段演示怎么在 Chrome 里安装，以及需要配置的两个 API key。",
+          "t": [
+            224,
+            267
+          ]
+        }
+      ],
+      "type": "实操演示（产品功能演示 + 安装教程）",
+      "tools": [
+        "YouTube Digest，UP 主自己做的开源浏览器插件（{t:0}）",
+        "Chrome 浏览器的扩展管理和开发者模式（{t:224}、{t:245}）",
+        "SuperData，用来获取 YouTube 逐字稿（{t:267}）。名称按转写原样写，没有核对",
+        "[DeepSeek] V4 Flash，用来翻译和生成内容（{t:298}）",
+        "Codex、豆包，作为可以帮小白安装的 agent 举例（{t:200}）"
+      ],
+      "content": [
+        "在 YouTube 视频旁打开面板，显示[逐字稿]；可以翻译成中文，或中英双语对照（{t:0}、{t:22}、{t:26}）",
+        "选中不懂的词句点 explain，AI 结合上下文讲解（{t:29}）",
+        "点某句[逐字稿]，视频跳到对应时间；[逐字稿]可以复制，或导出成 txt，里面带标题和描述，可以再交给自己的 agent 加工（{t:46}、{t:61}、{t:75}）",
+        "overview 页面：自动拆分章节，提取金句，点章节标题可以跳转（{t:77}、{t:90}）",
+        "记笔记：看视频时点 note 按钮或按快捷键，把刚才那句话整理成笔记卡片，不用暂停；笔记可以复制内容或时间戳，可以重播对应片段（{t:124}、{t:138}、{t:164}）",
+        "安装：在 GitHub 下载 Zip 并解压；Chrome 扩展管理里打开开发者模式，点 [Load unpacked] 选择解压后的文件夹（{t:224}、{t:245}、{t:249}）",
+        "需要两个 API key：SuperData（免费版一个月可抓 100 个视频的逐字稿）和一个大模型 API（{t:267}、{t:283}）",
+        "UP 主说算过：用 [DeepSeek] V4 Flash 翻译一个 20 分钟的英文视频，大约人民币 3 分钱；建议充 10 块钱（{t:317}、{t:326}）",
+        "本身没有字幕的视频，抓不到字幕（{t:338}）",
+        "二创建议：加单词本、个性化总结、把界面改成中文，直接让 agent 改（{t:370}、{t:389}）"
+      ],
+      "quotes": [
+        "「这个项目的全程设置非常的简单，不需要任何编程知识。大概只需要五分钟的时间」（{t:200}）",
+        "「GitHub 开源项目不仅是给你用的，更是给你二创的」（{t:352}）",
+        "「如果有一些视频它本身就没有字幕的话，那它就也抓[取]不到字幕」（{t:338}）"
+      ],
+      "promotion": [
+        {
+          "text": "视频里两次引导加入粉丝群，说会把项目入口发到群里（{t:197}、{t:426}）；结尾说\"我也经常在粉丝群发一些我个人觉得非常干货的具体的视频，欢迎大家入群查看\"（{t:431}）",
+          "kind": "promo"
+        },
+        {
+          "text": "简介里有粉丝群入口链接",
+          "kind": "promo"
+        },
+        {
+          "text": "不进群也能拿到：项目本身在 GitHub 上免费开源（{t:187}）",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是 UP 主演示自己做的插件和安装步骤。"
+        ]
+      },
+      "audience": [
+        "用 YouTube 看英文视频学习的人，不需要编程基础。视频里有能照着做的安装步骤，但要自己注册 SuperData、开一个大模型 API 并充值，要用 Chrome。"
+      ],
+      "notes": []
+    },
+    {
+      "n": 12,
+      "bvid": "BV1G2G369EZp",
+      "title": "28 分钟完整版：如何打造 AI-native 组织（5 个实践）",
+      "publisher": "张咋啦Zara",
+      "duration_s": 1690,
+      "published": "2026-08-01",
+      "views": 73000,
+      "summary": [
+        {
+          "text": "作者在飞书大会上的分享，认为 agent 用不好主要是因为缺少上下文，企业要让信息对 agent 可读。",
+          "t": [
+            27,
+            59
+          ]
+        },
+        {
+          "text": "她讲了会议、数据分析、招聘、团队共享 agent 和学习氛围五个方面的做法。",
+          "t": [
+            94,
+            126,
+            630,
+            821,
+            952,
+            1256
+          ]
+        },
+        {
+          "text": "并提醒新技术短期内可能先降低效率。",
+          "t": [
+            1598
+          ]
+        }
+      ],
+      "type": "观点评论（大会分享，讲观察和做法）。简介写明是在\"飞书绝活大会（北京）上的完整分享\"",
+      "tools": [
+        "飞书：[妙记]、群聊、日历（{t:106}、{t:576}）",
+        "Codex（{t:529}、{t:970}）",
+        "Anthropic 的 [Claude Tag]，把 [Claude] 放进 Slack 群（{t:1005}）",
+        "[aily] 的\"团队智能伙伴\"（{t:1036}）。名称按读音校对，没有核对画面"
+      ],
+      "content": [
+        "核心观点：agent 表现不好，大多是因为没给够 context；可以把 AI-native 换成\"agent-readable\"，让公司的信息对 agent 可读（{t:27}、{t:59}）",
+        "五个实践：会议、数据分析、招聘、团队级 agent、学习 AI 的氛围（{t:94}）",
+        "会议分三级：Level 1 用 AI 做纪要；Level 2 会后 agent 自己把待办办了；Level 3 agent 入会，会上边聊边办（{t:126}、{t:132}）。UP 主说 Level 3 是\"我们最近马上要上线的一个新功能，我们内部已经在[灰度]体验了\"（{t:150}）",
+        "UP 主自己的会后流程：agent 自动获取[妙记]，给三样东西：个性化总结、她要做的待办、agent 能做的待办，然后直接去做（{t:286}、{t:291}）",
+        "建议不是超级敏感的会都录下来，给 agent 当 context（{t:237}）",
+        "会中例子：开会时让 agent 总结客户刚才的反馈；会上让 agent 现场查数（{t:335}、{t:366}）",
+        "数据分析：把 Excel 发给 agent 做成可交互的 HTML 网页，例子是预算推演和报价配置器；UP 主说把这个做成了一个 Skill，是开源的，放在 PPT 里（{t:630}、{t:658}、{t:688}）",
+        "数据归因：一位数据分析师同事让 agent 每天扫消息、文档、[妙记]，更新一张业务动作表，做分析时参考（{t:704}）",
+        "招聘：让 agent 读沟通记录，提炼人才画像、写 JD、定筛简历标准、出面试题（{t:821}、{t:823}）；面试两轮，第一轮不让用 AI，第二轮只能用 AI、限时完成任务，并留存和 AI 的聊天记录（{t:888}、{t:897}、{t:910}）",
+        "团队级 agent：企业用 AI 的三个段位；团队共享的 agent 能让工作接力、让大家互相学用法、自动写周报（{t:952}、{t:1074}、{t:1163}）",
+        "学习氛围：干中学、先干后学；建议办全员装机活动，因为很多非技术部门卡在装不上 agent（{t:1256}、{t:1295}、{t:1448}）",
+        "感想：AI-native 组织没有标准答案；场景是\"长出来的\"；新技术短期可能先降低效率（{t:1491}、{t:1536}、{t:1598}）"
+      ],
+      "quotes": [
+        "「如果你发现 Agent 这个落地或者他的表现不好，大概率不是他的问题，是你的问题。」（{t:27}）",
+        "「会议的结束是工作的开始」（{t:247}）",
+        "「我们应该从先学后干变成先干后学」（{t:1295}）"
+      ],
+      "promotion": [
+        {
+          "text": "简介写着\"逐字稿和 PPT 可以进入飞书粉丝群领取\"，附粉丝群链接。视频和简介没有提到不进群的获取方式",
+          "kind": "promo"
+        },
+        {
+          "text": "视频里说\"我等会儿会把 ppt 发到群里，大家可以直接复制[粘贴]\"（{t:282}）",
+          "kind": "promo"
+        },
+        {
+          "text": "UP 主介绍飞书会议的 Level 3 时说：\"我们最近马上要上线的一个新功能\"（{t:150}）、\"我们内部已经在[灰度]体验了\"（{t:154}）。卡片只记录原话，不推断她和飞书的关系",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "没给出处",
+        "detail": [
+          "主体是 UP 主自己的观察和做法，以及同事分享的实践。另外提到两个来源：一篇讲生产力 J 型曲线的论文，给了名字\"[Productivity] J-Curve\"（{t:1598}），可以查；Shopify CEO 分享的一篇文章（{t:1334}），没给标题。"
+        ]
+      },
+      "audience": [
+        "想在团队或公司里推动用 AI 的管理者和团队负责人，不需要技术基础。例子大多基于飞书。视频讲思路和做法，没有一步步的操作；她说的会议工作流说明在 PPT 里，要进群领取。"
+      ],
+      "notes": []
+    },
+    {
+      "n": "E1",
+      "kind": "article",
+      "format": "post",
+      "url": "https://x.com/karpathy/status/2109361546505966046",
+      "embed": "https://x.com/karpathy/status/2109361546505966046",
+      "avatar": "https://pbs.twimg.com/profile_images/1296667294148382721/9Pr6XrPB_400x400.jpg",
+      "title": "Dusting off this tweet from April because this gap in shared understanding of LLM capability is *widening*",
+      "publisher": "Andrej Karpathy",
+      "platform": "X",
+      "length": "约 550 词",
+      "published": "2026-10-12",
+      "summary": [
+        {
+          "text": "作者把人们对大模型能力的认识差距画成一个\"漏斗\"：约 60 亿人几乎没接触过，10 到 20 亿人偶尔用免费版聊天产品，约 2000 万人在数学和编程上用前沿模型做大项目，约 5000 人能用到实验室内部的系统。",
+          "a": [],
+          "t": []
+        },
+        {
+          "text": "他认为漏斗由三点造成：问题够不够大够难、模型能力在可验证的数字领域最强、能用到哪一档的模型。",
+          "a": [],
+          "t": []
+        }
+      ],
+      "type": "观点评论",
+      "tools": [
+        "ChatGPT 一类的免费聊天产品"
+      ],
+      "content": [
+        "漏斗四层的人数是作者自己说的粗略估算（\"Napkin math\"）：约 60 亿（约 75%）几乎没接触过大模型；约 10 到 20 亿（约 20%）偶尔用免费版；约 2000 万（0.2%）在数学和编程上专业使用前沿模型；约 5000 人（约 0.00006%）能用到内部的前沿系统",
+        "第二层把聊天机器人当成更好的谷歌搜索或写作助手；作者说数学和编程以外的很多专业人士也在这一层，比如高管，他们理解在发生什么，但\"仍是二手的、有点抽象\"",
+        "第三层：大型复杂项目用一段提示就能交给智能体完成；作者说自己不到一年前还在手写代码",
+        "第四层：作者说外界看到的\"预览\"是成千上万个智能体连续几周协作做软件大项目，包括发现零日漏洞、做网络攻防、推进数学前沿；人类的审查和理解开始跟不上。他举了\"OpenAI-HF 事件\"和\"722 份前沿数学手稿\"为例，没有给链接",
+        "三个原因：影响随野心、问题规模和时间跨度变大；能力\"参差不齐\"，在数字化、可验证、有经济价值的领域最强；能用到的档次不同（免费、付费、内部）",
+        "帖子引用了作者 2026 年 4 月的一条帖子，页面上那条只显示开头"
+      ],
+      "quotes": [
+        "「The majority of professionals still see only a modest uplift.」（中文：大多数专业人士只感受到了有限的提升。）",
+        "「a small sliver of professionals are experiencing the vertigo of the curve going vertical」（中文：一小部分专业人士正经历曲线陡然竖起时的眩晕。）",
+        "「Capability peaks in domains that are digital, verifiable and economically valuable.」（中文：能力在数字化、可验证、有经济价值的领域达到顶峰。）"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "没给出处",
+        "detail": [
+          "人数是作者说的粗略估算；提到的\"OpenAI-HF 事件\"和\"722 份前沿数学手稿\"没有给链接。"
+        ]
+      },
+      "audience": [
+        "想弄明白为什么身边人对 AI 的看法差别这么大的人，不需要技术基础。"
+      ],
+      "notes": [
+        "注意：原帖约 550 词，超过 300 词，按提议的规则不放全文翻译；页面上方就是原帖本身。原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "E2",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "cover": "https://assets.claude.com/500bd9f7e6324d1a64ffed23b02919b660f4a943.jpg",
+      "title": "The components of agent memory",
+      "publisher": "Anthropic",
+      "platform": "Anthropic 网站",
+      "length": "约 4100 词",
+      "published": "2026-11-06",
+      "summary": [
+        {
+          "text": "文章讲怎样让 Claude 有\"记忆\"：把跨会话保留的知识写成文件，再用一个叫\"做梦\"（dreaming）的离线过程回看记录，改正错误，整理成新的笔记或 wiki。",
+          "a": [
+            "This process is often called dreaming"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中用几个测试说明各部分的作用，比如玩《宝可梦 红》时，新模型只写少量记忆文件却走得更远；改正一条写错的笔记后，Claude 走出了之前走不出的山洞。",
+          "a": [
+            "wrote nine files in two folders",
+            "caught its error, and rewrote it"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（附实验结果）",
+      "tools": [
+        "Claude（Sonnet 3.7",
+        "4.6",
+        "5",
+        "5.5，Opus 4.7",
+        "5",
+        "5.5，Fable 5）",
+        "Claude Managed Agents",
+        "Claude Code 的自动记忆（MEMORY.md）",
+        "CL-Bench 1.0",
+        "Harvey LAB 基准"
+      ],
+      "content": [
+        "文中的\"智能体记忆\"指 Claude 从经验中学到、跨会话保留、存成以后能读的知识；不包括改模型权重、单次对话内的学习和压缩{a:we mean knowledge that Claude gains from experience}（§Memory notes）",
+        "CL-Bench 1.0 数据库任务：每道题开一个新会话，只能读一个记忆文件夹。Sonnet 4.6 停在猜错因；Opus 5 是第一个\"闭环\"的模型，记下规则、规则的依据和遇到的陷阱{a:Claude Opus 5 was the first of these models to close the loop}",
+        "宝可梦测试，约 1 万步时：Sonnet 3.7 写了 413 个记忆文件、225 个文件夹，拿到 1 枚徽章；Fable 5 写了 9 个文件、2 个文件夹，外加一个 global.md，拿到 4 枚{a:Sonnet 3.7 wrote 413 memory files across 225 folders and earned one badge}{a:wrote nine files in two folders}（§Claude has learned to judge salience）",
+        "作者的建议：告诉 Claude 记忆是做什么用的，但不告诉它怎么用。给 Opus 5 和 Opus 4.7 规定\"只记失败\"后，记忆带来的提升大部分没了{a:it helps to tell Claude what memory is for, but not how to use it}{a:both Opus 5 and Opus 4.7 lost much of the performance boost}（§Steering Claude to write memory）",
+        "旧模型需要提示：提示 Sonnet 4.6 答题前先读记忆、再验证猜测，分数接近翻倍{a:nearly doubled its benchmark score}",
+        "做梦改正记忆：一条写错的笔记让 Claude 在宝可梦里三次掉回原路；做梦时对照会话记录改正后，它回到山洞并到达下一座城市{a:Claude dropped back onto that earlier route three times}{a:caught its error, and rewrote it}（§Dreaming can correct memory）",
+        "wiki：用约 35 万个内部文件（约 4.2 亿 token）测试，做梦从 2 轮加到 128 轮，25 道题的得分从 13% 升到 48%；搜索加 wiki 得分 61%，只用搜索 53%{a:grew from 13% to 48% of graded criteria}{a:compared with 53% when it had access to the search tool alone}",
+        "wiki 不总是有用：答案在单个文档里的任务，wiki 没有明显提升；有一次 wiki 比原文件还大{a:the wiki showed no clear gain in performance relative to search}",
+        "Claude Code 的自动记忆每次只加载 MEMORY.md 的前 200 行或 25 KB{a:It loads only the first 200 lines or 25 KB of MEMORY.md}",
+        "合同任务：多个智能体同写一张表时，57 条事实只保留了 41 条；改成每份合同一页、逐字引用条款后，简报满足全部评分标准{a:Claude had included only 41 of the 57 facts}{a:100% of the criteria could be met}"
+      ],
+      "quotes": [
+        "「Memory is, occasionally, a prediction.」（中文：记忆有时候是一种预测。）{a:Memory is, occasionally, a prediction}",
+        "「We’ve found that it helps to tell Claude what memory is for, but not how to use it.」（中文：我们发现，告诉 Claude 记忆是做什么用的会有帮助，但不必告诉它怎么用。）{a:it helps to tell Claude what memory is for, but not how to use it}",
+        "「no model can really know what will happen in future turns」（中文：没有哪个模型真的知道之后会发生什么。）{a:no model can really know what will happen in future turns}"
+      ],
+      "promotion": [
+        {
+          "text": "作者用\"我们\"谈自家产品：「We’ve found that dreaming has been a useful tool for helping us give Claude effective memory.」（中文：我们发现做梦这一做法有助于给 Claude 有效的记忆。）{a:dreaming has been a useful tool for helping us give Claude effective memory}",
+          "kind": "promo"
+        },
+        {
+          "text": "文末引导去看自家的 cookbook，学怎么用做梦和知识 wiki{a:See our cookbooks for getting started with dreaming and knowledge wikis}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "主体是作者团队自己的实验。另外提到了 Letta 和 UC Berkeley 研究者提出的\"睡眠时计算\"想法{a:Researchers at Letta and UC Berkeley proposed sleep-time compute}。"
+        ]
+      },
+      "audience": [
+        "想了解 AI 助手的\"记忆\"是怎么做的、为什么有时会记错的人。文中有不少模型名和测试名，要一点背景；没有讲怎么在自己的工具里设置。"
+      ],
+      "notes": [
+        "注意：原文约 4100 词，卡片只摘短句。点\"原文↗\"会打开原文，并尽量停在那一句。原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "E3",
+      "kind": "article",
+      "format": "podcast",
+      "url": "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do",
+      "audio": "https://api.substack.com/feed/podcast/225548309/71d8275eeec412027acf9c647a26c592.mp3",
+      "duration_s": 4433,
+      "youtube": "izuAcwXLDso",
+      "cover": "https://substackcdn.com/image/fetch/$s_!2-Vg!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F177c4a64-e725-4245-a623-4e441dbeb91b_2048x2048.png",
+      "title": "Coding is solved—now what do we do? | Simon Willison",
+      "publisher": "Lenny's Podcast",
+      "platform": "播客",
+      "length": "1:13:53",
+      "published": "2026-11-29",
+      "summary": [
+        {
+          "text": "嘉宾 Simon Willison 说自己做了 27 年软件工程师，过去六个月 98% 的代码是 AI 写的。他讲了\"AI mania\"（停不下来地让 AI 干活）和\"deep blue\"（技能被 AI 侵蚀的失落），以及\"简单的都做完了，剩下的都是难的\"。",
+          "a": [],
+          "t": [
+            89,
+            246,
+            436,
+            2056,
+            2129
+          ]
+        },
+        {
+          "text": "后半段谈 AI 找安全漏洞带来的补丁潮、他认为提示注入可能已被新模型解决，以及对 2027 年的预测。",
+          "a": [],
+          "t": [
+            2731,
+            3254,
+            3478
+          ]
+        }
+      ],
+      "type": "观点评论（访谈）",
+      "tools": [
+        "Claude Fable 5.2",
+        "Claude Opus 5.5",
+        "Claude Code {t:436} {t:722} {t:1942}",
+        "GPT-6 Astra",
+        "Gemini 4 Carbon {t:792} {t:3582}",
+        "Three.js {t:1358}"
+      ],
+      "content": [
+        "他说某些事上自己有 50 倍的效率，理由是编程本来就是一个循环，而智能体擅长长时间跑循环 {t:114} {t:131} {t:148}",
+        "他认为工程师仍然需要：判断能做什么、值得做什么、怎么权衡、性能和安全；风险最大的是只会照着需求写代码的人 {t:222} {t:351}",
+        "AI mania：新模型出来后，他一个周日发布了 6 个版本，同时睡不好 {t:436} {t:511} {t:527}",
+        "游戏：他让 Claude Opus 5.5 通宵 12 小时改一个即时战略游戏，它模拟了一千场对战并重新平衡，游戏变得好玩 {t:729} {t:736} {t:744}。他建议让 AI 用 HTML 和 Three.js 做游戏，别人不用安装就能玩 {t:1358} {t:1366}",
+        "找蜂鸣声：用五台设备的麦克风定位纸箱里的低电量报警声，误差约 40 厘米，花了约一个半小时 {t:1070} {t:1092} {t:1100}",
+        "deep blue：工具像\"喷气背包\"，但简单的活都被做掉了，剩下的都难，他说从没这么累过 {t:2107} {t:2121} {t:2129}",
+        "管理智能体像带团队：他观察到用得最好的朋友都做过团队负责人或工程经理 {t:2301} {t:2324}",
+        "安全：模型擅长找漏洞并利用；他一次发布修了 13 个安全问题；他担心已经卖出去的设备没法都打上补丁 {t:2708} {t:2928} {t:2987}",
+        "提示注入：他原本认为无解，现在愿意让智能体读自己的邮件，但说厂商没法证明 100% 安全 {t:3254} {t:3291} {t:3304}",
+        "对 2027 年最期待的是模型速度变快 {t:3478} {t:3510}",
+        "回看去年的预测：他认为\"一半工程师 95% 的代码由 AI 写\"已经实现，但说自己只看得到旧金山湾区等自己观察到的圈子 {t:4000} {t:4013} {t:4021}"
+      ],
+      "quotes": [
+        "「98% of the code I've written in the past six months has been written for me.」（中文：过去六个月我写的代码，98% 是 AI 替我写的。）{t:0}",
+        "「All of the easy stuff is done. All that is left is the hard stuff.」（中文：简单的都做完了，剩下的都是难的。）{t:35}",
+        "「The problem is they can't prove that it's 100% there.」（中文：问题是他们没法证明它百分之百可靠。）{t:3291}",
+        "「the one thing I don't think agents have is agency」（中文：我认为智能体唯一没有的，是主动性。）{t:3887}"
+      ],
+      "promotion": [
+        {
+          "text": "本期赞助商 WorkOS {t:365}–{t:422}，主持人在广告里说自己投资的创业公司扩张时都会用它 {t:414}；简介里有链接",
+          "kind": "promo"
+        },
+        {
+          "text": "本期赞助商 DX {t:1996}–{t:2047}，简介里有链接",
+          "kind": "promo"
+        },
+        {
+          "text": "结尾嘉宾请用 Python 的公司给 Python 软件基金会年度募捐捐款 {t:4305}",
+          "kind": "promo"
+        },
+        {
+          "text": "简介写着主持人可能投资了节目里谈到的公司",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "主要是嘉宾自己的经历和看法。部分说法没有来源：Linux 内核里有一个 21 年没被发现的漏洞 {t:2912}；实验室研究员 80% 到 90% 的代码由智能体写 {t:3680}。OpenAI 和 Hugging Face 的事件 {t:2764} 在简介里有链接。"
+        ]
+      },
+      "audience": [
+        "想知道一线工程师现在怎么用 AI、又承受着什么压力的人。不需要会写代码，但会谈到很多模型名和安全概念。"
+      ],
+      "notes": [
+        "注意：文字稿是这期节目在 YouTube 上的字幕；播放用的是节目 RSS 里的音频，两者长度一致。原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "E4",
+      "kind": "article",
+      "format": "post",
+      "url": "https://x.com/karpathy/status/2116957135661945283",
+      "embed": "https://x.com/karpathy/status/2116957135661945283",
+      "translation": [
+        "周末小项目：HackerTube。我受够了 YouTube 的推荐，于是让 Claude 从 Hacker News 20 年来的 4300 万条评论里，筛出 6454 个一直被人推荐的视频。观看体验\"明显\"更好，用 Opus 5.5 花了大约 2 小时：hackertube.org",
+        "- 推荐很好，而且不用任何登录（状态保存在本地浏览器会话里）",
+        "- 缩略图是视频中段的一帧代表画面，而不是那些经过 A/B 测试、极度优化的上传者封面",
+        "- 评论分析的底层数据打包成一个 zip 文件，把你的 Claude 指向它，让它做一个你自己的版本",
+        "- HackerTube 长视频版 ✊",
+        "再说说过程：",
+        "我用的是 Claude Code（Mac 桌面版），默认用 Opus 5.5、中等推理强度。我只和 Claude 对话，让它做所有事。我同步帮忙做的\"手动活\"只在浏览器里（让人想起 MenuGen）：1）在 Google Cloud 的界面里建了一个 API key，用来向 YouTube 查询视频信息；2）开了一台 VPS 服务器来提供服务；3）买了域名。服务器起来以后，我把 IP 给了 Claude，让它更新、加固安全、部署并优化代码，整件事它都做完了。",
+        "很多以前要花几周甚至几个月的好项目，现在几次提示就能在早饭时间搞定。还有什么是我们没想到的呢。"
+      ],
+      "cover": "https://pbs.twimg.com/media/HWDnuuCaIAA__wa.jpg?name=medium",
+      "avatar": "https://pbs.twimg.com/profile_images/1296667294148382721/9Pr6XrPB_400x400.jpg",
+      "title": "Weekend hack: HackerTube",
+      "publisher": "Andrej Karpathy",
+      "platform": "X",
+      "length": "约 233 词",
+      "published": "2026-11-02",
+      "summary": [
+        {
+          "text": "作者花约 2 小时，让 Claude 从 Hacker News 20 年的 4300 万条评论里筛出 6454 个反复被推荐的视频，做成一个不用登录的视频推荐网站 HackerTube。",
+          "a": [],
+          "t": []
+        },
+        {
+          "text": "他说自己只和 Claude 对话、让它做所有事，手动做的只有三件：在 Google Cloud 建一个 API key、开一台服务器、买域名。",
+          "a": [],
+          "t": []
+        }
+      ],
+      "type": "实操演示（个人项目记录）",
+      "tools": [
+        "Claude Code（Mac 桌面版）",
+        "Opus 5.5",
+        "Google Cloud",
+        "YouTube",
+        "Hacker News"
+      ],
+      "content": [
+        "数据：Hacker News 20 年的 4300 万条评论，筛出 6454 个反复被推荐的视频；作者说用 Opus 5.5 花了约 2 小时",
+        "网站的四个特点：不用登录（状态存在本地浏览器）、缩略图取视频中段的画面、评论分析数据可以打包下载、有长视频版",
+        "工具：Claude Code 的 Mac 桌面版，默认 Opus 5.5、中等推理强度",
+        "作者手动做的三件事：在 Google Cloud 建 API key（查 YouTube 视频信息）、开 VPS 服务器、买域名；部署和安全加固都交给 Claude",
+        "帖子没有说花了多少钱，也没有说遇到了什么问题"
+      ],
+      "quotes": [
+        "「I only talk to Claude and have it do everything」（中文：我只和 Claude 对话，让它做所有事。）",
+        "「Many awesome projects that would have normally taken weeks/months even can now be few-shotted for breakfast.」（中文：很多以前要花几周甚至几个月的好项目，现在几次提示就能在早饭时间搞定。）"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是作者自己的项目和做法。"
+        ]
+      },
+      "audience": [
+        "想看一个具体例子、了解\"只和 AI 对话就做出一个网站\"实际要做哪些事的人。不需要会写代码，但要知道 API key、服务器、域名大概是什么。"
+      ],
+      "notes": [
+        "注意：原帖 233 词，在 300 词以内，按规则放了全文翻译，标明是 AI 翻译；翻译只在原帖显示出来后才出现。原话后面括号里的中文也是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "A1",
+      "kind": "article",
+      "format": "article",
+      "url": "https://mp.weixin.qq.com/s/NPzwT-5_qt9ncWxYaaQpYg",
+      "avatar": "https://mmbiz.qpic.cn/mmbiz_png/sVEicxUTIAgM5CemxP0ibB0ZqZmJxJv21cFF23HCAsVDslPFo4icMmZFBnPoAAacibvibwiadibpMoSYvrm013RRcblDQ/0?wx_fmt=png",
+      "title": "程序员必看：Codex 和 Claude Code 实战对比，差别比你想的更大！",
+      "publisher": "涛哥聊Python",
+      "platform": "微信公众号",
+      "length": "约 2300 字，7 张图",
+      "published": "2025-09-27",
+      "summary": [
+        {
+          "text": "作者用两个小例子对比 Codex 和 Claude Code：Codex 根据一句需求生成 Flask 注册接口，Claude Code 生成带测试和安装说明的命令行项目。",
+          "a": [
+            "不到一分钟，就能看到Codex已经生成了一个可运行的接口",
+            "几分钟内，一个 CLI 工具的雏形就搭好了"
+          ],
+          "t": []
+        },
+        {
+          "text": "结论是 Codex 重在快、Claude Code 重在全，个人写小脚本选前者，团队做跨文件改动选后者。",
+          "a": [
+            "一句话总结：Codex 重在“快”，Claude Code 重在“全”。",
+            "如果你在团队里，需要处理跨文件改动和协作流程，Claude Code 更适合"
+          ],
+          "t": []
+        }
+      ],
+      "type": "测评对比",
+      "tools": [
+        "Codex（VScode 插件）",
+        "Claude Code（VScode 插件）",
+        "Flask",
+        "click"
+      ],
+      "content": [
+        "Codex 例子：在 VScode 安装 Codex 插件，输入一个有 4 条要求的 Flask 用户注册接口需求{a:写一个 Flask 用户注册接口，要求：}（§Codex 案例）。生成的代码在原文是截图，正文文字里没有",
+        "Claude Code 例子：要求用 click 框架、包含 src、tests、README.md、setup.py 的任务管理命令行项目{a:创建一个 Python 命令行任务管理工具项目，要求：}（§Claude Code 案例）。核心逻辑代码在原文是截图",
+        "对比表分五项：定位、适用范围、使用门槛、效率表现、集成能力；例如 Codex 是\"函数级别的代码生成器\"，Claude Code 是\"项目级别的智能合作者\"{a:函数级别的代码生成器}{a:项目级别的智能合作者}（§Codex 与 Claude Code 的对比）",
+        "两个例子只写了\"不到一分钟\"\"几分钟\"，没有给运行结果、测试是否通过或具体耗时；也没有写用的是哪个模型或版本"
+      ],
+      "quotes": [
+        "「Codex 用来快速生成小功能确实很顺手，但要写完整项目时就显得不够力」{a:Codex 用来快速生成小功能确实很顺手，但要写完整项目时就显得不够力}",
+        "「Claude Code 在项目级任务上帮了不少忙，但第一次用的时候也需要花时间去熟悉它的交互方式」{a:但第一次用的时候也需要花时间去熟悉它的交互方式}"
+      ],
+      "promotion": [
+        {
+          "text": "文末：\"我们现在已经上线了 Claude Code 的账号平台，可以点击左下角【阅读原文】快速体验\"{a:我们现在已经上线了 Claude Code 的账号平台}（§写在最后）",
+          "kind": "promo"
+        },
+        {
+          "text": "文末推荐作者的\"AI 编程出海训练营\"，并给出微信号，要求添加后发送暗号\"美金\"{a:推荐我的 AI 编程出海训练营}{a:发送暗号「美金」}",
+          "kind": "promo"
+        },
+        {
+          "text": "开头引导关注和设置星标{a:点击上方卡片关注我}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "没给出处",
+        "detail": [
+          "按篇幅最大的部分算：工具介绍、对比表和选择建议是作者自己的归纳，没有提到来源；两个例子是作者自己的演示（§Codex 案例、§Claude Code 案例）。"
+        ]
+      },
+      "audience": [
+        "刚听说这两个工具、想知道大概区别的人。文章没有讲配置、模型选择或真实项目里遇到的问题。"
+      ],
+      "notes": []
+    },
+    {
+      "n": "A2",
+      "kind": "article",
+      "format": "article",
+      "url": "https://juejin.cn/post/7621955917605683241",
+      "avatar": "https://p26-passport.byteacctimg.com/img/user-avatar/be4a61ff451931bd1940ef22138c7010~200x200.awebp",
+      "title": "我用了半年 OpenAI Codex，来聊聊这玩意到底行不行",
+      "publisher": "数据智能老司机",
+      "platform": "掘金",
+      "length": "约 8000 字，34 个小标题",
+      "published": "2026-03-28",
+      "summary": [
+        {
+          "text": "作者从重度用户的角度综述 OpenAI Codex：区分 2021 年的旧 Codex 和 2025 年起的 Agent 产品，拆解它的 Agent 循环，给出 AGENTS.md 的写法和 Codex 加 Claude Code 的混合用法。",
+          "a": [
+            "两个 Codex，别搞混了",
+            "Codex + Claude Code 的混合打法"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中的评测数字和企业案例大多引自公开报道，只写了来源名字，没有链接；作者在文末声明没有商业偏好。",
+          "a": [
+            "没有对任何一方的商业偏好"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（含原理讲解和用法示例）",
+      "tools": [
+        "Codex（CLI",
+        "Web",
+        "桌面 App",
+        "IDE 扩展",
+        "SDK",
+        "GitHub Action）",
+        "Claude Code",
+        "GPT-5.x 系列模型",
+        "AGENTS.md",
+        "MCP",
+        "OpenAI Agents SDK"
+      ],
+      "content": [
+        "\"两个 Codex\"：v1（2021–2023，已废弃）是 GPT-3 的代码微调版本；v2（2025 至今）是包含 CLI、Web、桌面 App、IDE 扩展、SDK 等的 Agent 产品{a:Codex v1（2021-2023，已废弃）}{a:Codex v2（2025 至今，本文主角）}（§一）",
+        "作者引用 SWE-Bench Pro：同一个模型在基础 scaffold 下 23%，优化后超过 45%，由此认为 Agent 框架的工程质量比选模型更重要{a:同一个模型，在基础 scaffold 下得分 23%，在优化后的 scaffold 下得分超过 45%。}（§三）",
+        "AGENTS.md：把约束写成可验证的否定规则；支持全局、项目根目录、子目录多层覆盖（例子是 AGENTS.override.md）；建议先从一个简短的根目录文件开始，Codex 犯错再加规则{a:先从一个简短的根目录 AGENTS.md 开始}（§四）",
+        "混合用法的命令示例：先用 Claude Code 做规划写进 docs/oauth-plan.md，再把小任务交给多个 `codex --full-auto` 并行执行，最后用 Codex 审查{a:先用 Claude Code 做规划}（§5.2）",
+        "成本：作者说两边入门价都是 20 美元/月，Codex 的 Token 消耗\"大约是 Sonnet 的一半、Opus 的十分之一\"，没有给出这个比例的来源（§5.3）",
+        "沙箱：作者说 Codex CLI 的沙箱在操作系统内核级别（macOS 用 Seatbelt，Linux 用 Landlock/namespace），Claude Code 依赖应用层 hooks{a:macOS 用 Seatbelt，Linux 用 Landlock/namespace}（§十）"
+      ],
+      "quotes": [
+        "「先说结论：Codex 很强，但没有任何一个 AI 编程工具是银弹。」{a:先说结论：Codex 很强，但没有任何一个 AI 编程工具是银弹。}",
+        "「把 AGENTS.md 当成是你和 Agent 之间的\"bug 修复日志\"，而不是提前写好的用户手册。」{a:而不是提前写好的用户手册}"
+      ],
+      "promotion": [
+        {
+          "text": "作者声明\"本文作者同时使用 Codex 和 Claude Code 作为日常开发工具，没有对任何一方的商业偏好\"{a:没有对任何一方的商业偏好}（§文末免责声明）",
+          "kind": "no_ads"
+        }
+      ],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "多数数字和案例写了来源名字：OpenAI 2026 年 1 月的技术文章、SWE-Bench Pro、METR、ZDNet、NxCode、Morphllm 等{a:OpenAI 在 2026 年 1 月发了一篇技术文章拆解这个循环}{a:NxCode 做过一个详细对比}。正文没有任何链接，用户要自己搜。部分说法提到了来源但查不到：\"一个 HN 用户\"\"一个社区帖子总结的经验\"\"一个架构对比文章的总结\"{a:一个社区帖子总结的经验是}{a:一个架构对比文章的总结很精准}。部分说法没有来源：Token 消耗比例（§5.3）。"
+        ]
+      },
+      "audience": [
+        "已经在用 AI 编程工具、想弄清 Codex 定位和用法的开发者。Agent 循环、App Server 协议这些部分需要技术背景。"
+      ],
+      "notes": [
+        "注意：§5.3 那一段在掘金页面上把美元符号当成了公式，同一句话重复显示、数字变形。卡片不从这一段摘原话。"
+      ]
+    },
+    {
+      "n": "A3",
+      "kind": "article",
+      "format": "article",
+      "url": "https://sspai.com/post/102181",
+      "avatar": "https://cdnfile.sspai.com/2025/04/29/b7eec5242b170a102377df53a77c494d.png?imageMogr2/auto-orient/thumbnail/!200x200r/gravity/center/crop/200x200/format/webp/ignore-error/1",
+      "title": "Claude Code 官方内部团队最佳实践！",
+      "publisher": "Immerse",
+      "platform": "少数派",
+      "length": "约 6000 字，36 个小标题",
+      "published": "2025-08-29",
+      "summary": [
+        {
+          "text": "一份 Claude Code 使用建议，分六部分：设置（CLAUDE.md、工具权限）、扩展工具（bash、MCP、自定义斜杠命令）、常见工作流、写好指令、headless 自动化、多个 Claude 并行。",
+          "a": [
+            "自定义您的设置",
+            "通过多 Claude 工作流程提升水平"
+          ],
+          "t": []
+        },
+        {
+          "text": "正文用 Anthropic 团队的口吻写，文末写\"由 Boris Cherny 撰写\"；文章没有写明是翻译，也没有给原文标题或链接。",
+          "a": [
+            "由 Boris Cherny 撰写。"
+          ],
+          "t": []
+        }
+      ],
+      "type": "实操演示（使用建议清单，没有完整的操作演示）",
+      "tools": [
+        "Claude Code",
+        "CLAUDE.md",
+        "MCP",
+        "gh CLI",
+        "git worktrees",
+        "Jupyter notebook"
+      ],
+      "content": [
+        "CLAUDE.md：Claude 开始对话时自动读入，适合写常用命令、核心文件、代码风格等{a:CLAUDE.md 是一个特殊文件，Claude 在开始对话时会自动将其拉入上下文}（§1a）",
+        "自定义斜杠命令：把提示模板放在 .claude/commands 文件夹的 Markdown 文件里，可以检入 git 给团队用{a:将提示模板存储在 .claude/commands 文件夹内的 Markdown 文件中}（§2c）",
+        "\"探索、规划、编码、提交\"：先让 Claude 读文件、明确说先不要写代码，再让它做计划，然后实施、提交；文中说前两步\"是至关重要的\"{a:但明确告诉它现在还不要编写任何代码}{a:步骤 #1-#2 是至关重要的}（§3a）",
+        "思考预算的四档说法：\"think\" < \"think hard\" < \"think harder\" < \"ultrathink\"{a:\"think\" < \"think hard\" < \"think harder\" < \"ultrathink\"}（§3a）",
+        "任务之间频繁用 /clear 重置上下文{a:在任务之间频繁使用 /clear 命令来重置上下文窗口}（§4f）",
+        "headless 模式：用 -p 标志在 CI、pre-commit hooks 等非交互环境里运行{a:使用-p标志和 prompt 来启用 headless mode}（§5）",
+        "多个 Claude 并行：一个写代码、另一个审查；用 git worktrees 让多个会话各做各的任务{a:让一个 Claude 编写代码，而另一个审查或测试它}{a:Git worktrees 允许您将同一仓库的多个分支 checkout 到单独的目录中}（§6a、§6c）"
+      ],
+      "quotes": [
+        "「Claude Code 故意设计得底层且不强加特定观点，提供接近原始模型访问的能力，不强制要求特定的工作流程。」{a:Claude Code 故意设计得底层且不强加特定观点}",
+        "「请将这些建议视为起点。」{a:请将这些建议视为起点}"
+      ],
+      "promotion": [
+        {
+          "text": "开头引导关注作者的公众号\"沉浸式趣谈\"，说\"更多内容只在公众号更新\"{a:关注公众号：#沉浸式趣谈}；附个人网站",
+          "kind": "promo"
+        },
+        {
+          "text": "开头请读者\"一键三连(点赞、评论、转发)\"{a:欢迎动动小手指一键三连}",
+          "kind": "promo"
+        },
+        {
+          "text": "文末有\"其他好文推荐\"，链接到作者的其他文章",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "文末写了作者名\"Boris Cherny\"{a:由 Boris Cherny 撰写。}，可以据此找到原文；但正文没有写明是翻译，也没有给原文标题或链接。开头作者自己写着\"转载请在文章开头注明出处和版权信息\"{a:转载请在文章开头注明出处和版权信息}。"
+        ]
+      },
+      "audience": [
+        "已经装好 Claude Code、想系统了解常见用法的人。文中多数建议没有配完整例子，要自己动手试。"
+      ],
+      "notes": [
+        "注意：正文开头一句原文就是\"Claude Code 发布了 Claude Code\"，卡片照录，不做改动或推测。{a:Claude Code 发布了 Claude Code}"
+      ]
+    }
+  ]
+}

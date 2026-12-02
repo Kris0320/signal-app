@@ -46,7 +46,7 @@
   let data = null, filter = "all", current = null, returnTo = null;
   async function load() {
     const local = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(location.hostname);
-    for (const url of [...(local ? ["data/videos.local.json"] : []), "data/videos.sample.json"]) {
+    for (const url of [...(local ? ["data/videos.local.json"] : []), "data/videos.published.json", "data/videos.sample.json"]) {
       try {
         const res = await fetch(url, { cache: "no-cache" });
         if (res.ok) {
