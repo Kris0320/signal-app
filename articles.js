@@ -111,11 +111,11 @@
         <p class="art-fcard__sum">${guide}</p>
       </article>`;
     }
-    // The thumbnail is the author's or account's own picture. Without a real picture there is no placeholder:
-    // a tile repeating the platform name added nothing (owner's note, 2026-12-02); the text takes the full width.
+    // The thumbnail is the author's or account's own picture; if it is missing or fails, the platform tile.
+    const tileHtml = `<span class="art-row__thumb art-row__thumb--tile ${p.cls}">${esc(p.short)}</span>`;
     const thumb = a.avatar
-      ? `<img class="art-row__thumb" src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
-      : "";
+      ? `<img class="art-row__thumb" src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.tile" data-tile="${esc(tileHtml)}">`
+      : tileHtml;
     // The platform is named once, as text at the start of the meta line (no separate tag).
     const rowMeta = [a.format === "post" ? a.platform : (a.platform || p.short).replace("微信", ""), a.publisher, readTime(a), a.published ? agoText(monthsAgo(a.published)) : ""]
       .filter(Boolean).map(esc).join(" · ");
@@ -230,12 +230,8 @@
     } else if (a.cover) {  // a blog with a share image: show it where an event shows its poster
       media.classList.add("art-top--cover");
       media.innerHTML = `<img class="art-top__cover" src="${esc(a.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
-    } else if (a.format === "post" || a.format === "blog" || a.format === "podcast") {
-      media.classList.add("hidden");  // nothing to show: no empty placeholder (owner's feedback, 2026-12-01)
-    } else {  // the M0.5 Chinese articles keep their platform tile
-      const p = tile(a);
-      media.className = `detail-media detail-media--source ${p.cls}`;
-      media.textContent = p.short;
+    } else {  // nothing real to show: no placeholder tile on the article page (owner's feedback, 2026-12-01/02)
+      media.classList.add("hidden");
     }
   }
 
