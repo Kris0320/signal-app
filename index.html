@@ -4,18 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Signal · 前沿 AI 精选</title>
-  <!-- Home-screen app (Safari "Add to Home Screen"): full screen, and a status bar that takes the page's colour.
-       theme-color is switched to dark on the Videos page by videos.js, so no light band shows above the dark feed. -->
+  <!-- Home-screen app (Safari "Add to Home Screen"): full screen. iOS reads the status-bar style once, at launch,
+       so it cannot follow the page: it is translucent (white text over the page), the dark Videos feed runs under it,
+       and the light pages get an indigo strip behind it (styles.css, "Home-screen status bar"). theme-color still
+       follows the page for browsers that use it. -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Signal" />
   <meta name="theme-color" content="#FBF8FD" id="theme-color" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <script>  // before first paint: the status-bar strip is only for the home-screen app
+    if (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches) document.documentElement.classList.add("standalone");
+  </script>
   <link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="styles.css?v=20260513-1" />
+  <link rel="stylesheet" href="styles.css?v=20261203-1" />
   <link rel="stylesheet" href="videos.css?v=20261202-2" />
   <link rel="stylesheet" href="articles.css?v=20261202-21" />
 </head>
@@ -391,7 +396,7 @@
   <script src="swipe.js?v=20261202-3"></script>
   <script src="edge-back.js?v=20261202-1"></script>
   <script src="script.js?v=20261202-11"></script>
-  <script src="videos.js?v=20261202-7"></script>
+  <script src="videos.js?v=20261203-1"></script>
   <script src="articles.js?v=20261202-22"></script>
   <script src="saved.js?v=20261202-2"></script>
 </body>
