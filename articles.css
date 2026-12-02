@@ -173,3 +173,10 @@
 .event-card--swipe { grid-template-columns: 64px 1fr; }
 .event-card__meta { flex-wrap: nowrap; }
 .list-hidden { display: block; margin: 8px auto 16px; padding: 8px 12px; border: 0; background: none; font-size: 13px; color: var(--on-surface-variant); cursor: pointer; }
+
+/* Saved page rows: same thumbnail ladder; a video thumbnail keeps its 16:9 shape */
+.art-row--saved { margin-bottom: 10px; }
+.art-row__thumb--video { width: 112px; height: 63px; }
+.art-row--saved .art-row__side { flex-direction: row; align-items: center; gap: 8px; }
+.art-row--saved .art-row__thumb { width: 64px; height: 64px; }
+.art-row--saved .art-row__thumb--video { width: 96px; height: 54px; }

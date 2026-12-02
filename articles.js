@@ -140,6 +140,26 @@
     </article>`;
   }
 
+  // Saved page row: the list's thumbnail ladder (cover, author or account picture, platform icon, nothing),
+  // title, meta, and a filled bookmark that un-saves (the Saved page is where saves are managed).
+  function savedRow(a, id) {
+    const pic = [a.cover, a.avatar].filter(Boolean);
+    const logo = LOGOS[a.platform];
+    const logoHtml = logo ? `<span class="art-row__thumb art-row__thumb--logo"><img src="${esc(logo)}" alt="" loading="lazy" referrerpolicy="${refPolicy(logo)}" onerror="this.parentElement.remove()"></span>` : "";
+    const thumb = pic.length
+      ? `<img class="art-row__thumb" src="${esc(pic[0])}" alt="" loading="lazy" referrerpolicy="${refPolicy(pic[0])}" data-next="${esc(pic[1] || "")}" data-logo="${esc(logoHtml)}" onerror="if(this.dataset.next){const n=this.dataset.next;this.dataset.next='';this.src=n;}else{this.outerHTML=this.dataset.logo;}">`
+      : logoHtml;
+    const plat = (a.platform || "").replace("微信", "");
+    const meta = [plat.includes(a.publisher) ? "" : plat, a.publisher, readTime(a)].filter(Boolean).map(esc).join(" · ");
+    return `<article class="art-row art-row--saved" data-saved-art="${id}">
+      <div class="art-row__main">
+        <h3 class="art-row__title">${esc(a.title)}</h3>
+        <div class="art-row__meta"><span class="art-row__src">${meta}</span></div>
+      </div>
+      <div class="art-row__side">${thumb}<button class="art-fcard__save is-saved" data-art-save="${esc(idOf(a))}" aria-label="取消收藏" aria-pressed="true">${BOOKMARK(true)}</button></div>
+    </article>`;
+  }
+
   // The compact row, kept for the Saved page.
   function card(a, i, attr = "data-art") {
     const p = tile(a);
@@ -392,7 +412,7 @@
   // For the Saved page (saved.js): the same card, and opening an article by id. Back returns to Saved.
   window.SignalArticles = {
     async all() { if (!data) data = await load(); return data.articles; },
-    cardHtml: (a, i) => card(a, i, "data-saved-art"),
+    cardHtml: (a, i) => savedRow(a, i),
     async open(id) {
       const arts = await this.all();
       const i = arts.findIndex(a => idOf(a) === id);

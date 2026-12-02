@@ -494,9 +494,9 @@
     return `
       <div class="saved-item" data-event="${ev.id}">
         <div class="saved-item__date">
-          <div class="saved-item__date-m">${d.toLocaleDateString("en-GB", { month: "short" }).toUpperCase()}</div>
+          <div class="saved-item__date-m">${d.getMonth() + 1}月</div>
           <div class="saved-item__date-d">${d.getDate()}</div>
-          <div class="saved-item__date-w">${d.toLocaleDateString("en-GB", { weekday: "short" })}</div>
+          <div class="saved-item__date-w">周${WEEKDAY[d.getDay()]}</div>
         </div>
         <div class="saved-item__body">
           <div class="saved-item__title">${ev.title}</div>
@@ -510,7 +510,7 @@
             ${ev.price == null ? "" : `<span class="event-card__price${priceClass}">${priceLabel(ev.price)}</span>`}
           </div>
         </div>
-        <button class="saved-item__save" data-action="toggle-save" data-event="${ev.id}" aria-label="Unsave">
+        <button class="saved-item__save" data-action="toggle-save" data-event="${ev.id}" aria-label="取消收藏">
           <svg viewBox="0 0 24 24" width="22" height="22"
                fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 3h12v18l-6-3-6 3V3z"/>
