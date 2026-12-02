@@ -1244,6 +1244,11 @@
     renderRecent();
     renderSaved();
     wireEvents();
+    // Event detail: system back and, in a home-screen app, a left-edge swipe return like its back button (edge-back.js).
+    window.SignalEdgeBack?.attach(document.querySelector('[data-screen="detail"]'), {
+      name: "event",
+      button: () => document.querySelector('[data-screen="detail"] [data-action="close-detail"]'),
+    });
     showScreen(state.screen);  // articles first (PRD v1.1); the events tab is third
     setInterval(refreshEvents, EVENTS_REFRESH_MS);
   }

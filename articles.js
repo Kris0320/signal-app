@@ -576,6 +576,16 @@ ${body.access === "full" ? "" : `<div class="more"><p>以上是开头部分。</
     openReader(current);
   });
 
+  // Back: the button, the system back and, in a home-screen app, a left-edge swipe (edge-back.js).
+  // With the reading drawer open, a back closes the drawer first.
+  const readerOpen = () => !!reader && !reader.box.classList.contains("hidden");
+  window.SignalEdgeBack?.attach(detail, {
+    name: "article",
+    button: () => detail.querySelector("[data-art-back]"),
+    intercept: () => (readerOpen() ? (closeReader(), true) : false),
+    blocked: readerOpen,
+  });
+
   detail.querySelector("[data-art-back]").addEventListener("click", () => {
     closeReader(true);
     stopAudio();
