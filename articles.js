@@ -111,12 +111,19 @@
         <p class="art-fcard__sum">${guide}</p>
       </article>`;
     }
-    const thumb = a.avatar ? img("art-row__thumb", a.avatar) : `<span class="art-row__thumb art-row__thumb--tile ${p.cls}">${esc(p.short)}</span>`;
+    // The thumbnail is the author's or account's own picture; if it is missing or fails, the platform tile.
+    const tileHtml = `<span class="art-row__thumb art-row__thumb--tile ${p.cls}">${esc(p.short)}</span>`;
+    const thumb = a.avatar
+      ? `<img class="art-row__thumb" src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.tile" data-tile="${esc(tileHtml)}">`
+      : tileHtml;
+    // The platform is named once, as text at the start of the meta line (no separate tag).
+    const rowMeta = [a.format === "post" ? a.platform : (a.platform || p.short).replace("微信", ""), a.publisher, readTime(a), a.published ? agoText(monthsAgo(a.published)) : ""]
+      .filter(Boolean).map(esc).join(" · ");
     return `<article class="art-row" data-art="${i}">
       <div class="art-row__main">
         <h3 class="art-row__title">${esc(a.title)}</h3>
         ${hasChinese(a.title) ? "" : `<p class="art-row__sum">${guide}</p>`}
-        <div class="art-row__meta">${a.avatar ? `<span class="art-fcard__fmt ${p.cls}">${esc(p.short)}</span>` : ""}<span class="art-row__src">${meta}</span>${promoTag}</div>
+        <div class="art-row__meta"><span class="art-row__src">${rowMeta}</span>${promoTag}</div>
       </div>
       <div class="art-row__side">${thumb}${save}</div>
     </article>`;
