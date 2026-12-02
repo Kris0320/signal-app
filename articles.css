@@ -158,3 +158,17 @@
 /* Third step of the image ladder: the platform's own icon, small and centred on white */
 .art-row__thumb--logo { display: inline-flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--surface-container-high); box-sizing: border-box; }
 .art-row__thumb--logo img { width: 40px; height: 40px; object-fit: contain; }
+
+/* Left swipe on list cards (swipe.js): actions sit just right of the card and slide in with it */
+.art-fcard, .art-row, .event-card--swipe { position: relative; touch-action: pan-y; transition: transform 0.2s ease; }
+#articles-scroll, .screen--feed .feed-scroll { overflow-x: hidden; }
+.swipe-actions { position: absolute; top: 0; bottom: 0; left: calc(100% + 8px); width: 140px; display: flex; gap: 6px; }
+.swipe-actions__btn { flex: 1; border: 0; border-radius: 12px; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; }
+.swipe-actions__btn.is-save { background: var(--primary); }
+.swipe-actions__btn.is-hide { background: var(--outline); }
+/* "Saved" as information, not a button */
+.saved-mark { flex: 0 0 auto; display: inline-flex; align-items: center; color: var(--primary); margin-left: auto; padding-left: 6px; }
+.saved-mark svg { width: 16px; height: 16px; }
+.event-card--swipe { grid-template-columns: 64px 1fr; }
+.event-card__meta { flex-wrap: wrap; }
+.list-hidden { display: block; margin: 8px auto 16px; padding: 8px 12px; border: 0; background: none; font-size: 13px; color: var(--on-surface-variant); cursor: pointer; }
