@@ -81,7 +81,10 @@
     const plat = a.format && a.format !== "article" && a.platform && !a.platform.includes(a.publisher) && a.platform !== p.short ? a.platform : "";
     const bits = [a.publisher, plat,
       a.length ? a.length.split("，")[0] : "", a.published ? agoText(monthsAgo(a.published)) : ""].filter(Boolean);
+    // The page's own share image (og:image), when it has one: linked from the publisher, never copied (PRD 6.4).
+    const cover = a.cover ? `<img class="art-fcard__cover" src="${esc(a.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
     return `<article class="art-fcard" data-art="${i}">
+      ${cover}
       <div class="art-fcard__top">
         <span class="art-fcard__fmt ${p.cls}">${esc(p.short)}</span>
         <span class="art-fcard__src">${bits.map(esc).join(" · ")}</span>
@@ -182,14 +185,18 @@
       if (a.translation?.length) showTranslationWhenEmbedded(a);
     } else if (a.format === "podcast" && a.audio) {
       media.classList.add("art-top--pod");
+      const coverImg = a.cover ? `<img class="art-top__cover" src="${esc(a.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
       const segs = segments(a);
       const pct = x => Math.min(100, (x / a.duration_s) * 100).toFixed(2);
-      media.innerHTML = `<audio controls preload="metadata" src="${esc(a.audio)}"></audio>
+      media.innerHTML = `${coverImg}<audio controls preload="metadata" src="${esc(a.audio)}"></audio>
         <div class="art-tl">${segs.map((g, k) => {
           const end = k + 1 < segs.length ? segs[k + 1].t : a.duration_s;
           return `<button class="art-seg${g.promo ? " art-seg--promo" : ""}" data-t="${g.t}" style="left:${pct(g.t)}%;width:calc(${pct(end - g.t)}% - 2px)" aria-label="${mmss(g.t)}"></button>`;
         }).join("")}</div>
         <p class="art-tip" aria-live="polite">点一段或证据里的时间，从那里开始播。橙色是推广。</p>`;
+    } else if (a.cover) {  // a blog with a share image: show it where an event shows its poster
+      media.classList.add("art-top--cover");
+      media.innerHTML = `<img class="art-top__cover" src="${esc(a.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
     } else if (a.format === "post" || a.format === "blog" || a.format === "podcast") {
       media.classList.add("hidden");  // nothing to show: no empty placeholder (owner's feedback, 2026-12-01)
     } else {  // the M0.5 Chinese articles keep their platform tile
