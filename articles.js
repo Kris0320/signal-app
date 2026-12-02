@@ -111,11 +111,11 @@
         <p class="art-fcard__sum">${guide}</p>
       </article>`;
     }
-    // The thumbnail is the author's or account's own picture; if it is missing or fails, the platform tile.
-    const tileHtml = `<span class="art-row__thumb art-row__thumb--tile ${p.cls}">${esc(p.short)}</span>`;
+    // The thumbnail is the author's or account's own picture. Without a real picture there is no placeholder:
+    // a tile repeating the platform name added nothing (owner's note, 2026-12-02); the text takes the full width.
     const thumb = a.avatar
-      ? `<img class="art-row__thumb" src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.tile" data-tile="${esc(tileHtml)}">`
-      : tileHtml;
+      ? `<img class="art-row__thumb" src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+      : "";
     // The platform is named once, as text at the start of the meta line (no separate tag).
     const rowMeta = [a.format === "post" ? a.platform : (a.platform || p.short).replace("微信", ""), a.publisher, readTime(a), a.published ? agoText(monthsAgo(a.published)) : ""]
       .filter(Boolean).map(esc).join(" · ");
