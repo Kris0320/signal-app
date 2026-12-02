@@ -1,11 +1,12 @@
-// Full text for the owner's private reading drawer (owner's decision, 2026-12-02).
+// Reading drawer: an article's body, fetched live when it is opened (owner's decision, 2026-12-02).
 //
-// When the owner opens an article in Signal, this fetches the original page live, extracts the body with
-// Readability and returns it. Nothing is stored: no copy goes into the repo, and the response is not cached by
-// any shared cache. Only someone with the read key (env SIGNAL_READ_KEY) gets a response, and only for article
-// URLs that are on a published card, so it cannot be used as an open proxy.
+// Everyone gets an excerpt (the opening, about 300 words) with a link to continue on the original site. The full
+// body needs a key: the owner's (env SIGNAL_READ_KEY) or a guest key for interviewers (env SIGNAL_GUEST_KEYS,
+// "key:YYYY-MM-DD,key2:YYYY-MM-DD", each valid through that day, Beijing time). Nothing is stored: no copy goes
+// into the repo and responses are not cached by shared caches. Only article URLs on a published card are served,
+// so this cannot be used as an open proxy.
 //
-// GET /api/fulltext?url=<article url>   header: X-Signal-Key: <key>
+// GET /api/fulltext?url=<article url>   optional header: X-Signal-Key: <key>
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -22,11 +23,42 @@ function allowedUrls() {
   return allowed;
 }
 
-function keyOk(given) {
-  const want = process.env.SIGNAL_READ_KEY || "";
-  if (!want || typeof given !== "string") return false;
-  const a = Buffer.from(given), b = Buffer.from(want);
-  return a.length === b.length && timingSafeEqual(a, b);
+const same = (a, b) => {
+  const x = Buffer.from(a), y = Buffer.from(b);
+  return x.length === y.length && timingSafeEqual(x, y);
+};
+// "full" for a valid key, else why not: "none", "bad" or "expired".
+function access(given) {
+  if (typeof given !== "string" || !given) return "none";
+  if (process.env.SIGNAL_READ_KEY && same(given, process.env.SIGNAL_READ_KEY)) return "full";
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);  // Beijing date
+  for (const entry of (process.env.SIGNAL_GUEST_KEYS || "").split(",")) {
+    const [k, until] = entry.trim().split(":");
+    if (k && same(given, k)) return until && today > until ? "expired" : "full";
+  }
+  return "bad";
+}
+
+// The opening of the body: whole top-level blocks until about 300 words (a CJK character counts as half a word).
+const EXCERPT_WORDS = 300;
+function excerpt(html) {
+  const { document } = parseHTML(`<div id="x">${html}</div>`);
+  const count = t => (t.match(/[A-Za-z0-9'’-]+/g) || []).length + (t.match(/[\u3400-\u9fff]/g) || []).length / 2;
+  const out = [];
+  let words = 0, done = false;
+  // Walk the blocks in order; a block too big to take whole (a wrapper) is opened and walked in turn.
+  const walk = parent => {
+    for (const el of [...parent.children]) {
+      if (done) return;
+      const n = count(el.textContent || "");
+      if (words + n <= EXCERPT_WORDS * 1.3) { out.push(el.outerHTML); words += n; }
+      else if (el.children.length) walk(el);
+      else { if (!words) out.push(el.outerHTML); done = true; }
+      if (words >= EXCERPT_WORDS) done = true;
+    }
+  };
+  walk(document.getElementById("x"));
+  return out.join("\n");
 }
 
 const send = (res, status, body) => {
@@ -37,8 +69,7 @@ const send = (res, status, body) => {
 };
 
 export default async function handler(req, res) {
-  if (!process.env.SIGNAL_READ_KEY) return send(res, 503, { error: "not configured" });
-  if (!keyOk(req.headers["x-signal-key"])) return send(res, 401, { error: "bad key" });
+  const key = access(req.headers["x-signal-key"]);
   const url = new URL(req.url, "http://x").searchParams.get("url") || "";
   if (!allowedUrls().has(url)) return send(res, 404, { error: "not a published article" });
 
@@ -74,6 +105,8 @@ export default async function handler(req, res) {
     title: article.title || "",
     byline: article.byline || "",
     site: article.siteName || new URL(url).hostname.replace(/^www\./, ""),
-    html: article.content,
+    access: key === "full" ? "full" : "excerpt",
+    key,  // "full", "none", "bad" or "expired", so the page can tell a guest their link has run out
+    html: key === "full" ? article.content : excerpt(article.content),
   });
 }

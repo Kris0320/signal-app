@@ -237,7 +237,7 @@
       open.href = a.url;
       open.classList.remove("is-off");
       open.dataset.reader = canRead(a) ? "1" : "";
-      open.querySelector("span").textContent = canRead(a) ? "读全文" : (OPEN_LABEL[a.format] || "读原文");
+      open.querySelector("span").textContent = canRead(a) && readKey() ? "读全文" : (OPEN_LABEL[a.format] || "读原文");
     } else {
       open.removeAttribute("href");
       open.classList.add("is-off");
@@ -401,12 +401,12 @@
   });
 
   // ----------------------------------------------------------
-  // Private reading drawer (owner only, 2026-12-02)
+  // Reading drawer (owner's decision, 2026-12-02)
   // ----------------------------------------------------------
-  // With the read key on this device, "读全文" opens the article's body in a bottom drawer instead of leaving
-  // Signal. The body is fetched live by api/fulltext.js and never stored. Without the key (every other visitor)
-  // the button links to the original as before. Turn it on once per device by opening the site with
-  // #readkey=<key>; #readkey=off turns it off.
+  // A blog post or article opens in a bottom drawer instead of leaving Signal. The body is fetched live by
+  // api/fulltext.js and never stored. Visitors get the opening (about 300 words) and a link to continue on the
+  // original site; a key (the owner's, or a guest key with an end date for interviewers) gets the whole text.
+  // A key is saved once per device by opening the site with #readkey=<key>; #readkey=off removes it.
   const KEY_STORE = "signal.readkey.v1";
   const readKey = () => { try { return localStorage.getItem(KEY_STORE) || ""; } catch { return ""; } };
   {
@@ -433,7 +433,8 @@
       toast(k.trim() ? "已开启全文阅读" : "已关闭全文阅读");
     });
   }
-  function canRead(a) { return !!readKey() && !!a.url && (a.format === "blog" || a.format === "article"); }
+  // Everyone reads in the drawer: visitors get the opening (about 300 words), a key gets the whole text.
+  function canRead(a) { return !!a.url && (a.format === "blog" || a.format === "article"); }
 
   const fetched = new Map();  // url → body, for this visit only
   let reader = null;
@@ -519,11 +520,15 @@
   code { font-size: 0.9em; } blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid #C7C5D0; color: #46464F; }
   table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 14px; }
   td, th { border: 1px solid #E3E1E6; padding: 6px 8px; }
+  .more { margin: 28px 0 0; padding: 20px 0 0; border-top: 1px solid #E3E1E6; text-align: center; }
+  .more p { margin: 0 0 12px; font-size: 14px; color: #76767F; }
+  .more__btn { display: inline-block; padding: 12px 22px; border-radius: 24px; background: #4A5BA9; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }
 </style></head><body>
-<p class="note">全文由 Signal 打开时临时获取，仅供个人阅读，以原网站为准。</p>
+<p class="note">${body.access === "full" ? "全文" : "节选"}由 Signal 打开时临时获取，以原网站为准。</p>
 <h1>${esc(body.title || a.title)}</h1>
 ${body.byline ? `<p class="by">${esc(body.byline)}</p>` : ""}
 ${body.html}
+${body.access === "full" ? "" : `<div class="more"><p>以上是开头部分。</p><a class="more__btn" href="${esc(a.url)}">继续在原网站阅读 →</a></div>`}
 </body></html>`;
   }
 
@@ -533,29 +538,29 @@ ${body.html}
     r.orig.href = a.url;
     r.frame.classList.add("hidden");
     r.state.classList.remove("hidden");
-    r.state.textContent = "正在获取全文…";
+    r.state.textContent = "正在获取原文…";
     r.back.classList.remove("hidden");
     requestAnimationFrame(() => r.box.classList.remove("hidden"));
-    let body = fetched.get(a.url);
+    const key = readKey();
+    let body = fetched.get(key + " " + a.url);
     if (!body) {
       try {
-        const res = await fetch(`/api/fulltext?url=${encodeURIComponent(a.url)}`, { headers: { "X-Signal-Key": readKey() } });
+        const res = await fetch(`/api/fulltext?url=${encodeURIComponent(a.url)}`, { headers: key ? { "X-Signal-Key": key } : {} });
         const json = await res.json().catch(() => ({}));
-        if (res.status === 401) {
+        if (key && (json.key === "bad" || json.key === "expired")) {  // a wrong or run-out key: drop it, show the excerpt
           try { localStorage.removeItem(KEY_STORE); } catch {}
-          r.state.textContent = "阅读钥匙不对，已清除。可以点右上角去原网站看。";
-          return;
+          toast(json.key === "expired" ? "阅读链接已过期，现在显示开头部分" : "阅读钥匙不对，已清除");
         }
         if (!res.ok) {
           const why = { "source unreachable": "原网站连不上", "no readable body": "页面里没有能读的正文", "not a published article": "这篇不在卡片里", "not configured": "服务器还没设置阅读钥匙" }[json.error]
             || (/^source answered (\d+)/.test(json.error || "") ? `原网站返回 ${json.error.match(/\d+/)[0]}` : `错误 ${res.status}`);
-          r.state.textContent = `没能取到全文（${why}）。可以点右上角去原网站看。`;
+          r.state.textContent = `没能取到原文（${why}）。可以点右上角去原网站看。`;
           return;
         }
         body = json;
-        fetched.set(a.url, body);
+        fetched.set(key + " " + a.url, body);
       } catch {
-        r.state.textContent = "网络出错，没能取到全文。可以点右上角去原网站看。";
+        r.state.textContent = "网络出错，没能取到原文。可以点右上角去原网站看。";
         return;
       }
     }
