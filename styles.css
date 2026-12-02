@@ -1095,3 +1095,18 @@ input { font-family: inherit; }
 .screen--detail.is-active ~ .toast {
   bottom: calc(var(--safe-bottom) + 96px);
 }
+
+/* ============================================================
+   Home-screen status bar (index.html): translucent, white text. On the light pages an indigo strip sits behind
+   it so the time and battery stay readable; the dark Videos feed simply runs under it.
+   ============================================================ */
+html.standalone body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--safe-top);
+  background: var(--primary);
+  z-index: 50;
+  pointer-events: none;
+}
+html.standalone.on-videos body::before { display: none; }
