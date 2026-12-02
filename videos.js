@@ -502,7 +502,7 @@
   const LIGHT = themeMeta?.getAttribute("content") || "#FBF8FD";
   new MutationObserver(async () => {
     themeMeta?.setAttribute("content", screen.classList.contains("is-active") ? "#0E0E12" : LIGHT);
-    document.documentElement.classList.toggle("on-videos", screen.classList.contains("is-active"));  // no strip over the dark feed
+    document.documentElement.classList.toggle("on-videos", screen.classList.contains("is-active"));  // dark page base: iOS tints the top edge from it
     // A history entry for the feed, so the system back (Safari's edge swipe, Android's back) returns from it.
     if (screen.classList.contains("is-active") && history.state?.signal !== "videos") history.pushState({ signal: "videos" }, "");
     if (!screen.classList.contains("is-active") && history.state?.signal === "videos") history.replaceState(null, "");
