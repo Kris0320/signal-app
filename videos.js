@@ -298,6 +298,20 @@
       </div>`;
   }
 
+  // Video segment guide: each chapter's start time, title and a short guide, with the facts that start inside it
+  // (5 s of slack, as chapter marks and captions rarely line up exactly). Facts without a time come last.
+  function segmentsHtml(v) {
+    const segs = v.segments;
+    const facts = (v.content || []).filter(e => typeof e === "string");
+    const first = e => { const m = e.match(/\{t:(\d+)\}/); return m ? Number(m[1]) : null; };
+    const at = t => { let k = -1; segs.forEach((s, i) => { if (s.t != null && s.t <= t + 5) k = i; }); return k; };
+    const groups = segs.map(() => []), rest = [];
+    facts.forEach(e => { const t = first(e); const k = t == null ? -1 : at(t); (k < 0 ? rest : groups[k]).push(e); });
+    const rows = segs.map((s, i) => `<li>${s.t != null ? rich(`{t:${s.t}}`, v) : ""}<b>${esc(s.h)}</b><p>${rich(s.text, v)}</p>${groups[i].length ? `<ul class="vp__facts">${groups[i].map(e => `<li>${rich(e, v)}</li>`).join("")}</ul>` : ""}</li>`).join("");
+    return `<h3>分段导读 <span class="vp__ai">AI 概括</span></h3><ol class="vp__segments">${rows}</ol>
+      ${rest.length ? `<h3>其他具体内容</h3><ul>${rest.map(e => `<li>${rich(e, v)}</li>`).join("")}</ul>` : ""}`;
+  }
+
   function evidenceHtml(v, last, noEnd = false) {
     const list = (title, items, ordered) => {
       if (!items?.length) return `<h3>${title}</h3><p class="vp__none">没有提到。</p>`;
@@ -313,7 +327,7 @@
     return `<div class="vp__type">${esc(v.type || "")}<span>AI 建议的类型</span></div>
       <div class="vp__summary">${(v.summary || []).map(s => esc(s.text)).join("")}</div>
       <h3 data-anchor="promo">推广信息</h3>${promos.length ? `<ul>${promos.map(p => `<li>${rich(p.text, v)}</li>`).join("")}</ul>` : `<p class="vp__none">${art ? "原文里没有推广信息。" : "文字稿和简介里没有推广信息。"}</p>`}
-      ${list("具体内容", v.content, true)}
+      ${v.segments?.length ? segmentsHtml(v) : list("具体内容", v.content, true)}
       ${list("关键原话", v.quotes, false)}
       <h3>出处 <span class="vp__ai">AI 判断</span></h3><p><b>${esc(v.provenance?.value || "")}</b>${(v.provenance?.detail || []).map(d => `。${rich(d, v)}`).join("")}</p>
       <h3>适合谁 <span class="vp__ai">AI 建议</span></h3><p>${(v.audience || []).map(a => rich(a, v)).join("")}</p>

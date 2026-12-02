@@ -155,3 +155,9 @@
 .screen--videos .vsave.is-saved { color: var(--v-accent); }
 .vp__sections li { margin: 10px 0; }
 .vp__sections li > b { display: block; font-size: 14px; }  /* the section heading as the original writes it */
+.vp__segments { list-style: none; padding-left: 0; }
+.vp__segments > li { margin: 14px 0; }
+.vp__segments > li > .vts { margin-right: 6px; }
+.vp__segments > li > p { margin: 4px 0 0; }
+.vp__facts { margin: 6px 0 0; padding-left: 16px; font-size: 14px; color: var(--v-muted); }
+.vp__facts li { margin: 4px 0; list-style: disc; }
