@@ -1019,6 +1019,28 @@
         }
       ],
       "type": "原理讲解（介绍一个深度研究智能体的训练方法和评测结果）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "文章发布开放的深度研究智能体 DR Tulu 2 和自动构建模拟训练环境的框架 DR-Anything；作者说，训练这类智能体的瓶颈在于商业搜索 API 的费用和限速，而不是算力。{a:these third-party APIs become the bottleneck, not training compute}"
+        },
+        {
+          "h": "Why train in simulation?",
+          "text": "作者说用真实网络训练时，一次训练会产生约 1000 万次搜索。DR-Anything 预先收集网页、在本地提供，费用和等待时间都大幅下降，也能用更长的上下文和更多工具调用来训练。{a:DR-Anything instead collects target web pages ahead of time and serves them locally during training}"
+        },
+        {
+          "h": "How DR-Anything builds an environment",
+          "text": "框架从一组文档和种子出发，生成训练题和评分标准、混入无关结果的类网页文档集、一个有意选得较弱的搜索引擎；文中以水豚的生理参数为例走了一遍流程。{a:From these inputs, the framework builds three components}"
+        },
+        {
+          "h": "Training in simulation transfers to the live web",
+          "text": "作者用通用网络、科学、金融三个环境依次训练，报告模拟训练的智能体在真实网络上不比真实网络训练的差，并与其他开放智能体和更大的模型做了对比。{a:we observed no sim-to-real gap}"
+        },
+        {
+          "h": "Build your own environments",
+          "text": "作者说读者可以用 DR-Anything 为自己领域的文档集构建训练环境，并在其中继续训练 DR-Tulu2-4B。{a:you can build a training environment around a document collection in your own domain}"
+        }
+      ],
       "tools": [
         "DR Tulu 2 / DR-Tulu2-4B",
         "DR-Anything",
@@ -1255,6 +1277,52 @@
         }
       ],
       "type": "原理讲解（附实验结果）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者用人脑在睡眠时整理记忆作类比，提出智能体也可以在空闲时回看工作记录、改正错误、写出新笔记，并把这个过程叫“做梦”。{a:This process is often called dreaming}"
+        },
+        {
+          "h": "Memory notes",
+          "text": "文中界定“智能体记忆”是 Claude 从经验中得到、跨会话保留的知识，并提出问题：Claude 在当下怎么判断哪些值得记下。{a:how can Claude tell what’s salient in the moment, before it knows what’s coming next}"
+        },
+        {
+          "h": "Memory can be a prediction about what the future will need",
+          "text": "作者说写下一条规则就是预测它以后还会有用。在 CL-Bench 数据库任务上，文中比较了各代模型能否用记忆形成“答错、找原因、验证、写规则”的循环。{a:Memory is, occasionally, a prediction}"
+        },
+        {
+          "h": "Claude has learned to judge salience",
+          "text": "在宝可梦游戏测试中，作者比较了两代模型记了什么：旧模型什么都记、文件很多，新模型只记屏幕上看不到的策略和规则，进度更远。{a:A key difference we noticed was what each model thought was worth remembering}"
+        },
+        {
+          "h": "Steering Claude to write memory",
+          "text": "作者说告诉 Claude 记忆的用途就够了，规定具体记什么反而可能拖累强模型；旧模型则从明确提示中获益最多。{a:steering helped older models the most}"
+        },
+        {
+          "h": "Dreaming can correct memory",
+          "text": "作者用宝可梦里一条记错位置的笔记说明，做梦时对照会话记录可以发现并改正错误，改正后 Claude 走出了之前绕不出去的地方。{a:Dreaming gives Claude a way to test its notes against the original transcripts}"
+        },
+        {
+          "h": "Dreaming can build new memory representations",
+          "text": "做梦可以把记忆整理成 wiki。作者用公司内部文件、并购文件和法律测试说明，需要跨多份文件找信息时 wiki 有帮助，答案在单个文件里时帮助不明显。{a:One type of memory representation it uses is called a wiki}"
+        },
+        {
+          "h": "Dreaming can promote notes up the memory hierarchy",
+          "text": "做梦可以把重要笔记提到最上层，在每次会话开始时直接加载；作者提醒这一层必须保持很小，因为它占用 token，写错的内容也会被带进每次会话。{a:So the top layer of the memory hierarchy has to stay relatively small}"
+        },
+        {
+          "h": "Dreaming can focus memory on a specific goal",
+          "text": "作者说做梦可以围绕具体目标整理记忆，并以一个合同任务为例，说明改写构建 wiki 的指令后，关键事实不再丢失。{a:dreaming can be tuned to build memory in service of a particular goal}"
+        },
+        {
+          "h": "Dreaming can fill in gaps a session leaves behind",
+          "text": "单次会话只看得到自己的上下文，做梦可以跨多次会话补上缺口，例如修复 wiki 里指向不存在页面的链接。{a:Dreaming can search across many sessions to find common patterns or correct common mistakes}"
+        },
+        {
+          "h": "Thinking backward, looking forward",
+          "text": "作者列出仍未解决的问题：什么时候写记忆、怎样让记忆保持更新、是否以搜索会话记录为基础；并说记忆系统会随模型能力一起变化。{a:There are many open questions about how to design memory systems for agents}"
+        }
+      ],
       "tools": [
         "Claude（Sonnet 3.7",
         "4.6",
@@ -1269,15 +1337,15 @@
       ],
       "content": [
         "文中的\"智能体记忆\"指 Claude 从经验中学到、跨会话保留、存成以后能读的知识；不包括改模型权重、单次对话内的学习和压缩{a:we mean knowledge that Claude gains from experience}（§Memory notes）",
-        "CL-Bench 1.0 数据库任务：每道题开一个新会话，只能读一个记忆文件夹。Sonnet 4.6 停在猜错因；Opus 5 是第一个\"闭环\"的模型，记下规则、规则的依据和遇到的陷阱{a:Claude Opus 5 was the first of these models to close the loop}",
+        "CL-Bench 1.0 数据库任务：每道题开一个新会话，只能读一个记忆文件夹。Sonnet 4.6 停在猜错因；Opus 5 是第一个\"闭环\"的模型，记下规则、规则的依据和遇到的陷阱{a:Claude Opus 5 was the first of these models to close the loop}（§Memory can be a prediction about what the future will need）",
         "宝可梦测试，约 1 万步时：Sonnet 3.7 写了 413 个记忆文件、225 个文件夹，拿到 1 枚徽章；Fable 5 写了 9 个文件、2 个文件夹，外加一个 global.md，拿到 4 枚{a:Sonnet 3.7 wrote 413 memory files across 225 folders and earned one badge}{a:wrote nine files in two folders}（§Claude has learned to judge salience）",
         "作者的建议：告诉 Claude 记忆是做什么用的，但不告诉它怎么用。给 Opus 5 和 Opus 4.7 规定\"只记失败\"后，记忆带来的提升大部分没了{a:it helps to tell Claude what memory is for, but not how to use it}{a:both Opus 5 and Opus 4.7 lost much of the performance boost}（§Steering Claude to write memory）",
-        "旧模型需要提示：提示 Sonnet 4.6 答题前先读记忆、再验证猜测，分数接近翻倍{a:nearly doubled its benchmark score}",
+        "旧模型需要提示：提示 Sonnet 4.6 答题前先读记忆、再验证猜测，分数接近翻倍{a:nearly doubled its benchmark score}（§Steering Claude to write memory）",
         "做梦改正记忆：一条写错的笔记让 Claude 在宝可梦里三次掉回原路；做梦时对照会话记录改正后，它回到山洞并到达下一座城市{a:Claude dropped back onto that earlier route three times}{a:caught its error, and rewrote it}（§Dreaming can correct memory）",
-        "wiki：用约 35 万个内部文件（约 4.2 亿 token）测试，做梦从 2 轮加到 128 轮，25 道题的得分从 13% 升到 48%；搜索加 wiki 得分 61%，只用搜索 53%{a:grew from 13% to 48% of graded criteria}{a:compared with 53% when it had access to the search tool alone}",
-        "wiki 不总是有用：答案在单个文档里的任务，wiki 没有明显提升；有一次 wiki 比原文件还大{a:the wiki showed no clear gain in performance relative to search}",
-        "Claude Code 的自动记忆每次只加载 MEMORY.md 的前 200 行或 25 KB{a:It loads only the first 200 lines or 25 KB of MEMORY.md}",
-        "合同任务：多个智能体同写一张表时，57 条事实只保留了 41 条；改成每份合同一页、逐字引用条款后，简报满足全部评分标准{a:Claude had included only 41 of the 57 facts}{a:100% of the criteria could be met}"
+        "wiki：用约 35 万个内部文件（约 4.2 亿 token）测试，做梦从 2 轮加到 128 轮，25 道题的得分从 13% 升到 48%；搜索加 wiki 得分 61%，只用搜索 53%{a:grew from 13% to 48% of graded criteria}{a:compared with 53% when it had access to the search tool alone}（§Dreaming can build new memory representations）",
+        "wiki 不总是有用：答案在单个文档里的任务，wiki 没有明显提升；有一次 wiki 比原文件还大{a:the wiki showed no clear gain in performance relative to search}（§Dreaming can build new memory representations）",
+        "Claude Code 的自动记忆每次只加载 MEMORY.md 的前 200 行或 25 KB{a:It loads only the first 200 lines or 25 KB of MEMORY.md}（§Dreaming can promote notes up the memory hierarchy）",
+        "合同任务：多个智能体同写一张表时，57 条事实只保留了 41 条；改成每份合同一页、逐字引用条款后，简报满足全部评分标准{a:Claude had included only 41 of the 57 facts}{a:100% of the criteria could be met}（§Dreaming can focus memory on a specific goal）"
       ],
       "quotes": [
         "「Memory is, occasionally, a prediction.」（中文：记忆有时候是一种预测。）{a:Memory is, occasionally, a prediction}",
