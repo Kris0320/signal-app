@@ -19,6 +19,10 @@ const YOUTUBE = path.join(ROOT, "research/m0.6-youtube/cards.md");
 const ENGLISH = path.join(ROOT, "research/m0.7-english/cards.md");  // English post, blog and podcast for the Articles tab
 const FORMATS = { "帖子": "post", "博客": "blog", "长文": "blog", "播客": "podcast" };
 const OUT = path.join(ROOT, "data/videos.local.json");
+// Published copy, tracked in git and served on the public site (owner's decision, 2026-12-02). Same content as the
+// local export, so the public site matches the local preview. Transcripts, article copies and review logs stay in
+// research/ and are never published.
+const PUBLISHED = path.join(ROOT, "data/videos.published.json");
 
 const SECTIONS = {
   "基本信息": "info", "类型": "type", "提到的工具": "tools", "提到的工具和概念": "tools",
@@ -241,9 +245,11 @@ for (const v of videos) {
   const w = check(v);
   console.log(`card ${String(v.n).padStart(2)}  ${w.length ? "warn: " + w.join("; ") : "ok"}`);
 }
-writeFileSync(OUT, JSON.stringify({
+const doc = JSON.stringify({
   format: "signal-videos/1", sample: false,
-  note: "Local export of private M0 and M0.5 cards. Git-ignored; never commit or publish.",
+  note: "Hand-made evidence cards exported from research/ (M0, M0.5, M0.6, M0.7). Published on the owner's decision of 2026-12-02 without the planned human review; AI-judged fields (type, provenance, audience) are marked on the page.",
   week: "M0", videos,
-}, null, 2) + "\n");
-console.log(`wrote ${path.relative(ROOT, OUT)} (${yts.length} YouTube + ${vids.length} Bilibili videos, ${engl.length} English + ${arts.length} Chinese articles)`);
+}, null, 2) + "\n";
+writeFileSync(OUT, doc);
+writeFileSync(PUBLISHED, doc);
+console.log(`wrote ${path.relative(ROOT, OUT)} and ${path.relative(ROOT, PUBLISHED)} (${yts.length} YouTube + ${vids.length} Bilibili videos, ${engl.length} English + ${arts.length} Chinese articles)`);

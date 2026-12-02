@@ -25,12 +25,13 @@ PRD v1.1 in [`docs/prd.md`](docs/prd.md): M0 (hand-made Bilibili cards), M0.5 (a
 - **Summary** is a guide of two or three sentences: only what the card's timestamped entries support (keep those timestamps in the data), no judgement words such as "worth watching".
 - **Publisher** is the account name only; never infer whether it is official, an institution or a brand.
 - No scores, stars, rankings, or words like "low quality".
-- Cards are published only after human review.
+- Cards are meant to be published only after human review. Exception (owner's decision, 2026-12-02): the current hand-made cards are published unreviewed so the public site matches the local preview.
 
 ## Privacy and copyright
 
 - This repository is **public**.
 - `research/` is git-ignored and holds private material that names real creators and quotes their videos (M0 cards, transcripts, review logs). Never move it into tracked paths, never quote it in commits, issues or PRs.
+- The exported cards (what the app shows: summaries, short quotes, links) are published in `data/videos.published.json`, written by `scripts/videos/export-m0-cards.mjs` together with the git-ignored local copy (owner's decision, 2026-12-02). Transcripts, article copies and review logs stay private.
 - Images: never copy images from inside an article; a page's own share image (og:image) may be shown by linking to it, never stored (PRD §6.4).
 - Do not store audio; delete it after transcription. Show only short quotes with timestamp links, never full transcripts. One exception: a post of 300 words or fewer may carry a full Chinese translation, marked as AI translation, only when the original is shown on the same page through the platform's official embed (PRD §6.4).
 
