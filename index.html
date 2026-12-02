@@ -16,7 +16,7 @@
   <link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="styles.css?v=20261203-2" />
+  <link rel="stylesheet" href="styles.css?v=20261203-3" />
   <link rel="stylesheet" href="videos.css?v=20261202-2" />
   <link rel="stylesheet" href="articles.css?v=20261202-21" />
 </head>
@@ -356,30 +356,21 @@
 
     <!-- Bottom nav -->
     <nav class="bottom-nav" id="bottom-nav" aria-label="主导航">
+      <!-- Icons: .ic-body fills when the tab is active; .ic-line and .ic-dot are details that then show as cut-outs. -->
       <button class="nav-btn is-active" data-nav="articles" aria-label="文章" id="nav-articles">
-        <span class="nav-btn__icon">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path class="nav-ic__detail" d="M9 11h7M9 15h7M9 7h3"/></svg>
-        </span>
+        <span class="nav-btn__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ic-body" d="M7 3h7.2L19 7.8V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path class="ic-line" d="M14 3.2V7a1 1 0 0 0 1 1h3.8M8.5 12.5h7M8.5 16h4.5"/></svg></span>
         <span class="nav-btn__label">文章</span>
       </button>
       <button class="nav-btn" data-nav="videos" aria-label="视频" id="nav-videos">
-        <span class="nav-btn__icon">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path class="nav-ic__detail" d="M10 9.5v5l4.5-2.5z"/></svg>
-        </span>
+        <span class="nav-btn__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ic-body" x="3" y="5" width="18" height="14" rx="4"/><path class="ic-dot" stroke="none" d="M10.2 9.3v5.4a.6.6 0 0 0 .9.5l4.3-2.7a.6.6 0 0 0 0-1l-4.3-2.7a.6.6 0 0 0-.9.5z"/></svg></span>
         <span class="nav-btn__label">视频</span>
       </button>
       <button class="nav-btn" data-nav="feed" aria-label="活动">
-        <span class="nav-btn__icon">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5z"/>
-          </svg>
-        </span>
+        <span class="nav-btn__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ic-body" x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M8 3v3.5M16 3v3.5"/><path class="ic-line" d="M3.8 10h16.4"/><circle class="ic-dot" stroke="none" cx="12" cy="15" r="1.7"/></svg></span>
         <span class="nav-btn__label">活动</span>
       </button>
       <button class="nav-btn" data-nav="saved" aria-label="收藏">
-        <span class="nav-btn__icon">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>
-        </span>
+        <span class="nav-btn__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ic-body" d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v15.1a.6.6 0 0 1-.93.5L12 16.9l-5.57 3.7a.6.6 0 0 1-.93-.5V5A1.5 1.5 0 0 1 7 3.5z"/></svg></span>
         <span class="nav-btn__label">收藏</span>
       </button>
     </nav>
