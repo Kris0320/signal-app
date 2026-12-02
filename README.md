@@ -1,45 +1,61 @@
 # Signal
 
-Event discovery for London, from many sources in one feed.
+A weekly selection of frontier AI content for Chinese-first readers: articles, posts, podcasts and videos, each with a short Chinese guide and an evidence card that points to the exact place in the source. Plus AI events in seven cities.
 
-**[Live demo](https://signal-app-blush.vercel.app)** · Prototype, mobile layout
+**[Live demo](https://signal-app-blush.vercel.app)** · Prototype, mobile layout, Chinese interface
 
-> **Changing direction (December 2026).** Signal is becoming a curated weekly selection of Chinese AI content (articles and videos), each with a short summary and an evidence card that links to the exact place in the source. A Videos tab with sample data is already in the app. The London events below stay live until the home screen switches, then they are paused. Plan: [docs/prd.md](docs/prd.md) (in Chinese).
-
-![Signal screens: home feed, search and filters, event detail, saved list with calendar](assets/screenshot-home.webp)
+![Signal: the 文章 tab, with guide cards for a post, a long-form article and a podcast](assets/screenshot-articles.jpg)
 
 ## Why I built it
 
-Public events in London are spread across university pages, research institutions and community groups. Signal brings them into one feed, with search, filters and a saved list, so a person can decide quickly what is worth going to. I also built it to practise taking a design prototype to a working app with real data.
+There is more AI content than anyone can watch or read, and much of it is thin: repackaged news, tutorials that never run anything, product names read wrong. The best first-hand material (lab blogs, researchers' posts, long interviews) is mostly in English. Signal picks a few items a week and, for each one, shows what the source actually contains before you spend time on it: a two-sentence guide, then the facts and short quotes with a link to the timestamp or sentence they come from, the promotion in it, where its claims come from, and who it suits. It gives no score; the reader decides.
 
 ## What it does
 
-- Home feed, search and filters, event detail, and a saved list with a calendar view that shows clashes
-- Real events from King's College London, Imperial, LSE, UCL, the Royal Society, the Alan Turing Institute and the Wellcome Collection. Meetup can be added with credentials
-- Each source has its own connector. Records are turned into one data format and every ID carries its source name, so each source can be refreshed on its own
-- A GitHub Actions workflow refreshes the data twice a day (03:00 and 15:00 UTC) and commits the update
+- **文章 (Articles)**: posts (X), long-form articles and podcasts. Big cards when the source has a share image, compact rows otherwise. Each item opens to the original (an X post is embedded, a podcast plays from its RSS audio) with the evidence card under it; "原文↗" links jump to the quoted sentence. Short posts carry a full Chinese translation next to the embedded original.
+- **视频 (Videos)**: one video per screen (YouTube and Bilibili), a timeline segmented by the card's timestamps (promotion in orange), and the evidence underneath. Tapping a time seeks the video.
+- **活动 (Events)**: AI-related events by country (China, UK, US), each tagged with its city. London comes from automatic connectors; Beijing, Shanghai, Shenzhen, Hangzhou, New York and Silicon Valley are curated by hand.
+- **收藏 (Saved)**: articles, videos and events in one place, kept in the browser. Lists use a left swipe for 收藏 / 不感兴趣.
+- Pictures follow a fixed order (the source's own image, then the author's, then the platform's icon, else none), are linked rather than copied, and fall back after 5 seconds on networks that cannot reach them.
 
 ## How I built it
 
-I built Signal with Claude Code. The project rules are in `CLAUDE.md` and the design brief is in `brief.md`. I started from an exported standalone HTML prototype (`signal-standalone.html`), split it into `index.html`, `styles.css` and `script.js`, and then added the data connectors.
+I built Signal with Claude Code, in small reviewed steps. The product rules live in [docs/prd.md](docs/prd.md) (Chinese) and `CLAUDE.md`; each technical question was tested before building on it, with the findings in [docs/spikes/](docs/spikes/): whether Bilibili subtitles are reachable, whether "jump to the sentence" works in WeChat, how to read YouTube transcripts, how to handle podcasts. The evidence cards are still hand-made; the pipeline that would draft them (transcribe, correct names, extract, check quotes, review) is planned in the PRD.
+
+Signal started as a London event finder. That part remains as the events tab, now limited to AI events.
 
 ## Status
 
-A working prototype, not a finished product. It does not sell tickets or take payments.
+A working prototype. The cards on the live site are hand-made samples, published without the planned human review (the owner's choice, recorded in the PRD); fields marked "AI 建议" or "AI 判断" are AI judgements.
 
 ---
 
 ## Developer notes
 
 ## Running locally
-The front-end uses `fetch('data/events.json')`, so it must be served over HTTP — opening `index.html` via `file://` will fail CORS.
+The front-end fetches JSON files, so it must be served over HTTP — opening `index.html` via `file://` will fail.
 
 ```bash
 npm run serve         # python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-For automatic local data refresh, use the Node preview server instead:
+To try it on a phone on the same Wi-Fi, bind to the computer's LAN address, e.g. `python3 -m http.server 8767 --bind 192.168.1.101`. `image-check.html` lists which image hosts load on the current network.
+
+### Article and video cards
+Cards are written by hand in the git-ignored `research/` folder. Export them with:
+
+```bash
+node scripts/videos/export-m0-cards.mjs
+```
+
+This writes `data/videos.local.json` (git-ignored) and `data/videos.published.json` (served on the live site), and checks each card (missing fields, provenance values, timestamps and anchors). The data format is in [docs/plan-videos-tab.md](docs/plan-videos-tab.md) §5; `data/videos.sample.json` is a fictional example.
+
+### Curated events
+`data/events.curated.json` holds the hand-picked AI events for cities without a connector. Only what the listing shows is recorded; unknown times and prices are left out.
+
+For automatic local refresh of the London events, use the Node preview server instead:
+
 
 ```bash
 npm run dev
@@ -102,20 +118,30 @@ signal-app/
 ├── README.md
 ├── brief.md
 ├── signal-standalone.html
-├── index.html
-├── styles.css
-├── script.js
+├── AGENTS.md
+├── index.html            # all screens; bottom nav 文章 · 视频 · 活动 · 收藏
+├── styles.css, script.js # events (活动), search, saved events, shared layout
+├── articles.js, .css     # 文章 tab and article page
+├── videos.js, .css       # 视频 feed and the shared evidence layout
+├── saved.js, saved-store.js, swipe.js, img-timeout.js
+├── manifest.webmanifest
+├── image-check.html      # which image hosts load on this device
 ├── package.json
 ├── .env.example
 ├── data/
-│   ├── events.json
+│   ├── events.json           # London, from connectors
+│   ├── events.curated.json   # other cities, by hand
+│   ├── videos.published.json # exported cards (live site)
+│   ├── videos.sample.json
 │   └── sources/
 │       ├── imperial.json
 │       ├── kcl.json
 │       ├── lse.json
 │       ├── ucl.json
 │       └── meetup-groups.json
+├── docs/                     # PRD, plans, spikes, image credits (Chinese)
 ├── scripts/
+│   ├── videos/export-m0-cards.mjs
 │   ├── fetch.mjs
 │   ├── connectors/
 │   │   ├── imperial.mjs
@@ -130,5 +156,6 @@ signal-app/
 │       ├── meetup-auth.mjs
 │       └── duration.mjs
 ├── assets/
-│   └── screenshot-home.webp
+│   ├── screenshot-articles.jpg
+│   └── screenshot-home.webp  # the earlier events-only version
 └── .github/workflows/update-events.yml

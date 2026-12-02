@@ -12,7 +12,7 @@ Signal does not rank creators and is not a news feed.
 
 ## Current stage
 
-PRD v1.1 in [`docs/prd.md`](docs/prd.md): M0 (hand-made Bilibili cards), M0.5 (article spike), M0.6 (three YouTube cards, user observation still to do) and M0.7 (English post, blog and podcast samples in the Articles tab, PRD §6.4) are done. No pipeline code yet. The Articles and Videos tabs are live with sample data publicly and private cards locally ([`docs/plan-videos-tab.md`](docs/plan-videos-tab.md)). Read the PRD before any evidence-card work; it is the source of truth for scope, fields and rules. Transcript findings (Bilibili, articles, YouTube) and their limits are in [`docs/spikes/`](docs/spikes/).
+PRD v1.1 in [`docs/prd.md`](docs/prd.md): M0 (hand-made Bilibili cards), M0.5 (article spike), M0.6 (three YouTube cards, user observation still to do) and M0.7 (English post, blog and podcast samples in the Articles tab, PRD §6.4) are done. No pipeline code yet. The app has four tabs in Chinese (文章 · 视频 · 活动 · 收藏); the live site shows the exported hand-made cards (`data/videos.published.json`), identical to the local preview ([`docs/plan-videos-tab.md`](docs/plan-videos-tab.md)). Read the PRD before any evidence-card work; it is the source of truth for scope, fields and rules. Transcript findings (Bilibili, articles, YouTube) and their limits are in [`docs/spikes/`](docs/spikes/).
 
 ## Evidence-card rules (summary of PRD §6 and §8)
 
@@ -43,7 +43,7 @@ PRD v1.1 in [`docs/prd.md`](docs/prd.md): M0 (hand-made Bilibili cards), M0.5 (a
 
 ## Running the app
 
-`npm run serve` (static) or `npm run dev` (serves and refreshes event sources, while events are still live). Must be served over HTTP; `file://` breaks `fetch`. Details in `README.md`.
+`npm run serve` (static) or `npm run dev` (serves and refreshes the London event sources). Must be served over HTTP; `file://` breaks `fetch`. After editing cards in `research/`, run `node scripts/videos/export-m0-cards.mjs` to refresh both the local and the published data. Details in `README.md`.
 
 ## Working style
 
