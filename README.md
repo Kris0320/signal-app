@@ -51,8 +51,13 @@ node scripts/videos/export-m0-cards.mjs
 
 This writes `data/videos.local.json` (git-ignored) and `data/videos.published.json` (served on the live site), and checks each card (missing fields, provenance values, timestamps and anchors). The data format is in [docs/plan-videos-tab.md](docs/plan-videos-tab.md) §5; `data/videos.sample.json` is a fictional example.
 
-### Private reading drawer (owner only)
-On a device with the read key, an article's 读全文 button opens its full text in a bottom drawer instead of leaving Signal. `api/fulltext.js` (a Vercel function) fetches the original page when it is opened, extracts the body with Readability and returns it; nothing is stored. Set `SIGNAL_READ_KEY` in the Vercel project's environment variables, then open the site once with `#readkey=<key>` on each device (`#readkey=off` turns it off). A home-screen app has its own storage: there, tap the 精选文章 title five times to enter the key. Visitors without the key see the normal link to the original.
+### Reading drawer
+A blog post or article's 读原文 button opens the text in a bottom drawer instead of leaving Signal. `api/fulltext.js` (a Vercel function) fetches the original page when it is opened, extracts the body with Readability and returns it; nothing is stored. Visitors get the opening (about 300 words) and a link to continue on the original site. The full text needs a key, set in the Vercel project's environment variables:
+
+- `SIGNAL_READ_KEY`: the owner's key.
+- `SIGNAL_GUEST_KEYS`: keys for interviewers, each with its last valid day (Beijing time), e.g. `abc123:2027-01-31,def456:2027-02-15`. After that day the link falls back to the excerpt.
+
+Open the site once with `#readkey=<key>` on a device to save the key (`#readkey=off` removes it). A home-screen app has its own storage: there, tap the 精选文章 title five times to enter the key. Redeploy after changing the variables.
 
 ### Curated events
 `data/events.curated.json` holds the hand-picked AI events for cities without a connector. Only what the listing shows is recorded; unknown times and prices are left out.
