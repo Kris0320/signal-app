@@ -1094,6 +1094,36 @@
         }
       ],
       "type": "观点评论（作者提出一个 2x2 框架，讨论组织怎样用 AI）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者说，很多公司里两三人的小团队借助 AI 效率提高了十到一百倍，却引发了组织内部的矛盾；他认为原因在于 AI 仍是“单人技术”，一人配一个 AI，组织层面并没有优势。{a:a few teams of two or three people have quietly become ten to a hundred times more productive}"
+        },
+        {
+          "h": "Four kinds of multiplayer",
+          "text": "作者和 Lilach Mollick 用一个 2x2 框架解释“多人协作”：一个维度是 AI 作为参与工作的一方还是共享工具，另一个是延续现有组织结构还是深度改变它，由此得到四个象限。{a:like any good strategy framework, it is a 2x2}"
+        },
+        {
+          "h": "AI as a Teammate",
+          "text": "以 Claude Tag 为例，作者说把 AI 放进团队频道后，没人清楚它在团队里是什么角色；AI 理解个人需求，却不懂层级、面子和小圈子这些没写出来的规矩。他建议 AI 属于整个团队、角色由团队商定。{a:an AI that belongs to the team, with a role the team has actually agreed on}"
+        },
+        {
+          "h": "Skills and expertise",
+          "text": "技能是写好的工作说明，放进公司的共享库供大家的 AI 调用。作者指出两个问题：需要有人负责开发、测试和维护；模型越强，技能的影响越小。{a:as models get better, skills start to have less influence over the AI}"
+        },
+        {
+          "h": "Dark and Twilight Factories",
+          "text": "把整块工作交给一组智能体，几乎无人参与的叫“暗工厂”；作者更提倡“暮光工厂”，智能体在需要审批、专业知识或需要让人知情时主动找人，并建议给智能体设定协调者、审计者等角色。{a:the twilight factory, where the agents do the work but reach out to people along the way}"
+        },
+        {
+          "h": "Organizational Operating Systems",
+          "text": "公司的一切接入几个很强的模型，信息向上、指令向下，由 AI 分派工作。作者引用 1933 年 Graicunas 对管理幅度的计算，说 AI 没有人的注意力限制，称之为“无限管理幅度”；他也说不知道这样的组织最终是什么样子。{a:I don’t know what an organization built this way looks like when it is finished}"
+        },
+        {
+          "h": "The Challenge of Multiplayer",
+          "text": "作者说，用更少的人做同样的事是单人问题，容易做到；用同样的人做更多事需要协调，是多人问题。他认为不解决多人问题，公司能稳定得到的只有成本削减。{a:the only gain a company can reliably collect is in cut costs}"
+        }
+      ],
       "tools": [
         "Claude Tag",
         "Claude",

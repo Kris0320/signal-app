@@ -50,6 +50,10 @@ All cards for the day go in `content/daily/YYYY-MM-DD.md`, ids `D<YYYYMMDD>-<n>`
 - <sentence 1 in Chinese>{a:<verbatim phrase>}
 - <sentence 2 in Chinese>{a:<verbatim phrase>}
 
+**分节导读**（AI 概括）
+- <section heading as the original writes it, or 开头 for the part before the first heading>：<one or two Chinese sentences, in your own words, on what this section says>{a:<verbatim phrase from that section>}
+- ...（one entry per section, in order）
+
 **推广信息**
 - <each sign-up / purchase / discount / follow prompt, or the author's "we" about their own product, as a quote>{a:<phrase>}
   (or exactly: - 原文里没有推广信息。)
@@ -73,6 +77,7 @@ All cards for the day go in `content/daily/YYYY-MM-DD.md`, ids `D<YYYYMMDD>-<n>`
 
 Rules (from the PRD; these are the ones that matter most):
 - **Only what the text says.** No added versions, units, background or interpretation. If something is missing, say the text does not mention it.
+- **Section guide** (owner's decision, 2026-12-02): one entry per section of the original, in order, so a Chinese reader can follow the whole argument without reading the English. Summarise in your own words; never translate the section, and never more than two sentences per section. Each entry carries one anchor from that section. If the text has no section headings, split it at its main turns (at most 8 entries) and label them 开头, 中段, 结尾 or a short Chinese label.
 - **Every fact and quote carries an anchor** `{a:phrase}`: 3 to 12 words copied exactly from the text, unique enough to find. Quotes are copied word for word.
 - **No judgement words** (值得一看, 优质, 必看, 低质量…), no scores. The guide says what it is about, not whether it is good.
 - **Publisher** is the site or account name only; never infer roles or affiliations.

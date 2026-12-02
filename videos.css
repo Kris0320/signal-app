@@ -153,3 +153,5 @@
 /* Save button at the end of the info line under the title */
 .screen--videos .vsave { flex: 0 0 auto; margin-left: auto; width: 32px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--v-muted); }
 .screen--videos .vsave.is-saved { color: var(--v-accent); }
+.vp__sections li { margin: 10px 0; }
+.vp__sections li > b { display: block; font-size: 14px; }  /* the section heading as the original writes it */

@@ -19,10 +19,18 @@ const part = readFileSync(file, "utf8").split(/\n(?=## D\d{8}-\d+\. )/).find(p =
 if (!part) { console.error(`card ${id} not found in ${file}`); process.exit(1); }
 
 const problems = [];
-for (const field of ["基本信息", "形式", "类型", "导读", "推广信息", "具体内容", "关键原话", "出处", "适合谁"]) {
+for (const field of ["基本信息", "形式", "类型", "导读", "分节导读", "推广信息", "具体内容", "关键原话", "出处", "适合谁"]) {
   if (!new RegExp(`\\*\\*${field}\\*\\*`).test(part)) problems.push(`missing field ${field}`);
 }
 if (!/\[原文\]\(https?:/.test(part)) problems.push("no [原文](url) link in 基本信息");
+// Section guide: each entry is "heading：Chinese sentences{a:phrase}", at most two sentences, one anchor.
+const guide = (part.split(/\*\*分节导读\*\*[^\n]*\n/)[1] || "").split(/\n\s*\n/)[0].split("\n").filter(l => l.startsWith("- "));
+if (part.includes("**分节导读**") && guide.length < 2) problems.push("section guide needs one entry per section (at least 2)");
+for (const l of guide) {
+  if (!/^- [^：]+：/.test(l)) problems.push(`section guide entry without a heading: ${l.slice(0, 40)}`);
+  if (!/\{a:[^}]+\}/.test(l)) problems.push(`section guide entry without an anchor: ${l.slice(0, 40)}`);
+  if ((l.replace(/\{a:[^}]*\}/g, "").match(/[。！？]/g) || []).length > 2) problems.push(`section guide entry longer than two sentences: ${l.slice(0, 40)}`);
+}
 const anchors = [...part.matchAll(/\{a:([^}]+)\}/g)].map(m => m[1]);
 if (anchors.length < 3) problems.push(`only ${anchors.length} anchors; each fact needs one`);
 for (const a of anchors) if (!source.includes(norm(a))) problems.push(`anchor not in source: ${a.slice(0, 70)}`);
