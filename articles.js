@@ -455,8 +455,7 @@
         </div>
         <div class="reader__body">
           <div class="reader__state"></div>
-          <iframe class="reader__frame hidden" title="全文" referrerpolicy="no-referrer"
-            sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+          <div class="reader__doc hidden"></div>
         </div>
       </div>`);
     reader = {
@@ -465,8 +464,10 @@
       site: detail.querySelector(".reader__site"),
       orig: detail.querySelector(".reader__orig"),
       state: detail.querySelector(".reader__state"),
-      frame: detail.querySelector(".reader__frame"),
+      doc: detail.querySelector(".reader__doc"),
+      scroll: detail.querySelector(".reader__body"),
     };
+    reader.root = reader.doc.attachShadow({ mode: "open" });  // the article's text, styled apart from the app
     reader.back.addEventListener("click", () => closeReader());
     detail.querySelector("[data-reader-close]").addEventListener("click", () => closeReader());
     // Drag the top bar down to close, like a native sheet.
@@ -498,45 +499,103 @@
     if (!reader) return;
     reader.box.classList.add("hidden");
     reader.back.classList.add("hidden");
-    if (now) reader.frame.srcdoc = "";
+    if (now) { reader.root.innerHTML = ""; reader.shown = null; }
   }
 
-  function readerDoc(a, body) {
-    return `<!doctype html><html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<base href="${esc(a.url)}" target="_blank">
-<style>
-  body { margin: 0; padding: 16px 20px 48px; font: 17px/1.75 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
-         color: #1B1B21; background: #FBF8FD; word-wrap: break-word; }
-  .note { font-size: 12px; color: #76767F; margin: 0 0 12px; }
-  h1 { font-size: 24px; line-height: 1.35; margin: 0 0 6px; }
-  .by { font-size: 14px; color: #46464F; margin: 0 0 20px; }
-  h2, h3, h4 { line-height: 1.4; margin: 1.6em 0 0.5em; }
-  img, video, figure, svg { max-width: 100%; height: auto; }
-  figure { margin: 1.2em 0; } figcaption { font-size: 13px; color: #76767F; }
-  a { color: #4A5BA9; }
-  pre { overflow-x: auto; background: #EFEDF1; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
-  code { font-size: 0.9em; } blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid #C7C5D0; color: #46464F; }
-  table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 14px; }
-  td, th { border: 1px solid #E3E1E6; padding: 6px 8px; }
-  .more { margin: 28px 0 0; padding: 20px 0 0; border-top: 1px solid #E3E1E6; text-align: center; }
-  .more p { margin: 0 0 12px; font-size: 14px; color: #76767F; }
-  .more__btn { display: inline-block; padding: 12px 22px; border-radius: 24px; background: #4A5BA9; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }
-</style></head><body>
-<p class="note">${body.access === "full" ? "全文" : "节选"}由 Signal 打开时临时获取，以原网站为准。</p>
-<h1>${esc(body.title || a.title)}</h1>
-${body.byline ? `<p class="by">${esc(body.byline)}</p>` : ""}
-${body.html}
-${body.access === "full" ? "" : `<div class="more"><p>以上是开头部分。</p><a class="more__btn" href="${esc(a.url)}">继续在原网站阅读 →</a></div>`}
-</body></html>`;
+  // The extracted body comes from another site: rebuild it from an allowlist of tags and attributes (no scripts,
+  // no styles, no event handlers, only http(s) links), so it can sit in the page instead of a sealed frame.
+  const KEEP = new Set("P H1 H2 H3 H4 H5 H6 UL OL LI BLOCKQUOTE PRE CODE EM I STRONG B A IMG FIGURE FIGCAPTION TABLE THEAD TBODY TR TD TH BR HR SUP SUB".split(" "));
+  const DROP = new Set("SCRIPT STYLE IFRAME OBJECT EMBED FORM INPUT BUTTON SELECT TEXTAREA SVG NOSCRIPT TEMPLATE LINK META VIDEO AUDIO CANVAS".split(" "));
+  const ATTRS = { A: ["href", "title"], IMG: ["src", "alt", "width", "height"], TD: ["colspan", "rowspan"], TH: ["colspan", "rowspan"] };
+  function cleanNode(n, base) {
+    if (n.nodeType === 3) return document.createTextNode(n.data);
+    if (n.nodeType !== 1 || DROP.has(n.tagName)) return null;
+    const kids = [...n.childNodes].map(c => cleanNode(c, base)).filter(Boolean);
+    if (!KEEP.has(n.tagName)) { const f = document.createDocumentFragment(); f.append(...kids); return f; }
+    const el = document.createElement(n.tagName.toLowerCase());
+    for (const name of ATTRS[n.tagName] || []) {
+      let v = n.getAttribute(name);
+      if (v == null) continue;
+      if (name === "href" || name === "src") {
+        try { v = new URL(v, base).href; } catch { continue; }
+        if (!/^https?:/.test(v)) continue;
+      }
+      el.setAttribute(name, v);
+    }
+    if (n.tagName === "A") { el.target = "_blank"; el.rel = "noopener noreferrer"; }
+    if (n.tagName === "IMG") { el.referrerPolicy = "no-referrer"; el.loading = "lazy"; }
+    el.append(...kids);
+    return el;
+  }
+  const READER_CSS = `
+    :host { display: block; }
+    .doc { padding: 16px 20px 48px; font: 17px/1.75 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+           color: #1B1B21; overflow-wrap: break-word; }
+    .note { font-size: 12px; color: #76767F; margin: 0 0 12px; }
+    h1 { font-size: 24px; line-height: 1.35; margin: 0 0 6px; }
+    .by { font-size: 14px; color: #46464F; margin: 0 0 20px; }
+    h2, h3, h4 { line-height: 1.4; margin: 1.6em 0 0.5em; }
+    img, figure { max-width: 100%; height: auto; }
+    figure { margin: 1.2em 0; } figcaption { font-size: 13px; color: #76767F; }
+    a { color: #4A5BA9; }
+    pre { overflow-x: auto; background: #EFEDF1; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
+    code { font-size: 0.9em; } blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid #C7C5D0; color: #46464F; }
+    table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 14px; }
+    td, th { border: 1px solid #E3E1E6; padding: 6px 8px; }
+    .hit { background: #FFF1B8; border-radius: 6px; box-shadow: 0 0 0 6px #FFF1B8; transition: background 1.2s ease, box-shadow 1.2s ease; }
+    .hit.fade { background: #FFF8DB; box-shadow: 0 0 0 6px #FFF8DB; }
+    .miss { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #EFEDF1; font-size: 14px; line-height: 1.6; color: #46464F; }
+    .more { margin: 28px 0 0; padding: 20px 0 0; border-top: 1px solid #E3E1E6; text-align: center; }
+    .more p { margin: 0 0 12px; font-size: 14px; color: #76767F; }
+    .more__btn { display: inline-block; padding: 12px 22px; border-radius: 24px; background: #4A5BA9; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }`;
+
+  function renderDoc(a, body) {
+    const r = reader;
+    const src = new DOMParser().parseFromString(body.html, "text/html").body;  // inert: nothing loads or runs
+    const doc = document.createElement("div");
+    doc.className = "doc";
+    doc.innerHTML = `<p class="note">${body.access === "full" ? "全文" : "节选"}由 Signal 打开时临时获取，以原网站为准。</p>
+      <div class="miss" hidden></div>
+      <h1>${esc(body.title || a.title)}</h1>${body.byline ? `<p class="by">${esc(body.byline)}</p>` : ""}`;
+    doc.append(cleanNode(src, a.url));
+    if (body.access !== "full") doc.insertAdjacentHTML("beforeend", `<div class="more"><p>以上是开头部分。</p><a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">继续在原网站阅读 →</a></div>`);
+    r.root.innerHTML = `<style>${READER_CSS}</style>`;
+    r.root.append(doc);
+    r.shown = { a, access: body.access };
   }
 
-  async function openReader(a) {
+  // Scroll to the passage an anchor phrase points at and mark it. Matching ignores case, spacing and curly quotes,
+  // as check-card.mjs does.
+  const normText = s => s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim().toLowerCase();
+  function showPassage(phrase) {
+    const r = reader;
+    const doc = r.root.querySelector(".doc");
+    const miss = r.root.querySelector(".miss");
+    r.root.querySelectorAll(".hit").forEach(el => el.classList.remove("hit", "fade"));
+    miss.hidden = true;
+    if (!phrase) { r.scroll.scrollTop = 0; return; }
+    const want = normText(phrase);
+    const hits = [...doc.querySelectorAll("p, li, h2, h3, h4, blockquote, figcaption, td, pre")]
+      .filter(el => !el.closest(".note, .miss, .more") && normText(el.textContent).includes(want));
+    const el = hits.sort((x, y) => x.textContent.length - y.textContent.length)[0];  // the tightest block
+    if (el) {
+      el.classList.add("hit");
+      requestAnimationFrame(() => el.scrollIntoView({ block: "center" }));
+      setTimeout(() => el.classList.add("fade"), 1600);
+      return;
+    }
+    const link = `${r.shown.a.url}#:~:text=${encodeURIComponent(phrase).replace(/-/g, "%2D")}`;
+    miss.innerHTML = `${r.shown.access === "full" ? "没能在正文里找到这一句。" : "这一句在后面，开头部分里没有。"}<a href="${esc(link)}" target="_blank" rel="noopener">去原网站看这一句 →</a>`;
+    miss.hidden = false;
+    r.scroll.scrollTop = 0;
+  }
+
+  async function openReader(a, phrase) {
     const r = readerEl();
+    if (r.shown?.a === a && !r.box.classList.contains("hidden")) { showPassage(phrase); return; }
     r.site.textContent = a.publisher || a.platform || "";
     r.orig.href = a.url;
-    r.frame.classList.add("hidden");
+    r.doc.classList.add("hidden");
     r.state.classList.remove("hidden");
     r.state.textContent = "正在获取原文…";
     r.back.classList.remove("hidden");
@@ -565,15 +624,25 @@ ${body.access === "full" ? "" : `<div class="more"><p>以上是开头部分。</
       }
     }
     if (current !== a) return;  // the reader moved on while this loaded
-    r.frame.srcdoc = readerDoc(a, body);
+    renderDoc(a, body);
     r.state.classList.add("hidden");
-    r.frame.classList.remove("hidden");
+    r.doc.classList.remove("hidden");
+    showPassage(phrase);
   }
 
   $("#article-open").addEventListener("click", e => {
     if (e.currentTarget.dataset.reader !== "1" || !current) return;
     e.preventDefault();
     openReader(current);
+  });
+  // "原文↗" next to a guide line, a fact or a quote: open the drawer at that passage instead of leaving Signal.
+  detail.addEventListener("click", e => {
+    const link = e.target.closest("a.vsrc");
+    if (!link || !current || !canRead(current)) return;
+    const m = (link.getAttribute("href") || "").match(/#:~:text=(.+)$/);
+    if (!m) return;
+    e.preventDefault();
+    openReader(current, decodeURIComponent(m[1]));
   });
 
   // Back: the button, the system back and, in a home-screen app, a left-edge swipe (edge-back.js).
