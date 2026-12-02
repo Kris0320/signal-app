@@ -127,3 +127,8 @@
 .art-fcard__cover { display: block; width: calc(100% + 28px); margin: -12px -14px 12px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--surface-container-high); }
 .art-top__cover { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--radius-md); background: var(--surface-container-high); }
 .art-top--pod .art-top__cover { margin-bottom: 12px; }
+
+/* Event thumbnail without a poster: day, month and city */
+.event-card__thumb.date-tile { flex-direction: column; gap: 2px; background: var(--surface-container-high); color: var(--on-surface); }
+.date-tile__day { font-size: 22px; font-weight: 700; line-height: 1; }
+.date-tile__sub { font-size: 11px; font-weight: 500; color: var(--on-surface-variant); letter-spacing: 0; }
