@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signal · 图片加载检查</title>
+  <style>
+    body { font: 14px -apple-system, "PingFang SC", sans-serif; margin: 16px; color: #1b1b21; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    p { color: #555; margin: 0 0 12px; }
+    table { border-collapse: collapse; width: 100%; }
+    td { border-bottom: 1px solid #eee; padding: 6px 4px; vertical-align: middle; }
+    td.host { font-size: 12px; color: #555; word-break: break-all; }
+    .ok { color: #1a7f37; font-weight: 600; }
+    .fail { color: #c62828; font-weight: 600; }
+    .wait { color: #999; }
+    img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; background: #f2f2f2; }
+    #sum { font-weight: 600; margin: 8px 0 12px; }
+  </style>
+</head>
+<body>
+  <h1>图片加载检查</h1>
+  <p>在手机上打开这一页，等十几秒，截图发回来就行。按网站分组，看哪些网站的图片在这台手机的网络上加载不出来。</p>
+  <div id="sum">检查中…</div>
+  <table id="t"></table>
+  <script>
+  (async () => {
+    // Every image address the app uses, grouped by host. Reads the same data files as the app.
+    const urls = new Map();  // url -> label
+    const add = (u, label) => { if (u && /^https?:/.test(u) && !urls.has(u)) urls.set(u, label); };
+    const get = async p => { try { const r = await fetch(p, { cache: "no-cache" }); return r.ok ? r.json() : null; } catch { return null; } };
+    const local = await get("data/videos.local.json") || await get("data/videos.sample.json") || { videos: [] };
+    for (const v of local.videos || []) {
+      if (v.kind === "article") { add(v.cover, "文章封面 · " + v.title); add(v.avatar, "作者头像 · " + v.publisher); }
+      else if (v.youtube) add(`https://i.ytimg.com/vi/${v.youtube}/mqdefault.jpg`, "YouTube 缩略图 · " + v.title);
+    }
+    const cur = await get("data/events.curated.json");
+    for (const e of (cur && cur.events) || []) add(e.image, "活动海报 · " + e.title);
+    const evs = await get("data/events.json");
+    for (const e of (evs || []).slice(0, 15)) add(e.image, "伦敦活动海报 · " + e.title);
+    [["https://res.wx.qq.com/a/wx_fed/assets/res/NTI4MWU5.ico", "公众号图标"],
+     ["https://lf-web-assets.juejin.cn/obj/juejin-web/xitu_juejin_web/static/favicons/apple-touch-icon.png", "掘金图标"],
+     ["https://cdn-static.sspai.com/favicon/sspai.ico", "少数派图标"],
+     ["https://abs.twimg.com/responsive-web/client-web/icon-ios.77d25eba.png", "X 图标"],
+     ["https://www.bilibili.com/favicon.ico", "B 站图标"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Huangpu_Park_20124-Shanghai_%2832208802494%29.jpg/330px-Huangpu_Park_20124-Shanghai_%2832208802494%29.jpg", "城市照片（维基）"]]
+      .forEach(([u, l]) => add(u, l));
+
+    const policy = u => (/qpic\.cn|qlogo\.cn|twimg\.com|ytimg\.com|hdslb\.com|bilibili\.com/.test(u) ? "no-referrer" : "strict-origin-when-cross-origin");
+    const test = u => new Promise(res => {
+      const i = new Image(); const t0 = performance.now();
+      i.referrerPolicy = policy(u);
+      const done = ok => res({ ok, ms: Math.round(performance.now() - t0) });
+      i.onload = () => done(true); i.onerror = () => done(false);
+      setTimeout(() => done(false), 15000);
+      i.src = u;
+    });
+
+    const byHost = new Map();
+    for (const [u, label] of urls) { const h = new URL(u).host; if (!byHost.has(h)) byHost.set(h, []); byHost.get(h).push([u, label]); }
+    const table = document.getElementById("t");
+    let ok = 0, fail = 0;
+    const rows = [];
+    for (const [host, list] of byHost) {
+      for (const [u, label] of list) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><img referrerpolicy="${policy(u)}" src="${u}"></td><td>${label}<div class="host">${host}</div></td><td class="wait">…</td>`;
+        table.appendChild(tr);
+        rows.push(test(u).then(r => {
+          const c = tr.lastElementChild;
+          c.className = r.ok ? "ok" : "fail";
+          c.textContent = r.ok ? `可以 ${r.ms}ms` : (r.ms >= 15000 ? "超时" : "失败");
+          r.ok ? ok++ : fail++;
+          document.getElementById("sum").textContent = `可以 ${ok} 张，失败 ${fail} 张，共 ${urls.size} 张`;
+        }));
+      }
+    }
+    await Promise.all(rows);
+    // Failures by host, at the top, so one screenshot is enough.
+    const failed = [...table.querySelectorAll("tr")].filter(tr => tr.lastElementChild.className === "fail")
+      .map(tr => tr.querySelector(".host").textContent);
+    const counts = failed.reduce((m, h) => (m[h] = (m[h] || 0) + 1, m), {});
+    document.getElementById("sum").textContent += Object.keys(counts).length
+      ? "。失败的网站：" + Object.entries(counts).map(([h, n]) => `${h}（${n}）`).join("、")
+      : "。全部可以加载。";
+  })();
+  </script>
+</body>
+</html>
