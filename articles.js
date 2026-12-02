@@ -160,13 +160,19 @@
     </article>`;
   }
 
-  // The compact row, kept for the Saved page.
+  // The compact row used on the Saved page (same layout as before; only the picture follows the image ladder:
+  // cover, author or account picture, platform icon, and the old tile only if none of them loads).
   function card(a, i, attr = "data-art") {
     const p = tile(a);
     const promo = promoCount(a);
     const saved = isSaved(a);
+    const pics = [a.cover, a.avatar, LOGOS[a.platform]].filter(Boolean);
+    const tileInner = esc(p.short);
+    const thumb = pics.length
+      ? `<span class="event-card__thumb event-card__thumb--img${pics[0] === LOGOS[a.platform] ? " art-thumb--logo" : ""}"><img src="${esc(pics[0])}" alt="" loading="lazy" referrerpolicy="${refPolicy(pics[0])}" data-next="${esc(pics.slice(1).join(" "))}" data-logo="${esc(LOGOS[a.platform] || "")}" data-tile="${tileInner}" data-cls="${p.cls}" onerror="const n=this.dataset.next.split(' ').filter(Boolean);const t=this.parentElement;if(n.length){this.dataset.next=n.slice(1).join(' ');this.referrerPolicy=/qpic|qlogo|twimg/.test(n[0])?'no-referrer':'strict-origin-when-cross-origin';t.classList.toggle('art-thumb--logo',n[0]===this.dataset.logo);this.src=n[0];}else{t.className='event-card__thumb '+this.dataset.cls;t.textContent=this.dataset.tile;}"></span>`
+      : `<span class="event-card__thumb ${p.cls}">${tileInner}</span>`;
     return `<article class="event-card art-card" ${attr}="${i}">
-      <span class="event-card__thumb ${p.cls}">${esc(p.short)}</span>
+      ${thumb}
       <div class="event-card__body">
         <h3 class="event-card__title">${esc(a.title)}</h3>
         <div class="event-card__meta">
@@ -412,7 +418,7 @@
   // For the Saved page (saved.js): the same card, and opening an article by id. Back returns to Saved.
   window.SignalArticles = {
     async all() { if (!data) data = await load(); return data.articles; },
-    cardHtml: (a, i) => savedRow(a, i),
+    cardHtml: (a, i) => card(a, i, "data-saved-art"),
     async open(id) {
       const arts = await this.all();
       const i = arts.findIndex(a => idOf(a) === id);

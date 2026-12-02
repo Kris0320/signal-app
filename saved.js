@@ -35,12 +35,19 @@
       ? `<img class="art-row__thumb art-row__thumb--video" src="https://i.ytimg.com/vi/${esc(v.youtube)}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
       : logo;
     const meta = [v.youtube ? "YouTube" : v.bvid ? "B 站" : "", v.publisher, v.duration_s ? mmss(v.duration_s) : ""].filter(Boolean).map(esc).join(" · ");
-    return `<article class="art-row art-row--saved" data-saved-video="${esc(id)}">
-      <div class="art-row__main">
-        <h3 class="art-row__title">${esc(v.title)}</h3>
-        <div class="art-row__meta"><span class="art-row__src">${meta}</span></div>
+    // Same row layout as before; only the picture is real now.
+    const pic = v.youtube ? `https://i.ytimg.com/vi/${esc(v.youtube)}/mqdefault.jpg` : v.bvid ? VIDEO_LOGO.bili : "";
+    const label = v.youtube ? "YouTube" : v.bvid ? "B 站" : "视频";
+    const thumbHtml = pic
+      ? `<span class="event-card__thumb event-card__thumb--img${v.bvid ? " art-thumb--logo" : ""}"><img src="${pic}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="const t=this.parentElement;t.className='event-card__thumb src-art-other';t.textContent='${label}'"></span>`
+      : `<span class="event-card__thumb src-art-other">${label}</span>`;
+    return `<article class="event-card art-card" data-saved-video="${esc(id)}">
+      ${thumbHtml}
+      <div class="event-card__body">
+        <h3 class="event-card__title">${esc(v.title)}</h3>
+        <div class="event-card__meta"><span>${esc(v.publisher)}</span>${v.duration_s ? `<span class="dot"></span><span>${mmss(v.duration_s)}</span>` : ""}</div>
       </div>
-      <div class="art-row__side">${thumb}<button class="art-fcard__save is-saved" data-saved-unsave="${esc(id)}" aria-label="取消收藏" aria-pressed="true">${BOOKMARK}</button></div>
+      <button class="event-card__save is-saved" data-saved-unsave="${esc(id)}" aria-label="取消收藏" aria-pressed="true">${BOOKMARK}</button>
     </article>`;
   }
 
