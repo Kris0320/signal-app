@@ -14,7 +14,7 @@
 
 /* Same three columns as an event card: tile, text, save button */
 .art-card .event-card__thumb { font-size: 13px; letter-spacing: 0; }
-.art-card .event-card__meta { flex-wrap: wrap; }
+.art-card .event-card__meta { flex-wrap: nowrap; }
 .art-promo { color: var(--tag-coral-on); font-weight: 500; }
 .art-sample { font-size: 12.5px; color: var(--on-surface-variant); padding: 0 8px 8px; }
 
@@ -167,8 +167,9 @@
 .swipe-actions__btn.is-save { background: var(--primary); }
 .swipe-actions__btn.is-hide { background: var(--outline); }
 /* "Saved" as information, not a button */
-.saved-mark { flex: 0 0 auto; display: inline-flex; align-items: center; color: var(--primary); margin-left: auto; padding-left: 6px; }
+.saved-mark { flex: 0 0 auto; display: inline-flex; align-items: center; color: var(--outline-variant); margin-left: auto; padding-left: 6px; }
+.saved-mark.is-saved { color: var(--primary); }
 .saved-mark svg { width: 16px; height: 16px; }
 .event-card--swipe { grid-template-columns: 64px 1fr; }
-.event-card__meta { flex-wrap: wrap; }
+.event-card__meta { flex-wrap: nowrap; }
 .list-hidden { display: block; margin: 8px auto 16px; padding: 8px 12px; border: 0; background: none; font-size: 13px; color: var(--on-surface-variant); cursor: pointer; }
