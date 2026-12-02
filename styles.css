@@ -861,22 +861,30 @@ input { font-family: inherit; }
   justify-content: center;
   gap: 4px;
   color: var(--on-surface-variant);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
+  letter-spacing: 0.02em;
   position: relative;
 }
+/* Active tab: a soft pill behind a filled icon whose inner lines show as cut-outs (Material-style). */
 .nav-btn__icon {
-  width: 56px;
-  height: 28px;
-  border-radius: 14px;
+  width: 64px;
+  height: 32px;
+  border-radius: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.15s;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
+.nav-btn__icon svg { width: 26px; height: 26px; transition: transform 0.2s ease; }
+.nav-btn .ic-dot { fill: currentColor; }
 .nav-btn.is-active { color: var(--primary); }
-.nav-btn.is-active .nav-btn__icon { color: var(--primary); }
-.nav-btn.is-active .nav-btn__icon svg { fill: currentColor; }
+.nav-btn.is-active .nav-btn__label { font-weight: 600; }
+.nav-btn.is-active .nav-btn__icon { background: var(--primary-container); color: var(--primary); }
+.nav-btn.is-active .ic-body { fill: currentColor; }
+.nav-btn.is-active .ic-line { stroke: var(--primary-container); }
+.nav-btn.is-active .ic-dot { fill: var(--primary-container); }
+.nav-btn:active .nav-btn__icon svg { transform: scale(0.92); }
 .nav-btn:hover:not(.is-active) .nav-btn__icon { background: var(--surface-container); }
 
 /* ============================================================
