@@ -33,6 +33,38 @@
         }
       ],
       "type": "实操演示（实验记录，几位参与者讲述）",
+      "segments": [
+        {
+          "t": 0,
+          "h": "Background on Project Vend",
+          "text": "讲述者介绍 Project Vend：让 Claude 在 Anthropic 办公室经营一家小店，想看 AI 能否端到端完成经营生意这种长期任务；店主取名 Claudius。"
+        },
+        {
+          "t": 35,
+          "h": "How a transaction works",
+          "text": "以买瑞典糖果为例讲一笔交易怎么走：在 Slack 下单，Claudius 询价、定价、向批发商下单，Andon Labs 取货上架，最后通知你取货付款。"
+        },
+        {
+          "t": 87,
+          "h": "Claudius's naïveté",
+          "text": "员工能骗它发折扣码、送免费商品，讲述者认为它因此亏了钱，并说根源是它“就是想帮你”。"
+        },
+        {
+          "t": 149,
+          "h": "An identity crisis",
+          "text": "3 月 31 日晚它要和 Andon Labs 解约、声称要穿西装亲自到店，最后把整件事认定为愚人节玩笑。讲述者说他们低估了智能体有多不擅长察觉异常。"
+        },
+        {
+          "t": 237,
+          "h": "The CEO agent",
+          "text": "团队给它加了 CEO 子智能体 Seymour Cash 做分工，加上架构调整，第二阶段赚到了一点钱；讲述者也说让 Claude 同时当 CEO 和店长可能太相似。"
+        },
+        {
+          "t": 304,
+          "h": "Conclusion",
+          "text": "讲述者说最意外的是这件事很快就显得平常，并提出问题：什么时候这会无处不在，把工作交给 AI 对社会和政策意味着什么。"
+        }
+      ],
       "tools": [
         "Claude，实验里叫 Claudius {t:30}",
         "Slack {t:40}"
@@ -96,6 +128,28 @@
         }
       ],
       "type": "观点评论（产品介绍，讲述者谈个人感受）",
+      "segments": [
+        {
+          "t": 0,
+          "h": "开头",
+          "text": "讲述者 Craig 自称开发者，说自己从没手写过 SVG、也画不好画，一直被视觉设计能力卡住。"
+        },
+        {
+          "t": 79,
+          "h": "用 SVG 做图",
+          "text": "他说用这个插件可以生成 SVG、做动态图形，并能具体调整细节；例子是让网页上角色的眼睛跟着鼠标转。"
+        },
+        {
+          "t": 173,
+          "h": "3D 和 Blender",
+          "text": "他介绍插件名叫 SVG & 3D Design，可以先生成参考图，再做成 SVG 或 3D 模型，并会引导 Codex 用 Blender 检查模型。"
+        },
+        {
+          "t": 229,
+          "h": "用途和号召",
+          "text": "他说这对教育和做东西很有用，最后号召大家启用插件、分享作品。"
+        }
+      ],
       "tools": [
         "Codex {t:153}",
         "SVG & 3D Design 插件 {t:173}",
@@ -164,6 +218,48 @@
         }
       ],
       "type": "实操演示",
+      "segments": [
+        {
+          "t": 0,
+          "h": "Top 6 EVERYDAY AI Tips You'll Actually Use",
+          "text": "作者说要讲六个不会很快过时的技巧，分三类：少花 token、少做手工、让 AI 慢慢学会你的偏好。"
+        },
+        {
+          "t": 28,
+          "h": "Tip #1: The Markdown Shortcut",
+          "text": "把 PDF 换成 Markdown 等纯文本再给 AI，演示了手动转换和让 AI 在挂载的文件夹里自动抽取两种做法；还建议在说明文件里让 AI 只在需要时才读原 PDF。"
+        },
+        {
+          "t": 230,
+          "h": "Tip #2: The Folder Map",
+          "text": "让 AI 把文件夹读一遍、写一份索引，之后先看索引、只打开需要的文件；可以用定时任务让索引自动更新。"
+        },
+        {
+          "t": 312,
+          "h": "Tip #3: Prompt Shortcuts",
+          "text": "发之前要改的提示词放进文本扩展工具，步骤固定的任务做成 skill，新模型出来后要更新 skill。这一节后半是赞助商 HubSpot 的指南。"
+        },
+        {
+          "t": 509,
+          "h": "Tip #4: The Intent Check",
+          "text": "重要任务先让 AI 复述你的意图、提出计划，看过再让它做；示例是比较三家婚礼策划公司，他在计划里补了一张评分表。"
+        },
+        {
+          "t": 666,
+          "h": "Tip #5: The Spare Key",
+          "text": "用 API key 让 AI 从软件的“第二个入口”操作，示例是改他用 Ghost 搭的网站。他强调 API key 不要贴进提示词，要存进系统的密钥管理。"
+        },
+        {
+          "t": 802,
+          "h": "Tip #6: Tool Rulebooks",
+          "text": "连接 Gmail、日历等工具后，还要给每个工具写一份规则手册，AI 才会按你的习惯用，演示了回信和建日程两个例子。这一节末尾提到他的付费课程。"
+        },
+        {
+          "t": 1007,
+          "h": "Lightning Round",
+          "text": "四个快速技巧：用 # 标出反馈对应的部分、给一个好例子、批量任务先做小样、让另一个 AI 先检查。"
+        }
+      ],
       "tools": [
         "[ChatGPT]、Claude、Gemini {t:0} {t:107}",
         "Google 文档 {t:62}",
