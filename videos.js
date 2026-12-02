@@ -364,11 +364,59 @@
   // Header
   // ----------------------------------------------------------
   let returnTo = null, pendingId = null;  // set when the Saved page opens a video
-  $("[data-videos-back]").addEventListener("click", () => {
-    const to = returnTo || "articles";  // the first tab
+  // ---------- Back: the button, the browser's back, and a right swipe from the left edge (like 视频号) ----------
+  // Back returns to the tab the reader came from. Entering Videos adds a history entry, so Safari's own edge swipe
+  // (and Android's back) lands here; a home-screen app has no system back swipe, so it gets a drawn one.
+  document.addEventListener("click", e => {  // remember where Videos was opened from
+    const nav = e.target.closest('.nav-btn[data-nav="videos"]');
+    if (!nav || returnTo) return;
+    const from = document.querySelector(".screen.is-active")?.dataset.screen;
+    if (from && from !== "videos") returnTo = ["feed", "articles", "saved"].includes(from) ? from : "articles";
+  }, true);
+  function leave() {
+    const to = returnTo || "articles";
     returnTo = null;
     document.querySelector(`.nav-btn[data-nav="${to}"]`)?.click();  // script.js handles the switch
-  });
+  }
+  const goBack = () => (history.state?.signal === "videos" ? history.back() : leave());
+  addEventListener("popstate", () => { if (screen.classList.contains("is-active")) leave(); });
+  $("[data-videos-back]").addEventListener("click", goBack);
+
+  const STANDALONE = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  if (STANDALONE) {
+    const EDGE_X = 24;
+    let sx = null, sy = null, dx = 0, dragging = false;
+    screen.addEventListener("touchstart", e => {
+      const t = e.touches[0];
+      sx = t.clientX <= EDGE_X ? t.clientX : null; sy = t.clientY; dx = 0; dragging = false;
+    }, { passive: true });
+    screen.addEventListener("touchmove", e => {
+      if (sx == null) return;
+      const t = e.touches[0];
+      dx = t.clientX - sx;
+      if (!dragging) {
+        if (Math.abs(t.clientY - sy) > Math.abs(dx)) { sx = null; return; }  // vertical: leave it to the feed
+        if (dx < 8) return;
+        dragging = true;
+      }
+      e.preventDefault();
+      screen.style.transition = "none";
+      screen.style.transform = `translateX(${Math.max(0, dx)}px)`;
+    }, { passive: false });
+    screen.addEventListener("touchend", () => {
+      if (sx == null) return;
+      sx = null;
+      if (!dragging) return;
+      screen.style.transition = "transform 0.2s ease";
+      if (dx > Math.min(110, innerWidth * 0.3)) {
+        screen.style.transform = "translateX(100%)";
+        setTimeout(() => { screen.style.transition = ""; screen.style.transform = ""; goBack(); }, 200);
+      } else {
+        screen.style.transform = "";
+        setTimeout(() => { screen.style.transition = ""; }, 200);
+      }
+    }, { passive: true });
+  }
   const indexOf = id => (data?.videos || []).findIndex(v => vid(v) === id);
   // For the Saved page (saved.js): the list, and opening one video in the feed. Back returns to Saved.
   window.SignalVideos = {
@@ -396,6 +444,9 @@
   const LIGHT = themeMeta?.getAttribute("content") || "#FBF8FD";
   new MutationObserver(async () => {
     themeMeta?.setAttribute("content", screen.classList.contains("is-active") ? "#0E0E12" : LIGHT);
+    // A history entry for the feed, so the system back (Safari's edge swipe, Android's back) returns from it.
+    if (screen.classList.contains("is-active") && history.state?.signal !== "videos") history.pushState({ signal: "videos" }, "");
+    if (!screen.classList.contains("is-active") && history.state?.signal === "videos") history.replaceState(null, "");
     document.documentElement.style.background = screen.classList.contains("is-active") ? "#0E0E12" : "";
     if (screen.classList.contains("is-active")) {
       if (!data) {
