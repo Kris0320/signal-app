@@ -1,0 +1,38 @@
+// Check one daily card against the source text it was written from (PRD §6, §6.4).
+//
+// Every {a:phrase} anchor and every English quote 「...」 must appear word for word in the source (ignoring case,
+// spacing and curly quotes); the card must have the required fields. Exits 1 on any problem, so the daily run
+// never publishes a card with an invented quote.
+//
+// Usage: node scripts/daily/check-card.mjs content/daily/2026-12-03.md D20261203-1 /tmp/source.txt
+
+import { readFileSync } from "node:fs";
+
+const [file, id, sourcePath] = process.argv.slice(2);
+if (!file || !id || !sourcePath) {
+  console.error("usage: check-card.mjs <cards.md> <card id> <source text>");
+  process.exit(2);
+}
+const norm = s => s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\*/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+const source = norm(readFileSync(sourcePath, "utf8"));
+const part = readFileSync(file, "utf8").split(/\n(?=## D\d{8}-\d+\. )/).find(p => p.startsWith(`## ${id}.`));
+if (!part) { console.error(`card ${id} not found in ${file}`); process.exit(1); }
+
+const problems = [];
+for (const field of ["基本信息", "形式", "类型", "导读", "推广信息", "具体内容", "关键原话", "出处", "适合谁"]) {
+  if (!new RegExp(`\\*\\*${field}\\*\\*`).test(part)) problems.push(`missing field ${field}`);
+}
+if (!/\[原文\]\(https?:/.test(part)) problems.push("no [原文](url) link in 基本信息");
+const anchors = [...part.matchAll(/\{a:([^}]+)\}/g)].map(m => m[1]);
+if (anchors.length < 3) problems.push(`only ${anchors.length} anchors; each fact needs one`);
+for (const a of anchors) if (!source.includes(norm(a))) problems.push(`anchor not in source: ${a.slice(0, 70)}`);
+for (const m of part.matchAll(/「([^」]*[A-Za-z][^」]*)」/g)) {
+  if (!source.includes(norm(m[1]))) problems.push(`quote not in source: ${m[1].slice(0, 70)}`);
+}
+if (/值得一看|值得看|必看|低质量|优质|推荐阅读/.test(part)) problems.push("judgement words (PRD §6: no verdicts on the card)");
+
+if (problems.length) {
+  console.error(`${id}: ${problems.length} problem(s)\n- ` + problems.join("\n- "));
+  process.exit(1);
+}
+console.log(`${id}: ok (${anchors.length} anchors, quotes verified)`);

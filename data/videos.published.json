@@ -1,7 +1,7 @@
 {
   "format": "signal-videos/1",
   "sample": false,
-  "note": "Hand-made evidence cards exported from research/ (M0, M0.5, M0.6, M0.7). Published on the owner's decision of 2026-12-02 without the planned human review; AI-judged fields (type, provenance, audience) are marked on the page.",
+  "note": "Evidence cards: hand-made ones exported from research/ (M0 to M0.7) and daily ones from content/daily/ (written by the scheduled run). Published without human review on the owner's decision (2026-12-02); AI-judged fields (type, provenance, audience) are marked on the page.",
   "week": "M0",
   "videos": [
     {

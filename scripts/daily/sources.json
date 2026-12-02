@@ -1,0 +1,18 @@
+{
+  "note": "Sources for the daily run (docs/daily-routine.md). Text sources only: the cloud run cannot use a browser, so YouTube and X stay manual. Edit freely.",
+  "feeds": [
+    { "name": "OpenAI", "url": "https://openai.com/news/rss.xml" },
+    { "name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml" },
+    { "name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/" },
+    { "name": "One Useful Thing (Ethan Mollick)", "url": "https://www.oneusefulthing.org/feed" },
+    { "name": "Latent Space", "url": "https://www.latent.space/feed" },
+    { "name": "Interconnects (Nathan Lambert)", "url": "https://www.interconnects.ai/feed" },
+    { "name": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml" },
+    { "name": "Lil'Log (Lilian Weng)", "url": "https://lilianweng.github.io/index.xml" },
+    { "name": "Lenny's Newsletter", "url": "https://www.lennysnewsletter.com/feed" }
+  ],
+  "pages": [
+    { "name": "Anthropic news", "url": "https://www.anthropic.com/news" },
+    { "name": "Anthropic engineering", "url": "https://www.anthropic.com/engineering" }
+  ]
+}
