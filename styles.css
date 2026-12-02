@@ -866,7 +866,7 @@ input { font-family: inherit; }
   letter-spacing: 0.02em;
   position: relative;
 }
-/* Active tab: a soft pill behind a filled icon whose inner lines show as cut-outs (Material-style). */
+/* Active tab: the icon fills in near-black and its inner lines show as cut-outs; no pill, no blue (owner, 2026-12-03). */
 .nav-btn__icon {
   width: 64px;
   height: 32px;
@@ -878,14 +878,13 @@ input { font-family: inherit; }
 }
 .nav-btn__icon svg { width: 26px; height: 26px; transition: transform 0.2s ease; }
 .nav-btn .ic-dot { fill: currentColor; }
-.nav-btn.is-active { color: var(--primary); }
+.nav-btn { color: #8A8A94; }
+.nav-btn.is-active { color: var(--on-surface); }
 .nav-btn.is-active .nav-btn__label { font-weight: 600; }
-.nav-btn.is-active .nav-btn__icon { background: var(--primary-container); color: var(--primary); }
 .nav-btn.is-active .ic-body { fill: currentColor; }
-.nav-btn.is-active .ic-line { stroke: var(--primary-container); }
-.nav-btn.is-active .ic-dot { fill: var(--primary-container); }
+.nav-btn.is-active .ic-line { stroke: var(--surface); }  /* cut-outs in the bar's own colour */
+.nav-btn.is-active .ic-dot { fill: var(--surface); }
 .nav-btn:active .nav-btn__icon svg { transform: scale(0.92); }
-.nav-btn:hover:not(.is-active) .nav-btn__icon { background: var(--surface-container); }
 
 /* ============================================================
    Empty / text button
