@@ -180,3 +180,11 @@
 .art-row--saved .art-row__side { flex-direction: row; align-items: center; gap: 8px; }
 .art-row--saved .art-row__thumb { width: 64px; height: 64px; }
 .art-row--saved .art-row__thumb--video { width: 96px; height: 54px; }
+
+/* Saved rows: a platform icon sits small and centred on white inside the usual 64px thumbnail */
+.event-card__thumb.art-thumb--logo { background: #fff; border: 1px solid var(--surface-container-high); box-sizing: border-box; }
+.event-card__thumb.art-thumb--logo img { width: 38px; height: 38px; object-fit: contain; transform: none; }
+.art-card .event-card__thumb--img { border: 1px solid var(--surface-container-high); box-sizing: border-box; }
+/* Saved article and video rows: let the meta wrap between items, never inside one */
+.art-card .event-card__meta { flex-wrap: wrap; row-gap: 2px; }
+.art-card .event-card__meta > span { flex: 0 0 auto; white-space: nowrap; }
