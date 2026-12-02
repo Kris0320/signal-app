@@ -30,7 +30,7 @@ const PUBLISHED = path.join(ROOT, "data/videos.published.json");
 const SECTIONS = {
   "基本信息": "info", "类型": "type", "提到的工具": "tools", "提到的工具和概念": "tools",
   "具体内容": "content", "关键原话": "quotes", "推广信息": "promotion", "出处": "provenance", "适合谁": "audience",
-  "导读": "summary", "注意": "note", "形式": "form", "全文翻译": "translation",  // article cards keep the guide summary and notes inside the card
+  "导读": "summary", "注意": "note", "形式": "form", "全文翻译": "translation", "分节导读": "sections",  // article cards keep the guide summary and notes inside the card
 };
 const PROVENANCE = ["给了可查的出处", "提到了但查不到", "没给出处", "不适用"];
 const NO_ADS = /无广|不含任何商业推广|无任何商业推广|不是广告|没有对任何一方的商业偏好/;
@@ -183,6 +183,11 @@ function toArticle(card) {
       t: [...s.matchAll(/\{t:(\d+)\}/g)].map(m => Number(m[1])),
     })),
     type: text((f.type || [""])[0]),
+    // Section guide: one or two sentences per section of the original, in our own words, each with an anchor.
+    ...(f.sections ? { sections: f.sections.map(text).map(e => {
+      const i = e.indexOf("：");
+      return { h: i > 0 ? e.slice(0, i) : "", text: i > 0 ? e.slice(i + 1) : e };
+    }) } : {}),
     tools: (f.tools || []).map(text).flatMap(s => s.split("、")),
     content: (f.content || []).map(e => (typeof e === "string" ? e : { p: e.p })),
     quotes: (f.quotes || []).map(text),

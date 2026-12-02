@@ -268,6 +268,7 @@
     const art = v.kind === "article";
     return `<div class="vp__type">${esc(v.type || "")}<span>AI 建议的类型</span></div>
       <div class="vp__summary">${(v.summary || []).map(s => esc(s.text)).join("")}</div>
+      ${v.sections?.length ? `<h3>分节导读 <span class="vp__ai">AI 概括</span></h3><ol class="vp__sections">${v.sections.map(s => `<li>${s.h ? `<b>${esc(s.h)}</b>` : ""}${rich(s.text, v)}</li>`).join("")}</ol>` : ""}
       <h3 data-anchor="promo">推广信息</h3>${promos.length ? `<ul>${promos.map(p => `<li>${rich(p.text, v)}</li>`).join("")}</ul>` : `<p class="vp__none">${art ? "原文里没有推广信息。" : "文字稿和简介里没有推广信息。"}</p>`}
       ${list("具体内容", v.content, true)}
       ${list("关键原话", v.quotes, false)}
