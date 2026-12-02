@@ -391,7 +391,12 @@
   }));
 
   // Entering Videos loads data once and resumes; leaving stops the video.
+  // Status bar colour follows the page: dark over the Videos feed, light elsewhere (index.html theme-color).
+  const themeMeta = document.getElementById("theme-color");
+  const LIGHT = themeMeta?.getAttribute("content") || "#FBF8FD";
   new MutationObserver(async () => {
+    themeMeta?.setAttribute("content", screen.classList.contains("is-active") ? "#0E0E12" : LIGHT);
+    document.documentElement.style.background = screen.classList.contains("is-active") ? "#0E0E12" : "";
     if (screen.classList.contains("is-active")) {
       if (!data) {
         data = await load();
