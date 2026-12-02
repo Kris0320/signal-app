@@ -34,6 +34,7 @@ PRD v1.1 in [`docs/prd.md`](docs/prd.md): M0 (hand-made Bilibili cards), M0.5 (a
 - The exported cards (what the app shows: summaries, short quotes, links) are published in `data/videos.published.json`, written by `scripts/videos/export-m0-cards.mjs` together with the git-ignored local copy (owner's decision, 2026-12-02). Transcripts, article copies and review logs stay private.
 - Images: never copy images from inside an article; a page's own share image (og:image) may be shown by linking to it, never stored (PRD §6.4).
 - Do not store audio; delete it after transcription. Show only short quotes with timestamp links, never full transcripts. One exception: a post of 300 words or fewer may carry a full Chinese translation, marked as AI translation, only when the original is shown on the same page through the platform's official embed (PRD §6.4).
+- **Owner-only reading drawer** (owner's decision, 2026-12-02): `api/fulltext.js` fetches a published article's body live when the owner taps 读全文 and shows it in a drawer. It needs the read key (Vercel env `SIGNAL_READ_KEY`, entered once per device with `#readkey=<key>`), only serves URLs on published cards, and stores nothing. Never commit article bodies, never show the drawer to visitors without the key, and never put the key in the repo.
 
 ## Technical notes
 

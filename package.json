@@ -10,5 +10,9 @@
     "fetch": "node scripts/fetch.mjs",
     "serve": "python3 -m http.server 8000",
     "dev": "node scripts/dev-server.mjs"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "linkedom": "^0.18.15"
   }
 }
