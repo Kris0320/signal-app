@@ -52,7 +52,7 @@ node scripts/videos/export-m0-cards.mjs
 This writes `data/videos.local.json` (git-ignored) and `data/videos.published.json` (served on the live site), and checks each card (missing fields, provenance values, timestamps and anchors). The data format is in [docs/plan-videos-tab.md](docs/plan-videos-tab.md) §5; `data/videos.sample.json` is a fictional example.
 
 ### Private reading drawer (owner only)
-On a device with the read key, an article's 读全文 button opens its full text in a bottom drawer instead of leaving Signal. `api/fulltext.js` (a Vercel function) fetches the original page when it is opened, extracts the body with Readability and returns it; nothing is stored. Set `SIGNAL_READ_KEY` in the Vercel project's environment variables, then open the site once with `#readkey=<key>` on each device (`#readkey=off` turns it off). Visitors without the key see the normal link to the original.
+On a device with the read key, an article's 读全文 button opens its full text in a bottom drawer instead of leaving Signal. `api/fulltext.js` (a Vercel function) fetches the original page when it is opened, extracts the body with Readability and returns it; nothing is stored. Set `SIGNAL_READ_KEY` in the Vercel project's environment variables, then open the site once with `#readkey=<key>` on each device (`#readkey=off` turns it off). A home-screen app has its own storage: there, tap the 精选文章 title five times to enter the key. Visitors without the key see the normal link to the original.
 
 ### Curated events
 `data/events.curated.json` holds the hand-picked AI events for cities without a connector. Only what the listing shows is recorded; unknown times and prices are left out.
