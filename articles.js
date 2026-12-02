@@ -369,12 +369,12 @@
   // Clicks
   // ----------------------------------------------------------
   let listTop = 0;  // where the list was, so coming back from an article lands on the same card
-  // Left swipe on a card: 收藏 / 不感兴趣 (swipe.js).
-  window.SignalSwipe?.attach($("#articles-list"), {
+  // Long press on a card: 收藏 / 不感兴趣 (press-menu.js).
+  window.SignalPress?.attach($("#articles-list"), {
     selector: ".art-fcard, .art-row",
     actions: c => {
       const a = data.articles[+c.dataset.art];
-      return [{ id: "save", label: isSaved(a) ? "取消收藏" : "收藏", cls: "is-save" }, { id: "hide", label: "不感兴趣", cls: "is-hide" }];
+      return [{ id: "save", label: isSaved(a) ? "取消收藏" : "收藏", icon: isSaved(a) ? "saved" : "save" }, { id: "hide", label: "不感兴趣", icon: "hide" }];
     },
     onAction: (c, act) => {
       const a = data.articles[+c.dataset.art];
@@ -710,6 +710,13 @@
       if (!data) data = await load();
       returnTo = null;
       renderList();
+      // Once per device: the long press is not visible, so say it.
+      try {
+        if (localStorage.getItem("signal.pressHint.v1") !== "1" && data.articles.length) {
+          localStorage.setItem("signal.pressHint.v1", "1");
+          setTimeout(() => toast("长按卡片可以收藏，或标为不感兴趣"), 900);
+        }
+      } catch {}
     }
   };
   new MutationObserver(enter).observe(list, { attributes: true, attributeFilter: ["class"] });

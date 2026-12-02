@@ -1201,12 +1201,12 @@
     }
   }
 
-  // Left swipe on an event card: 收藏 / 不感兴趣 (swipe.js). The card itself only shows whether it is saved.
+  // Long press on an event card: 收藏 / 不感兴趣 (press-menu.js). The card itself only shows whether it is saved.
   function wireSwipe() {
     const host = $("#feed-list");
-    window.SignalSwipe?.attach(host, {
+    window.SignalPress?.attach(host, {
       selector: ".event-card--swipe",
-      actions: c => [{ id: "save", label: state.saved.has(c.dataset.event) ? "取消收藏" : "收藏", cls: "is-save" }, { id: "hide", label: "不感兴趣", cls: "is-hide" }],
+      actions: c => [{ id: "save", label: state.saved.has(c.dataset.event) ? "取消收藏" : "收藏", icon: state.saved.has(c.dataset.event) ? "saved" : "save" }, { id: "hide", label: "不感兴趣", icon: "hide" }],
       onAction: (c, act) => {
         const id = c.dataset.event;
         if (act === "save") { toggleSave(id); showToast(state.saved.has(id) ? "已收藏" : "已取消收藏"); }
