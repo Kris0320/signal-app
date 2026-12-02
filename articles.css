@@ -159,19 +159,31 @@
 .art-row__thumb--logo { display: inline-flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--surface-container-high); box-sizing: border-box; }
 .art-row__thumb--logo img { width: 40px; height: 40px; object-fit: contain; }
 
-/* Left swipe on list cards (swipe.js): actions sit just right of the card and slide in with it */
-.art-fcard, .art-row, .event-card--swipe { position: relative; touch-action: pan-y; transition: transform 0.2s ease; }
-#articles-scroll, .screen--feed .feed-scroll { overflow-x: hidden; }
-.swipe-actions { position: absolute; top: 0; bottom: 0; left: calc(100% + 8px); width: 140px; display: flex; gap: 6px; visibility: hidden; }
-.is-dragging > .swipe-actions, .is-swiped > .swipe-actions { visibility: visible; }
-.swipe-actions__btn { flex: 1; border: 0; border-radius: 12px; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; }
-/* Colours from WeChat's WeUI palette: orange for 收藏 (iOS uses the same orange for "flag"), WeChat's grey-blue
-   (its "标为未读" swipe button) for the milder 不感兴趣 */
-.swipe-actions__btn.is-save { background: #FA9D3B; }
-.swipe-actions__btn.is-hide { background: #576B95; }
+/* Long press on list cards (press-menu.js): the card lifts a little and a small menu opens next to it. No iOS link
+   preview, text selection or tap flash on the cards, so the hold reaches the menu. */
+.art-fcard, .art-row, .event-card--swipe {
+  position: relative; touch-action: pan-y; transition: transform 0.18s ease, box-shadow 0.18s ease;
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.is-pressed { transform: scale(0.98); box-shadow: 0 10px 28px rgba(20, 20, 30, 0.16); }
+.press-back { position: fixed; inset: 0; z-index: 60; }  /* catches the tap that closes the menu; no dimming, which would cover the card too */
+.press-menu {
+  position: fixed; z-index: 62; min-width: 168px; padding: 6px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 12px 32px rgba(20, 20, 30, 0.18), 0 0 0 0.5px rgba(20, 20, 30, 0.08);
+  opacity: 0; transform: scale(0.94); transform-origin: top center; transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.press-menu.is-open { opacity: 1; transform: none; }
+.press-menu__item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; border: 0; border-radius: 10px;
+  background: none; font: inherit; font-size: 15px; color: var(--on-surface); text-align: left; cursor: pointer;
+}
+.press-menu__item:active, .press-menu__item:hover { background: var(--surface-container); }
+.press-menu__item[data-act="save"] svg { color: #FA9D3B; }
+.press-menu__item[data-act="hide"] { color: var(--on-surface-variant); }
 /* "Saved" as information, not a button */
 .saved-mark { flex: 0 0 auto; display: inline-flex; align-items: center; color: var(--outline-variant); margin-left: auto; padding-left: 6px; }
-.saved-mark.is-saved { color: #FA9D3B; }   /* same orange as the 收藏 swipe button */
+.saved-mark.is-saved { color: #FA9D3B; }   /* same orange as 收藏 in the long-press menu */
 .saved-mark svg { width: 16px; height: 16px; }
 .event-card--swipe { grid-template-columns: 64px 1fr; }
 .event-card__meta { flex-wrap: nowrap; }

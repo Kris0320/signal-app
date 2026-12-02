@@ -15,7 +15,7 @@ There is more AI content than anyone can watch or read, and much of it is thin: 
 - **文章 (Articles)**: posts (X), long-form articles and podcasts. Big cards when the source has a share image, compact rows otherwise. Each item opens to the original (an X post is embedded, a podcast plays from its RSS audio) with the evidence card under it; "原文↗" links jump to the quoted sentence. Short posts carry a full Chinese translation next to the embedded original.
 - **视频 (Videos)**: one video per screen (YouTube and Bilibili), a timeline segmented by the card's timestamps (promotion in orange), and the evidence underneath. Tapping a time seeks the video.
 - **活动 (Events)**: AI-related events by country (China, UK, US), each tagged with its city. London comes from automatic connectors; Beijing, Shanghai, Shenzhen, Hangzhou, New York and Silicon Valley are curated by hand.
-- **收藏 (Saved)**: articles, videos and events in one place, kept in the browser. Lists use a left swipe for 收藏 / 不感兴趣.
+- **收藏 (Saved)**: articles, videos and events in one place, kept in the browser. A long press on a list card opens a small menu with 收藏 / 不感兴趣.
 - Pictures follow a fixed order (the source's own image, then the author's, then the platform's icon, else none), are linked rather than copied, and fall back after 5 seconds on networks that cannot reach them.
 
 ## How I built it
