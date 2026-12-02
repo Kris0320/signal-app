@@ -149,6 +149,7 @@ function toArticle(card) {
   const format = FORMATS[text((f.form || [""])[0])] || "article";  // M0.5 cards have no 形式 line
   const audio = link("音频");
   const cover = link("封面");  // the page's own share image (og:image), linked, never copied
+  const avatar = link("头像");  // a post author's profile picture, as the platform's embed shows it
   const youtube = ((link("原视频") || "").match(/v=([\w-]+)/) || [])[1] || null;
   const prov = (f.provenance || []).map(text);
   const value = PROVENANCE.find(v => (prov[0] || "").startsWith(v)) || null;
@@ -163,6 +164,7 @@ function toArticle(card) {
     ...(audio ? { audio, duration_s: /^\d+:\d\d(:\d\d)?$/.test(length || "") ? length.split(":").reduce((a, b) => a * 60 + Number(b), 0) : null } : {}),
     ...(youtube ? { youtube } : {}),
     ...(cover ? { cover } : {}),
+    ...(avatar ? { avatar } : {}),
     title: card.title,
     publisher: (who || "").replace(/（[^）]*）$/, ""),  // account name only; a byline is not the publisher
     platform,
