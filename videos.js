@@ -343,15 +343,17 @@
           ? "点「原文↗」会打开原文，并尽量停在那一句。有的网站做不到，在微信里打开公众号文章时也会停在开头，这时按 § 后面的小节名找。"
           : "方括号 [ ] 里的词是按读音校对过的转写。时间轴上每一段从这里的一条内容开始，橙色是推广。"}</p>
       </div>
-      ${noEnd ? "" : last ? `<div class="vp__end">已经是本周最后一条</div>` : `<button class="vp__end" data-next>继续上滑看下一条 ↑</button>`}`;
+      ${noEnd ? "" : last ? `<div class="vp__end">已经是本周最后一条</div>` : `<button class="vp__end" data-next>下一条 ↓</button>`}`;
   }
 
   // ----------------------------------------------------------
   // Per-screen interactions
   // ----------------------------------------------------------
-  // The right-hand strip that turns the page: a fifth of the width, at least 64 px (owner's request, 2026-12-03:
-  // 32 px was too narrow for a thumb). The text scrolls from the middle.
-  const edge = () => Math.max(64, window.innerWidth * 0.2);
+  // Two zones, one job each (owner's decision, 2026-12-03): an up/down swipe that starts on the right 40% of the
+  // screen switches videos; anywhere else it only scrolls the content, even at its end. The boundary sits right of
+  // centre because the owner scrolls the text with a finger in the middle. The feed itself does not scroll by hand.
+  const SWITCH_FROM = 0.6;
+  const inSwitchZone = x => x > window.innerWidth * SWITCH_FROM;
   function bind() {
     $$(".vitem").forEach((el, i) => {
       const v = videoOf(i);
@@ -366,12 +368,11 @@
         if (h) panel.scrollTo({ top: h.offsetTop - panel.offsetTop - 8, behavior: "smooth" });
       });
       panel.querySelector("[data-next]")?.addEventListener("click", () => go(1));
-      // Right edge: a swipe that starts within edge() px of the right side changes the video at once, wherever the
-      // evidence is scrolled (owner's request, 2026-12-01). The left edge is left alone: iOS uses it for "back".
+      // Right zone: switch videos, wherever the content is scrolled. Taps (timestamps, links) still work there.
       let edgeY = null;
       el.addEventListener("touchstart", e => {
         const t = e.touches[0];
-        edgeY = t.clientX > window.innerWidth - edge() && !e.target.closest(".vwrap") ? t.clientY : null;
+        edgeY = inSwitchZone(t.clientX) ? t.clientY : null;
       }, { passive: true });
       el.addEventListener("touchmove", e => { if (edgeY != null) e.preventDefault(); }, { passive: false });
       el.addEventListener("touchend", e => {
@@ -380,20 +381,6 @@
         edgeY = null;
         if (dy > 30) go(1);
         else if (dy < -30) go(-1);
-      }, { passive: true });
-      let startY = null, atEnd = false, atStart = false;
-      panel.addEventListener("touchstart", e => {
-        if (e.touches[0].clientX > window.innerWidth - edge()) { startY = null; return; }  // the edge swipe above handles it
-        startY = e.touches[0].clientY;
-        atEnd = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2;
-        atStart = panel.scrollTop <= 0;
-      }, { passive: true });
-      panel.addEventListener("touchend", e => {
-        if (startY == null) return;
-        const dy = startY - e.changedTouches[0].clientY;  // > 0: finger moved up
-        startY = null;
-        if (atEnd && dy > 50) go(1);
-        else if (atStart && dy < -50) go(-1);
       }, { passive: true });
       panel.querySelectorAll(".vts").forEach(b => b.addEventListener("click", () => {
         panel.querySelectorAll(".vts.is-on").forEach(x => x.classList.remove("is-on"));
@@ -505,6 +492,15 @@
   new MutationObserver(async () => {
     themeMeta?.setAttribute("content", screen.classList.contains("is-active") ? "#0E0E12" : LIGHT);
     document.documentElement.classList.toggle("on-videos", screen.classList.contains("is-active"));  // dark page base: iOS tints the top edge from it
+    // Once per device: say where each gesture goes.
+    if (screen.classList.contains("is-active")) {
+      let seen = true;
+      try { seen = localStorage.getItem("signal.videoHint.v1") === "1"; localStorage.setItem("signal.videoHint.v1", "1"); } catch {}
+      if (!seen) {
+        const t = document.getElementById("videos-toast");
+        if (t) { t.textContent = "右侧上下滑切换视频 · 左侧滚动内容"; t.classList.remove("hidden"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.add("hidden"), 3500); }
+      }
+    }
     // A history entry for the feed, so the system back (Safari's edge swipe, Android's back) returns from it.
     if (screen.classList.contains("is-active") && history.state?.signal !== "videos") history.pushState({ signal: "videos" }, "");
     if (!screen.classList.contains("is-active") && history.state?.signal === "videos") history.replaceState(null, "");
