@@ -8,7 +8,7 @@
 //
 // Usage: node scripts/videos/export-m0-cards.mjs [card numbers...]   (default: all cards)
 
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -16,7 +16,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const CARDS_DIR = path.join(ROOT, "research/m0-cards");
 const ARTICLES = path.join(ROOT, "research/m0-articles/cards.md");
 const YOUTUBE = path.join(ROOT, "research/m0.6-youtube/cards.md");
-const ENGLISH = path.join(ROOT, "research/m0.7-english/cards.md");  // English post, blog and podcast for the Articles tab
+const ENGLISH = path.join(ROOT, "research/m0.7-english/cards.md");
+// Daily cards (PRD v1.2): tracked in the repo, one file per day (content/daily/YYYY-MM-DD.md), written by the
+// scheduled daily run (docs/daily-routine.md). Card text only; source texts are never committed.
+const DAILY_DIR = path.join(ROOT, "content/daily");  // English post, blog and podcast for the Articles tab
 const FORMATS = { "帖子": "post", "博客": "blog", "长文": "blog", "播客": "podcast" };
 const OUT = path.join(ROOT, "data/videos.local.json");
 // Published copy, tracked in git and served on the public site (owner's decision, 2026-12-02). Same content as the
@@ -55,9 +58,9 @@ function tableRows(rows) {
 }
 
 function parseCard(part) {
-  const id = part.match(/^## ([AYE]?\d+)\./)[1];  // "3" Bilibili, "A2" article, "Y1" YouTube, "E1" English sample
+  const id = part.match(/^## (D\d{8}-\d+|[AYE]?\d+)\./)[1];  // "3" Bilibili, "A2" article, "Y1" YouTube, "E1" sample, "D20261203-1" daily
   const n = /^\d+$/.test(id) ? Number(id) : id;
-  const title = part.split("\n", 1)[0].replace(/^## [AYE]?\d+\.\s*/, "");
+  const title = part.split("\n", 1)[0].replace(/^## (?:D\d{8}-\d+|[AYE]?\d+)\.\s*/, "");
   const body = part.split("\n").slice(1).join("\n").split("\n---")[0];
   const card = { n, title, fields: {}, notes: [] };
   let cur = null, table = [];
@@ -224,7 +227,15 @@ function check(v) {
   return warn;
 }
 
-const md = readFileSync(path.join(CARDS_DIR, "cards.md"), "utf8");
+// Local (research/ present): rebuild everything. Cloud (no research/): keep the published hand-made items as they
+// are and rebuild only the daily ones, so a scheduled run never drops what it cannot see.
+const LOCAL = !process.env.SIGNAL_CLOUD && existsSync(path.join(CARDS_DIR, "cards.md"));  // SIGNAL_CLOUD=1 to test cloud mode
+const md = LOCAL ? readFileSync(path.join(CARDS_DIR, "cards.md"), "utf8") : "";
+const daily = existsSync(DAILY_DIR)
+  ? readdirSync(DAILY_DIR).filter(f => /^\d{4}-\d{2}-\d{2}\.md$/.test(f)).sort().reverse()  // newest day first
+    .flatMap(f => readFileSync(path.join(DAILY_DIR, f), "utf8").split(/\n(?=## D\d{8}-\d+\. )/).slice(1)
+      .map(parseCard).map(c => ({ n: c.n, issue: f.slice(0, 10), ...toArticle(c) })))
+  : [];
 const wanted = process.argv.slice(2).map(Number);
 const sums = summaries();
 const yts = existsSync(YOUTUBE)  // YouTube first (PRD v1.1), then the Bilibili cards kept for usability tests
@@ -239,7 +250,11 @@ const arts = existsSync(ARTICLES)
 const engl = existsSync(ENGLISH)  // English first in the Articles tab (PRD v1.1); the Chinese ones stay for usability tests
   ? readFileSync(ENGLISH, "utf8").split(/\n(?=## E\d+\. )/).slice(1).map(parseCard).map(c => ({ n: c.n, ...toArticle(c) }))
   : [];
-const videos = [...yts, ...vids, ...engl, ...arts];  // articles are told apart by kind: "article"
+const prev = existsSync(PUBLISHED) ? JSON.parse(readFileSync(PUBLISHED, "utf8")).videos || [] : [];
+const keep = prev.filter(v => !String(v.n).startsWith("D"));
+const videos = LOCAL
+  ? [...yts, ...vids, ...daily, ...engl, ...arts]  // articles are told apart by kind: "article"; daily ones first
+  : [...keep.filter(v => v.kind !== "article"), ...daily, ...keep.filter(v => v.kind === "article")];
 
 for (const v of videos) {
   const w = check(v);
@@ -247,9 +262,11 @@ for (const v of videos) {
 }
 const doc = JSON.stringify({
   format: "signal-videos/1", sample: false,
-  note: "Hand-made evidence cards exported from research/ (M0, M0.5, M0.6, M0.7). Published on the owner's decision of 2026-12-02 without the planned human review; AI-judged fields (type, provenance, audience) are marked on the page.",
+  note: "Evidence cards: hand-made ones exported from research/ (M0 to M0.7) and daily ones from content/daily/ (written by the scheduled run). Published without human review on the owner's decision (2026-12-02); AI-judged fields (type, provenance, audience) are marked on the page.",
   week: "M0", videos,
 }, null, 2) + "\n";
-writeFileSync(OUT, doc);
+if (LOCAL) writeFileSync(OUT, doc);
 writeFileSync(PUBLISHED, doc);
-console.log(`wrote ${path.relative(ROOT, OUT)} and ${path.relative(ROOT, PUBLISHED)} (${yts.length} YouTube + ${vids.length} Bilibili videos, ${engl.length} English + ${arts.length} Chinese articles)`);
+console.log(LOCAL
+  ? `wrote ${path.relative(ROOT, OUT)} and ${path.relative(ROOT, PUBLISHED)} (${yts.length} YouTube + ${vids.length} Bilibili videos, ${daily.length} daily + ${engl.length} English + ${arts.length} Chinese articles)`
+  : `cloud mode: kept ${keep.length} published items, ${daily.length} daily articles; wrote ${path.relative(ROOT, PUBLISHED)}`);

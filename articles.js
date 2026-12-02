@@ -105,13 +105,16 @@
     // Saving is a swipe action now (owner's call, 2026-12-02); the card only shows whether it is saved.
     const savedMark = saved ? ` <span class="saved-tag"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>已收藏</span>` : "";  // status text, not a button
     const promoTag = promo ? `<span class="art-promo">推广 ${promo}</span>` : "";
+    // Daily items (content/daily) carry their issue date; today's get a small 今天 mark.
+    const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);  // Beijing date
+    const newTag = a.issue === today ? `<span class="art-new">今天</span>` : "";
     const guide = esc((a.summary || []).map(s => s.text).join(""));
 
     if (a.cover) {  // big card; the cover is the page's own share image, linked, never copied (PRD 6.4)
       return `<article class="art-fcard" data-art="${i}">
         ${img("art-fcard__cover", a.cover)}
         <div class="art-fcard__top">
-          <span class="art-fcard__fmt ${p.cls}">${esc(p.short)}</span>
+          ${newTag}<span class="art-fcard__fmt ${p.cls}">${esc(p.short)}</span>
           ${a.avatar ? img("art-fcard__avatar", a.avatar) : ""}
           <span class="art-fcard__src">${meta}</span>
           ${promoTag}${savedMark}
@@ -134,7 +137,7 @@
       <div class="art-row__main">
         <h3 class="art-row__title">${esc(a.title)}</h3>
         ${hasChinese(a.title) ? "" : `<p class="art-row__sum">${guide}</p>`}
-        <div class="art-row__meta"><span class="art-row__src">${rowMeta}</span>${promoTag}${savedMark}</div>
+        <div class="art-row__meta">${newTag}<span class="art-row__src">${rowMeta}</span>${promoTag}${savedMark}</div>
       </div>
       <div class="art-row__side">${thumb}</div>
     </article>`;

@@ -12,7 +12,7 @@ Signal does not rank creators and is not a news feed.
 
 ## Current stage
 
-PRD v1.1 in [`docs/prd.md`](docs/prd.md): M0 (hand-made Bilibili cards), M0.5 (article spike), M0.6 (three YouTube cards, user observation still to do) and M0.7 (English post, blog and podcast samples in the Articles tab, PRD §6.4) are done. No pipeline code yet. The app has four tabs in Chinese (文章 · 视频 · 活动 · 收藏); the live site shows the exported hand-made cards (`data/videos.published.json`), identical to the local preview ([`docs/plan-videos-tab.md`](docs/plan-videos-tab.md)). Read the PRD before any evidence-card work; it is the source of truth for scope, fields and rules. Transcript findings (Bilibili, articles, YouTube) and their limits are in [`docs/spikes/`](docs/spikes/).
+PRD v1.1 in [`docs/prd.md`](docs/prd.md): M0 (hand-made Bilibili cards), M0.5 (article spike), M0.6 (three YouTube cards, user observation still to do) and M0.7 (English post, blog and podcast samples in the Articles tab, PRD §6.4) are done. A scheduled cloud run publishes 2 to 3 daily article cards at 08:00 Beijing time without human review ([`docs/daily-routine.md`](docs/daily-routine.md); cards in `content/daily/`, checked by `scripts/daily/check-card.mjs`). No transcription pipeline yet. The app has four tabs in Chinese (文章 · 视频 · 活动 · 收藏); the live site shows the exported hand-made cards (`data/videos.published.json`), identical to the local preview ([`docs/plan-videos-tab.md`](docs/plan-videos-tab.md)). Read the PRD before any evidence-card work; it is the source of truth for scope, fields and rules. Transcript findings (Bilibili, articles, YouTube) and their limits are in [`docs/spikes/`](docs/spikes/).
 
 ## Evidence-card rules (summary of PRD §6 and §8)
 
