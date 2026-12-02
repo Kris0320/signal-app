@@ -417,6 +417,22 @@
       setTimeout(() => toast(m[1] === "off" ? "已关闭全文阅读" : "已开启全文阅读"), 600);
     }
   }
+  // A home-screen app keeps its own storage, apart from Safari, and has no address bar: there, tapping the
+  // 精选文章 title five times asks for the key.
+  {
+    let taps = 0, last = 0;
+    list.querySelector(".page-title")?.addEventListener("click", () => {
+      const now = Date.now();
+      taps = now - last < 600 ? taps + 1 : 1;
+      last = now;
+      if (taps < 5) return;
+      taps = 0;
+      const k = prompt(readKey() ? "全文阅读已开启。留空并确定可关闭：" : "输入阅读钥匙：");
+      if (k == null) return;
+      try { k.trim() ? localStorage.setItem(KEY_STORE, k.trim()) : localStorage.removeItem(KEY_STORE); } catch {}
+      toast(k.trim() ? "已开启全文阅读" : "已关闭全文阅读");
+    });
+  }
   function canRead(a) { return !!readKey() && !!a.url && (a.format === "blog" || a.format === "article"); }
 
   const fetched = new Map();  // url → body, for this visit only
