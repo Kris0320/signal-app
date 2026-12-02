@@ -194,4 +194,5 @@
 
 /* Saved status, read as part of the meta line: small icon + text, no tap target */
 .saved-tag { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: #E08A2E; white-space: nowrap; pointer-events: none; }
+.saved-tag { color: var(--on-surface-variant); }   /* grey like the rest of the meta line (owner, 2026-12-02) */
 .saved-tag svg { flex: 0 0 auto; }
