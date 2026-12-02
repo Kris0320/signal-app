@@ -240,7 +240,10 @@
 .screen--article .vp__facts li { margin: 4px 0; list-style: disc; }
 .screen--article .vp__prov { margin: 16px 0 0; font-size: 14px; }
 .screen--article .vp__prov > span { display: block; font-size: 13px; font-weight: 600; color: var(--on-surface-variant); margin-bottom: 2px; }
-button.art-tag--promo { border: 0; font: inherit; cursor: pointer; }
+/* The promotion tag opens a list, so it is a button: keep it exactly the size of the other tags */
+button.art-tag--promo { border: 0; margin: 0; font-family: inherit; font-size: 12.5px; font-weight: 500; line-height: 1; gap: 3px; cursor: pointer; vertical-align: middle; }
+.tag__caret { width: 10px; height: 10px; flex: none; transition: transform 0.15s ease; }
+button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180deg); }
 .art-promo { margin: 0 16px 12px; padding: 10px 14px; border-radius: 12px; background: var(--surface-container-low); font-size: 14px; line-height: 1.6; }
 .art-promo__title { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--on-surface-variant); }
 .art-promo ul { margin: 0; padding-left: 18px; }
