@@ -219,7 +219,7 @@
     $("#article-tags").innerHTML = [
       a.format && a.format !== "article" ? `<span class="tag tag--source ${p.cls}">${esc(p.short)}</span>` : "",  // say what it is
       `<span class="tag${a.format && a.format !== "article" ? "" : ` tag--source ${p.cls}`}">${esc(a.platform || "文章")}</span>`,
-      promo ? `<button class="tag art-tag--promo" data-art-promo aria-expanded="false">推广 ${promo} ▾</button>` : "",
+      promo ? `<button class="tag art-tag--promo" data-art-promo aria-expanded="false">推广 ${promo}<svg class="tag__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : "",
     ].join("");
     // Promotion is a fact field (PRD §6) but rarely matters to a reader: it opens from the tag instead of a section.
     const promoBox = $("#article-promo");
@@ -347,7 +347,6 @@
     const box = $("#article-promo");
     box.classList.toggle("hidden");
     tag.setAttribute("aria-expanded", String(!box.classList.contains("hidden")));
-    tag.textContent = tag.textContent.replace(/[▾▴]$/, box.classList.contains("hidden") ? "▾" : "▴");
   });
   detail.addEventListener("click", e => {
     const seg = e.target.closest(".art-seg, .vts");
