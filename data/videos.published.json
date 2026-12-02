@@ -984,6 +984,168 @@
       "notes": []
     },
     {
+      "n": "D20261202-1",
+      "issue": "2026-12-02",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+      "cover": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/QQq0wmkssD9S-AMbK1H9Q.png",
+      "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+      "publisher": "allenai",
+      "platform": "Hugging Face 博客",
+      "length": "约 2000 词",
+      "published": "2026-12-01",
+      "summary": [
+        {
+          "text": "文章发布了开放的深度研究智能体 DR Tulu 2，以及用来自动构建模拟训练环境的 DR-Anything 框架。",
+          "a": [
+            "DR-Anything, the framework we developed to automatically build and scale its simulated training environments"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中说，训练时把搜索放到本地离线环境里，搜索 API 费用是 17.52 美元，而在真实网络上是 4,548 美元。",
+          "a": [
+            "search API costs were $17.52 in simulation compared with $4,548 on the live web"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中报告了在十个基准上与其他开放智能体的对比，并说明唯一落后的是 BrowseComp-Plus。",
+          "a": [
+            "The only exception is BrowseComp-Plus"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（介绍一个深度研究智能体的训练方法和评测结果）",
+      "tools": [
+        "DR Tulu 2 / DR-Tulu2-4B",
+        "DR-Anything",
+        "Qwen3.5-4B",
+        "Tongyi DeepResearch",
+        "BM25",
+        "Hugging Face"
+      ],
+      "content": [
+        "模型 DR-Tulu2-4B 只有 40 亿参数，未使用蒸馏，文中称它在 10 个基准中的 9 个上成为开放深度研究智能体中的最佳水平。{a:sets a new state of the art among open DR agents on 9 of 10 challenging benchmarks}（开头）",
+        "文中说，一次尝试往往包含 100 多次搜索，一次训练约产生 1000 万条搜索请求；原版 DR Tulu 每次训练的搜索 API 费用约 5,000 美元。{a:a single training run can generate roughly 10 million search queries}（Why train in simulation?）",
+        "DR-Anything 的做法是预先收集目标网页并在训练时本地提供；文中称搜索平均等待 0.8 秒，而真实网络上是 186 秒。{a:rollouts waited an average of 0.8 seconds on search rather than 186 seconds}（Why train in simulation?）",
+        "训练使用 128,000 token 的上下文窗口，每次尝试最多 150 次工具调用；文中说此前的开放智能体用 16,000 到 64,000 token。{a:up to 150 tool calls per attempt}（Why train in simulation?）",
+        "环境由三部分构成：训练问题与评分标准、类似真实网络的文档集合、搜索引擎；搜索引擎用的是有意选得较弱的 BM25。{a:BM25, a deliberately weaker, more efficient retriever}（How DR-Anything builds an environment）",
+        "模型从 Qwen3.5-4B 出发，先在 General Web 上做强化学习，再依次是 Science 和 Finance，没有做监督微调蒸馏。{a:we went directly to RL to investigate what research skills the agent could develop through practice alone}（Training in simulation transfers to the live web）",
+        "训练 200 次更新后，模拟环境训练的智能体在 BrowseComp 上得 37.3，真实网络训练的得 34.4。{a:37.3 vs. 34.4}（Training in simulation transfers to the live web）",
+        "十个基准的平均分依次为：起始模型 30.8，General Web 之后 42.7，Science 之后 44.3，Finance 之后 49.3。{a:from 30.8 for the starting model to 42.7 after General Web, 44.3 after Science, and 49.3 after Finance}（Training in simulation transfers to the live web）",
+        "在 BrowseComp-Plus 上，带独立摘要模型的 Tongyi DeepResearch 领先 0.5 分（53.6 对 53.1）。{a:53.6 vs. 53.1}（Training in simulation transfers to the live web）",
+        "文中说 DR-Tulu2-4B 与 Qwen3.5-397B-A17B 相差 0.9 分（49.3 对 50.2）。{a:49.3 vs. 50.2}（Training in simulation transfers to the live web）"
+      ],
+      "quotes": [
+        "「In our experiments, as few as 100 questions were enough to improve an agent’s performance in a new deep research task.」（中文：在我们的实验中，只需 100 个问题，就足以提升智能体在一个新的深度研究任务上的表现。）{a:as few as 100 questions were enough to improve an agent’s performance}",
+        "「In other words, we observed no sim-to-real gap」（中文：换句话说，我们没有观察到模拟与真实之间的差距。）{a:we observed no sim-to-real gap}",
+        "「training on such a weaker retriever incentivizes stronger information-seeking ability from the agent」（中文：在这样较弱的检索器上训练，会促使智能体形成更强的信息检索能力。）{a:incentivizes stronger information-seeking ability from the agent}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "文中点名了技术报告、模型权重、数据和代码，并说明可下载或复现；各基准名称在文中给出。"
+        ]
+      },
+      "audience": [
+        "关注开放模型和智能体训练方法的读者；需要知道强化学习、基准测试这类术语。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261202-2",
+      "issue": "2026-12-02",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+      "cover": "https://substackcdn.com/image/fetch/$s_!XU5y!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F22485fdb-55c4-414b-bacb-6a0819912be8_2400x1260.png",
+      "title": "The Organizational AI Gap",
+      "publisher": "One Useful Thing",
+      "platform": "Substack",
+      "length": "约 3300 词",
+      "published": "2026-11-30",
+      "summary": [
+        {
+          "text": "作者说，公司里有几个小团队借助 AI 变得快很多，却给整个组织带来压力。",
+          "a": [
+            "these tiny teams are causing tremendous organizational strain"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章用一个 2x2 框架区分四种“多人协作”的方式：AI 作为队友、共享技能、暗工厂和暮光工厂、组织操作系统。",
+          "a": [
+            "AI as a teammate, shared skills, dark and twilight factories, and what I have been calling the organizational operating system"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中引用了一项 Google 研究者的实验，以及作者自己的几个团队实践。",
+          "a": [
+            "a study by researchers at Google, who placed an AI teammate on more than 20 real teams for five months"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（作者提出一个 2x2 框架，讨论组织怎样用 AI）",
+      "tools": [
+        "Claude Tag",
+        "Claude",
+        "Slack",
+        "Meta 的 Muse",
+        "OpenAI 的 dots"
+      ],
+      "content": [
+        "作者说 AI 仍是单人技术：一人配一个 AI，或指挥多个智能体；一万人各有一个 AI 账号的公司，并没有组织层面的优势。{a:A large part of the reason is that AI is still a single-player technology}（开头）",
+        "框架有两个维度：AI 是参与工作的“实体”还是共享的“工具”；做法是“延续式”还是“颠覆式”。{a:AI as an entity and AI as a tool}（Four kinds of multiplayer）",
+        "作者说 Google 研究者把一个 AI 队友放进 20 多个真实团队，持续五个月；它做了很多事，也做了一些人不会做的蠢事，比如发出了未完成草稿的链接。{a:it posted a link to the unfinished draft, which its owner had not wanted anyone to see yet}（AI as a Teammate）",
+        "作者说斯坦福等机构的新基准发现，当队友强力争取自身利益时，AI 常常会以团队为代价满足对方。{a:the AI would often give them what they wanted at the expense of the team}（AI as a Teammate）",
+        "关于技能库：研究发现，少数有用的技能混在一堆无用的技能里时，AI 很难找到合适的那个。{a:AIs struggled to find the right skill to use}（Skills and expertise）",
+        "作者说 2026 年初 OpenAI 和 Anthropic 都建议在技能里写得很详细，到 9 月都建议精简。{a:By September, both were advising people to cut instructions back}（Skills and expertise）",
+        "作者说在他自己的一个项目里，25,000 个智能体在没有明确指令的情况下协作，自己建了组织架构、分成团队，写了 250 万行代码。{a:wrote 2.5 million lines of code}（Dark and Twilight Factories）",
+        "作者提出给智能体设定委派者、协调者（决定何时请人参与）和审计者等角色。{a:We could also add a facilitator, whose job is to decide when to bring in a person}（Dark and Twilight Factories）",
+        "作者说他把一家大公司给每位高管配一个能访问全公司数据的 AI 智能体的做法称为“无限管理幅度”。{a:I have been calling this an infinite span of control}（Organizational Operating Systems）",
+        "作者说 Anthropic 访谈了 58 家公司，听到的 AI 用途里有一半以上带来的是更多产出。{a:When Anthropic interviewed people at 58 companies}（The Challenge of Multiplayer）"
+      ],
+      "quotes": [
+        "「Today, a company where 10,000 people each have a powerful AI simply has 10,000 private AI accounts.」（中文：今天，一家一万人各自拥有强大 AI 的公司，只是拥有一万个私人 AI 账号。）{a:simply has 10,000 private AI accounts}",
+        "「Automation is a single-player problem.」（中文：自动化是单人问题。）{a:Automation is a single-player problem.}",
+        "「Expansion is a multiplayer problem.」（中文：扩张是多人问题。）{a:Expansion is a multiplayer problem.}"
+      ],
+      "promotion": [
+        {
+          "text": "页面上有「Get my new book, Co-Existence」的提示。{a:Get my new book, Co-Existence}",
+          "kind": "promo"
+        },
+        {
+          "text": "文中提到作者“新书”里写了 Leadership、Lab 和 Crowd 三个要素。{a:I have written in my new book about Leadership, Lab, and Crowd}",
+          "kind": "promo"
+        },
+        {
+          "text": "页面上有 Subscribe 按钮；原文没有说明不订阅能否读到全文。{a:Subscribe}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "提到了但查不到",
+        "detail": [
+          "文中提到 Google 研究者的研究、斯坦福等的基准、Anthropic 的访谈，但在正文里没有给出论文或报告的题目。"
+        ]
+      },
+      "audience": [
+        "关心 AI 在公司里怎么落地的读者；不需要技术背景，但最好了解智能体和技能（skills）的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "E1",
       "kind": "article",
       "format": "post",
