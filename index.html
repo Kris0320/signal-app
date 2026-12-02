@@ -4,6 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Signal · 前沿 AI 精选</title>
+  <!-- Home-screen app (Safari "Add to Home Screen"): full screen, and a status bar that takes the page's colour.
+       theme-color is switched to dark on the Videos page by videos.js, so no light band shows above the dark feed. -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Signal" />
+  <meta name="theme-color" content="#FBF8FD" id="theme-color" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
@@ -381,7 +389,7 @@
   <script src="saved-store.js?v=20261202-1"></script>
   <script src="swipe.js?v=20261202-3"></script>
   <script src="script.js?v=20261202-9"></script>
-  <script src="videos.js?v=20261202-1"></script>
+  <script src="videos.js?v=20261202-2"></script>
   <script src="articles.js?v=20261202-15"></script>
   <script src="saved.js?v=20261202-2"></script>
 </body>

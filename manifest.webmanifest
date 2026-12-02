@@ -1,0 +1,9 @@
+{
+  "name": "Signal · 前沿 AI 精选",
+  "short_name": "Signal",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FBF8FD",
+  "theme_color": "#FBF8FD"
+}
