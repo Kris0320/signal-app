@@ -209,12 +209,18 @@
       });
   }
 
+  // Thumbnail: the event's own poster; without one, the date and city, so tiles still tell events apart
+  // (a row of identical source names did not, owner's note 2026-12-02).
+  function dateTileInner(ev) {
+    const d = eventDate(ev);
+    return `<b class="date-tile__day">${d.getDate()}</b><small class="date-tile__sub">${d.getMonth() + 1}月 · ${escapeHTML(CITY_ZH[cityOf(ev)] || "")}</small>`;
+  }
   function thumbHTML(ev) {
-    const s = sourceMeta(ev.source);
     if (ev.image) {
-      return `<span class="event-card__thumb event-card__thumb--img"><img src="${escapeAttr(ev.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"${imageStyle(ev)} onerror="this.closest('.event-card__thumb').classList.remove('event-card__thumb--img');this.closest('.event-card__thumb').classList.add('${s.cls}');this.closest('.event-card__thumb').textContent='${ev.source}'"></span>`;
+      const fallback = escapeAttr(dateTileInner(ev)).replace(/'/g, "&#39;");
+      return `<span class="event-card__thumb event-card__thumb--img"><img src="${escapeAttr(ev.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"${imageStyle(ev)} onerror="const t=this.closest('.event-card__thumb');t.classList.remove('event-card__thumb--img');t.classList.add('date-tile');t.innerHTML='${fallback}'"></span>`;
     }
-    return `<span class="event-card__thumb ${s.cls}">${s.short || ev.source}</span>`;
+    return `<span class="event-card__thumb date-tile">${dateTileInner(ev)}</span>`;
   }
 
   function eventDate(ev) { return new Date(ev.date); }
