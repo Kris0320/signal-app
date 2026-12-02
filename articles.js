@@ -103,7 +103,7 @@
     const saved = isSaved(a);
     const meta = [a.publisher, readTime(a), a.published ? agoText(monthsAgo(a.published)) : ""].filter(Boolean).map(esc).join(" · ");
     // Saving is a swipe action now (owner's call, 2026-12-02); the card only shows whether it is saved.
-    const savedMark = `<span class="saved-mark${saved ? " is-saved" : ""}" title="${saved ? "已收藏" : "未收藏"}" aria-label="${saved ? "已收藏" : "未收藏"}">${BOOKMARK(saved)}</span>`;
+    const savedMark = saved ? ` <span class="saved-tag"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>已收藏</span>` : "";  // status text, not a button
     const promoTag = promo ? `<span class="art-promo">推广 ${promo}</span>` : "";
     const guide = esc((a.summary || []).map(s => s.text).join(""));
 
