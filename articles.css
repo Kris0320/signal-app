@@ -154,3 +154,7 @@
 .art-fcard__cover { border-bottom: 1px solid var(--surface-container-high); }
 .art-top__cover, .art-row__thumb { border: 1px solid var(--surface-container-high); box-sizing: border-box; }
 .art-fcard__avatar { border: 1px solid var(--surface-container-high); box-sizing: border-box; }
+
+/* Third step of the image ladder: the platform's own icon, small and centred on white */
+.art-row__thumb--logo { display: inline-flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--surface-container-high); box-sizing: border-box; }
+.art-row__thumb--logo img { width: 40px; height: 40px; object-fit: contain; }

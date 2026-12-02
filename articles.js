@@ -86,7 +86,16 @@
     return "";
   };
   const hasChinese = t => /[一-鿿]/.test(t || "");
-  const img = (cls, src) => `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+  // Some hosts refuse images requested with a foreign referrer (WeChat), others refuse an empty one (少数派).
+  const refPolicy = src => (/qpic\.cn|qlogo\.cn|twimg\.com/.test(src) ? "no-referrer" : "strict-origin-when-cross-origin");
+  const img = (cls, src) => `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="${refPolicy(src)}" onerror="this.remove()">`;
+  // Platform icons, each site's own (linked), for the third step of the image ladder.
+  const LOGOS = {
+    "微信公众号": "https://res.wx.qq.com/a/wx_fed/assets/res/NTI4MWU5.ico",
+    "掘金": "https://lf-web-assets.juejin.cn/obj/juejin-web/xitu_juejin_web/static/favicons/apple-touch-icon.png",
+    "少数派": "https://cdn-static.sspai.com/favicon/sspai.ico",
+    "X": "https://abs.twimg.com/responsive-web/client-web/icon-ios.77d25eba.png",
+  };
 
   function feedCard(a, i) {
     const p = tile(a);
@@ -111,11 +120,13 @@
         <p class="art-fcard__sum">${guide}</p>
       </article>`;
     }
-    // The thumbnail is the author's or account's own picture; if it is missing or fails, the platform tile.
-    const tileHtml = `<span class="art-row__thumb art-row__thumb--tile ${p.cls}">${esc(p.short)}</span>`;
+    // Image ladder (owner's call, 2026-12-02): a content image gets the big card above; otherwise a small square of
+    // 1) the author's or account's own picture, then 2) the platform's own icon, then 3) nothing (no home-made tile).
+    const logo = LOGOS[a.platform];
+    const logoHtml = logo ? `<span class="art-row__thumb art-row__thumb--logo"><img src="${esc(logo)}" alt="" loading="lazy" referrerpolicy="${refPolicy(logo)}" onerror="this.parentElement.remove()"></span>` : "";
     const thumb = a.avatar
-      ? `<img class="art-row__thumb" src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.tile" data-tile="${esc(tileHtml)}">`
-      : tileHtml;
+      ? `<img class="art-row__thumb" src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="${refPolicy(a.avatar)}" onerror="this.outerHTML=this.dataset.next" data-next="${esc(logoHtml)}">`
+      : logoHtml;
     // The platform is named once, as text at the start of the meta line (no separate tag).
     const rowMeta = [a.format === "post" ? a.platform : (a.platform || p.short).replace("微信", ""), a.publisher, readTime(a), a.published ? agoText(monthsAgo(a.published)) : ""]
       .filter(Boolean).map(esc).join(" · ");
