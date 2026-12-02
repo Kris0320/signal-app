@@ -11,11 +11,14 @@ window.SignalSwipe = (() => {
   const W = 148;  // width of the revealed actions
   let open = null;
 
+  // The actions sit outside the card; they are only visible while the card is being dragged or is open, and are
+  // removed once it has slid back, so no sliver can show in the list's side padding.
   function close(card) {
     if (!card) return;
     card.style.transform = "";
-    card.classList.remove("is-swiped");
+    card.classList.remove("is-swiped", "is-dragging");
     if (open === card) open = null;
+    setTimeout(() => { if (!card.classList.contains("is-swiped") && !card.classList.contains("is-dragging")) card.querySelector(":scope > .swipe-actions")?.remove(); }, 250);
   }
 
   function attach(container, { selector, actions, onAction }) {
@@ -46,6 +49,7 @@ window.SignalSwipe = (() => {
         horiz = Math.abs(mx) > Math.abs(my) * 1.2;
         if (!horiz) { card = null; return; }
         ensureActions(card);
+        card.classList.add("is-dragging");
       }
       dx = Math.max(-W - 24, Math.min(0, start.base + mx));
       card.style.transition = "none";
@@ -56,6 +60,7 @@ window.SignalSwipe = (() => {
       const c = card;
       card = null;
       c.style.transition = "";
+      c.classList.remove("is-dragging");
       if (!horiz) return;
       c.dataset.justSwiped = "1";
       setTimeout(() => { delete c.dataset.justSwiped; }, 350);
