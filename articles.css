@@ -162,13 +162,16 @@
 /* Left swipe on list cards (swipe.js): actions sit just right of the card and slide in with it */
 .art-fcard, .art-row, .event-card--swipe { position: relative; touch-action: pan-y; transition: transform 0.2s ease; }
 #articles-scroll, .screen--feed .feed-scroll { overflow-x: hidden; }
-.swipe-actions { position: absolute; top: 0; bottom: 0; left: calc(100% + 8px); width: 140px; display: flex; gap: 6px; }
+.swipe-actions { position: absolute; top: 0; bottom: 0; left: calc(100% + 8px); width: 140px; display: flex; gap: 6px; visibility: hidden; }
+.is-dragging > .swipe-actions, .is-swiped > .swipe-actions { visibility: visible; }
 .swipe-actions__btn { flex: 1; border: 0; border-radius: 12px; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; }
-.swipe-actions__btn.is-save { background: var(--primary); }
-.swipe-actions__btn.is-hide { background: var(--outline); }
+/* Colours from WeChat's WeUI palette: orange for 收藏 (iOS uses the same orange for "flag"), WeChat's grey-blue
+   (its "标为未读" swipe button) for the milder 不感兴趣 */
+.swipe-actions__btn.is-save { background: #FA9D3B; }
+.swipe-actions__btn.is-hide { background: #576B95; }
 /* "Saved" as information, not a button */
 .saved-mark { flex: 0 0 auto; display: inline-flex; align-items: center; color: var(--outline-variant); margin-left: auto; padding-left: 6px; }
-.saved-mark.is-saved { color: var(--primary); }
+.saved-mark.is-saved { color: #FA9D3B; }   /* same orange as the 收藏 swipe button */
 .saved-mark svg { width: 16px; height: 16px; }
 .event-card--swipe { grid-template-columns: 64px 1fr; }
 .event-card__meta { flex-wrap: nowrap; }
