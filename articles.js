@@ -102,7 +102,8 @@
     const promo = promoCount(a);
     const saved = isSaved(a);
     const meta = [a.publisher, readTime(a), a.published ? agoText(monthsAgo(a.published)) : ""].filter(Boolean).map(esc).join(" · ");
-    const save = `<button class="art-fcard__save${saved ? " is-saved" : ""}" data-art-save="${esc(idOf(a))}" aria-label="${saved ? "取消收藏" : "收藏"}" aria-pressed="${saved}">${BOOKMARK(saved)}</button>`;
+    // Saving is a swipe action now (owner's call, 2026-12-02); the card only shows whether it is saved.
+    const savedMark = saved ? `<span class="saved-mark" title="已收藏" aria-label="已收藏">${BOOKMARK(true)}</span>` : "";
     const promoTag = promo ? `<span class="art-promo">推广 ${promo}</span>` : "";
     const guide = esc((a.summary || []).map(s => s.text).join(""));
 
@@ -113,8 +114,7 @@
           <span class="art-fcard__fmt ${p.cls}">${esc(p.short)}</span>
           ${a.avatar ? img("art-fcard__avatar", a.avatar) : ""}
           <span class="art-fcard__src">${meta}</span>
-          ${promoTag}
-          ${save}
+          ${promoTag}${savedMark}
         </div>
         <h3 class="art-fcard__title">${esc(a.title)}</h3>
         <p class="art-fcard__sum">${guide}</p>
@@ -134,9 +134,9 @@
       <div class="art-row__main">
         <h3 class="art-row__title">${esc(a.title)}</h3>
         ${hasChinese(a.title) ? "" : `<p class="art-row__sum">${guide}</p>`}
-        <div class="art-row__meta"><span class="art-row__src">${rowMeta}</span>${promoTag}</div>
+        <div class="art-row__meta"><span class="art-row__src">${rowMeta}</span>${promoTag}${savedMark}</div>
       </div>
-      <div class="art-row__side">${thumb}${save}</div>
+      <div class="art-row__side">${thumb}</div>
     </article>`;
   }
 
@@ -166,8 +166,11 @@
     const fmt = a => a.format || "article";
     $("#articles-chips").innerHTML = FILTERS.filter(([id]) => id === "all" || arts.some(a => fmt(a) === id))
       .map(([id, label]) => chip(id, label, filter === id)).join("");
-    const shown = arts.map((a, i) => [a, i]).filter(([a]) => filter === "all" || fmt(a) === filter);
-    $("#articles-list").innerHTML = shown.map(([a, i]) => feedCard(a, i)).join("");
+    const hiddenId = a => "article:" + idOf(a);
+    const hidden = arts.filter(a => window.SignalStore.has("hidden", hiddenId(a)));
+    const shown = arts.map((a, i) => [a, i]).filter(([a]) => (filter === "all" || fmt(a) === filter) && !hidden.includes(a));
+    $("#articles-list").innerHTML = shown.map(([a, i]) => feedCard(a, i)).join("")
+      + (hidden.length ? `<button class="list-hidden" data-art-unhide>已隐藏 ${hidden.length} 条不感兴趣的内容 · 恢复</button>` : "");
     $("#articles-empty").classList.toggle("hidden", shown.length > 0);
     $("#articles-sample").classList.toggle("hidden", !data.sample);
   }
@@ -322,7 +325,26 @@
   // Clicks
   // ----------------------------------------------------------
   let listTop = 0;  // where the list was, so coming back from an article lands on the same card
+  // Left swipe on a card: 收藏 / 不感兴趣 (swipe.js).
+  window.SignalSwipe?.attach($("#articles-list"), {
+    selector: ".art-fcard, .art-row",
+    actions: c => {
+      const a = data.articles[+c.dataset.art];
+      return [{ id: "save", label: isSaved(a) ? "取消收藏" : "收藏", cls: "is-save" }, { id: "hide", label: "不感兴趣", cls: "is-hide" }];
+    },
+    onAction: (c, act) => {
+      const a = data.articles[+c.dataset.art];
+      if (act === "save") toast(window.SignalStore.toggle("articles", idOf(a)) ? "已收藏" : "已取消收藏");
+      if (act === "hide") { window.SignalStore.toggle("hidden", "article:" + idOf(a)); toast("已隐藏，可在列表底部恢复"); }
+    },
+  });
+
   list.addEventListener("click", e => {
+    if (e.target.closest("[data-art-unhide]")) {
+      e.stopPropagation();
+      data.articles.forEach(a => { if (window.SignalStore.has("hidden", "article:" + idOf(a))) window.SignalStore.toggle("hidden", "article:" + idOf(a)); });
+      return;
+    }
     const sv = e.target.closest("[data-art-save]");
     if (sv) { e.stopPropagation(); window.SignalStore.toggle("articles", sv.dataset.artSave); return; }
     const c = e.target.closest("[data-art-chip]");

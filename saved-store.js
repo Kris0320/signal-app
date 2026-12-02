@@ -7,7 +7,7 @@
 window.SignalStore = (() => {
   "use strict";
   const KEY = "signal.saved.v1";
-  const KINDS = ["events", "articles", "videos"];
+  const KINDS = ["events", "articles", "videos", "hidden"];  // hidden: "不感兴趣", ids like "article:<id>"
   let state;
   try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { state = {}; }
   for (const k of KINDS) state[k] = Array.isArray(state[k]) ? state[k] : [];

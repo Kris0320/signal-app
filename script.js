@@ -277,8 +277,10 @@
   const timeText = ev => (ev.timeKnown === false ? "时间见活动页" : fmtTime(eventDate(ev)));
   const priceText = ev => (ev.price == null ? "价格见活动页" : priceLabel(ev.price));
 
+  const isHiddenEvent = ev => !!window.SignalStore?.has("hidden", "event:" + ev.id);  // 不感兴趣 (left swipe)
   function matchesFeedFilters(ev) {
     if (regionOf(ev) !== state.region) return false;
+    if (isHiddenEvent(ev)) return false;
     const d = eventDate(ev);
     if (state.feedFilters.has("today") && !isSameDay(d, TODAY)) return false;
     if (state.feedFilters.has("week") && !isThisWeek(d)) return false;
@@ -376,7 +378,7 @@
     const saved = state.saved.has(ev.id);
     const priceClass = ev.price === 0 ? " is-free" : "";
     return `
-      <article class="event-card" data-event="${ev.id}">
+      <article class="event-card event-card--swipe" data-event="${ev.id}">
         ${thumbHTML(ev)}
         <div class="event-card__body">
           <h3 class="event-card__title">${escapeHTML(ev.title)}</h3>
@@ -388,15 +390,9 @@
             <span class="dot"></span>
             <span>${timeText(ev)}</span>
             ${ev.price == null ? "" : `<span class="dot"></span><span class="event-card__price${priceClass}">${priceLabel(ev.price)}</span>`}
+            ${saved ? `<span class="saved-mark" title="已收藏" aria-label="已收藏"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg></span>` : ""}
           </div>
         </div>
-        <button class="event-card__save${saved ? " is-saved" : ""}" data-action="toggle-save" data-event="${ev.id}" aria-label="${saved ? "Unsave" : "Save"}" aria-pressed="${saved}">
-          <svg viewBox="0 0 24 24" width="22" height="22"
-               fill="${saved ? "currentColor" : "none"}"
-               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 3h12v18l-6-3-6 3V3z"/>
-          </svg>
-        </button>
       </article>
     `;
   }
@@ -406,7 +402,9 @@
       .filter(matchesFeedFilters)
       .sort(compareEvents);
     const host = $("#feed-list");
-    host.innerHTML = list.map(renderEventCard).join("");
+    const hiddenHere = EVENTS.filter(ev => regionOf(ev) === state.region && isHiddenEvent(ev)).length;
+    host.innerHTML = list.map(renderEventCard).join("")
+      + (hiddenHere ? `<button class="list-hidden" data-unhide-events>已隐藏 ${hiddenHere} 个不感兴趣的活动 · 恢复</button>` : "");
     $("#feed-empty").classList.toggle("hidden", list.length > 0);
   }
 
@@ -1191,7 +1189,28 @@
     }
   }
 
+  // Left swipe on an event card: 收藏 / 不感兴趣 (swipe.js). The card itself only shows whether it is saved.
+  function wireSwipe() {
+    const host = $("#feed-list");
+    window.SignalSwipe?.attach(host, {
+      selector: ".event-card--swipe",
+      actions: c => [{ id: "save", label: state.saved.has(c.dataset.event) ? "取消收藏" : "收藏", cls: "is-save" }, { id: "hide", label: "不感兴趣", cls: "is-hide" }],
+      onAction: (c, act) => {
+        const id = c.dataset.event;
+        if (act === "save") { toggleSave(id); showToast(state.saved.has(id) ? "已收藏" : "已取消收藏"); }
+        if (act === "hide") { window.SignalStore?.toggle("hidden", "event:" + id); renderFeed(); showToast("已隐藏，可在列表底部恢复"); }
+      },
+    });
+    host.addEventListener("click", e => {
+      if (!e.target.closest("[data-unhide-events]")) return;
+      e.stopPropagation();
+      EVENTS.filter(ev => regionOf(ev) === state.region && isHiddenEvent(ev)).forEach(ev => window.SignalStore.toggle("hidden", "event:" + ev.id));
+      renderFeed();
+    }, true);
+  }
+
   async function init() {
+    wireSwipe();
     $("#location-label").textContent = cityLabel(state.region);  // the saved or default country, before events arrive
     try {
       const initial = await loadEvents();
