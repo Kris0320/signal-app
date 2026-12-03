@@ -12,6 +12,10 @@
     },
     "api/analyze.js": {
       "maxDuration": 300
+    },
+    "api/translate.js": {
+      "includeFiles": "data/videos.published.json",
+      "maxDuration": 60
     }
   }
 }

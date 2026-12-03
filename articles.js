@@ -1382,6 +1382,7 @@
           </div>
           <div class="psheet__foot">
             <button type="button" class="psheet__chip" data-p="rate">1x</button>
+            <button type="button" class="psheet__chip psheet__tr hidden" data-p="tr" aria-pressed="false" title="中英对照（AI 翻译）">译</button>
             <button type="button" class="psheet__chip psheet__offer hidden" data-p="go">接着听英文原文</button>
             <button type="button" class="psheet__chip" data-p="where">回到文章</button>
           </div>
@@ -1424,6 +1425,18 @@
     const showText = () => { sheet.classList.add("show-text"); lastK = -1; render(); };
     sheet.querySelector(".psheet__art").addEventListener("click", showText);
     sheet.querySelector(".psheet__now").addEventListener("click", showText);
+    // Translating what the reader scrolls to, not only what is being read.
+    let trScroll = null;
+    sheet.querySelector(".psheet__text").addEventListener("scroll", e => {
+      clearTimeout(trScroll);
+      trScroll = setTimeout(() => {
+        const m = E.meta;
+        if (!trOn || m?.kind !== "en") return;
+        const box = e.target, top = box.getBoundingClientRect().top;
+        const first = [...box.querySelectorAll("[data-k]")].find(el => el.getBoundingClientRect().bottom > top);
+        if (first) ensureTr(m, +first.dataset.k);
+      }, 250);
+    }, { passive: true });
     sheet.querySelector(".psheet__text").addEventListener("click", e => {
       const p = e.target.closest("[data-k]");
       if (!p) { sheet.classList.remove("show-text"); return; }
@@ -1450,6 +1463,11 @@
     if (act === "back15") E.jump(-15);
     if (act === "fwd15") E.jump(15);
     if (act === "rate") E.setRate(RATES[(RATES.indexOf(E.rate) + 1) % RATES.length]);
+    if (act === "tr") {
+      trOn = !trOn;
+      try { localStorage.setItem("signal.tr.v1", trOn ? "1" : "0"); } catch {}
+      textFor = null;   // rebuild the text view with or without the Chinese lines
+    }
     if (act === "go") { offer = false; listen(a, "en"); }
     if (act === "mode-zh" && E.meta?.kind !== "zh") listen(a, "zh");
     if (act === "mode-en" && E.meta?.kind !== "en") listen(a, "en");
@@ -1599,6 +1617,34 @@
     mini.style.width = `${width}px`;
   }
 
+  // Bilingual reading (owner's decision, 2026-12-03): with 译 on, each passage of the English original gets a Chinese
+  // line under it, translated by api/translate.js a few passages ahead of where the reader is. Kept for this visit
+  // only; marked as AI translation in the player.
+  let trOn = (() => { try { return localStorage.getItem("signal.tr.v1") === "1"; } catch { return false; } })();
+  const trCache = new Map(), trBusy = new Set();
+  let trFailed = false;
+  function ensureTr(m, from) {
+    const url = m.article.url, last = Math.min(m.passages.length - 1, from + 7);
+    let i = Math.max(0, from);
+    while (i <= last && (trCache.has(`${url}|${i}`) || trBusy.has(`${url}|${i}`))) i++;
+    if (i > last || trFailed) return;
+    const n = Math.min(4, last - i + 1);
+    for (let j = i; j < i + n; j++) trBusy.add(`${url}|${j}`);
+    const key = readKey();
+    fetch(`/api/translate?url=${encodeURIComponent(url)}&k=${i}&n=${n}${m.article.adhoc ? "&own=1" : ""}`, { headers: key ? { "X-Signal-Key": key } : {} })
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(({ t }) => {
+        t.forEach((zh, d) => {
+          trCache.set(`${url}|${i + d}`, zh);
+          const span = sheet.querySelector(`[data-zh="${i + d}"]`);
+          if (span) span.textContent = zh;
+        });
+        if (E.meta?.article?.url === url && trOn) { lastK = -1; render(); ensureTr(E.meta, from); }
+      })
+      .catch(() => { trFailed = true; toast("翻译暂时不可用，稍后再试"); setTimeout(() => { trFailed = false; }, 60000); })
+      .finally(() => { for (let j = i; j < i + n; j++) trBusy.delete(`${url}|${j}`); });
+  }
+
   // The listen button on the article page: the guide's rough length, or the state while it is this guide playing.
   function listenLabel() {
     const b = detail.querySelector("[data-art-speak]");
@@ -1631,7 +1677,8 @@
     mini.classList.toggle("is-playing", playing);
     // full player
     sheet.querySelector(".psheet__sub").textContent = `${m.article.publisher || ""} · ${label}`;
-    sheet.querySelector(".psheet__now").textContent = offer ? "导读读完了。" : (m.passages[k]?.text || "");
+    const nowZh = trOn && m.kind === "en" && !offer ? trCache.get(`${m.article.url}|${k}`) : "";
+    sheet.querySelector(".psheet__now").innerHTML = esc(offer ? "导读读完了。" : (m.passages[k]?.text || "")) + (nowZh ? `<span class="psheet__zh" lang="zh-CN">${esc(nowZh)}</span>` : "");
     // The passages, read along: built once per article and part, the current one lit and kept in view.
     const box = sheet.querySelector(".psheet__text");
     const id = `${m.article.url}|${m.kind}|${m.passages.length}`;
@@ -1641,9 +1688,15 @@
       box.innerHTML = m.passages.map((p, i) => {
         const [h, ...rest] = m.kind === "zh" ? p.text.split("：") : [""];
         const head = m.kind === "zh" && rest.length && h.length < 40 ? `<small>${esc(h)}</small>` : "";
-        return `<p data-k="${i}">${head}${esc(head ? rest.join("：") : p.text)}</p>`;
+        const zh = m.kind === "en" && trOn ? `<span class="psheet__zh" lang="zh-CN" data-zh="${i}">${esc(trCache.get(`${m.article.url}|${i}`) || "")}</span>` : "";
+        return `<p data-k="${i}">${head}${esc(head ? rest.join("：") : p.text)}${zh}</p>`;
       }).join("");
     }
+    const trBtn = sheet.querySelector('[data-p="tr"]');
+    trBtn.classList.toggle("hidden", m.kind !== "en");
+    trBtn.classList.toggle("is-on", trOn);
+    trBtn.setAttribute("aria-pressed", String(trOn));
+    if (trOn && m.kind === "en") ensureTr(m, k);
     if (k !== lastK) {
       lastK = k;
       box.querySelectorAll(".is-now").forEach(x => x.classList.remove("is-now"));
