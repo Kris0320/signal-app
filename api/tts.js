@@ -6,6 +6,7 @@
 //   GET /api/tts?url=<article url>&kind=en&k=<n>    passage n of the English original. Needs a read key
 //                                                    (header X-Signal-Key); never cached or stored.
 //   GET /api/tts?probe=1                             { ready } — whether a voice key is set up.
+//   GET /api/tts?voices=cmn-CN                       the Chirp 3 HD voice names for a language.
 // The server rebuilds the passage itself (lib/article.js), so this cannot be used to voice arbitrary text, and the
 // cost is bounded by the published cards. Env: GOOGLE_TTS_KEY (an API key restricted to the Text-to-Speech API);
 // optional GOOGLE_TTS_VOICE_ZH / GOOGLE_TTS_VOICE_EN to change voices.
@@ -59,7 +60,10 @@ async function synthesize(text, kind) {
       body: JSON.stringify({ input: { text: part }, voice: VOICES[kind], audioConfig: { audioEncoding: "MP3" } }),
       signal: AbortSignal.timeout(20000),
     });
-    if (!r.ok) throw new Error(`voice service answered ${r.status}`);
+    if (!r.ok) {
+      const detail = await r.json().then(j => j.error?.message).catch(() => "");
+      throw new Error(`voice service answered ${r.status}${detail ? `: ${detail}` : ""}`);
+    }
     const { audioContent } = await r.json();
     audio.push(Buffer.from(audioContent, "base64"));
   }
@@ -69,6 +73,13 @@ async function synthesize(text, kind) {
 export default async function handler(req, res) {
   const q = new URL(req.url, "http://x").searchParams;
   if (q.get("probe")) return json(res, 200, { ready: !!process.env.GOOGLE_TTS_KEY });
+  // The Chirp 3 HD voices available for a language, to choose GOOGLE_TTS_VOICE_ZH / _EN. Names only.
+  if (q.get("voices") && process.env.GOOGLE_TTS_KEY) {
+    const lang = q.get("voices").replace(/[^A-Za-z-]/g, "");
+    const r = await fetch(`https://texttospeech.googleapis.com/v1/voices?languageCode=${lang}&key=${encodeURIComponent(process.env.GOOGLE_TTS_KEY)}`);
+    const j = await r.json().catch(() => ({}));
+    return json(res, r.ok ? 200 : 502, { voices: (j.voices || []).map(v => v.name).filter(n => /Chirp3-HD/.test(n)), error: j.error?.message });
+  }
   if (!process.env.GOOGLE_TTS_KEY) return json(res, 503, { error: "not configured" });
   const url = q.get("url") || "", kind = q.get("kind"), k = Number(q.get("k"));
   const card = published(url);
