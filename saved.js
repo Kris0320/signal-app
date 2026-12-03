@@ -183,6 +183,27 @@
     if (vid) { e.stopPropagation(); window.SignalVideos.open(vid.dataset.savedVideo); }
   }, true);
 
+  // Back from a list (收藏的文章 …) to the overview: the button, the system back and, in a home-screen app, a right
+  // swipe from the left edge, like every other page with a back button (owner, 2026-12-03; edge-back.js).
+  window.SignalEdgeBack?.attach(screen, { name: "mine-list", button: () => back, active: () => kind !== "home" });
+
+  // Long press on anything listed here (owner, 2026-12-03: there was no way to unsave from 我的): the same menu as on
+  // the tabs (press-menu.js), with what fits here: 取消收藏, or 删除 for an analysis.
+  window.SignalPress?.attach(screen, {
+    selector: "[data-saved-art], [data-saved-video], [data-saved-analysis], [data-home-event], .saved-item[data-event]",
+    actions: c => c.dataset.savedAnalysis
+      ? [{ id: "drop", label: "删除这篇分析", icon: "remove" }]
+      : [{ id: "unsave", label: "取消收藏", icon: "saved" }],
+    onAction: (c, act) => {
+      const d = c.dataset;
+      if (act === "drop") return window.SignalArticles.dropRecent(d.savedAnalysis);
+      if (d.savedArt) window.SignalStore.toggle("articles", d.savedArt);
+      else if (d.savedVideo) window.SignalStore.toggle("videos", d.savedVideo);
+      else window.SignalEvents?.toggle(d.homeEvent || d.event);
+      render();
+    },
+  });
+
   window.SignalStore.subscribe(() => { if (screen.classList.contains("is-active")) render(); else renderKinds(); });
   addEventListener("signal:adhoc", () => { if (screen.classList.contains("is-active")) render(); else renderKinds(); });
   // Entering Saved: if the current kind is empty but another has items, start on the first one that has some.

@@ -6,8 +6,10 @@
  * through history too, so entries do not pile up. Whatever the route, the page leaves by its back button's
  * own click handler, so where it returns to (list, Saved…) stays the page's business.
  *
- *   SignalEdgeBack.attach(screen, { name, button, intercept, blocked })
+ *   SignalEdgeBack.attach(screen, { name, button, intercept, blocked, active })
  *     name       history marker, unique per page
+ *     active     () => true while the page is showing (default: the screen is active); for a sub-page inside a
+ *                tab, such as a list under 我的
  *     button     () => the page's back button
  *     intercept  () => true if it handled this back itself (e.g. closed a drawer), so the page stays
  *     blocked    () => true while the edge swipe should not start (e.g. a drawer is open)
@@ -16,15 +18,15 @@
   const STANDALONE = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const EDGE_X = 24;
 
-  function attach(screen, { name, button, intercept, blocked }) {
+  function attach(screen, { name, button, intercept, blocked, active: isOn }) {
     if (!screen) return;
-    const active = () => screen.classList.contains("is-active");
+    const active = () => screen.classList.contains("is-active") && (!isOn || isOn());
     let internal = false;
     const leave = () => { internal = true; try { button()?.click(); } finally { internal = false; } };
 
     new MutationObserver(() => {
       if (active() && history.state?.signal !== name) history.pushState({ signal: name }, "");
-    }).observe(screen, { attributes: true, attributeFilter: ["class"] });
+    }).observe(screen, { attributes: true, attributeFilter: ["class"], subtree: !!isOn });
 
     document.addEventListener("click", e => {  // capture: before the page's own handler
       const b = button();
@@ -47,7 +49,7 @@
     let sx = null, sy = null, dx = 0, dragging = false;
     screen.addEventListener("touchstart", e => {
       const t = e.touches[0];
-      sx = t.clientX <= EDGE_X && !blocked?.() ? t.clientX : null; sy = t.clientY; dx = 0; dragging = false;
+      sx = t.clientX <= EDGE_X && active() && !blocked?.() ? t.clientX : null; sy = t.clientY; dx = 0; dragging = false;
     }, { passive: true });
     screen.addEventListener("touchmove", e => {
       if (sx == null) return;
