@@ -306,7 +306,7 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .psheet {
   position: absolute; inset: 0; z-index: 80; display: flex; flex-direction: column;
   padding: calc(var(--safe-top) + 8px) 0 calc(var(--safe-bottom) + 16px);
-  background: linear-gradient(180deg, #4A2FB8 0%, #241A4A 45%, #121016 100%); color: #fff;
+  background: linear-gradient(180deg, var(--ps-top) 0%, var(--ps-mid) 42%, var(--ps-bot) 78%, var(--ps-bot) 100%); color: #fff;
   transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); visibility: hidden;
 }
 .psheet.is-open { transform: none; visibility: visible; }
@@ -479,3 +479,9 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .art-evidence, .art-old, .art-byline { margin-left: var(--gutter); margin-right: var(--gutter); }
 .saved-scroll { padding-left: 8px; padding-right: 8px; }   /* + the cards' own 12 px */
 .topbar--feed { padding-left: calc(var(--gutter) - 8px); }   /* the place button has 8 px of its own */
+
+/* Player tones (owner's request, 2026-12-03): three, picked from the cover's colour, after Spotify and NetEase Cloud
+   Music: a muted colour at the top that settles into a clean near-black, never a grey-violet mud at the bottom. */
+:root, :root[data-ptone="indigo"] { --ps-top: #3B3670; --ps-mid: #211F3B; --ps-bot: #121216; }
+:root[data-ptone="teal"]  { --ps-top: #1F5452; --ps-mid: #15302F; --ps-bot: #111515; }
+:root[data-ptone="ember"] { --ps-top: #6B3A2A; --ps-mid: #36211B; --ps-bot: #151212; }
