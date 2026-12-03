@@ -39,6 +39,25 @@ async function originalOf(url) {
   return passages;
 }
 
+// The voice refuses very long sentences, and Chinese clauses joined by "；" or "：" count as one. For the audio only
+// (the page's text is unchanged), end those clauses with a full stop, and break a still-long sentence at a comma.
+const MAX_SENTENCE = { zh: 60, en: 280 };
+function speakable(text, kind) {
+  let t = kind === "zh" ? text.replace(/[；：]/g, "。") : text.replace(/;\s+/g, ". ");
+  const end = kind === "zh" ? /(?<=[。！？])/ : /(?<=[.!?])\s+/;
+  const comma = kind === "zh" ? "，" : ", ";
+  return t.split(end).map(sentence => {
+    let out = "", rest = sentence;
+    while (rest.length > MAX_SENTENCE[kind]) {
+      const cut = rest.lastIndexOf(comma, MAX_SENTENCE[kind]);
+      if (cut <= 0) break;
+      out += rest.slice(0, cut) + (kind === "zh" ? "。" : ". ");
+      rest = rest.slice(cut + comma.length);
+    }
+    return out + rest;
+  }).join(kind === "zh" ? "" : " ");
+}
+
 // Long passages go to the API in sentence-sized parts; MP3 frames simply join.
 function parts(text) {
   const out = [];
@@ -53,7 +72,7 @@ function parts(text) {
 
 async function synthesize(text, kind) {
   const audio = [];
-  for (const part of parts(text)) {
+  for (const part of parts(speakable(text, kind))) {
     const r = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(process.env.GOOGLE_TTS_KEY)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
