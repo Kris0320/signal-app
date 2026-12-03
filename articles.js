@@ -699,7 +699,7 @@
     code { font-size: 0.9em; } blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid #C7C5D0; color: #46464F; }
     table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 14px; }
     td, th { border: 1px solid #E3E1E6; padding: 6px 8px; }
-    .is-reading { background: #EDE7FF; border-radius: 6px; box-shadow: 0 0 0 6px #EDE7FF; transition: background 0.3s ease; }
+    .is-reading, .is-reading * { color: #4F2FE0; transition: color 0.3s ease; }
     .hit { background: #FFF1B8; border-radius: 6px; box-shadow: 0 0 0 6px #FFF1B8; transition: background 1.2s ease, box-shadow 1.2s ease; }
     .hit.fade { background: #FFF8DB; box-shadow: 0 0 0 6px #FFF8DB; }
     .miss { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #EFEDF1; font-size: 14px; line-height: 1.6; color: #46464F; }
@@ -1244,7 +1244,8 @@
     const nav = $("#bottom-nav"), nr = nav.getBoundingClientRect(), dr = device.getBoundingClientRect();
     const navShown = getComputedStyle(nav).display !== "none";
     const rail = navShown && nr.height > dr.height / 2;
-    let bottom = 12, left = 8;
+    const G = 20;   // the content edge (articles.css --gutter); the bar lines up with it
+    let bottom = 12, left = G;
     if (readerOpen()) bottom = 12;
     else if (detail.classList.contains("is-active") || (WIDE.matches && device.classList.contains("art-mode"))) bottom = detail.querySelector(".detail-cta").offsetHeight + 8;  // above the article's button row
     else if (navShown && !rail) bottom = nav.offsetHeight + 8;
@@ -1254,7 +1255,7 @@
       const ar = detail.getBoundingClientRect();
       left = ar.left - dr.left + 16;
       var room = ar.width - 32;
-    } else var room = dr.width - left - 8;
+    } else var room = dr.width - left - (rail ? 8 : G);
     const width = Math.min(room, 560);
     if (room > width) left += (room - width) / 2;
     mini.style.bottom = `${bottom}px`;
