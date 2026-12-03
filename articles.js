@@ -202,6 +202,13 @@
       + (hidden.length ? `<button class="list-hidden" data-art-unhide>已隐藏 ${hidden.length} 条不感兴趣的内容 · 恢复</button>` : "");
     $("#articles-empty").classList.toggle("hidden", shown.length > 0);
     $("#articles-sample").classList.toggle("hidden", !data.sample);
+    markCurrent();
+  }
+  // Wide screens (iPad): the list and the open article side by side (styles.css "Wide screens").
+  const WIDE = matchMedia("(min-width: 768px)");
+  const device = document.querySelector(".device");
+  function markCurrent() {
+    document.querySelectorAll("#articles-list [data-art]").forEach(c => c.classList.toggle("is-current", !!current && data.articles[+c.dataset.art] === current));
   }
 
   // ----------------------------------------------------------
@@ -249,6 +256,7 @@
       open.querySelector("span").textContent = "示例条目，没有原文";
     }
     updateDetailSave();
+    markCurrent();
     $("#article-scroll").scrollTop = 0;
     showScreen("article");
   }
@@ -541,7 +549,7 @@
   }
   const READER_CSS = `
     :host { display: block; }
-    .doc { padding: 16px 20px 48px; font: 17px/1.75 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    .doc { max-width: 720px; margin: 0 auto; padding: 16px 20px 48px; font: 17px/1.75 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
            color: #1B1B21; overflow-wrap: break-word; }
     .note { font-size: 12px; color: #76767F; margin: 0 0 12px; }
     h1 { font-size: 24px; line-height: 1.35; margin: 0 0 6px; }
@@ -709,6 +717,11 @@
       if (!data) data = await load();
       returnTo = null;
       renderList();
+      // Side by side, the right pane should not start empty: open the first article.
+      if (WIDE.matches && !current) {
+        const first = document.querySelector("#articles-list [data-art]");
+        if (first) openArticle(+first.dataset.art);
+      }
       // Once per device: the long press is not visible, so say it.
       try {
         if (localStorage.getItem("signal.pressHint.v1") !== "1" && data.articles.length) {
@@ -719,5 +732,9 @@
     }
   };
   new MutationObserver(enter).observe(list, { attributes: true, attributeFilter: ["class"] });
+  // While either the list or an article is showing, the wide layout shows both.
+  const syncSplit = () => device?.classList.toggle("art-mode", list.classList.contains("is-active") || detail.classList.contains("is-active"));
+  [list, detail].forEach(el => new MutationObserver(syncSplit).observe(el, { attributes: true, attributeFilter: ["class"] }));
+  syncSplit();
   enter();
 })();

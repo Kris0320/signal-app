@@ -1109,3 +1109,31 @@ input { font-family: inherit; }
    html.on-videos) and stays light elsewhere.
    ============================================================ */
 html.on-videos, html.on-videos body { background: #0E0E12; }
+
+/* ============================================================
+   Wide screens (iPad, 768 px and up). Articles: list on the left, the open article on the right (articles.js sets
+   .art-mode while either shows), the article set at a comfortable reading width. Other pages: a wider centred
+   column for now. Phones are unchanged.
+   ============================================================ */
+@media (min-width: 768px) {
+  .device { max-width: none; }
+  .screen { margin-inline: auto; max-width: 720px; }
+  .bottom-nav { padding-inline: max(0px, calc((100% - 720px) / 2)); }
+
+  .device.art-mode .screen--articles,
+  .device.art-mode .screen--article { display: flex; max-width: none; margin: 0; }
+  .device.art-mode .screen--articles { right: auto; width: 380px; border-right: 1px solid var(--surface-container-high); }
+  .device.art-mode .screen--article { left: 380px; bottom: calc(var(--bottom-nav-h) + var(--safe-bottom)); }
+  .device.art-mode #bottom-nav { display: flex !important; }
+  .device.art-mode .screen--article [data-art-back] { visibility: hidden; }  /* the list is right there */
+  .device.art-mode .bottom-nav { padding-inline: 0; }
+  .device.art-mode .bottom-nav .nav-btn:first-child { margin-left: 0; }
+  #articles-list .is-current { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+  /* Reading width: about 70 characters of English, larger type */
+  .screen--article .detail-scroll { padding-inline: max(0px, calc((100% - 720px) / 2)); }
+  .screen--article .detail-cta { padding-inline: max(16px, calc((100% - 688px) / 2)); }
+  .screen--article .detail-title { font-size: 28px; }
+  .screen--article .detail-desc { font-size: 17px; line-height: 1.65; }
+  .screen--article .art-evidence { font-size: 16px; }
+}
