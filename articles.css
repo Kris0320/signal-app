@@ -253,3 +253,23 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .art-byline b { font-weight: 600; color: var(--on-surface); }
 .art-byline > span:not(:empty)::before { content: " · "; }
 .art-byline #article-platform { display: none; }  /* the platform is already a tag just above */
+
+/* Read aloud (articles.js "Read aloud"): the passage being read, and a small player bar */
+.screen--article .is-reading { background: var(--primary-container); border-radius: 8px; box-shadow: 0 0 0 6px var(--primary-container); transition: background 0.3s ease; }
+.speak-bar {
+  position: absolute; left: 16px; right: 16px; z-index: 12;
+  display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 6px; border-radius: 28px;
+  background: rgba(27, 27, 33, 0.92); color: #fff; box-shadow: 0 8px 24px rgba(20, 20, 30, 0.25);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.speak-bar--page { bottom: calc(84px + var(--safe-bottom)); }
+.drawer.reader .speak-bar { bottom: calc(16px + var(--safe-bottom)); }
+.speak-bar__label { flex: 1; min-width: 0; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.speak-bar__btn { flex: none; min-width: 36px; height: 36px; padding: 0 10px; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 600; }
+.speak-bar__btn:first-child { background: rgba(255, 255, 255, 0.14); padding: 0; width: 36px; }
+.speak-bar__go { background: var(--primary); padding: 0 14px; }
+.speak-bar__rate { font-variant-numeric: tabular-nums; }
+.reader__speak { width: 36px; height: 36px; color: var(--primary); }
+@media (min-width: 768px) {
+  .speak-bar--page { left: max(16px, calc((100% - 688px) / 2)); right: max(16px, calc((100% - 688px) / 2)); }
+}
