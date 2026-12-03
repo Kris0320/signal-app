@@ -1,10 +1,10 @@
 # Signal
 
-A weekly selection of frontier AI content for Chinese-first readers: articles, posts, podcasts and videos, each with a short Chinese guide and an evidence card that points to the exact place in the source. Plus AI events in seven cities.
+A selection of frontier AI content for Chinese-first readers, with new articles every morning: articles, posts, podcasts and videos, each with a short Chinese guide and an evidence card that points to the exact place in the source. Plus AI events in seven cities.
 
-**[Live demo](https://signal-app-blush.vercel.app)** · Prototype, mobile layout, Chinese interface
+**[Live demo](https://signal-app-blush.vercel.app)** · Prototype for phone and iPad (add it to the home screen to use it like an app), Chinese interface
 
-![Signal: the 文章 tab, with guide cards for a post, a long-form article and a podcast](assets/screenshot-articles.jpg)
+![Signal: the 文章 tab, with guide cards for a post, a long-form article and a podcast (before the 2026-12-03 redesign)](assets/screenshot-articles.jpg)
 
 ## Why I built it
 
@@ -12,21 +12,25 @@ There is more AI content than anyone can watch or read, and much of it is thin: 
 
 ## What it does
 
-- **文章 (Articles)**: posts (X), long-form articles and podcasts. Big cards when the source has a share image, compact rows otherwise. Each item opens to the original (an X post is embedded, a podcast plays from its RSS audio) with the evidence card under it; "原文↗" links jump to the quoted sentence. Short posts carry a full Chinese translation next to the embedded original. Articles can be listened to: the Chinese guide or the English original, with the device's own voice (nothing is generated or stored), in a mini player that stays while you browse and a full player with a progress bar, 15-second skips, previous/next passage and speed. On an iPad the list and the open article sit side by side.
-- **视频 (Videos)**: one video per screen (YouTube and Bilibili), a timeline segmented by the card's timestamps (promotion in orange), and the evidence underneath. Tapping a time seeks the video.
-- **活动 (Events)**: AI-related events by country (China, UK, US), each tagged with its city. London comes from automatic connectors; Beijing, Shanghai, Shenzhen, Hangzhou, New York and Silicon Valley are curated by hand.
-- **收藏 (Saved)**: articles, videos and events in one place, kept in the browser. A long press on a list card opens a small menu with 收藏 / 不感兴趣.
-- Pictures follow a fixed order (the source's own image, then the author's, then the platform's icon, else none), are linked rather than copied, and fall back after 5 seconds on networks that cannot reach them.
+- **文章 (Articles)**: posts (X), long-form articles and podcasts, with new cards added every morning. The day's lead item gets a large picture, the rest are compact rows; each row says when the source was published (昨天发布, 2 周前发布). Search narrows the list as you type. An article opens to its guide and evidence card; "原文↗" opens the original at the quoted sentence in a reading drawer that can stay at any height, so the Chinese guide and the English original can be read side by side.
+- **Listening**: the Chinese guide or the English original, read in a natural voice (Google Chirp 3 HD), in a mini player that follows you between tabs and a full player with read-along text. The player takes its colour from the article's picture (green, blue, purple or brown).
+- **视频 (Videos)**: one video per screen (YouTube and Bilibili). Swipe anywhere to change video. Videos start playing on their own, through one shared player, so sound allowed once on an iPhone holds for the next videos. A chapter progress bar fills as the video plays, and a card under it shows the chapter now playing. The evidence card is pulled up from the bottom while the video stays in view. There is a fullscreen button.
+- **活动 (Events)**: AI events by country (China, UK, US), then by city, chosen in a two-step place picker. London comes from automatic connectors; Beijing, Shanghai, Shenzhen, Hangzhou, New York and Silicon Valley are curated by hand.
+- **我的 (Me)**: saved articles, videos and events in one place, kept in the browser. A long press on a list card opens a small menu (收藏 / 不感兴趣).
+- **Pictures**: each picture is placed according to its shape and edge colour (filled with its own background colour, shown whole, or cropped only when small), and linked rather than copied. When a network cannot reach a picture's host, the lead picture is fetched once through the site's own relay before another article takes the lead slot.
+- **iPad**: the list and the open article sit side by side; the article can widen to fill the screen.
 
 ## How I built it
 
-I built Signal with Claude Code, in small reviewed steps. The product rules live in [docs/prd.md](docs/prd.md) (Chinese) and `CLAUDE.md`; each technical question was tested before building on it, with the findings in [docs/spikes/](docs/spikes/): whether Bilibili subtitles are reachable, whether "jump to the sentence" works in WeChat, how to read YouTube transcripts, how to handle podcasts. The evidence cards are still hand-made; the pipeline that would draft them (transcribe, correct names, extract, check quotes, review) is planned in the PRD.
+I built Signal with Claude Code, in small reviewed steps: I set the direction, judge the result on my phone, and decide when something is not right yet; the AI writes the code and investigates causes. [docs/design/](docs/design/) keeps the record of that work, including a day of feedback quoted in full ([2026-12-03](docs/design/2026-12-03-owner-feedback.md)) and a before-and-after redesign ([quality pass](docs/design/2026-12-03-quality-pass.md)).
+
+The product rules live in [docs/prd.md](docs/prd.md) (Chinese) and `CLAUDE.md`; each technical question was tested before building on it, with the findings in [docs/spikes/](docs/spikes/): whether Bilibili subtitles are reachable, whether "jump to the sentence" works in WeChat, how to read YouTube transcripts, how to handle podcasts. Article cards for the daily update are drafted by a scheduled cloud run ([docs/daily-routine.md](docs/daily-routine.md)) and checked by a script that matches every quote and anchor against the source; video cards are still made by hand.
 
 Signal started as a London event finder. That part remains as the events tab, now limited to AI events.
 
 ## Status
 
-A working prototype. The cards on the live site are hand-made samples, published without the planned human review (the owner's choice, recorded in the PRD); fields marked "AI 建议" or "AI 判断" are AI judgements.
+A working prototype. The cards on the live site are published without the planned human review (the owner's choice, recorded in the PRD); fields marked "AI 建议" or "AI 判断" are AI judgements. The next step is watching 3 to 5 target readers use it (PRD §4).
 
 ---
 
@@ -61,6 +65,12 @@ Open the site once with `#readkey=<key>` on a device to save the key (`#readkey=
 
 ### Listening voice (Google Chirp 3 HD)
 `api/tts.js` turns a passage into speech with Google Cloud Text-to-Speech. To set it up: in a Google Cloud project, enable the Cloud Text-to-Speech API (billing must be on; the first million characters a month of Chirp 3 HD voices are free), create an API key restricted to that API, and add it to the Vercel project as `GOOGLE_TTS_KEY`, then redeploy. Voices can be changed with `GOOGLE_TTS_VOICE_ZH` / `GOOGLE_TTS_VOICE_EN` (default `cmn-CN-Chirp3-HD-Aoede`, `en-US-Chirp3-HD-Aoede`). Visitors hear the guide and the original's opening in this voice too; the whole original needs a read key. Without the key, listening uses the device's own voice.
+
+### Picture relay
+`api/img.js` fetches a card's picture live and passes it on, for networks that cannot reach the picture's host (some VPNs cannot reach Hugging Face's CDN, for example). The page only asks for it after loading the picture directly has failed. Only pictures named on a published card are relayed, nothing is stored, and shared caches are told not to keep it.
+
+### Daily article cards
+A scheduled cloud run publishes 2 to 3 article cards at 08:00 Beijing time, following [docs/daily-routine.md](docs/daily-routine.md). Cards go in `content/daily/YYYY-MM-DD.md`; `node scripts/daily/check-card.mjs <file>` checks them, and the exporter above adds them to the published data.
 
 ### Curated events
 `data/events.curated.json` holds the hand-picked AI events for cities without a connector. Only what the listing shows is recorded; unknown times and prices are left out.
@@ -125,48 +135,40 @@ Without credentials the script logs `meetup: skipped` and leaves Meetup entries 
 ## File Structure
 ```text
 signal-app/
-├── CLAUDE.md
+├── CLAUDE.md, AGENTS.md  # rules for the AI (kept identical)
 ├── README.md
-├── brief.md
-├── signal-standalone.html
-├── AGENTS.md
-├── index.html            # all screens; bottom nav 文章 · 视频 · 活动 · 收藏
+├── index.html            # all screens; bottom nav 文章 · 视频 · 活动 · 我的
 ├── styles.css, script.js # events (活动), search, saved events, shared layout
-├── articles.js, .css     # 文章 tab and article page
-├── videos.js, .css       # 视频 feed and the shared evidence layout
-├── saved.js, saved-store.js, swipe.js, img-timeout.js
+├── articles.js, .css     # 文章 tab, article page, reading drawer, listening player
+├── videos.js, .css       # 视频 feed, shared player, evidence card layout
+├── saved.js, saved-store.js   # 我的 (saved items)
+├── press-menu.js         # long-press menu on list cards
+├── frame.js, img-timeout.js   # event posters shown whole; images that hang count as failed
+├── edge-back.js          # swipe from the left edge to go back
 ├── manifest.webmanifest
 ├── image-check.html      # which image hosts load on this device
-├── package.json
-├── .env.example
+├── api/                  # Vercel functions
+│   ├── fulltext.js       # reading drawer: the article body, fetched live
+│   ├── tts.js            # listening: Google Chirp 3 HD voice
+│   └── img.js            # picture relay
+├── lib/article.js        # shared by fulltext and tts
+├── content/daily/        # daily article cards (Markdown)
 ├── data/
 │   ├── events.json           # London, from connectors
 │   ├── events.curated.json   # other cities, by hand
 │   ├── videos.published.json # exported cards (live site)
 │   ├── videos.sample.json
-│   └── sources/
-│       ├── imperial.json
-│       ├── kcl.json
-│       ├── lse.json
-│       ├── ucl.json
-│       └── meetup-groups.json
-├── docs/                     # PRD, plans, spikes, image credits (Chinese)
+│   └── sources/              # connector settings
+├── docs/                     # PRD, plans, spikes, design records (Chinese)
 ├── scripts/
 │   ├── videos/export-m0-cards.mjs
+│   ├── daily/                # sources and the card checker for the daily run
+│   ├── design/compare.py     # before/after boards for the design records
 │   ├── fetch.mjs
-│   ├── connectors/
-│   │   ├── imperial.mjs
-│   │   ├── kcl.mjs
-│   │   ├── lse.mjs
-│   │   ├── ucl.mjs
-│   │   ├── royal-society.mjs
-│   │   ├── turing.mjs
-│   │   ├── wellcome.mjs
-│   │   └── meetup.mjs
+│   ├── connectors/           # Imperial, KCL, LSE, UCL, Royal Society, Turing, Wellcome, Meetup
 │   └── lib/
-│       ├── meetup-auth.mjs
-│       └── duration.mjs
 ├── assets/
-│   ├── screenshot-articles.jpg
-│   └── screenshot-home.webp  # the earlier events-only version
+│   ├── screenshot-articles.jpg  # before the 2026-12-03 redesign
+│   └── screenshot-home.webp     # the earlier events-only version
 └── .github/workflows/update-events.yml
+```
