@@ -1,125 +1,5 @@
 [
   {
-    "id": "kcl:undergraduate-info-session-the-dentistry-pathway-for-medical-graduates-2-december-2026",
-    "sourceEventId": "45638aa1-7bb0-464c-8db6-790ee0df0ccb",
-    "title": "Undergraduate Info Session: The Dentistry Pathway for Medical Graduates - 2 December 2026",
-    "desc": "Join us on campus at our first of two events for medics interested in studying dentistry: The Dentistry Pathway for Medical Graduates (DPMG)",
-    "source": "KCL",
-    "date": "2026-12-02T09:30:00",
-    "durationMin": 150,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Health"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/undergraduate-info-session-the-dentistry-pathway-for-medical-graduates-2-december-2026",
-    "image": "data/images/4d782de7350834ef.png"
-  },
-  {
-    "id": "kcl:undergraduate-virtual-info-session-the-dentistry-pathway-for-medical-graduates-2-december-2026",
-    "sourceEventId": "df134ee3-4d3a-4759-be26-b3946933524a",
-    "title": "Undergraduate Virtual Info Session: The Dentistry Pathway for Medical Graduates - 2 December 2026",
-    "desc": "Join us online at our first of two events for medics interested in studying dentistry: The Dentistry Pathway for Medical Graduates (DPMG)",
-    "source": "KCL",
-    "date": "2026-12-02T09:30:00",
-    "durationMin": 150,
-    "venue": "Online",
-    "area": "Online",
-    "price": 0,
-    "tags": [
-      "Health"
-    ],
-    "format": "Online",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/undergraduate-virtual-info-session-the-dentistry-pathway-for-medical-graduates-2-december-2026",
-    "image": "data/images/4d782de7350834ef.png"
-  },
-  {
-    "id": "kcl:solidarity-symposia-improving-outcomes-for-children-and-young-people",
-    "sourceEventId": "a79dae50-95bc-4208-8093-4af43e7ee76f",
-    "title": "Solidarity Symposia | Improving Outcomes for Children and Young People",
-    "desc": "Sharing research that advances wellbeing, education, and opportunities for the next generation",
-    "source": "KCL",
-    "date": "2026-12-02T10:00:00",
-    "durationMin": 360,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "School for Government",
-      "Faculty of Social Science & Public Policy"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/solidarity-symposia-improving-outcomes-for-children-and-young-people",
-    "image": "data/images/ca6cdc53bca73dd8.jpg"
-  },
-  {
-    "id": "kcl:book-launch-politics-of-the-periphery",
-    "sourceEventId": "d651bc16-c806-454d-9fdc-09d4c1bcec6e",
-    "title": "Book Launch: Politics of the Periphery, with Dr Martijn Koster",
-    "desc": "Based on over two decades of ethnographic engagement, \"Politics of the Periphery: Governance and Elections in Brazil's Urban Margins\" offers detailed insights into Brazil's urban margins.",
-    "source": "KCL",
-    "date": "2026-12-02T12:00:00",
-    "durationMin": 120,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "King’s Brazil Institute",
-      "School of Global Affairs",
-      "Faculty of Social Science & Public Policy"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/book-launch-politics-of-the-periphery",
-    "image": "data/images/8c7bf855cd7bad43.png"
-  },
-  {
-    "id": "kcl:co-opting-cells-for-mechanosensation-copy-1",
-    "sourceEventId": "71f343b1-ca29-4748-a160-9128fda93e6a",
-    "title": "Randall Seminar: Dr William Faller. Wednesday 2nd December 2026. 13:00pm - 14:00pm. NHH G.8. In-Person Only.",
-    "desc": "Randall Seminar: Dr William Faller. Wednesday 2nd December 2026. 13:00pm - 14:00pm. NHH G.8. In-Person Only.",
-    "source": "KCL",
-    "date": "2026-12-02T13:00:00",
-    "durationMin": 60,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Technology & Science",
-      "Health"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/co-opting-cells-for-mechanosensation-copy-1",
-    "image": "data/images/81125d63941e3f97.jpg"
-  },
-  {
-    "id": "kcl:executive-mba-information-session-and-alumni-panel-2-december-2026",
-    "sourceEventId": "e24e79c9-05b4-4450-8f42-230f9aff17de",
-    "title": "Executive MBA - Information Session and Alumni Panel | 2 December 2026",
-    "desc": "Join our Executive Education team for an information session diving into our Executive MBA, with the chance to hear from programme alumni.",
-    "source": "KCL",
-    "date": "2026-12-02T13:00:00",
-    "durationMin": 60,
-    "venue": "Online",
-    "area": "Online",
-    "price": 0,
-    "tags": [
-      "Business & Finance",
-      "King’s Business School"
-    ],
-    "format": "Online",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/executive-mba-information-session-and-alumni-panel-2-december-2026",
-    "image": "data/images/9543fb31dcd5e2ce.jpg"
-  },
-  {
     "id": "kcl:test-dynamics-form",
     "sourceEventId": "5f52b3fe-385d-45bb-bed0-faca4bcf5ec0",
     "title": "Test Event page - CRM EMC",
@@ -178,6 +58,27 @@
     "match": 70,
     "url": "https://www.kcl.ac.uk/events/qdlca27-pre-conference-workshop-research-infrastructures-methods-and-data-for-quantitative-diachronic-linguistics",
     "image": "data/images/407004b88fbff890.png"
+  },
+  {
+    "id": "kcl:compassionate-leadership-copy",
+    "sourceEventId": "3c0b5578-be81-46b5-9b4a-776bfaf4bb50",
+    "title": "Compassionate Leadership and Team-working",
+    "desc": "We're pleased to announce that Dr Rachna Chowla (Joint Director of Clinical Strategy at King's Health Partners) will deliver a department seminar in January. Rachna is based in the Dept of Primary Care & Data Science.",
+    "source": "KCL",
+    "date": "2027-01-12T12:00:00",
+    "durationMin": 60,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Health",
+      "Faculty of Life Sciences & Medicine"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/compassionate-leadership-copy",
+    "image": "data/images/23ca3ec2528c1c2a.jpg"
   },
   {
     "id": "kcl:85th-london-vascular-biology-forum",
@@ -405,27 +306,6 @@
     "image": "data/images/8ae104127e08fd51.jpg"
   },
   {
-    "id": "kcl:listening-to-the-crowd",
-    "sourceEventId": "97044dc4-7de8-4281-8c2a-415b6118d7c4",
-    "title": "Listening to the Crowd: Using Online Search Data and Recurrent Neural Networks to Predict Infectious Diseases",
-    "desc": "We are pleased to welcome visiting Associate Professor of Computer Science Dr Mai Alzamel based at King Saud University who will deliver the seminar Listening to the Crowd: Using Online Search Data and Recurrent Neural Networks to Predict Infectious Diseases followed by a short workshop.",
-    "source": "KCL",
-    "date": "2027-01-19T13:00:00",
-    "durationMin": 60,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Health",
-      "Faculty of Life Sciences & Medicine"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/listening-to-the-crowd",
-    "image": "data/images/1824ff05bfc923ee.png"
-  },
-  {
     "id": "ic:215848",
     "sourceEventId": "215848",
     "title": "Imperial Lates: Science Across Africa",
@@ -514,29 +394,6 @@
     "image": "data/images/6dce13c3cde0537c.jpg"
   },
   {
-    "id": "ic:212792",
-    "sourceEventId": "212792",
-    "title": "Lunchtime Concert – Trio Balthasar",
-    "desc": "Trio Balthasar\n\nPeter Longworth Dufy Sketches Dvořák Piano Trio in E minor Op 90 ‘Dumky’",
-    "source": "IC",
-    "date": "2026-12-03T13:00:00+00:00",
-    "durationMin": 45,
-    "venue": "Holy Trinity Church, Prince Consort Road London, SW7 2BA, Holy Trinity Church, Off campus",
-    "area": "Off",
-    "price": 0,
-    "tags": [
-      "Social",
-      "Concerts",
-      "Arts",
-      "Creative",
-      "Event"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/212792/lunchtime-concert-trio-balthasar-2/",
-    "image": "data/images/c2300680af3bd68b.jpg"
-  },
-  {
     "id": "ic:217595",
     "sourceEventId": "217595",
     "title": "COW Seminar",
@@ -555,90 +412,6 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217595/cow-seminar-10/",
-    "image": "data/images/1a84b406c80838f1.jpg"
-  },
-  {
-    "id": "ic:212859",
-    "sourceEventId": "212859",
-    "title": "PDEs Seminar – Maria Westdickenberg (RWTH Aachen)",
-    "desc": "Title: Convergence and metastability of (mildly) nonconvex gradient flows\n\nAbstract: Together with Felix Otto (MPI MIS), Richard Schubert (University of Bonn), and other collaborators, we have developed different energy-based methods to capture convergence and metastability of gradient flows. Among other things, we have used these methods to better understand dynamic metastability in the 1-d Allen Cahn (second order) and Cahn Hilliard (fourth order) equations. In this talk we will give an overview of the methods, recalling the properties and challenges of the fourth order equation and highlighting the features associated to different choices of distance.",
-    "source": "IC",
-    "date": "2026-12-03T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "Huxley 130, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/212859/pdes-seminar-maria-westdickenberg-rwth-aachen/",
-    "image": "data/images/030edec8db1523e2.jpg"
-  },
-  {
-    "id": "ic:212891",
-    "sourceEventId": "212891",
-    "title": "Rooms of Her Own: Victorian and Edwardian Women’s Clubs as Incubators for Social Change With Bethany Claus Widick",
-    "desc": "The turn of the twentieth century was a time of intense social change in London. The role of women in society was rapidly evolving, as they moved from the purely domestic sphere into areas previously only occupied by men. This talk explores the role of women’s clubs of the era, the spaces they inhabited, and their collective impact on progressive social movements such as suffrage and workers’ rights.\n\nBio: Bethany Claus Widick is an architectural historian with a special interest in women’s spaces, domestic and otherwise. Her work is interdisciplinary, studying the confluence of architectural and social history in the long nineteenth century. She examines how spaces for women have evolved over time, the degree to which women self-curated their environments, and how those spaces…",
-    "source": "IC",
-    "date": "2026-12-03T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "ASL S303A, (Access via Sherfield Level 3), Sherfield Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/212891/rooms-of-her-own-victorian-and-edwardian-womens-clubs-as-incubators-for-social-change-with-dr-bethany-claus-widick/",
-    "image": "data/images/52579f9485272f15.jpg"
-  },
-  {
-    "id": "ic:217591",
-    "sourceEventId": "217591",
-    "title": "Algebra Colloquium – Simon Smith (Lincoln)",
-    "desc": "Simon Smith (Lincoln): The local isomorphism relation for locally compact groups\n\nMore details available on Algebra Colloquium website .",
-    "source": "IC",
-    "date": "2026-12-03T15:00:00+00:00",
-    "durationMin": 60,
-    "venue": "642, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Colloquium",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217591/algebra-colloquium-simon-smith-lincoln/",
-    "image": "data/images/b4f3c036c0b69eb4.jpg"
-  },
-  {
-    "id": "ic:217600",
-    "sourceEventId": "217600",
-    "title": "Analysis and Probability Seminar – Theo McKenzie (Yale)",
-    "desc": "Theo McKenzie (Yale): tbc\n\nMore details on the website",
-    "source": "IC",
-    "date": "2026-12-03T15:00:00+00:00",
-    "durationMin": 60,
-    "venue": "UCL",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217600/analysis-and-probability-seminar-theo-mckenzie-yale/",
     "image": "data/images/512d103d5423a9c7.jpg"
   },
   {
@@ -660,7 +433,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217598/analysis-and-probability-seminar-bram-petri-jussieu/",
-    "image": "data/images/512d103d5423a9c7.jpg"
+    "image": "data/images/7cd9869c3f438571.jpg"
   },
   {
     "id": "ic:216748",
@@ -746,7 +519,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217241/geometry-and-topology-seminar-tyler-kelly-qmul/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:214587",
@@ -767,7 +540,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/214587/fluid-dynamics-seminar-clement-moreau-cnrs-nantes/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:217243",
@@ -811,7 +584,28 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/215785/imperial-junior-girls-maths-contest-2/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/5f47d88be043d445.jpg"
+  },
+  {
+    "id": "ic:217778",
+    "sourceEventId": "217778",
+    "title": "MAGIC Seminar – Marco Robalo (Jussieu)",
+    "desc": "Marco Robalo (Jussieu): Gluing Invariants of Donaldson–Thomas Type\n\nMore details can be found on https://www.imperial.ac.uk/geometry/seminars/magic-seminar/",
+    "source": "IC",
+    "date": "2026-12-07T13:00:00+00:00",
+    "durationMin": 90,
+    "venue": "tbc, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217778/magic-seminar-marco-robalo-jussieu/",
+    "image": "data/images/512d103d5423a9c7.jpg"
   },
   {
     "id": "ic:217649",
@@ -834,7 +628,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217649/spc-seminar-climate-mathilde-ritman-oxford/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:217395",
@@ -878,7 +672,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217756/dynamical-systems-seminar-ben-moseley-imperial-college-london/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:214002",
@@ -899,7 +693,92 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/214002/finance-and-stochastics-seminar-felix-hoefer/",
+    "image": "data/images/263a03c01b826444.jpg"
+  },
+  {
+    "id": "ic:216281",
+    "sourceEventId": "216281",
+    "title": "Astrophysics Weekly Seminar: Sid Gandhi – Directly-imaged companions across ages: Results from HD19467B and TWA27B",
+    "desc": "Great strides have recently been made understanding the atmospheres of directly imaged planets and brown dwarfs. These companions orbit at large orbital separations from their host, and provide an excellent populations of objects to contrast to the close-in transiting planets. Our understanding of these distant worlds has increased greatly thanks to the arrival of JWST, offering unparalleled observing capability in the infrared. In this talk, I will discuss the results from directly imaged observations of two objects at the extremes of age. The first target I will discuss is HD19467B, a >5Gyr old T-dwarf orbiting a G-type star 32pc away. We find that numerous species are prevalent in the atmosphere, most notably H2O, CO and CH4. We also constrain the isotope ratios which indicate a…",
+    "source": "IC",
+    "date": "2026-12-08T14:15:00+00:00",
+    "durationMin": 60,
+    "venue": "711C, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/216281/astrophysics-weekly-seminar-ryan-macdonald/",
     "image": "data/images/b86d11f01e230b11.jpg"
+  },
+  {
+    "id": "ic:217169",
+    "sourceEventId": "217169",
+    "title": "Stochastic Analysis Seminar – Sven Wang (Institute of Mathematics at EPFL)",
+    "desc": "Sven Wang\n\nTitle:\n\nLearning Nonlinear Operators between Hilbert Spaces\n\nAbstract",
+    "source": "IC",
+    "date": "2026-12-08T15:00:00+00:00",
+    "durationMin": 60,
+    "venue": "410, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217169/stochastic-analysis-seminar-sven-wang-institute-of-mathematics-at-epfl/",
+    "image": "data/images/263a03c01b826444.jpg"
+  },
+  {
+    "id": "ic:217552",
+    "sourceEventId": "217552",
+    "title": "ICB CDT Careers Day",
+    "desc": "Join us for the ICB CDT Careers Day , featuring an inspiring line-up of speakers from across academia, industry, consultancy, entrepreneurship and public policy.\n\nHear from ICB CDT alumni and professionals who have built careers in a diverse range of sectors, gain insights into their experiences and career journeys, and discover the wealth of opportunities available to our graduates.\n\nOur speakers include:\n\nDr Hannah Cooke : Applications Scientist, Portal Biotech, CDT 2020-2024\n\nDr Vincent Saverat : Physical Sciences and Digital Adviser, Parliamentary Office of Science and Technology, CDT 2020-2024\n\nDr Madelaine Chapman : Careers Consultant, Careers Service, Imperial College London\n\nDr John Simpson : CEO and Co-Founder, FreshCheck, CDT 2013-2017\n\nDr Karen Zhu : Senior Business Analyst,…",
+    "source": "IC",
+    "date": "2026-12-09T09:30:00+00:00",
+    "durationMin": 210,
+    "venue": "B.10, Molecular Sciences Research Hub (MSRH), White City Campus",
+    "area": "White City",
+    "price": 0,
+    "tags": [
+      "Careers",
+      "Chemistry",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217552/icb-cdt-careers-day/",
+    "image": "data/images/127bd110a071099f.jpg"
+  },
+  {
+    "id": "ic:216666",
+    "sourceEventId": "216666",
+    "title": "Modelling and controlling non-linear dynamics from data (without neural networks)",
+    "desc": "Abstract\n\nThe notion of data-driven modelling has been become practically synonymous with the use of increasingly complex neural network architectures to explore physical systems. This modelling approach promises to learn the system dynamics purely from observed trajectory data, returning an input-output relationship in the form of a convoluted network. This is to be contrasted with the conventional approach of applied science that seeks to understand the governing principles and derive a compact, interpretable representation of the core system behavior. Each approach claims benefits over the other, but systematic and fair in-situ comparisons on physical systems are rare.\n\nIn this talk, I discuss how data-driven modelling and control based on contemporary nonlinear dynamical systems…",
+    "source": "IC",
+    "date": "2026-12-09T11:00:00+00:00",
+    "durationMin": 60,
+    "venue": "640, City and Guilds Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/216666/modelling-and-controlling-non-linear-dynamics-from-data/",
+    "image": "data/images/3fd0c174b47e6ac8.jpg"
   },
   {
     "id": "lse:ai-democracy",
@@ -919,6 +798,26 @@
     "format": "Online",
     "match": 74,
     "url": "https://www.lse.ac.uk/events/ai-democracy",
+    "image": null
+  },
+  {
+    "id": "lse:ai-conscious",
+    "sourceEventId": "ai-conscious",
+    "title": "Should we worry about the possibility that AI could be conscious?",
+    "desc": "Should we worry about the possibility that AI could be conscious?",
+    "source": "LSE",
+    "date": "2027-01-11T18:30:00+01:00",
+    "durationMin": 90,
+    "venue": "In-person and online public event (LSE campus, venue tbc to ticketholders)",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "AI",
+      "Open to all"
+    ],
+    "format": "Online",
+    "match": 74,
+    "url": "https://www.lse.ac.uk/events/ai-conscious",
     "image": null
   },
   {
