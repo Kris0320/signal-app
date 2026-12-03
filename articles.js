@@ -605,35 +605,57 @@
     reader.root = reader.doc.attachShadow({ mode: "open" });  // the article's text, styled apart from the app
     reader.back.addEventListener("click", () => closeReader());
     detail.querySelector("[data-reader-close]").addEventListener("click", () => closeReader());
-    // Drag the top bar down to close, like a native sheet.
+    // Drag the top bar to any height and the drawer stays there (owner's request, 2026-12-03), so the guide above
+    // and the original below can be read side by side. Low enough, the page above takes taps and scrolls again;
+    // dragged near the bottom, it closes. The height holds for this visit.
     const grab = detail.querySelector(".reader__grab");
-    let y0 = null, dy = 0;
+    let y0 = null, h0 = 0, h = 0;
+    const maxH = () => detail.clientHeight * 0.92;
     grab.addEventListener("pointerdown", e => {
       if (e.target.closest("a, button")) return;
-      y0 = e.clientY; dy = 0; grab.setPointerCapture(e.pointerId);
+      y0 = e.clientY; h0 = h = reader.box.offsetHeight; grab.setPointerCapture(e.pointerId);
       reader.box.style.transition = "none";
     });
     grab.addEventListener("pointermove", e => {
       if (y0 == null) return;
-      dy = Math.max(0, e.clientY - y0);
-      reader.box.style.transform = `translateY(${dy}px)`;
+      h = Math.max(60, Math.min(maxH(), h0 - (e.clientY - y0)));
+      reader.box.style.height = `${h}px`;
+      setReaderHeight(h, false);
     });
     const end = () => {
       if (y0 == null) return;
       y0 = null;
       reader.box.style.transition = "";
-      reader.box.style.transform = "";
-      if (dy > 110) closeReader();
+      if (h < 150) { closeReader(); return; }
+      if (h > maxH() - 40) h = maxH();   // near the top: snap to full
+      setReaderHeight(h, true);
     };
     grab.addEventListener("pointerup", end);
     grab.addEventListener("pointercancel", end);
     return reader;
   }
 
+  // Full height dims the page behind; a lowered drawer leaves the page above usable.
+  let readerH = null;   // px the reader chose this visit; null = the default (92%)
+  function setReaderHeight(hpx, keep) {
+    const r = reader, full = hpx == null || hpx >= detail.clientHeight * 0.92 - 1;
+    r.box.style.height = full ? "" : `${hpx}px`;
+    r.box.classList.toggle("is-lowered", !full);
+    r.back.classList.toggle("hidden", !full || r.box.classList.contains("hidden"));
+    // Room under the page's own end, so every line of the guide can be scrolled above a lowered drawer.
+    const sc = detail.querySelector(".detail-scroll");
+    if (sc) sc.style.paddingBottom = !full && !r.box.classList.contains("hidden") ? `${hpx}px` : "";
+    if (keep) readerH = full ? null : hpx;
+    window.SignalPlayer?.place?.();
+  }
+
   function closeReader(now) {
     if (!reader) return;
     reader.box.classList.add("hidden");
     reader.back.classList.add("hidden");
+    reader.box.style.height = readerH ? `${readerH}px` : "";
+    const sc = detail.querySelector(".detail-scroll");
+    if (sc) sc.style.paddingBottom = "";
     if (now) { reader.root.innerHTML = ""; reader.shown = null; }
   }
 
@@ -766,8 +788,7 @@
     r.doc.classList.add("hidden");
     r.state.classList.remove("hidden");
     r.state.textContent = "正在获取原文…";
-    r.back.classList.remove("hidden");
-    requestAnimationFrame(() => r.box.classList.remove("hidden"));
+    requestAnimationFrame(() => { r.box.classList.remove("hidden"); setReaderHeight(readerH, false); });
     const { body, error } = await getBody(a);
     if (error) { r.state.textContent = `${error}。可以点右上角去原网站看。`; return; }
     if (current !== a) return;  // the reader moved on while this loaded
@@ -1080,8 +1101,11 @@
     mini = device.querySelector(".pmini");
     sheet = device.querySelector(".psheet");
     [mini, sheet].forEach(el => el.addEventListener("click", onControl));
-    // Text view: tap the cover for the passages, tap the text area's empty space to go back; tap a passage to jump.
-    sheet.querySelector(".psheet__art").addEventListener("click", () => { sheet.classList.add("show-text"); lastK = -1; render(); });
+    // Text view, like a lyrics page: tap the cover or the line being read for all the passages, tap the text
+    // area's empty space to go back; tap a passage to jump.
+    const showText = () => { sheet.classList.add("show-text"); lastK = -1; render(); };
+    sheet.querySelector(".psheet__art").addEventListener("click", showText);
+    sheet.querySelector(".psheet__now").addEventListener("click", showText);
     sheet.querySelector(".psheet__text").addEventListener("click", e => {
       const p = e.target.closest("[data-k]");
       if (!p) { sheet.classList.remove("show-text"); return; }
@@ -1278,7 +1302,10 @@
       const now = box.querySelector(`[data-k="${k}"]`);
       if (now) {
         now.classList.add("is-now");
-        if (box.offsetParent) box.scrollTo({ top: now.offsetTop - box.clientHeight * 0.36, behavior: "smooth" });
+        if (box.offsetParent) {  // its top a third of the way down, measured from the box itself
+          const y = now.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+          box.scrollTo({ top: y - box.clientHeight * 0.3, behavior: "smooth" });
+        }
       }
     }
     sheet.querySelector(".psheet__now").lang = m.kind === "zh" ? "zh-CN" : "en";
@@ -1334,6 +1361,7 @@
   // After the page or the drawer re-renders, the passage being read is highlighted again.
   window.SignalPlayer = {
     rebind() { if (E.meta && E.q.length) { highlight(E.q[Math.min(E.i, E.q.length - 1)]?.k); place(); } },
+    place,
   };
 
   $("#article-open").addEventListener("click", e => {
