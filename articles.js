@@ -220,6 +220,7 @@
     const p = tile(a);
     current = a;
     stopAudio();
+    stopSpeaking();
     renderTop(a);
     $("#article-title").textContent = a.title;
     const promo = promoCount(a);
@@ -467,6 +468,7 @@
           <div class="drawer__handle"></div>
           <div class="reader__head">
             <span class="reader__site"></span>
+            <button class="icon-btn reader__speak" data-reader-speak aria-label="朗读原文"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
             <a class="reader__orig" target="_blank" rel="noopener">原网站打开</a>
             <button class="icon-btn" data-reader-close aria-label="关闭">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -517,6 +519,7 @@
 
   function closeReader(now) {
     if (!reader) return;
+    if (CAN_SPEAK && Speaker.lang === "en" && (Speaker.playing || Speaker.queue.length)) stopSpeaking();
     reader.box.classList.add("hidden");
     reader.back.classList.add("hidden");
     if (now) { reader.root.innerHTML = ""; reader.shown = null; }
@@ -562,6 +565,7 @@
     code { font-size: 0.9em; } blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid #C7C5D0; color: #46464F; }
     table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 14px; }
     td, th { border: 1px solid #E3E1E6; padding: 6px 8px; }
+    .is-reading { background: #EDE7FF; border-radius: 6px; box-shadow: 0 0 0 6px #EDE7FF; transition: background 0.3s ease; }
     .hit { background: #FFF1B8; border-radius: 6px; box-shadow: 0 0 0 6px #FFF1B8; transition: background 1.2s ease, box-shadow 1.2s ease; }
     .hit.fade { background: #FFF8DB; box-shadow: 0 0 0 6px #FFF8DB; }
     .miss { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #EFEDF1; font-size: 14px; line-height: 1.6; color: #46464F; }
@@ -650,6 +654,214 @@
     showPassage(phrase);
   }
 
+  // ----------------------------------------------------------
+  // Read aloud (owner's request, 2026-12-03), with the device's own voices (Web Speech API): nothing is generated
+  // or stored. On the article page it reads our Chinese guide (summary, then each section's guide); in the reading
+  // drawer it reads the English text shown there (the excerpt, or the whole text with a key). When the Chinese
+  // guide ends it offers to go on with the original. The passage being read is highlighted and kept in view.
+  // ----------------------------------------------------------
+  const CAN_SPEAK = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const RATES = [1, 1.25, 1.5, 0.8];
+  function pickVoice(lang) {
+    const vs = speechSynthesis.getVoices();
+    const want = lang === "zh" ? /^(zh[-_]CN|cmn)/i : /^en[-_](US|GB)/i;
+    const pool = vs.filter(v => want.test(v.lang)).concat(vs.filter(v => v.lang.toLowerCase().startsWith(lang)));
+    return pool.find(v => /premium|enhanced|natural/i.test(v.name)) || pool[0] || null;
+  }
+  // Short pieces: some browsers cut long utterances, and a piece is also what pause and speed restart from.
+  function pieces(text) {
+    const out = [];
+    let buf = "";
+    for (const s of text.split(/(?<=[。！？；.!?;])\s*/)) {
+      if (buf && (buf + s).length > 220) { out.push(buf); buf = ""; }
+      buf += (buf && !/[㐀-鿿]$/.test(buf) ? " " : "") + s;
+    }
+    if (buf.trim()) out.push(buf);
+    return out;
+  }
+  const Speaker = {
+    queue: [], i: 0, lang: "zh", rate: 1, playing: false, token: 0, onStep: null, onDone: null,
+    start(chunks, { lang, from = 0, onStep, onDone }) {
+      this.stop();
+      this.queue = chunks.flatMap(c => pieces(c.text).map(text => ({ text, el: c.el })));
+      this.i = this.queue.findIndex(q => q.el === chunks[from]?.el);
+      if (this.i < 0) this.i = 0;
+      Object.assign(this, { lang, onStep, onDone, playing: true });
+      this.next();
+    },
+    next() {
+      const my = ++this.token;
+      if (this.i >= this.queue.length) { this.playing = false; this.onStep?.(null); this.onDone?.(); return; }
+      const q = this.queue[this.i];
+      this.onStep?.(q.el);
+      const u = new SpeechSynthesisUtterance(q.text);
+      u.lang = this.lang === "zh" ? "zh-CN" : "en-US";
+      const v = pickVoice(this.lang);
+      if (v) u.voice = v;
+      u.rate = this.rate;
+      u.onend = u.onerror = () => { if (my !== this.token) return; this.i++; this.next(); };
+      speechSynthesis.speak(u);
+    },
+    pause() { this.token++; this.playing = false; speechSynthesis.cancel(); },   // cancel, not pause: more reliable on iOS
+    resume() { this.playing = true; this.next(); },
+    stop() { this.token++; this.playing = false; this.queue = []; speechSynthesis.cancel(); this.onStep?.(null); this.onStep = this.onDone = null; },
+    setRate(r) { this.rate = r; if (this.playing) { this.token++; speechSynthesis.cancel(); this.next(); } },
+  };
+  if (CAN_SPEAK) speechSynthesis.getVoices();  // some browsers load the list lazily
+
+  // A small player bar: play/pause, where we are, speed, stop. One for the page, one inside the drawer.
+  function speakBar(host) {
+    host.insertAdjacentHTML("beforeend", `<div class="speak-bar hidden" role="group" aria-label="朗读">
+      <button type="button" class="speak-bar__btn" data-sp="toggle" aria-label="暂停"></button>
+      <span class="speak-bar__label"></span>
+      <button type="button" class="speak-bar__btn speak-bar__go hidden" data-sp="go">读原文</button>
+      <button type="button" class="speak-bar__btn speak-bar__rate" data-sp="rate">1x</button>
+      <button type="button" class="speak-bar__btn" data-sp="stop" aria-label="停止朗读">✕</button>
+    </div>`);
+    return host.lastElementChild;
+  }
+  const PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>';
+  let pageBar = null, drawerBar = null, lit = null;
+  const barFor = lang => (lang === "zh" ? pageBar : drawerBar);
+  function showBar(bar, { label, playing, offer = false }) {
+    if (!bar) return;
+    bar.classList.remove("hidden");
+    bar.querySelector(".speak-bar__label").textContent = label;
+    const t = bar.querySelector('[data-sp="toggle"]');
+    t.innerHTML = playing ? PAUSE : PLAY;
+    t.setAttribute("aria-label", playing ? "暂停" : "继续");
+    t.classList.toggle("hidden", offer);
+    bar.querySelector('[data-sp="rate"]').classList.toggle("hidden", offer);
+    bar.querySelector('[data-sp="rate"]').textContent = `${Speaker.rate}x`;
+    bar.querySelector('[data-sp="go"]').classList.toggle("hidden", !offer);
+  }
+  function hideBars() { [pageBar, drawerBar].forEach(b => b?.classList.add("hidden")); }
+  function light(el, scroller) {
+    lit?.classList.remove("is-reading");
+    lit = el;
+    if (!el) return;
+    el.classList.add("is-reading");
+    const r = el.getBoundingClientRect(), s = scroller.getBoundingClientRect();
+    if (r.top < s.top + 40 || r.bottom > s.bottom - 120) el.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  function stopSpeaking() { if (!CAN_SPEAK) return; Speaker.stop(); light(null); hideBars(); }
+  const textOf = el => { const c = el.cloneNode(true); c.querySelectorAll(".vsrc, .vts, b").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
+
+  // Chinese: the guide on the page.
+  function chineseChunks() {
+    const out = [];
+    const sum = $("#article-summary");
+    if (sum.textContent.trim()) out.push({ text: sum.textContent.trim(), el: sum });
+    const secs = [...$("#article-evidence").querySelectorAll(".vp__sections > li")];
+    if (secs.length) {
+      secs.forEach((li, k) => {
+        const p = li.querySelector(":scope > p");
+        const h = li.querySelector(":scope > b")?.textContent.trim() || "";
+        if (p) out.push({ text: `${/[㐀-鿿]/.test(h) ? h : `第 ${k + 1} 节`}：${textOf(p)}`, el: p });
+      });
+    } else {
+      [...$("#article-evidence").querySelectorAll("ol > li")].forEach(li => out.push({ text: textOf(li), el: li }));
+    }
+    return out.filter(c => c.text);
+  }
+  function startChinese() {
+    if (!current) return;
+    const a = current;
+    const chunks = chineseChunks();
+    const total = chunks.length;
+    Speaker.start(chunks, {
+      lang: "zh",
+      onStep: el => {
+        light(el, $("#article-scroll"));
+        const k = chunks.findIndex(c => c.el === el);
+        if (el) showBar(pageBar, { label: `朗读导读 · ${k + 1}/${total}`, playing: true });
+      },
+      onDone: () => {
+        if (current !== a) return;
+        if (canRead(a)) showBar(pageBar, { label: "导读读完了，接着读英文原文？", playing: false, offer: true });
+        else hideBars();
+      },
+    });
+  }
+
+  // English: the text in the drawer, from the passage shown if the drawer was opened at one.
+  function englishChunks() {
+    const doc = reader?.root.querySelector(".doc");
+    if (!doc) return [];
+    return [...doc.querySelectorAll("h1, h2, h3, h4, p, li:not(:has(p)), blockquote:not(:has(p)), figcaption")]
+      .filter(el => !el.closest(".note, .miss, .more") && !el.classList.contains("by"))
+      .map(el => ({ text: el.textContent.replace(/\s+/g, " ").trim(), el })).filter(c => c.text);
+  }
+  function startEnglish() {
+    const chunks = englishChunks();
+    if (!chunks.length) return;
+    const hit = reader.root.querySelector(".hit");
+    const from = hit ? Math.max(0, chunks.findIndex(c => c.el === hit || c.el.contains(hit) || hit.contains(c.el))) : 0;
+    const total = chunks.length;
+    const part = reader.shown?.access === "full" ? "全文" : "开头部分";
+    Speaker.start(chunks, {
+      lang: "en", from,
+      onStep: el => {
+        light(el, reader.scroll);
+        const k = chunks.findIndex(c => c.el === el);
+        if (el) showBar(drawerBar, { label: `朗读原文（${part}）· ${k + 1}/${total}`, playing: true });
+      },
+      onDone: () => showBar(drawerBar, { label: reader.shown?.access === "full" ? "读完了" : "开头部分读完了", playing: false }),
+    });
+  }
+
+  function wireBar(bar, start) {
+    bar.addEventListener("click", e => {
+      const b = e.target.closest("[data-sp]");
+      if (!b) return;
+      const act = b.dataset.sp;
+      if (act === "stop") return stopSpeaking();
+      if (act === "rate") { Speaker.setRate(RATES[(RATES.indexOf(Speaker.rate) + 1) % RATES.length]); b.textContent = `${Speaker.rate}x`; return; }
+      if (act === "toggle") {
+        if (Speaker.playing) { Speaker.pause(); showBar(bar, { label: bar.querySelector(".speak-bar__label").textContent, playing: false }); }
+        else if (Speaker.queue.length && Speaker.i < Speaker.queue.length) Speaker.resume();
+        else start();
+        return;
+      }
+      if (act === "go") {  // the hand-off: open the original and read it
+        hideBars();
+        openReader(current).then(() => {
+          if (!drawerBar) { drawerBar = speakBar(reader.box); wireBar(drawerBar, startEnglish); }
+          if (readerOpen()) startEnglish();
+        });
+      }
+    });
+  }
+
+  if (CAN_SPEAK) {
+    const cta = detail.querySelector(".detail-cta");
+    detail.querySelector("[data-art-save-detail]").insertAdjacentHTML("afterend",
+      `<button class="icon-btn icon-btn--surface" data-art-speak aria-label="朗读导读"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`);
+    pageBar = speakBar(detail);
+    pageBar.classList.add("speak-bar--page");
+    wireBar(pageBar, startChinese);
+    detail.querySelector("[data-art-speak]").addEventListener("click", () => {
+      if (Speaker.playing && Speaker.lang === "zh") { Speaker.pause(); showBar(pageBar, { label: pageBar.querySelector(".speak-bar__label").textContent, playing: false }); }
+      else startChinese();
+    });
+    // The drawer's button and bar exist once the drawer is first built.
+    detail.addEventListener("click", e => {
+      if (!e.target.closest("[data-reader-speak]")) return;
+      if (!drawerBar) { drawerBar = speakBar(reader.box); wireBar(drawerBar, startEnglish); }
+      if (Speaker.playing && Speaker.lang === "en") { Speaker.pause(); showBar(drawerBar, { label: drawerBar.querySelector(".speak-bar__label").textContent, playing: false }); }
+      else { hideBars(); startEnglish(); }
+    });
+    // iOS stops speaking when the app goes to the background; show it as paused when it comes back.
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && Speaker.playing && !speechSynthesis.speaking) {
+        Speaker.pause();
+        const bar = barFor(Speaker.lang);
+        if (bar && !bar.classList.contains("hidden")) showBar(bar, { label: bar.querySelector(".speak-bar__label").textContent, playing: false });
+      }
+    });
+  }
+
   $("#article-open").addEventListener("click", e => {
     if (e.currentTarget.dataset.reader !== "1" || !current) return;
     e.preventDefault();
@@ -676,6 +888,7 @@
   });
 
   detail.querySelector("[data-art-back]").addEventListener("click", () => {
+    stopSpeaking();
     closeReader(true);
     stopAudio();
     if (returnTo === "saved") { returnTo = null; document.querySelector('.nav-btn[data-nav="saved"]')?.click(); return; }
@@ -733,7 +946,11 @@
   };
   new MutationObserver(enter).observe(list, { attributes: true, attributeFilter: ["class"] });
   // While either the list or an article is showing, the wide layout shows both.
-  const syncSplit = () => device?.classList.toggle("art-mode", list.classList.contains("is-active") || detail.classList.contains("is-active"));
+  const syncSplit = () => {
+    const on = list.classList.contains("is-active") || detail.classList.contains("is-active");
+    device?.classList.toggle("art-mode", on);
+    if (!on || (!detail.classList.contains("is-active") && !WIDE.matches)) stopSpeaking();  // left the article
+  };
   [list, detail].forEach(el => new MutationObserver(syncSplit).observe(el, { attributes: true, attributeFilter: ["class"] }));
   syncSplit();
   enter();
