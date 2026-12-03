@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css?v=20261203-10" />
   <link rel="stylesheet" href="videos.css?v=20261203-3" />
-  <link rel="stylesheet" href="articles.css?v=20261203-21" />
+  <link rel="stylesheet" href="articles.css?v=20261203-22" />
 </head>
 <body>
   <div class="device">
@@ -162,7 +162,7 @@
     <!-- ============ SAVED ============ -->
     <section class="screen screen--saved" data-screen="saved">
       <header class="topbar topbar--saved">
-        <h1 class="page-title">收藏</h1>
+        <h1 class="page-title">我的收藏</h1>
         <button class="icon-btn" data-action="open-search" aria-label="搜索">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/>
@@ -292,16 +292,17 @@
 
     <!-- City picker drawer (opened from the Discover location switcher) -->
     <div class="drawer-backdrop hidden" id="city-backdrop" data-action="close-city"></div>
-    <aside class="drawer hidden" id="city-drawer" aria-hidden="true" aria-label="选择国家或地区">
+    <aside class="drawer hidden" id="city-drawer" aria-hidden="true" aria-label="选择地点">
       <div class="drawer__handle" aria-hidden="true"></div>
       <header class="drawer__head">
         <div>
-          <div class="drawer__title">选择国家或地区</div>
+          <div class="drawer__title">选择地点</div>
         </div>
         <button class="icon-btn" data-action="close-city" aria-label="关闭">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </header>
+      <div class="region-tabs" id="city-tabs" role="tablist" aria-label="国家或地区"></div>
       <ul class="city-list" id="city-list"></ul>
     </aside>
 
@@ -339,7 +340,7 @@
     <nav class="bottom-nav" id="bottom-nav" aria-label="主导航">
       <!-- Icons: .ic-body fills when the tab is active; .ic-line and .ic-dot are details that then show as cut-outs. -->
       <button class="nav-btn is-active" data-nav="articles" aria-label="文章" id="nav-articles">
-        <span class="nav-btn__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ic-body" d="M7 3h7.2L19 7.8V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path class="ic-line" d="M14 3.2V7a1 1 0 0 0 1 1h3.8M8.5 12.5h7M8.5 16h4.5"/></svg></span>
+        <span class="nav-btn__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ic-body" d="M7 3h7.2L19 7.8V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path class="ic-line" d="M14 3.2V7a1 1 0 0 0 1 1h3.8"/><path class="ic-line" d="M9 13.6a3.4 3.4 0 0 1 3.4 3.4M9 10.4a6.6 6.6 0 0 1 6.6 6.6"/><circle class="ic-dot" stroke="none" cx="9.2" cy="16.8" r="1.35"/></svg></span>
         <span class="nav-btn__label">文章</span>
       </button>
       <button class="nav-btn" data-nav="videos" aria-label="视频" id="nav-videos">
@@ -350,9 +351,9 @@
         <span class="nav-btn__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ic-body" x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M8 3v3.5M16 3v3.5"/><path class="ic-line" d="M3.8 10h16.4"/><circle class="ic-dot" stroke="none" cx="12" cy="15" r="1.7"/></svg></span>
         <span class="nav-btn__label">活动</span>
       </button>
-      <button class="nav-btn" data-nav="saved" aria-label="收藏">
-        <span class="nav-btn__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ic-body" d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v15.1a.6.6 0 0 1-.93.5L12 16.9l-5.57 3.7a.6.6 0 0 1-.93-.5V5A1.5 1.5 0 0 1 7 3.5z"/></svg></span>
-        <span class="nav-btn__label">收藏</span>
+      <button class="nav-btn" data-nav="saved" aria-label="我的">
+        <span class="nav-btn__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="ic-body" cx="12" cy="8.2" r="3.9"/><path class="ic-body" d="M4.6 20.2c.6-3.8 3.7-6.2 7.4-6.2s6.8 2.4 7.4 6.2a.8.8 0 0 1-.8.9H5.4a.8.8 0 0 1-.8-.9z"/></svg></span>
+        <span class="nav-btn__label">我的</span>
       </button>
     </nav>
 
@@ -364,7 +365,7 @@
   <script src="saved-store.js?v=20261202-1"></script>
   <script src="press-menu.js?v=20261203-2"></script>
   <script src="edge-back.js?v=20261202-1"></script>
-  <script src="script.js?v=20261203-2"></script>
+  <script src="script.js?v=20261203-3"></script>
   <script src="videos.js?v=20261203-5"></script>
   <script src="articles.js?v=20261203-22"></script>
   <script src="saved.js?v=20261202-2"></script>
