@@ -485,3 +485,8 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 :root, :root[data-ptone="indigo"] { --ps-top: #3B3670; --ps-mid: #211F3B; --ps-bot: #121216; }
 :root[data-ptone="teal"]  { --ps-top: #1F5452; --ps-mid: #15302F; --ps-bot: #111515; }
 :root[data-ptone="ember"] { --ps-top: #6B3A2A; --ps-mid: #36211B; --ps-bot: #151212; }
+/* A large cover can take a few seconds to read; the tone then fades over instead of jumping. */
+@property --ps-top { syntax: "<color>"; inherits: true; initial-value: #3B3670; }
+@property --ps-mid { syntax: "<color>"; inherits: true; initial-value: #211F3B; }
+@property --ps-bot { syntax: "<color>"; inherits: true; initial-value: #121216; }
+:root { transition: --ps-top 0.8s ease, --ps-mid 0.8s ease, --ps-bot 0.8s ease; }
