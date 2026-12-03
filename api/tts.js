@@ -3,15 +3,17 @@
 // The page never sends text to speak. It names a published article, what to read and which passage:
 //   GET /api/tts?url=<article url>&kind=zh&k=<n>    passage n of our Chinese guide (summary + section guide).
 //                                                    Our own text: anyone may listen, and the CDN keeps the audio.
-//   GET /api/tts?url=<article url>&kind=en&k=<n>    passage n of the English original. Needs a read key
-//                                                    (header X-Signal-Key); never cached or stored.
+//   GET /api/tts?url=<article url>&kind=en&k=<n>    passage n of the English original: the opening (about 500
+//                                                    words) for everyone, the whole text with a read key (header
+//                                                    X-Signal-Key) — the same text the reading drawer shows.
+//                                                    Never cached or stored.
 //   GET /api/tts?probe=1                             { ready } — whether a voice key is set up.
 //   GET /api/tts?voices=cmn-CN                       the Chirp 3 HD voice names for a language.
 // The server rebuilds the passage itself (lib/article.js), so this cannot be used to voice arbitrary text, and the
 // cost is bounded by the published cards. Env: GOOGLE_TTS_KEY (an API key restricted to the Text-to-Speech API);
 // optional GOOGLE_TTS_VOICE_ZH / GOOGLE_TTS_VOICE_EN to change voices.
 
-import { published, access, extract, guidePassages, originalPassages } from "../lib/article.js";
+import { published, access, extract, excerpt, guidePassages, originalPassages } from "../lib/article.js";
 
 const VOICES = {
   zh: { languageCode: "cmn-CN", name: process.env.GOOGLE_TTS_VOICE_ZH || "cmn-CN-Chirp3-HD-Aoede" },
@@ -26,16 +28,18 @@ const json = (res, status, body) => {
   res.end(JSON.stringify(body));
 };
 
-// The original's passages, kept briefly in this function's memory so one article is not fetched once per passage.
-const recent = new Map();  // url -> { at, passages }
-async function originalOf(url) {
-  const hit = recent.get(url);
+// The original's passages (whole text or opening), kept briefly in this function's memory so one article is not
+// fetched once per passage.
+const recent = new Map();  // url + part -> { at, passages }
+async function originalOf(url, full) {
+  const id = `${full ? "full" : "opening"} ${url}`;
+  const hit = recent.get(id);
   if (hit && Date.now() - hit.at < 10 * 60e3) return hit.passages;
   const article = await extract(url);
   if (article.error) return article;
-  const passages = originalPassages(article.title, article.html);
-  recent.set(url, { at: Date.now(), passages });
-  if (recent.size > 20) recent.delete(recent.keys().next().value);
+  const passages = originalPassages(article.title, full ? article.html : excerpt(article.html));
+  recent.set(id, { at: Date.now(), passages });
+  if (recent.size > 40) recent.delete(recent.keys().next().value);
   return passages;
 }
 
@@ -107,8 +111,7 @@ export default async function handler(req, res) {
   let passages;
   if (kind === "zh") passages = guidePassages(card);
   else {
-    if (access(req.headers["x-signal-key"]) !== "full") return json(res, 401, { error: "needs a read key" });
-    passages = await originalOf(url);
+    passages = await originalOf(url, access(req.headers["x-signal-key"]) === "full");
     if (passages.error) return json(res, passages.status || 502, { error: passages.error });
   }
   const text = passages[k];
