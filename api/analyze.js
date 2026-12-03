@@ -131,8 +131,16 @@ const Loose = Card.extend({ provenance: z.object({ value: z.string(), detail: z.
   .partial({ promotion: true, tools: true, quotes: true, published: true, type: true, audience: true });
 async function fromZhipu(prompt) {
   const model = process.env.ZHIPU_MODEL || "glm-4-flash-250414";
-  let extras = /^glm-(5\.([3-9]|\d\d)|[6-9])/i.test(model);   // JSON output and no thinking, where offered
-  for (let attempt = 0; attempt < 3; attempt++) {
+  // Newer GLM models (5.3 and later, per Zhipu's API reference) can be held to JSON output, and their "thinking" can
+  // be switched off (a card needs no long reasoning, and the reader is waiting). If the model refuses an option, try
+  // the next set; the reasons are reported if every set is refused.
+  const newer = /^glm-(5\.([3-9]|\d\d)|[6-9])/i.test(model);
+  const sets = newer
+    ? [{ response_format: { type: "json_object" }, thinking: { type: "disabled" } }, { thinking: { type: "disabled" } }, { response_format: { type: "json_object" } }, {}]
+    : [{}];
+  const refused = [];
+  let badShape = 0;
+  for (let k = 0; k < sets.length && badShape < 2; ) {
     let r;
     try {
       r = await fetch("https://open.bigmodel.cn/api/paas/v4/chat/completions", {
@@ -142,19 +150,18 @@ async function fromZhipu(prompt) {
           model,
           temperature: 0.3,
           max_tokens: 8000,
-          // Newer GLM models (5.3 and later, per Zhipu's API reference) can be held to JSON output; their "thinking"
-          // is switched off, since a card needs no long reasoning and the reader is waiting.
-          ...(extras ? { response_format: { type: "json_object" }, thinking: { type: "disabled" } } : {}),
+          ...sets[k],
           messages: [{ role: "system", content: `${SYSTEM}\n\n${SHAPE}` }, { role: "user", content: prompt }],
         }),
-        signal: AbortSignal.timeout(120000),
+        signal: AbortSignal.timeout(200000),
       });
-    } catch { return { error: "模型服务连不上" }; }
+    } catch { return { error: "模型服务没有及时回应" }; }
     if (r.status === 429) return { status: 429, error: "免费模型的调用次数到上限了，请稍后再试" };
     if (!r.ok) {
       const why = await r.json().then(j => j?.error?.message || j?.msg || "").catch(() => "");
-      if (r.status === 400 && extras) { extras = false; continue; }   // the extra options were refused: plain request
-      return { error: `模型服务出错（${r.status}${why ? `：${String(why).slice(0, 80)}` : ""}）` };
+      refused.push(`${Object.keys(sets[k]).join("+") || "plain"}: ${String(why).slice(0, 60)}`);
+      if (r.status === 400 && k < sets.length - 1) { k++; continue; }
+      return { error: `模型服务出错（${r.status}：${refused.join(" / ")}）` };
     }
     const json = await r.json().catch(() => ({}));
     const parsed = Loose.safeParse(firstJson(json?.choices?.[0]?.message?.content));
@@ -162,6 +169,7 @@ async function fromZhipu(prompt) {
       const c = parsed.data;
       return { model: "智谱 GLM", card: { promotion: [], tools: [], quotes: [], published: "", type: "", audience: "", ...c } };
     }
+    badShape++;   // an answer, but not a card: ask once more with the same options
   }
   return { error: "生成的卡片格式不对，请再试一次" };
 }
