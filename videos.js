@@ -324,7 +324,7 @@
     showTime(i, +t);
     if (v.youtube) return playYouTube(i, t);
     $$(".vitem").forEach(el => el.classList.remove("uses-host"));
-    box.innerHTML = `<iframe allow="autoplay; fullscreen" allowfullscreen src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(v.bvid)}&t=${Math.floor(+t)}&autoplay=1&danmaku=0"></iframe>`;
+    box.innerHTML = `<iframe allow="autoplay; fullscreen" allowfullscreen src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(v.bvid)}&t=${Math.floor(+t)}&autoplay=1&muted=1&danmaku=0"></iframe>`;   // muted: phones let a muted video start on its own (Bilibili's own unmute button then turns sound on)
     if (+t > 0) {  // cover the player's loading screen with where we are going
       const note = document.createElement("div");
       note.className = "vjump";
