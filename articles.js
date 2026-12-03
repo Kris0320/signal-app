@@ -220,7 +220,6 @@
     const p = tile(a);
     current = a;
     stopAudio();
-    stopSpeaking();
     renderTop(a);
     $("#article-title").textContent = a.title;
     const promo = promoCount(a);
@@ -258,6 +257,7 @@
     }
     updateDetailSave();
     markCurrent();
+    window.SignalPlayer?.rebind();
     $("#article-scroll").scrollTop = 0;
     showScreen("article");
   }
@@ -519,7 +519,6 @@
 
   function closeReader(now) {
     if (!reader) return;
-    if (CAN_SPEAK && Speaker.lang === "en" && (Speaker.playing || Speaker.queue.length)) stopSpeaking();
     reader.box.classList.add("hidden");
     reader.back.classList.add("hidden");
     if (now) { reader.root.innerHTML = ""; reader.shown = null; }
@@ -614,6 +613,30 @@
     r.scroll.scrollTop = 0;
   }
 
+  // The extracted body of an article, fetched once per visit (and per key). { body } or { error: Chinese reason }.
+  async function getBody(a) {
+    const key = readKey();
+    const hit = fetched.get(key + " " + a.url);
+    if (hit) return { body: hit };
+    try {
+      const res = await fetch(`/api/fulltext?url=${encodeURIComponent(a.url)}`, { headers: key ? { "X-Signal-Key": key } : {} });
+      const json = await res.json().catch(() => ({}));
+      if (key && (json.key === "bad" || json.key === "expired")) {  // a wrong or run-out key: drop it, show the excerpt
+        try { localStorage.removeItem(KEY_STORE); } catch {}
+        toast(json.key === "expired" ? "阅读链接已过期，现在显示开头部分" : "阅读钥匙不对，已清除");
+      }
+      if (!res.ok) {
+        const why = { "source unreachable": "原网站连不上", "no readable body": "页面里没有能读的正文", "not a published article": "这篇不在卡片里", "not configured": "服务器还没设置阅读钥匙" }[json.error]
+          || (/^source answered (\d+)/.test(json.error || "") ? `原网站返回 ${json.error.match(/\d+/)[0]}` : `错误 ${res.status}`);
+        return { error: `没能取到原文（${why}）` };
+      }
+      fetched.set(readKey() + " " + a.url, json);
+      return { body: json };
+    } catch {
+      return { error: "网络出错，没能取到原文" };
+    }
+  }
+
   async function openReader(a, phrase) {
     const r = readerEl();
     if (r.shown?.a === a && !r.box.classList.contains("hidden")) { showPassage(phrase); return; }
@@ -624,51 +647,35 @@
     r.state.textContent = "正在获取原文…";
     r.back.classList.remove("hidden");
     requestAnimationFrame(() => r.box.classList.remove("hidden"));
-    const key = readKey();
-    let body = fetched.get(key + " " + a.url);
-    if (!body) {
-      try {
-        const res = await fetch(`/api/fulltext?url=${encodeURIComponent(a.url)}`, { headers: key ? { "X-Signal-Key": key } : {} });
-        const json = await res.json().catch(() => ({}));
-        if (key && (json.key === "bad" || json.key === "expired")) {  // a wrong or run-out key: drop it, show the excerpt
-          try { localStorage.removeItem(KEY_STORE); } catch {}
-          toast(json.key === "expired" ? "阅读链接已过期，现在显示开头部分" : "阅读钥匙不对，已清除");
-        }
-        if (!res.ok) {
-          const why = { "source unreachable": "原网站连不上", "no readable body": "页面里没有能读的正文", "not a published article": "这篇不在卡片里", "not configured": "服务器还没设置阅读钥匙" }[json.error]
-            || (/^source answered (\d+)/.test(json.error || "") ? `原网站返回 ${json.error.match(/\d+/)[0]}` : `错误 ${res.status}`);
-          r.state.textContent = `没能取到原文（${why}）。可以点右上角去原网站看。`;
-          return;
-        }
-        body = json;
-        fetched.set(key + " " + a.url, body);
-      } catch {
-        r.state.textContent = "网络出错，没能取到原文。可以点右上角去原网站看。";
-        return;
-      }
-    }
+    const { body, error } = await getBody(a);
+    if (error) { r.state.textContent = `${error}。可以点右上角去原网站看。`; return; }
     if (current !== a) return;  // the reader moved on while this loaded
     renderDoc(a, body);
     r.state.classList.add("hidden");
     r.doc.classList.remove("hidden");
     showPassage(phrase);
+    window.SignalPlayer?.rebind();
   }
 
   // ----------------------------------------------------------
-  // Read aloud (owner's request, 2026-12-03), with the device's own voices (Web Speech API): nothing is generated
-  // or stored. On the article page it reads our Chinese guide (summary, then each section's guide); in the reading
-  // drawer it reads the English text shown there (the excerpt, or the whole text with a key). When the Chinese
-  // guide ends it offers to go on with the original. The passage being read is highlighted and kept in view.
+  // Listening (owner's request, 2026-12-03): a mini player that stays while you browse, and a full player.
+  // Two things can be played for an article: 导读 (our Chinese summary and section guide, from the card data) and
+  // 原文 (the English text the reading drawer would show: the excerpt, or the whole text with a key). Voices are the
+  // device's own (Web Speech API); nothing is generated or stored. The engine has no clock, so times are estimates
+  // from characters (about 4.2 Chinese characters or 14 English characters a second at 1x).
+  // When the article is on screen, the passage being read is highlighted and kept in view.
   // ----------------------------------------------------------
   const CAN_SPEAK = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
-  const RATES = [1, 1.25, 1.5, 0.8];
+  const RATES = [1, 1.25, 1.5, 2, 0.8];
+  const CPS = { zh: 4.2, en: 14 };
+  const strip = t => String(t || "").replace(/\{[at]:[^}]*\}/g, "").replace(/（§?[^）]*）\s*$/, "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
   function pickVoice(lang) {
     const vs = speechSynthesis.getVoices();
     const want = lang === "zh" ? /^(zh[-_]CN|cmn)/i : /^en[-_](US|GB)/i;
     const pool = vs.filter(v => want.test(v.lang)).concat(vs.filter(v => v.lang.toLowerCase().startsWith(lang)));
     return pool.find(v => /premium|enhanced|natural/i.test(v.name)) || pool[0] || null;
   }
-  // Short pieces: some browsers cut long utterances, and a piece is also what pause and speed restart from.
+  // Short pieces: some browsers cut long utterances, and a piece is what pause, seek and speed restart from.
   function pieces(text) {
     const out = [];
     let buf = "";
@@ -679,205 +686,360 @@
     if (buf.trim()) out.push(buf);
     return out;
   }
+
+  // What to read, as passages [{ text }] in page order, so a passage's index (k) finds its element on the page.
+  function guidePassages(a) {
+    const out = [];
+    const sum = (a.summary || []).map(x => x.text).join("");
+    if (sum) out.push({ text: sum });
+    if (a.sections?.length) a.sections.forEach((s, k) => out.push({ text: `${/[㐀-鿿]/.test(s.h) ? s.h : `第 ${k + 1} 节`}：${strip(s.text)}` }));
+    else (a.content || []).filter(e => typeof e === "string").forEach(e => out.push({ text: strip(e) }));
+    return out.filter(p => p.text);
+  }
+  const BLOCKS = "h1, h2, h3, h4, p, li:not(:has(p)), blockquote:not(:has(p)), figcaption";
+  const blocksOf = root => [...root.querySelectorAll(BLOCKS)].filter(el => !el.closest(".note, .miss, .more") && !el.classList.contains("by") && el.textContent.trim());
+  function originalPassages(a, body) {
+    const doc = new DOMParser().parseFromString(body.html, "text/html").body;
+    return [{ text: body.title || a.title }, ...blocksOf(doc).map(el => ({ text: el.textContent.replace(/\s+/g, " ").trim() }))];
+  }
+  // The elements on screen for each passage, when that article is showing.
+  function screenEls(kind, a) {
+    if (a !== current) return [];
+    if (kind === "zh") {
+      const ev = $("#article-evidence");
+      const secs = [...ev.querySelectorAll(".vp__sections > li > p")];
+      return [$("#article-summary"), ...(secs.length ? secs : [...ev.querySelectorAll("ol > li")])];
+    }
+    const doc = reader?.shown?.a === a ? reader.root.querySelector(".doc") : null;
+    return doc ? blocksOf(doc) : [];
+  }
+
   const Speaker = {
-    queue: [], i: 0, lang: "zh", rate: 1, playing: false, token: 0, onStep: null, onDone: null,
-    start(chunks, { lang, from = 0, onStep, onDone }) {
+    q: [], before: [], total: 0, i: 0, off: 0, lang: "zh", rate: 1, playing: false, token: 0,
+    meta: null, startedAt: 0, said: 0, boundary: false, onStep: null, onDone: null,
+    load(passages, lang, meta) {
       this.stop();
-      this.queue = chunks.flatMap(c => pieces(c.text).map(text => ({ text, el: c.el })));
-      this.i = this.queue.findIndex(q => q.el === chunks[from]?.el);
-      if (this.i < 0) this.i = 0;
-      Object.assign(this, { lang, onStep, onDone, playing: true });
-      this.next();
+      this.q = passages.flatMap((p, k) => pieces(p.text).map(text => ({ text, k })));
+      this.before = [];
+      let n = 0;
+      this.q.forEach(x => { this.before.push(n); n += x.text.length; });
+      Object.assign(this, { total: n, i: 0, off: 0, lang, meta });
     },
-    next() {
+    pos() {  // characters read so far
+      if (!this.q.length) return 0;
+      if (this.i >= this.q.length) return this.total;
+      const len = this.q[this.i].text.length - this.off;
+      const live = this.playing ? (this.boundary ? this.said : Math.min(len, (Date.now() - this.startedAt) / 1000 * CPS[this.lang] * this.rate)) : 0;
+      return this.before[this.i] + this.off + live;
+    },
+    secs(chars) { return chars / (CPS[this.lang] * this.rate); },
+    speak() {
       const my = ++this.token;
-      if (this.i >= this.queue.length) { this.playing = false; this.onStep?.(null); this.onDone?.(); return; }
-      const q = this.queue[this.i];
-      this.onStep?.(q.el);
-      const u = new SpeechSynthesisUtterance(q.text);
+      if (this.i >= this.q.length) { this.playing = false; this.onStep?.(null); this.onDone?.(); return; }
+      const piece = this.q[this.i];
+      this.onStep?.(piece.k);
+      const u = new SpeechSynthesisUtterance(piece.text.slice(this.off));
       u.lang = this.lang === "zh" ? "zh-CN" : "en-US";
       const v = pickVoice(this.lang);
       if (v) u.voice = v;
       u.rate = this.rate;
-      u.onend = u.onerror = () => { if (my !== this.token) return; this.i++; this.next(); };
+      this.startedAt = Date.now(); this.said = 0; this.boundary = false;
+      u.onboundary = e => { if (my === this.token) { this.boundary = true; this.said = e.charIndex; } };
+      u.onend = u.onerror = () => { if (my !== this.token) return; this.i++; this.off = 0; this.speak(); };
       speechSynthesis.speak(u);
     },
-    pause() { this.token++; this.playing = false; speechSynthesis.cancel(); },   // cancel, not pause: more reliable on iOS
-    resume() { this.playing = true; this.next(); },
-    stop() { this.token++; this.playing = false; this.queue = []; speechSynthesis.cancel(); this.onStep?.(null); this.onStep = this.onDone = null; },
-    setRate(r) { this.rate = r; if (this.playing) { this.token++; speechSynthesis.cancel(); this.next(); } },
-    // Previous / next passage (a paragraph or a section's guide, not a sentence piece). Back from inside a passage
-    // returns to its start; at its start it goes to the one before.
-    skip(d) {
-      const q = this.queue;
-      if (!q.length) return;
-      let i = Math.min(this.i, q.length - 1);
-      const startOf = k => { while (k > 0 && q[k - 1].el === q[k].el) k--; return k; };
-      if (d > 0) { const el = q[i].el; while (i < q.length && q[i].el === el) i++; if (i >= q.length) return; }
-      else { const s = startOf(i); i = this.i - s > 0 || s === 0 ? s : startOf(s - 1); }
-      this.i = i;
+    play() { if (!this.q.length) return; if (this.i >= this.q.length) { this.i = 0; this.off = 0; } this.playing = true; this.speak(); },
+    pause() { if (!this.playing) return; this.seekTo(this.pos(), false); },   // cancel, not pause: more reliable on iOS
+    stop() { this.token++; this.playing = false; speechSynthesis.cancel(); this.onStep?.(null); },
+    seekTo(chars, keepPlaying = this.playing) {
+      if (!this.q.length) return;
+      chars = Math.max(0, Math.min(this.total - 1, chars));
+      let i = this.before.findIndex((b, j) => chars < b + this.q[j].text.length);
+      if (i < 0) i = this.q.length - 1;
+      let off = Math.floor(chars - this.before[i]);
+      if (this.lang === "en" && off > 0) { const sp = this.q[i].text.lastIndexOf(" ", off); off = sp > 0 ? sp + 1 : 0; }  // whole words
       this.token++; speechSynthesis.cancel();
-      if (this.playing) this.next(); else this.onStep?.(q[i].el, true);
+      Object.assign(this, { i, off, playing: keepPlaying });
+      if (keepPlaying) this.speak(); else this.onStep?.(this.q[i].k);
     },
+    jump(seconds) { this.seekTo(this.pos() + seconds * CPS[this.lang] * this.rate); },
+    // Previous / next passage. Back from inside a passage returns to its start; at its start, to the one before.
+    skip(d) {
+      if (!this.q.length) return;
+      const cur = this.q[Math.min(this.i, this.q.length - 1)].k;
+      const first = k => this.q.findIndex(x => x.k === k);
+      let target;
+      if (d > 0) target = first(cur + 1);
+      else target = this.pos() - this.before[first(cur)] > 3 * CPS[this.lang] ? first(cur) : first(Math.max(0, cur - 1));
+      if (target < 0) return;
+      this.seekTo(this.before[target]);
+    },
+    setRate(r) { const p = this.pos(); this.rate = r; if (this.playing) this.seekTo(p); },
   };
   if (CAN_SPEAK) speechSynthesis.getVoices();  // some browsers load the list lazily
 
-  // A small player bar: play/pause, where we are, speed, stop. One for the page, one inside the drawer.
-  function speakBar(host) {
-    host.insertAdjacentHTML("beforeend", `<div class="speak-bar hidden" role="group" aria-label="朗读">
-      <button type="button" class="speak-bar__btn speak-bar__skip" data-sp="prev" aria-label="上一段"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="2.2" height="14" rx="1"/><path d="M19 6.2v11.6a.8.8 0 0 1-1.2.7L9.4 12.7a.8.8 0 0 1 0-1.4l8.4-5.8a.8.8 0 0 1 1.2.7z"/></svg></button>
-      <button type="button" class="speak-bar__btn speak-bar__play" data-sp="toggle" aria-label="暂停"></button>
-      <button type="button" class="speak-bar__btn speak-bar__skip" data-sp="next" aria-label="下一段"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="16.8" y="5" width="2.2" height="14" rx="1"/><path d="M5 6.2v11.6a.8.8 0 0 0 1.2.7l8.4-5.8a.8.8 0 0 0 0-1.4L6.2 5.5A.8.8 0 0 0 5 6.2z"/></svg></button>
-      <span class="speak-bar__label"></span>
-      <button type="button" class="speak-bar__btn speak-bar__go hidden" data-sp="go">读原文</button>
-      <button type="button" class="speak-bar__btn speak-bar__rate" data-sp="rate">1x</button>
-      <button type="button" class="speak-bar__btn" data-sp="stop" aria-label="停止朗读">✕</button>
-    </div>`);
-    return host.lastElementChild;
-  }
-  const PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-  const PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>';
-  let pageBar = null, drawerBar = null, lit = null;
-  const barFor = lang => (lang === "zh" ? pageBar : drawerBar);
-  function showBar(bar, { label, playing, offer = false }) {
-    if (!bar) return;
-    bar.classList.remove("hidden");
-    bar.querySelector(".speak-bar__label").textContent = label;
-    const t = bar.querySelector('[data-sp="toggle"]');
-    t.innerHTML = playing ? PAUSE : PLAY;
-    t.setAttribute("aria-label", playing ? "暂停" : "继续");
-    t.classList.toggle("hidden", offer);
-    bar.querySelectorAll(".speak-bar__skip").forEach(b => b.classList.toggle("hidden", offer));
-    bar.querySelector('[data-sp="rate"]').classList.toggle("hidden", offer);
-    bar.querySelector('[data-sp="rate"]').textContent = `${Speaker.rate}x`;
-    bar.querySelector('[data-sp="go"]').classList.toggle("hidden", !offer);
-  }
-  function hideBars() { [pageBar, drawerBar].forEach(b => b?.classList.add("hidden")); }
-  function light(el, scroller) {
-    lit?.classList.remove("is-reading");
-    lit = el;
-    if (!el) return;
-    el.classList.add("is-reading");
-    const r = el.getBoundingClientRect(), s = scroller.getBoundingClientRect();
-    if (r.top < s.top + 40 || r.bottom > s.bottom - 120) el.scrollIntoView({ block: "center", behavior: "smooth" });
-  }
-  function stopSpeaking() { if (!CAN_SPEAK) return; Speaker.stop(); light(null); hideBars(); }
-  const textOf = el => { const c = el.cloneNode(true); c.querySelectorAll(".vsrc, .vts, b").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
+  const clock = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="2.2" height="14" rx="1"/><path d="M19 6.2v11.6a.8.8 0 0 1-1.2.7L9.4 12.7a.8.8 0 0 1 0-1.4l8.4-5.8a.8.8 0 0 1 1.2.7z"/></svg>',
+    next: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="16.8" y="5" width="2.2" height="14" rx="1"/><path d="M5 6.2v11.6a.8.8 0 0 0 1.2.7l8.4-5.8a.8.8 0 0 0 0-1.4L6.2 5.5A.8.8 0 0 0 5 6.2z"/></svg>',
+    back15: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">15</text></svg>',
+    fwd15: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">15</text></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  };
+  const art = a => a.cover || a.avatar || "";
+  const coverHtml = (a, cls) => art(a)
+    ? `<img class="${cls}" src="${esc(art(a))}" alt="" referrerpolicy="${refPolicy(art(a))}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'${cls} ${cls}--tile',textContent:'${esc(tile(a).short)}'}))">`
+    : `<span class="${cls} ${cls}--tile">${esc(tile(a).short)}</span>`;
 
-  // Chinese: the guide on the page.
-  function chineseChunks() {
-    const out = [];
-    const sum = $("#article-summary");
-    if (sum.textContent.trim()) out.push({ text: sum.textContent.trim(), el: sum });
-    const secs = [...$("#article-evidence").querySelectorAll(".vp__sections > li")];
-    if (secs.length) {
-      secs.forEach((li, k) => {
-        const p = li.querySelector(":scope > p");
-        const h = li.querySelector(":scope > b")?.textContent.trim() || "";
-        if (p) out.push({ text: `${/[㐀-鿿]/.test(h) ? h : `第 ${k + 1} 节`}：${textOf(p)}`, el: p });
-      });
-    } else {
-      [...$("#article-evidence").querySelectorAll("ol > li")].forEach(li => out.push({ text: textOf(li), el: li }));
+  let mini = null, sheet = null, lit = null, offer = false, tick = null, shownArt = null;
+  function build() {
+    device.insertAdjacentHTML("beforeend", `
+      <div class="pmini hidden" role="region" aria-label="正在收听">
+        <button type="button" class="pmini__open" data-p="open" aria-label="打开播放器">
+          <span class="pmini__art"></span>
+          <span class="pmini__text"><b class="pmini__title"></b><span class="pmini__sub"></span></span>
+        </button>
+        <button type="button" class="pmini__go hidden" data-p="go">读原文</button>
+        <button type="button" class="pmini__btn" data-p="toggle" aria-label="播放"></button>
+        <button type="button" class="pmini__btn pmini__x" data-p="close" aria-label="停止收听">${ICON.close}</button>
+        <span class="pmini__bar"><i></i></span>
+      </div>
+      <div class="psheet" aria-hidden="true" role="dialog" aria-label="播放器">
+        <div class="psheet__head">
+          <button type="button" class="psheet__icon" data-p="collapse" aria-label="收起">${ICON.down}</button>
+          <div class="psheet__modes" role="tablist">
+            <button type="button" data-p="mode-zh" role="tab">中文导读</button>
+            <button type="button" data-p="mode-en" role="tab">英文原文</button>
+          </div>
+          <button type="button" class="psheet__icon" data-p="close" aria-label="停止收听">${ICON.close}</button>
+        </div>
+        <div class="psheet__body">
+          <div class="psheet__art"></div>
+          <div class="psheet__meta"><b class="psheet__title"></b><span class="psheet__sub"></span></div>
+          <p class="psheet__now"></p>
+          <div class="psheet__seek">
+            <input type="range" min="0" max="1000" value="0" aria-label="进度" data-p="seek">
+            <div class="psheet__times"><span class="psheet__t0">0:00</span><span class="psheet__t1">-0:00</span></div>
+          </div>
+          <div class="psheet__ctrls">
+            <button type="button" class="psheet__c" data-p="prev" aria-label="上一段">${ICON.prev}</button>
+            <button type="button" class="psheet__c" data-p="back15" aria-label="后退 15 秒">${ICON.back15}</button>
+            <button type="button" class="psheet__play" data-p="toggle" aria-label="播放"></button>
+            <button type="button" class="psheet__c" data-p="fwd15" aria-label="前进 15 秒">${ICON.fwd15}</button>
+            <button type="button" class="psheet__c" data-p="next" aria-label="下一段">${ICON.next}</button>
+          </div>
+          <div class="psheet__foot">
+            <button type="button" class="psheet__chip" data-p="rate">1x</button>
+            <button type="button" class="psheet__chip psheet__offer hidden" data-p="go">接着听英文原文</button>
+            <button type="button" class="psheet__chip" data-p="where">看文字</button>
+          </div>
+        </div>
+      </div>`);
+    mini = device.querySelector(".pmini");
+    sheet = device.querySelector(".psheet");
+    [mini, sheet].forEach(el => el.addEventListener("click", onControl));
+    sheet.querySelector('[data-p="seek"]').addEventListener("input", e => {
+      Speaker.seekTo(e.target.value / 1000 * Speaker.total);
+      render();
+    });
+  }
+
+  function onControl(e) {
+    const b = e.target.closest("[data-p]");
+    if (!b || b.dataset.p === "seek") return;
+    const act = b.dataset.p, a = Speaker.meta?.article;
+    if (act === "open") return openSheet(true);
+    if (act === "collapse") return openSheet(false);
+    if (act === "close") return stopListening();
+    if (act === "toggle") { Speaker.playing ? Speaker.pause() : (offer ? listen(a, "en") : Speaker.play()); offer = false; }
+    if (act === "prev") Speaker.skip(-1);
+    if (act === "next") Speaker.skip(1);
+    if (act === "back15") Speaker.jump(-15);
+    if (act === "fwd15") Speaker.jump(15);
+    if (act === "rate") Speaker.setRate(RATES[(RATES.indexOf(Speaker.rate) + 1) % RATES.length]);
+    if (act === "go") { offer = false; listen(a, "en"); }
+    if (act === "mode-zh" && Speaker.meta?.kind !== "zh") listen(a, "zh");
+    if (act === "mode-en" && Speaker.meta?.kind !== "en") listen(a, "en");
+    if (act === "where") { openSheet(false); showText(); }
+    render();
+  }
+
+  function openSheet(on) {
+    sheet.classList.toggle("is-open", on);
+    sheet.setAttribute("aria-hidden", String(!on));
+    render();
+  }
+
+  // Start listening to an article: "zh" (guide) or "en" (original). The guide comes from the card data, the
+  // original from the same text the drawer shows, so either can play from any page.
+  async function listen(a, kind, fromK = 0) {
+    if (!a || !CAN_SPEAK) return;
+    offer = false;
+    let passages, part = "";
+    if (kind === "zh") passages = guidePassages(a);
+    else {
+      showMini(a, "正在获取原文…");
+      const { body, error } = await getBody(a);
+      if (error) { toast(error); if (!Speaker.q.length) hideMini(); return; }
+      passages = originalPassages(a, body);
+      part = body.access === "full" ? "全文" : "开头部分";
     }
-    return out.filter(c => c.text);
-  }
-  function startChinese() {
-    if (!current) return;
-    const a = current;
-    const chunks = chineseChunks();
-    const total = chunks.length;
-    Speaker.start(chunks, {
-      lang: "zh",
-      onStep: (el, paused) => {
-        light(el, $("#article-scroll"));
-        const k = chunks.findIndex(c => c.el === el);
-        if (el) showBar(pageBar, { label: `导读 ${k + 1}/${total}`, playing: !paused });
-      },
-      onDone: () => {
-        if (current !== a) return;
-        if (canRead(a)) showBar(pageBar, { label: "导读读完了，接着读英文原文？", playing: false, offer: true });
-        else hideBars();
-      },
-    });
+    Speaker.load(passages, kind, { article: a, kind, part, passages });
+    Speaker.onStep = k => { highlight(k); render(); };
+    Speaker.onDone = () => {
+      offer = kind === "zh" && canRead(a);
+      render();
+    };
+    Speaker.i = Math.max(0, Speaker.q.findIndex(x => x.k === fromK));
+    Speaker.play();
+    render();
   }
 
-  // English: the text in the drawer, from the passage shown if the drawer was opened at one.
-  function englishChunks() {
-    const doc = reader?.root.querySelector(".doc");
-    if (!doc) return [];
-    return [...doc.querySelectorAll("h1, h2, h3, h4, p, li:not(:has(p)), blockquote:not(:has(p)), figcaption")]
-      .filter(el => !el.closest(".note, .miss, .more") && !el.classList.contains("by"))
-      .map(el => ({ text: el.textContent.replace(/\s+/g, " ").trim(), el })).filter(c => c.text);
-  }
-  function startEnglish() {
-    const chunks = englishChunks();
-    if (!chunks.length) return;
-    const hit = reader.root.querySelector(".hit");
-    const from = hit ? Math.max(0, chunks.findIndex(c => c.el === hit || c.el.contains(hit) || hit.contains(c.el))) : 0;
-    const total = chunks.length;
-    const part = reader.shown?.access === "full" ? "全文" : "开头部分";
-    Speaker.start(chunks, {
-      lang: "en", from,
-      onStep: (el, paused) => {
-        light(el, reader.scroll);
-        const k = chunks.findIndex(c => c.el === el);
-        if (el) showBar(drawerBar, { label: `原文${part === "全文" ? "" : "开头"} ${k + 1}/${total}`, playing: !paused });
-      },
-      onDone: () => showBar(drawerBar, { label: reader.shown?.access === "full" ? "读完了" : "开头部分读完了", playing: false }),
-    });
+  function highlight(k) {
+    const m = Speaker.meta;
+    lit?.classList.remove("is-reading");
+    lit = null;
+    if (k == null || !m) return;
+    const el = screenEls(m.kind, m.article)[k];
+    if (!el) return;
+    lit = el;
+    el.classList.add("is-reading");
+    const scroller = m.kind === "zh" ? $("#article-scroll") : reader.scroll;
+    const r = el.getBoundingClientRect(), s = scroller.getBoundingClientRect();
+    if (r.top < s.top + 40 || r.bottom > s.bottom - 140) el.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 
-  function wireBar(bar, start) {
-    bar.addEventListener("click", e => {
-      const b = e.target.closest("[data-sp]");
-      if (!b) return;
-      const act = b.dataset.sp;
-      if (act === "stop") return stopSpeaking();
-      if (act === "prev" || act === "next") return Speaker.skip(act === "next" ? 1 : -1);
-      if (act === "rate") { Speaker.setRate(RATES[(RATES.indexOf(Speaker.rate) + 1) % RATES.length]); b.textContent = `${Speaker.rate}x`; return; }
-      if (act === "toggle") {
-        if (Speaker.playing) { Speaker.pause(); showBar(bar, { label: bar.querySelector(".speak-bar__label").textContent, playing: false }); }
-        else if (Speaker.queue.length && Speaker.i < Speaker.queue.length) Speaker.resume();
-        else start();
-        return;
-      }
-      if (act === "go") {  // the hand-off: open the original and read it
-        hideBars();
-        openReader(current).then(() => {
-          if (!drawerBar) { drawerBar = speakBar(reader.box); wireBar(drawerBar, startEnglish); }
-          if (readerOpen()) startEnglish();
-        });
-      }
-    });
+  // "看文字": go to the article, at the passage being read (the drawer for the original).
+  async function showText() {
+    const m = Speaker.meta;
+    if (!m) return;
+    const k = Speaker.q[Math.min(Speaker.i, Speaker.q.length - 1)]?.k || 0;
+    if (current !== m.article) {
+      const idx = data.articles.indexOf(m.article);
+      if (idx < 0) return;
+      if (!list.classList.contains("is-active") && !detail.classList.contains("is-active")) document.querySelector('.nav-btn[data-nav="articles"]')?.click();
+      openArticle(idx);
+    } else if (!detail.classList.contains("is-active") && !WIDE.matches) {
+      openArticle(data.articles.indexOf(m.article));
+    }
+    if (m.kind === "en") await openReader(m.article);
+    highlight(k);
+  }
+
+  function stopListening() {
+    Speaker.stop();
+    Speaker.q = []; Speaker.meta = null; offer = false;
+    highlight(null);
+    openSheet(false);
+    hideMini();
+  }
+
+  function showMini(a, sub) {
+    mini.classList.remove("hidden");
+    device.classList.add("is-listening");
+    if (shownArt !== a) {  // only when the article changes, so the picture does not reload on every tick
+      shownArt = a;
+      mini.querySelector(".pmini__art").innerHTML = coverHtml(a, "pmini__img");
+      mini.querySelector(".pmini__title").textContent = a.title;
+      sheet.querySelector(".psheet__art").innerHTML = coverHtml(a, "psheet__img");
+      sheet.querySelector(".psheet__title").textContent = a.title;
+    }
+    if (sub) mini.querySelector(".pmini__sub").textContent = sub;
+    place();
+  }
+  function hideMini() { mini?.classList.add("hidden"); device.classList.remove("is-listening"); clearInterval(tick); tick = null; }
+
+  // Where the mini player sits: above the tab bar, the article's button row, or at the bottom of the drawer.
+  function place() {
+    if (!mini || mini.classList.contains("hidden")) return;
+    const nav = $("#bottom-nav"), nr = nav.getBoundingClientRect(), dr = device.getBoundingClientRect();
+    const navShown = getComputedStyle(nav).display !== "none";
+    const rail = navShown && nr.height > dr.height / 2;
+    let bottom = 12, left = 8;
+    if (readerOpen()) bottom = 12;
+    else if (detail.classList.contains("is-active") && !WIDE.matches) bottom = detail.querySelector(".detail-cta").offsetHeight + 8;
+    else if (navShown && !rail) bottom = nav.offsetHeight + 8;
+    if (rail) left = nr.right - dr.left + 8;
+    mini.style.bottom = `${bottom}px`;
+    mini.style.left = `${left}px`;
+  }
+
+  function render() {
+    if (!mini) return;
+    const m = Speaker.meta;
+    if (!m) return;
+    const onVideos = document.querySelector(".screen--videos")?.classList.contains("is-active");
+    if (!onVideos) showMini(m.article, ""); else hideMini();
+    const pos = Speaker.pos(), total = Speaker.total || 1;
+    const k = Speaker.q[Math.min(Speaker.i, Speaker.q.length - 1)]?.k ?? 0, n = m.passages.length;
+    const label = m.kind === "zh" ? `中文导读 · ${k + 1}/${n}` : `英文原文${m.part === "全文" ? "" : "（开头部分）"} · ${k + 1}/${n}`;
+    const playing = Speaker.playing;
+    mini.querySelector(".pmini__sub").textContent = offer ? "导读读完了，接着读英文原文？" : label;
+    mini.querySelector('[data-p="toggle"]').innerHTML = playing ? ICON.pause : ICON.play;
+    mini.querySelector('[data-p="toggle"]').setAttribute("aria-label", playing ? "暂停" : "播放");
+    mini.querySelector('[data-p="toggle"]').classList.toggle("hidden", offer);
+    mini.querySelector(".pmini__go").classList.toggle("hidden", !offer);
+    mini.querySelector(".pmini__bar i").style.width = `${(pos / total) * 100}%`;
+    // full player
+    sheet.querySelector(".psheet__sub").textContent = `${m.article.publisher || ""} · ${label}`;
+    sheet.querySelector(".psheet__now").textContent = offer ? "导读读完了。" : (m.passages[k]?.text || "");
+    sheet.querySelector(".psheet__now").lang = m.kind === "zh" ? "zh-CN" : "en";
+    const seek = sheet.querySelector('[data-p="seek"]');
+    if (document.activeElement !== seek) seek.value = Math.round((pos / total) * 1000);
+    sheet.querySelector(".psheet__t0").textContent = clock(Speaker.secs(pos));
+    sheet.querySelector(".psheet__t1").textContent = `-${clock(Speaker.secs(total - pos))}`;
+    sheet.querySelector('.psheet__play').innerHTML = playing ? ICON.pause : ICON.play;
+    sheet.querySelector('.psheet__play').setAttribute("aria-label", playing ? "暂停" : "播放");
+    sheet.querySelector('[data-p="rate"]').textContent = `${Speaker.rate}x`;
+    sheet.querySelector(".psheet__offer").classList.toggle("hidden", !offer);
+    sheet.querySelector('[data-p="mode-zh"]').classList.toggle("is-on", m.kind === "zh");
+    sheet.querySelector('[data-p="mode-en"]').classList.toggle("is-on", m.kind === "en");
+    sheet.querySelector('[data-p="mode-en"]').disabled = !canRead(m.article);
+    // a light clock for the progress while playing
+    if (playing && !tick) tick = setInterval(render, 500);
+    if (!playing && tick) { clearInterval(tick); tick = null; }
   }
 
   if (CAN_SPEAK) {
-    const cta = detail.querySelector(".detail-cta");
-    detail.querySelector("[data-art-save-detail]").insertAdjacentHTML("afterend",
-      `<button class="icon-btn icon-btn--surface" data-art-speak aria-label="朗读导读"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`);
-    pageBar = speakBar(detail);
-    pageBar.classList.add("speak-bar--page");
-    wireBar(pageBar, startChinese);
+    build();
+    const speakBtn = `<button class="icon-btn icon-btn--surface" data-art-speak aria-label="收听导读"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`;
+    detail.querySelector("[data-art-save-detail]").insertAdjacentHTML("afterend", speakBtn);
+    // On the article page: listen to the guide (or pause it if it is this article's guide that is playing).
     detail.querySelector("[data-art-speak]").addEventListener("click", () => {
-      if (Speaker.playing && Speaker.lang === "zh") { Speaker.pause(); showBar(pageBar, { label: pageBar.querySelector(".speak-bar__label").textContent, playing: false }); }
-      else startChinese();
+      const m = Speaker.meta;
+      if (m?.article === current && m.kind === "zh" && Speaker.q.length) { Speaker.playing ? Speaker.pause() : Speaker.play(); render(); }
+      else listen(current, "zh");
     });
-    // The drawer's button and bar exist once the drawer is first built.
+    // In the drawer: listen to the original, from the passage shown.
     detail.addEventListener("click", e => {
       if (!e.target.closest("[data-reader-speak]")) return;
-      if (!drawerBar) { drawerBar = speakBar(reader.box); wireBar(drawerBar, startEnglish); }
-      if (Speaker.playing && Speaker.lang === "en") { Speaker.pause(); showBar(drawerBar, { label: drawerBar.querySelector(".speak-bar__label").textContent, playing: false }); }
-      else { hideBars(); startEnglish(); }
+      const m = Speaker.meta;
+      if (m?.article === current && m.kind === "en" && Speaker.q.length) { Speaker.playing ? Speaker.pause() : Speaker.play(); render(); return; }
+      const hit = reader.root.querySelector(".hit");
+      const els = screenEls("en", current);
+      const k = hit ? Math.max(0, els.findIndex(el => el === hit || el.contains(hit) || hit.contains(el))) : 0;
+      listen(current, "en", k);
     });
+    // The bar follows the page: re-place it, and pause while a video page is open (videos have their own sound).
+    const reflow = () => {
+      if (!Speaker.meta) return;
+      if (document.querySelector(".screen--videos")?.classList.contains("is-active") && Speaker.playing) Speaker.pause();
+      render(); place();
+    };
+    document.querySelectorAll(".screen").forEach(el => new MutationObserver(reflow).observe(el, { attributes: true, attributeFilter: ["class"] }));
+    addEventListener("resize", place);
     // iOS stops speaking when the app goes to the background; show it as paused when it comes back.
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && Speaker.playing && !speechSynthesis.speaking) {
-        Speaker.pause();
-        const bar = barFor(Speaker.lang);
-        if (bar && !bar.classList.contains("hidden")) showBar(bar, { label: bar.querySelector(".speak-bar__label").textContent, playing: false });
-      }
+      if (document.visibilityState === "visible" && Speaker.playing && !speechSynthesis.speaking) { Speaker.pause(); render(); }
     });
   }
+  // After the page or the drawer re-renders, the passage being read is highlighted again.
+  window.SignalPlayer = {
+    rebind() { if (Speaker.meta && Speaker.q.length) { highlight(Speaker.q[Math.min(Speaker.i, Speaker.q.length - 1)]?.k); place(); } },
+  };
 
   $("#article-open").addEventListener("click", e => {
     if (e.currentTarget.dataset.reader !== "1" || !current) return;
@@ -905,7 +1067,6 @@
   });
 
   detail.querySelector("[data-art-back]").addEventListener("click", () => {
-    stopSpeaking();
     closeReader(true);
     stopAudio();
     if (returnTo === "saved") { returnTo = null; document.querySelector('.nav-btn[data-nav="saved"]')?.click(); return; }
@@ -966,7 +1127,6 @@
   const syncSplit = () => {
     const on = list.classList.contains("is-active") || detail.classList.contains("is-active");
     device?.classList.toggle("art-mode", on);
-    if (!on || (!detail.classList.contains("is-active") && !WIDE.matches)) stopSpeaking();  // left the article
   };
   [list, detail].forEach(el => new MutationObserver(syncSplit).observe(el, { attributes: true, attributeFilter: ["class"] }));
   // Wide screens: the article can widen over the list (like a player page pushing a list aside) and back.
