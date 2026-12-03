@@ -455,3 +455,11 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
   .psheet__text p { font-size: 18px; }
   .psheet__text p.is-now { font-size: 22px; }
 }
+
+/* Place picker: country tabs (segmented), then 全部 and that country's cities */
+.region-tabs { display: flex; gap: 4px; padding: 4px; margin: 0 0 8px; border-radius: 12px; background: var(--surface-container); }
+.region-tab { flex: 1; height: 36px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--on-surface-variant); cursor: pointer; }
+.region-tab.is-on { background: #fff; color: var(--on-surface); box-shadow: 0 1px 3px rgba(20, 20, 30, 0.12); }
+#city-drawer .city-row { padding-left: 4px; }
+#city-drawer .city-row.is-current { color: var(--on-surface); }
+#city-drawer .city-row.is-current .city-row__check { color: var(--primary); }

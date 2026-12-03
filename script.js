@@ -53,6 +53,7 @@
     currentEventId: null,
     // The switch picks a country; each event shows its city as a tag (owner's call, 2026-12-02: few events per city).
     region: (() => { try { const c = localStorage.getItem("signal.region"); return ["China", "UK", "US"].includes(c) ? c : "China";  /* REGIONS is declared below */ } catch { return "China"; } })(),
+    city: (() => { try { return localStorage.getItem("signal.city") || ""; } catch { return ""; } })(),  // "" = the whole country
   };
 
   function loadRecentSearches() {
@@ -93,6 +94,8 @@
   const regionOf = ev => REGION_OF[cityOf(ev)] || "UK";
   const regionCities = r => Object.keys(REGION_OF).filter(c => REGION_OF[c] === r).map(c => CITY_ZH[c]).join("、");
   const cityLabel = r => `${REGION_ZH[r] || r} · AI 活动`;
+  // The place shown: a city when one is chosen, else the whole country (two-level picker, 2026-12-03).
+  const placeLabel = () => (state.city ? `${CITY_ZH[state.city] || state.city} · AI 活动` : cityLabel(state.region));
   const cityTag = ev => `<span class="event-city">${escapeHTML(CITY_ZH[cityOf(ev)] || cityOf(ev))}</span>`;
 
   const FEED_QUICK_FILTERS = [
@@ -288,6 +291,7 @@
   function matchesFeedFilters(ev) {
     if (!isUpcoming(ev)) return false;
     if (regionOf(ev) !== state.region) return false;
+    if (state.city && cityOf(ev) !== state.city) return false;
     if (isHiddenEvent(ev)) return false;
     const d = eventDate(ev);
     if (state.feedFilters.has("today") && !isSameDay(d, TODAY)) return false;
@@ -732,30 +736,25 @@
   // ----------------------------------------------------------
   // City picker drawer
   // ----------------------------------------------------------
+  // Two levels: country tabs, then 全部 or one city of that country, each with its upcoming event count.
+  let pickerRegion = null;
   function renderCityList() {
-    const host = $("#city-list");
-    host.innerHTML = REGIONS.map(city => {
-      const sel = city === state.region ? " is-current" : "";
-      return `
-        <li>
-          <button class="city-row${sel}" data-city="${city}">
-            <span class="city-row__pin" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 21s-7-6.4-7-11.5a7 7 0 1 1 14 0c0 5.1-7 11.5-7 11.5z"/>
-                <circle cx="12" cy="9.5" r="2.5"/>
-              </svg>
-            </span>
-            <span class="city-row__label">${REGION_ZH[city] || city}<small class="city-row__sub">${regionCities(city)}</small></span>
-            <span class="city-row__check" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
-            </span>
-          </button>
-        </li>
-      `;
-    }).join("");
+    const region = pickerRegion || state.region;
+    const countIn = c => EVENTS.filter(ev => isUpcoming(ev) && !isHiddenEvent(ev) && regionOf(ev) === region && (!c || cityOf(ev) === c)).length;
+    const cities = Object.keys(REGION_OF).filter(c => REGION_OF[c] === region);
+    const check = `<span class="city-row__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>`;
+    const row = (c, label) => {
+      const sel = region === state.region && c === (state.city || "") ? " is-current" : "";
+      const n = countIn(c);
+      return `<li><button class="city-row${sel}" data-region="${region}" data-city="${c}">
+        <span class="city-row__label">${label}<small class="city-row__sub">${n ? `${n} 场即将举行` : "暂无即将举行的活动"}</small></span>${check}</button></li>`;
+    };
+    $("#city-tabs").innerHTML = REGIONS.map(r => `<button class="region-tab${r === region ? " is-on" : ""}" data-region-tab="${r}" role="tab" aria-selected="${r === region}">${REGION_ZH[r] || r}</button>`).join("");
+    $("#city-list").innerHTML = row("", `全部${REGION_ZH[region] || region}`) + cities.map(c => row(c, CITY_ZH[c] || c)).join("");
   }
 
   function openCityDrawer() {
+    pickerRegion = state.region;
     renderCityList();
     $("#city-backdrop").classList.remove("hidden");
     $("#city-drawer").classList.remove("hidden");
@@ -768,10 +767,11 @@
     $("#city-drawer").setAttribute("aria-hidden", "true");
   }
 
-  function setCity(city) {  // "city" in the old names; it is a country now
-    state.region = city;
-    try { localStorage.setItem(REGION_KEY, city); } catch { /* private mode */ }
-    $("#location-label").textContent = cityLabel(city);
+  function setPlace(region, city) {  // a country, and optionally one of its cities ("" = all of it)
+    state.region = region;
+    state.city = city || "";
+    try { localStorage.setItem(REGION_KEY, region); localStorage.setItem("signal.city", state.city); } catch { /* private mode */ }
+    $("#location-label").textContent = placeLabel();
     renderFeed();
     closeCityDrawer();
   }
@@ -974,9 +974,11 @@
       }
 
       // City picker row → set location and close
+      const tab = e.target.closest("[data-region-tab]");
+      if (tab) { pickerRegion = tab.dataset.regionTab; renderCityList(); return; }
       const cityRow = e.target.closest(".city-row[data-city]");
       if (cityRow) {
-        setCity(cityRow.dataset.city);
+        setPlace(cityRow.dataset.region, cityRow.dataset.city);
         return;
       }
 
@@ -1172,7 +1174,7 @@
   }
 
   function renderAfterEventsChange() {
-    $("#location-label").textContent = cityLabel(state.region);
+    $("#location-label").textContent = placeLabel();
     renderFeedChips();
     renderFeed();
     renderSegmented();
@@ -1223,7 +1225,7 @@
 
   async function init() {
     wireSwipe();
-    $("#location-label").textContent = cityLabel(state.region);  // the saved or default country, before events arrive
+    $("#location-label").textContent = placeLabel();  // the saved or default country, before events arrive
     try {
       const initial = await loadEvents();
       EVENTS = initial.events.filter(isRealEvent).filter(isAIEvent);
