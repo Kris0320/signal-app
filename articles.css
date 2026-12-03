@@ -614,3 +614,16 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
 .mh-about { margin-top: 28px; padding: 16px; border-radius: 16px; background: var(--surface-container); }
 .mh-about p { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--on-surface-variant); }
 .mh-about .mh-about__key { font-size: 13px; }
+
+/* Listening bar, minimised (articles.js "Minimised"): its round cover, half off the right edge, with the ring */
+.pmini { touch-action: pan-y; }
+.pmini.is-min { left: auto !important; right: -14px !important; width: 64px !important; height: 64px; padding: 0 0 0 10px; gap: 0; border-radius: 32px 0 0 32px;
+  animation: pmini-min 0.22s ease; }
+@keyframes pmini-min { from { transform: translateX(30px); opacity: 0; } }
+.pmini.is-min .pmini__text, .pmini.is-min .pmini__btn, .pmini.is-min .pmini__go { display: none; }
+.pmini.is-min .pmini__open { flex: none; }
+.pmini__art { position: relative; display: inline-flex; flex: none; }
+.pmini.is-min .pmini__art::after { content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  background: conic-gradient(#fff var(--p, 0%), rgba(255, 255, 255, 0.22) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); }
