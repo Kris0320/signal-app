@@ -233,7 +233,7 @@
   function ladderImg(ev, styleAttr) {
     const [first, ...rest] = eventImages(ev);
     const tile = escapeAttr(dateTileInner(ev)).replace(/'/g, "&#39;");
-    return `<img src="${escapeAttr(first)}" alt="" loading="lazy" referrerpolicy="no-referrer"${styleAttr} data-next="${escapeAttr(rest.join(" "))}" onerror="const n=this.dataset.next.split(' ').filter(Boolean);if(n.length){this.dataset.next=n.slice(1).join(' ');this.removeAttribute('style');this.src=n[0];}else{const t=this.parentElement;t.classList.remove('event-card__thumb--img','detail-media--has-image');t.classList.add('date-tile');t.innerHTML='${tile}';}">`;
+    return `<img src="${escapeAttr(first)}" alt="" loading="lazy" referrerpolicy="no-referrer"${styleAttr} onload="SignalFrame(this)" data-next="${escapeAttr(rest.join(" "))}" onerror="const n=this.dataset.next.split(' ').filter(Boolean);if(n.length){this.dataset.next=n.slice(1).join(' ');this.removeAttribute('style');this.src=n[0];}else{const t=this.parentElement;t.classList.remove('event-card__thumb--img','detail-media--has-image');t.classList.add('date-tile');t.innerHTML='${tile}';}">`;
   }
   function thumbHTML(ev) {
     if (eventImages(ev).length) {
