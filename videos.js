@@ -49,7 +49,18 @@
     if (today.getDate() < d) months -= 1;
     return months;
   }
-  const agoText = n => (n < 1 ? "不到 1 个月前" : `${n} 个月前`);
+  // How long ago (owner, 2026-12-03): whole months from a month on (PRD §6.2); under a month, days or weeks, so a
+  // fresh list does not read "不到 1 个月前" on every card. Counted on the display day.
+  function ago(iso, today = new Date()) {
+    const m = monthsAgo(iso, today);
+    if (m >= 1) return `${m} 个月前`;
+    const [y, mo, d] = iso.split("-").map(Number);
+    const days = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(y, mo - 1, d)) / 864e5);
+    if (days <= 0) return "今天发布";
+    if (days === 1) return "昨天";
+    if (days < 7) return `${days} 天前`;
+    return `${Math.floor(days / 7)} 周前`;
+  }
   const viewsText = v => (v == null ? "" : v >= 10000 ? `${+(v / 10000).toFixed(1)}万播放` : `${v}播放`);
   const OLD_NOTICE = "发布已超过 12 个月，里面的数据和产品情况可能已经变化。";
 
@@ -147,7 +158,7 @@
         <div class="vhead">
           ${i === 0 && data.sample ? `<p class="vsample">示例数据，只用来展示界面</p>` : ""}
           <h2 class="vtitle">${esc(v.title)}</h2>
-          <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· ${esc(viewsText(v.views))}${months != null ? ` · ${agoText(months)}` : ""}</span>${chip}${saveBtn(v)}</div>
+          <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· ${esc(viewsText(v.views))}${v.published ? ` · ${ago(v.published)}` : ""}</span>${chip}${saveBtn(v)}</div>
           ${months != null && months > 12 ? `<div class="vold">${OLD_NOTICE}</div>` : ""}
         </div>
         <p class="vlede">${(v.summary || []).map(s => esc(s.text)).join("")}</p>
@@ -408,7 +419,7 @@
       ${handsOn && v.tools?.length ? list("提到的工具", v.tools, false) : ""}
       <div class="vp__foot">
         ${(v.notes || []).map(n => `<p>${rich(n, v)}</p>`).join("")}
-        <p>${esc(v.publisher)} · ${esc(v.platform || "")} · ${esc(v.published)}${months != null ? `（${agoText(months)}）` : ""}</p>
+        <p>${esc(v.publisher)} · ${esc(v.platform || "")} · ${esc(v.published)}${v.published ? `（${ago(v.published)}）` : ""}</p>
         <p>${tip}</p>
       </div>`;
   }
@@ -449,7 +460,7 @@
       ${list("提到的工具", v.tools, false)}
       <div class="vp__foot">
         ${(v.notes || []).map(n => `<p>${rich(n, v)}</p>`).join("")}
-        <p>${esc(v.publisher)}${art ? ` · ${esc(v.platform || "")}` : ""} · ${esc(v.published)}${months != null ? `（${agoText(months)}）` : ""}${v.bvid ? ` · <a href="https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}" target="_blank" rel="noopener">原视频 ↗</a>` : ""}${v.youtube ? ` · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">YouTube 原视频 ↗</a>` : ""}${art && v.url ? ` · <a href="${esc(v.url)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}</p>
+        <p>${esc(v.publisher)}${art ? ` · ${esc(v.platform || "")}` : ""} · ${esc(v.published)}${v.published ? `（${ago(v.published)}）` : ""}${v.bvid ? ` · <a href="https://www.bilibili.com/video/${encodeURIComponent(v.bvid)}" target="_blank" rel="noopener">原视频 ↗</a>` : ""}${v.youtube ? ` · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">YouTube 原视频 ↗</a>` : ""}${art && v.url ? ` · <a href="${esc(v.url)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}</p>
         <p>${art && v.format === "podcast"
           ? "点时间，音频从那里开始播。时间来自这期节目的字幕。"
           : art && v.format === "post"

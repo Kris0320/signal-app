@@ -38,7 +38,18 @@
     if (today.getDate() < d) months -= 1;
     return months;
   }
-  const agoText = n => (n < 1 ? "不到 1 个月前" : `${n} 个月前`);
+  // How long ago (owner, 2026-12-03): whole months from a month on (PRD §6.2); under a month, days or weeks, so a
+  // fresh list does not read "不到 1 个月前" on every card. Counted on the display day.
+  function ago(iso, today = new Date()) {
+    const m = monthsAgo(iso, today);
+    if (m >= 1) return `${m} 个月前`;
+    const [y, mo, d] = iso.split("-").map(Number);
+    const days = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(y, mo - 1, d)) / 864e5);
+    if (days <= 0) return "今天发布";
+    if (days === 1) return "昨天";
+    if (days < 7) return `${days} 天前`;
+    return `${Math.floor(days / 7)} 周前`;
+  }
   const OLD_NOTICE = "发布已超过 12 个月，里面的数据和产品情况可能已经变化。";
   const promoCount = a => (a.promotion || []).filter(p => p.kind === "promo").length;
 
@@ -185,7 +196,7 @@
     const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);  // Beijing date
     const promo = promoCount(a);
     return `<div class="art-meta">${a.issue === today ? `<span class="art-meta__new">今天</span>` : ""}`
-      + `<span class="art-meta__src">${[a.publisher, readTime(a), a.published ? agoText(monthsAgo(a.published)) : ""].filter(Boolean).map(esc).join(" · ")}</span>`
+      + `<span class="art-meta__src">${[a.publisher, readTime(a), a.published ? ago(a.published) : ""].filter(Boolean).map(esc).join(" · ")}</span>`
       + (promo ? `<span class="art-meta__promo">推广 ${promo}</span>` : "")
       + (isSaved(a) ? `<span class="art-meta__saved"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>已收藏</span>` : "")
       + `</div>`;
@@ -216,7 +227,7 @@
     const p = tile(a);
     const promo = promoCount(a);
     const saved = isSaved(a);
-    const meta = [a.publisher, readTime(a), a.published ? agoText(monthsAgo(a.published)) : ""].filter(Boolean).map(esc).join(" · ");
+    const meta = [a.publisher, readTime(a), a.published ? ago(a.published) : ""].filter(Boolean).map(esc).join(" · ");
     // Saving is a swipe action now (owner's call, 2026-12-02); the card only shows whether it is saved.
     const savedMark = saved ? ` <span class="saved-tag"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>已收藏</span>` : "";  // status text, not a button
     const promoTag = promo ? `<span class="art-promo">推广 ${promo}</span>` : "";
@@ -246,7 +257,7 @@
       ? `<img class="art-row__thumb" src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="${refPolicy(a.avatar)}" onerror="this.outerHTML=this.dataset.next" data-next="${esc(logoHtml)}">`
       : logoHtml;
     // The platform is named once, as text at the start of the meta line (no separate tag).
-    const rowMeta = [a.format === "post" ? a.platform : (a.platform || p.short).replace("微信", ""), a.publisher, readTime(a), a.published ? agoText(monthsAgo(a.published)) : ""]
+    const rowMeta = [a.format === "post" ? a.platform : (a.platform || p.short).replace("微信", ""), a.publisher, readTime(a), a.published ? ago(a.published) : ""]
       .filter(Boolean).map(esc).join(" · ");
     return `<article class="art-row" data-art="${i}">
       <div class="art-row__main">
@@ -296,7 +307,7 @@
         <div class="event-card__meta">
           <span>${esc(a.publisher)}</span>
           ${a.format && a.format !== "article" && a.platform ? `<span class="dot"></span><span>${esc(a.platform)}</span>` : ""}
-          ${a.published ? `<span class="dot"></span><span>${agoText(monthsAgo(a.published))}</span>` : ""}
+          ${a.published ? `<span class="dot"></span><span>${ago(a.published)}</span>` : ""}
           ${a.length ? `<span class="dot"></span><span>${esc(a.length.split("，")[0])}</span>` : ""}
           ${promo ? `<span class="dot"></span><span class="art-promo">推广 ${promo}</span>` : ""}
         </div>
@@ -403,7 +414,7 @@
     $("#article-platform").textContent = a.platform || "";
     const months = a.published ? monthsAgo(a.published) : null;
     $("#article-date").textContent = a.published ? `${a.published} 发布` : "";
-    $("#article-length").textContent = [months != null ? agoText(months) : "", a.length || ""].filter(Boolean).join(" · ");
+    $("#article-length").textContent = [a.published ? ago(a.published) : "", a.length || ""].filter(Boolean).join(" · ");
     const old = $("#article-old");
     old.textContent = OLD_NOTICE;
     old.classList.toggle("hidden", !(months > 12));
