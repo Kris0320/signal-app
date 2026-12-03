@@ -2,7 +2,7 @@
 // card made on the spot, by the same rules as the daily cards (docs/daily-routine.md §4), so articles Signal did not
 // pick can be read the same way.
 //
-// - Only key holders (the owner's key or an unexpired guest key) can use it: each card costs a model call.
+// - With the free model anyone can use it, up to a daily limit per address; with Claude only key holders can.
 // - The article is fetched live and used only for this request: nothing is stored, and the page gets back only our
 //   own guide, facts and short quotes, never the article's text.
 // - Every quote and every anchor phrase is checked word for word against the article; whatever does not match is
@@ -158,10 +158,29 @@ async function fromZhipu(prompt) {
   return { error: "生成的卡片格式不对，请再试一次" };
 }
 
+// A light daily limit per address for visitors, so the free model's quota is not used up by one person. Kept in this
+// server instance's memory only (nothing stored); instances restart often, so it is a brake, not a wall.
+const DAILY = 8;
+const seen = new Map();   // "date|address" -> count
+function overLimit(req) {
+  const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "").split(",")[0].trim() || "?";
+  const day = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  const k = `${day}|${ip}`;
+  const n = (seen.get(k) || 0) + 1;
+  seen.set(k, n);
+  if (seen.size > 5000) for (const key of seen.keys()) if (!key.startsWith(day)) seen.delete(key);
+  return n > DAILY;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return send(res, 405, { error: "POST only" });
-  if (access(req.headers["x-signal-key"]) !== "full") return send(res, 403, { error: "需要阅读钥匙" });
-  if (!process.env.ZHIPU_API_KEY && !process.env.ANTHROPIC_API_KEY) return send(res, 503, { error: "服务器还没设置模型的密钥" });
+  // Open to everyone with the free model (owner, 2026-12-03); the paid model stays with key holders.
+  const holder = access(req.headers["x-signal-key"]) === "full";
+  if (!process.env.ZHIPU_API_KEY) {
+    if (!process.env.ANTHROPIC_API_KEY) return send(res, 503, { error: "服务器还没设置模型的密钥" });
+    if (!holder) return send(res, 403, { error: "需要阅读钥匙" });
+  }
+  if (!holder && overLimit(req)) return send(res, 429, { error: `每台设备每天最多分析 ${DAILY} 篇，明天再来` });
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
   const u = await publicUrl(body?.url);

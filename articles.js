@@ -320,7 +320,7 @@
   }
 
   // ----------------------------------------------------------
-  // Paste a link (owner's decision, 2026-12-03): a key holder pastes any article's link and gets a guide and an
+  // Paste a link (owner's decision, 2026-12-03; open to everyone the same day): anyone pastes any article's link and gets a guide and an
   // evidence card made on the spot by api/analyze.js, shown in the usual article page and marked "AI 即时分析".
   // The last 10 are kept on this device only.
   // ----------------------------------------------------------
@@ -370,7 +370,6 @@
         <b${hasChinese(c.title) ? ' lang="zh"' : ""}>${esc(c.title)}</b><span>${esc(c.platform || "")}</span></button>`).join("")}` : "";
   }
   function openPaste() {
-    if (!readKey()) { toast("这个功能需要阅读钥匙"); return; }
     const p = pasteEl();
     renderRecent();
     p.state.textContent = "";
@@ -403,7 +402,7 @@
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Signal-Key": readKey() },
+        headers: { "Content-Type": "application/json", ...(readKey() ? { "X-Signal-Key": readKey() } : {}) },
         body: JSON.stringify({ url }),
       });
       const json = await res.json().catch(() => ({}));
@@ -421,7 +420,7 @@
       paste.go.disabled = false;
     }
   }
-  setTimeout(() => list.querySelector("[data-art-paste]")?.classList.toggle("hidden", !readKey()));   // after readKey is defined below
+  list.querySelector("[data-art-paste]")?.classList.remove("hidden");   // open to everyone (owner, 2026-12-03)
 
   // Search, in place (owner, 2026-12-03): the header turns into a field; the list below narrows as you type, over
   // title, publisher, guide and type. 取消 clears it. The events search looks the same (index.html .sbar).
@@ -740,7 +739,6 @@
       if (k == null) return;
       try { k.trim() ? localStorage.setItem(KEY_STORE, k.trim()) : localStorage.removeItem(KEY_STORE); } catch {}
       toast(k.trim() ? "已开启全文阅读" : "已关闭全文阅读");
-      list.querySelector("[data-art-paste]")?.classList.toggle("hidden", !readKey());
     });
   }
   // Everyone reads in the drawer: visitors get the opening (about 500 words), a key gets the whole text.
@@ -951,10 +949,12 @@
     try {
       const res = await fetch(`/api/fulltext?url=${encodeURIComponent(a.url)}`, { headers: key ? { "X-Signal-Key": key } : {} });
       const json = await res.json().catch(() => ({}));
-      if (key && (json.key === "bad" || json.key === "expired")) {  // a wrong or run-out key: drop it, show the excerpt
+      // A run-out guest key is dropped. A key the server does not recognise is kept: it may be the server's settings
+      // that changed (2026-12-03: a guest key went missing from Vercel and every guest device lost its key).
+      if (key && json.key === "expired") {
         try { localStorage.removeItem(KEY_STORE); } catch {}
-        toast(json.key === "expired" ? "阅读链接已过期，现在显示开头部分" : "阅读钥匙不对，已清除");
-      }
+        toast("阅读链接已过期，现在显示开头部分");
+      } else if (key && json.key === "bad") toast("阅读钥匙没有被认出，现在显示开头部分");
       if (!res.ok) {
         const why = { "source unreachable": "原网站连不上", "no readable body": "页面里没有能读的正文", "not a published article": "这篇不在卡片里", "not configured": "服务器还没设置阅读钥匙" }[json.error]
           || (/^source answered (\d+)/.test(json.error || "") ? `原网站返回 ${json.error.match(/\d+/)[0]}` : `错误 ${res.status}`);
