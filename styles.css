@@ -859,9 +859,9 @@ input { font-family: inherit; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 2px;
   color: var(--on-surface-variant);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.02em;
   position: relative;
@@ -869,14 +869,14 @@ input { font-family: inherit; }
 /* Active tab: the icon fills in the accent colour and its inner lines show as cut-outs; no pill (owner, 2026-12-03). */
 .nav-btn__icon {
   width: 64px;
-  height: 32px;
+  height: 34px;
   border-radius: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.nav-btn__icon svg { width: 26px; height: 26px; transition: transform 0.2s ease; }
+.nav-btn__icon svg { width: 31px; height: 31px; transition: transform 0.2s ease; }   /* larger, like Spotify's tab bar (owner, 2026-12-03) */
 .nav-btn .ic-dot { fill: currentColor; }
 .nav-btn { color: #8A8A94; }
 .nav-btn.is-active { color: var(--on-surface); }  /* neutral: the accent is kept for actions and playing */
