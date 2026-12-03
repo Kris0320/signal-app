@@ -1081,7 +1081,7 @@
     });
 
     // Keyboard: enter on search trigger
-    $(".search-trigger").addEventListener("keydown", (e) => {
+    $(".search-trigger")?.addEventListener("keydown", (e) => {   // the old search field (gone since the header redesign)
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         showScreen("search");

@@ -109,7 +109,10 @@
   // ----------------------------------------------------------
   const ABSTRACT_COVERS = [/the-demand-for-frontier-intelligence-cover/];  // brand art without content (OpenAI)
   const isAbstract = a => !!a.cover && (a.cover_ok === false || ABSTRACT_COVERS.some(re => re.test(a.cover)));
-  const goodCover = a => !!a.cover && !isAbstract(a);
+  // Lead pictures that did not arrive on this network (owner, 2026-12-03: on some VPNs one image host is out of
+  // reach while others load). The lead slot then goes to an article whose picture has already loaded.
+  const badCovers = new Set(), readyCovers = new Set(), warming = new Set();
+  const goodCover = a => !!a.cover && !isAbstract(a) && !badCovers.has(a.cover);
   const BRAND_MARKS = {
     "OpenAI": "https://openai.com/apple-icon.png",
     "Anthropic": "https://www.anthropic.com/images/icons/apple-touch-icon.png",
@@ -299,6 +302,20 @@
     </article>`;
   }
 
+  // Search, in place (owner, 2026-12-03): the header turns into a field; the list below narrows as you type, over
+  // title, publisher, guide and type. 取消 clears it. The events search looks the same (index.html .sbar).
+  let query = "";
+  const headEl = list.querySelector(".art-head"), qEl = list.querySelector("#art-q");
+  function searchOpen(on) {
+    headEl.classList.toggle("is-searching", on);
+    list.querySelector("#art-search").classList.toggle("hidden", !on);
+    if (on) setTimeout(() => qEl.focus(), 30);
+    else { qEl.value = ""; qEl.blur(); if (query) { query = ""; renderList(); } }
+  }
+  qEl.addEventListener("input", () => { query = qEl.value.trim().toLowerCase(); renderList(); });
+  qEl.addEventListener("keydown", e => { if (e.key === "Enter") qEl.blur(); if (e.key === "Escape") searchOpen(false); });
+  const hay = a => [a.title, a.publisher, a.type, ...(a.summary || []).map(x => x.text)].join(" ").toLowerCase();
+
   function renderList() {
     const arts = data.articles;
     const fmt = a => a.format || "article";
@@ -306,15 +323,47 @@
       .map(([id, label]) => chip(id, label, filter === id)).join("");
     const hiddenId = a => "article:" + idOf(a);
     const hidden = arts.filter(a => window.SignalStore.has("hidden", hiddenId(a)));
-    const shown = arts.map((a, i) => [a, i]).filter(([a]) => (filter === "all" || fmt(a) === filter) && !hidden.includes(a));
-    // The newest item with a good picture leads; the rest follow in order.
-    const lead = filter === "all" ? shown.find(([a]) => goodCover(a)) : null;
+    const shown = arts.map((a, i) => [a, i]).filter(([a]) => (filter === "all" || fmt(a) === filter) && !hidden.includes(a)
+      && (!query || query.split(/\s+/).every(w => hay(a).includes(w))));
+    // The newest item with a good picture leads; the rest follow in order. Search results are a plain list.
+    const lead = filter === "all" && !query
+      ? shown.find(([a]) => goodCover(a) && readyCovers.has(a.cover)) || shown.find(([a]) => goodCover(a)) : null;
     $("#articles-list").innerHTML = (lead ? featureCard(lead[0], lead[1]) : "")
       + shown.filter(x => x !== lead).map(([a, i]) => itemRow(a, i)).join("")
       + (hidden.length ? `<button class="list-hidden" data-art-unhide>已隐藏 ${hidden.length} 条不感兴趣的内容 · 恢复</button>` : "");
     $("#articles-empty").classList.toggle("hidden", shown.length > 0);
+    $("#articles-empty-text").textContent = query ? `没有找到和「${qEl.value.trim()}」有关的文章。` : "这周还没有精选文章。";
     $("#articles-sample").classList.toggle("hidden", !data.sample);
     markCurrent();
+    watchLead(lead, shown);
+  }
+  // The first thing a new visitor sees is the lead picture, so it does not get the usual 15 s of patience: the next
+  // few candidates load alongside it, and if it has not arrived after 3.5 s (or fails) the lead moves to one that has.
+  let leadTimer = null;
+  function watchLead(lead, shown) {
+    clearTimeout(leadTimer);
+    shown.filter(([a]) => goodCover(a) && !readyCovers.has(a.cover)).slice(0, 5).forEach(([a]) => {
+      if (warming.has(a.cover)) return;
+      warming.add(a.cover);
+      const p = new Image();
+      p.crossOrigin = "anonymous";   // the same mode as the cards, so the browser can reuse it
+      p.referrerPolicy = refPolicy(a.cover);
+      p.onload = () => readyCovers.add(a.cover);
+      p.src = a.cover;
+    });
+    if (!lead) return;
+    const cover = lead[0].cover;
+    const img = $("#articles-list .art-feature .art-art__img");
+    const fail = () => {
+      if (badCovers.has(cover) || readyCovers.has(cover)) return;
+      badCovers.add(cover);
+      if ([...readyCovers].length || shown.some(([a]) => goodCover(a))) renderList();
+    };
+    if (!img || (img.complete && !img.naturalWidth)) return fail();
+    if (img.complete) return;
+    img.addEventListener("load", () => { readyCovers.add(cover); clearTimeout(leadTimer); });
+    img.addEventListener("error", fail);
+    leadTimer = setTimeout(() => { if (!img.complete || !img.naturalWidth) fail(); }, 3500);
   }
   // Wide screens (iPad): the list and the open article side by side (styles.css "Wide screens").
   const WIDE = matchMedia("(min-width: 768px)");
@@ -516,7 +565,8 @@
     if (c) { e.stopPropagation(); filter = c.dataset.artChip; renderList(); return; }
     const a = e.target.closest("[data-art]");
     if (a) { e.stopPropagation(); listTop = $("#articles-scroll").scrollTop; openArticle(+a.dataset.art); return; }
-    if (e.target.closest("[data-art-soon]")) toast("搜索还没开放");
+    if (e.target.closest("[data-art-search]")) { searchOpen(true); return; }
+    if (e.target.closest("[data-art-search-cancel]")) { searchOpen(false); return; }
   }, true);
   detail.querySelector("[data-art-save-detail]").addEventListener("click", () => {
     if (current) window.SignalStore.toggle("articles", idOf(current));

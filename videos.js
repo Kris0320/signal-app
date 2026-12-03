@@ -22,6 +22,7 @@
   const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const LAND = matchMedia("(orientation: landscape) and (max-height: 520px)");
   const SIDE_BY_SIDE = matchMedia("(min-width: 1024px)");   // evidence beside the video (videos.css)
+  const IPHONE = /iPhone|iPod/.test(navigator.userAgent);   // no fullscreen for page elements there
 
   // ----------------------------------------------------------
   // Data: the git-ignored local export on a developer's machine, else the public sample.
@@ -130,7 +131,8 @@
     const video = hasVideo(v)
       ? `<div class="vvideo" data-play><div class="vplay">▶</div><span>点击播放视频</span></div>${v.youtube || !IOS ? `<div class="vshield"></div>` : ""}
          ${v.youtube ? `<button class="vsound hidden" data-sound><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>开声音</button>` : ""}
-         <div class="vflash hidden" aria-hidden="true"></div>`
+         <div class="vflash hidden" aria-hidden="true"></div>
+         <button class="vfull" data-full aria-label="全屏"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vfull__in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="vfull__out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>`
       : `<div class="vvideo"><span>示例条目，没有视频</span></div>`;
     const n = data.videos.length;
     const segN = (v.segments || []).length, qN = (v.quotes || []).length;
@@ -340,7 +342,7 @@
 
   const go = d => {
     const i = Math.max(0, Math.min(data.videos.length - 1, current + d));
-    if (itemEl(current)) sheet(itemEl(current), false);
+    if (itemEl(current)) { sheet(itemEl(current), false); fullscreen(itemEl(current), false); }
     feed.scrollTo({ top: i * feed.clientHeight, behavior: "smooth" });
   };
   // Desktop: one wheel gesture or arrow key = one video (a trackpad flick sends a burst; page once per burst).
@@ -466,26 +468,17 @@
   // pulled down from its handle, or from its top when scrolled back up. On a wide landscape screen the card sits
   // beside the video and always shows; there the video side changes videos (videos.css).
   // ----------------------------------------------------------
-  // The evidence card has the reading drawer's manners (articles.js): drag it to any height and it stays there;
-  // a tap on its bar switches between full height and the last height it was left at (the peek the first time).
-  let lastLow = null;   // px the card was last left lowered at, this visit
+  // The evidence card has two heights (owner's call, 2026-12-03): the peek, or open right under the chapter bar so
+  // the video stays in view. Unlike the article drawer there is nothing to read side by side, so it does not stop
+  // halfway: a drag settles on whichever height is nearer (or the way it was flicked); a tap on its bar switches.
   function sheet(el, open) {
     const sh = el?.querySelector(".vsheet");
     if (!sh) return;
     sh.style.transform = "";
-    sh._y = 0;
-    sh.querySelector(".vpanel").style.paddingBottom = "";
     sh.classList.toggle("is-open", open);
     el.classList.toggle("is-reading", open);
     sh.querySelector("[data-grip]").setAttribute("aria-expanded", String(open));
     if (!open) sh.querySelector(".vpanel").scrollTop = 0;
-  }
-  function sheetAt(el, y) {   // open, lowered by y px; the panel gets room so its end can still be scrolled to
-    const sh = el.querySelector(".vsheet");
-    sheet(el, true);
-    sh._y = y;
-    sh.style.transform = `translateY(${y}px)`;
-    sh.querySelector(".vpanel").style.paddingBottom = `calc(${y + 24}px + var(--safe-bottom))`;
   }
   function placeSheet(el) {  // the open card starts right under the chapter bar, so the video stays in view
     const info = el.querySelector(".vbar__info");
@@ -501,6 +494,24 @@
     clearTimeout(f._t);
     f._t = setTimeout(() => f.classList.add("hidden"), 600);
   }
+
+  // Fullscreen: the video box itself where the browser allows it (computers, iPad, Android); on iPhone, which does
+  // not, the box turns sideways to fill the screen (videos.css .is-full). Turning the phone works too (LAND).
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function fullscreen(el, on) {
+    if (!el) return;
+    const w = el.querySelector(".vwrap");
+    if (!IPHONE && (w.requestFullscreen || w.webkitRequestFullscreen)) {
+      if (on) (w.requestFullscreen || w.webkitRequestFullscreen).call(w)?.then?.(() => screen.orientation?.lock?.("landscape").catch(() => {}), () => {});
+      else if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+      return;
+    }
+    el.classList.toggle("is-full", on);
+  }
+  const fsSync = () => $$(".vitem").forEach(el => el.classList.toggle("is-fs", fsEl() === el.querySelector(".vwrap")));
+  document.addEventListener("fullscreenchange", fsSync);
+  document.addEventListener("webkitfullscreenchange", fsSync);
+  LAND.addEventListener("change", () => $$(".vitem.is-full").forEach(el => fullscreen(el, false)));
 
   function bind() {
     $$(".vitem").forEach((el, i) => {
@@ -520,6 +531,10 @@
         }
         if (v.youtube && !el.querySelector("iframe")) { playAt(i, 0); return; }
         e.currentTarget.classList.add("hidden");
+      });
+      el.querySelector("[data-full]")?.addEventListener("click", e => {
+        e.stopPropagation();
+        fullscreen(el, !(el.classList.contains("is-full") || el.classList.contains("is-fs")));
       });
       el.querySelector("[data-sound]")?.addEventListener("click", e => {
         const f = ytFrame(i);
@@ -591,7 +606,7 @@
       let g = null;
       el.addEventListener("touchstart", e => {
         const t = e.touches[0], tg = e.target;
-        if (tg.closest(".vbar") || e.touches.length > 1) { g = null; return; }
+        if (tg.closest(".vbar") || e.touches.length > 1 || el.classList.contains("is-full")) { g = null; return; }
         const open = sh.classList.contains("is-open");
         let kind;
         if (SIDE_BY_SIDE.matches) kind = tg.closest(".vsheet") ? null : "feed";
@@ -609,7 +624,7 @@
           if (Math.abs(dx) > Math.abs(dy) || (g.kind === "maybe-sheet" && dy < 0)) { g = null; return; }  // sideways, or reading on
           g.on = true;
           if (g.kind === "maybe-sheet") g.kind = "sheet";
-          if (g.kind === "sheet") { g.base = sh.classList.contains("is-open") ? sh._y || 0 : sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight; sh.style.transition = "none"; }
+          if (g.kind === "sheet") { g.base = sh.classList.contains("is-open") ? 0 : sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight; sh.style.transition = "none"; }
           if (g.kind === "feed") g.base = current * feed.clientHeight;
         }
         e.preventDefault();
@@ -637,9 +652,7 @@
           sh.style.transition = "";
           const max = sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight;
           const y = Math.max(0, Math.min(max, g0base + dy));
-          if (v1 > 0.6 || y > max - 70) sheet(el, false);        // flicked down, or near the bottom: back to the peek
-          else if (v1 < -0.6 || y < 40) sheet(el, true);         // flicked up, or near the top: full
-          else { sheetAt(el, y); lastLow = y; }                   // anywhere else: stays there
+          sheet(el, v1 > 0.5 ? false : v1 < -0.5 ? true : y < max / 2);   // the flick's way, else the nearer height
           return;
         }
         if (kind === "feed") {
@@ -649,12 +662,7 @@
           else feed.scrollTo({ top: current * h, behavior: "smooth" });
         }
       }, { passive: true });
-      el.querySelector("[data-grip]").addEventListener("click", () => {
-        const full = sh.classList.contains("is-open") && !sh._y;
-        if (!full) sheet(el, true);
-        else if (lastLow) sheetAt(el, lastLow);
-        else sheet(el, false);
-      });
+      el.querySelector("[data-grip]").addEventListener("click", () => sheet(el, !sh.classList.contains("is-open")));
 
       showChapter(i, (st[i] = { t: 0, state: -1, muted: true, k: v._ch[0]?.cat === "empty" && v._ch[1] ? 1 : 0 }).k);
       panel.querySelector(".vp__summary")?.remove();   // the guide already shows above the card
