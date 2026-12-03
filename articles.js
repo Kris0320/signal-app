@@ -577,7 +577,7 @@
       open.href = a.url;
       open.classList.remove("is-off");
       open.dataset.reader = canRead(a) ? "1" : "";
-      open.querySelector("span").textContent = canRead(a) && readKey() ? "读全文" : (OPEN_LABEL[a.format] || "读原文");
+      open.querySelector("span").textContent = canRead(a) && (readKey() || a.adhoc) ? "读全文" : (OPEN_LABEL[a.format] || "读原文");
     } else {
       open.removeAttribute("href");
       open.classList.add("is-off");
@@ -786,7 +786,7 @@
     });
   }
   // Everyone reads in the drawer: visitors get the opening (about 500 words), a key gets the whole text.
-  function canRead(a) { return !!a.url && !a.adhoc && (a.format === "blog" || a.format === "article"); }
+  function canRead(a) { return !!a.url && (a.format === "blog" || a.format === "article"); }   // pasted ones too (reader mode)
 
   const fetched = new Map();  // url → body, for this visit only
   let reader = null;
@@ -991,7 +991,7 @@
     const hit = fetched.get(key + " " + a.url);
     if (hit) return { body: hit };
     try {
-      const res = await fetch(`/api/fulltext?url=${encodeURIComponent(a.url)}`, { headers: key ? { "X-Signal-Key": key } : {} });
+      const res = await fetch(`/api/fulltext?url=${encodeURIComponent(a.url)}${a.adhoc ? "&own=1" : ""}`, { headers: key ? { "X-Signal-Key": key } : {} });
       const json = await res.json().catch(() => ({}));
       // A run-out guest key is dropped. A key the server does not recognise is kept: it may be the server's settings
       // that changed (2026-12-03: a guest key went missing from Vercel and every guest device lost its key).
@@ -1000,7 +1000,7 @@
         toast("阅读链接已过期，现在显示开头部分");
       } else if (key && json.key === "bad") toast("阅读钥匙没有被认出，现在显示开头部分");
       if (!res.ok) {
-        const why = { "source unreachable": "原网站连不上", "no readable body": "页面里没有能读的正文", "not a published article": "这篇不在卡片里", "not configured": "服务器还没设置阅读钥匙" }[json.error]
+        const why = { "source unreachable": "原网站连不上", "no readable body": "页面里没有能读的正文", "not a published article": "这篇不在卡片里", "not configured": "服务器还没设置阅读钥匙", "today's reading limit": "今天读得有点多，明天再来" }[json.error]
           || (/^source answered (\d+)/.test(json.error || "") ? `原网站返回 ${json.error.match(/\d+/)[0]}` : `错误 ${res.status}`);
         return { error: `没能取到原文（${why}）` };
       }

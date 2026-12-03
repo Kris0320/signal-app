@@ -17,10 +17,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import { lookup } from "node:dns/promises";
-import { isIP } from "node:net";
 import { parseHTML } from "linkedom";
-import { access, extract } from "../lib/article.js";
+import { access, extract, publicUrl, dailyLimit } from "../lib/article.js";
 
 const MAX_CHARS = 200_000;   // about 35,000 words; longer pieces are refused rather than cut
 
@@ -30,20 +28,6 @@ const send = (res, status, body) => {
   res.setHeader("Cache-Control", "private, no-store");
   res.end(JSON.stringify(body));
 };
-
-// Only public web addresses: no local or private networks.
-const PRIVATE = [/^127\./, /^10\./, /^192\.168\./, /^172\.(1[6-9]|2\d|3[01])\./, /^169\.254\./, /^0\./, /^::1$/, /^f[cd]/i, /^fe80/i];
-async function publicUrl(raw) {
-  let u;
-  try { u = new URL(String(raw || "").trim()); } catch { return null; }
-  if (!/^https?:$/.test(u.protocol) || u.username || u.password) return null;
-  if (/^(localhost|.*\.local|.*\.internal)$/i.test(u.hostname)) return null;
-  try {
-    const addrs = isIP(u.hostname) ? [{ address: u.hostname }] : await lookup(u.hostname, { all: true });
-    if (!addrs.length || addrs.some(a => PRIVATE.some(p => p.test(a.address)))) return null;
-  } catch { return null; }
-  return u;
-}
 
 const norm = s => String(s || "").replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\*/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 const plainText = html => {
@@ -176,19 +160,9 @@ async function fromZhipu(prompt) {
   return { error: `生成的卡片格式不对，请再试一次（${lastSeen}）` };
 }
 
-// A light daily limit per address for visitors, so the free model's quota is not used up by one person. Kept in this
-// server instance's memory only (nothing stored); instances restart often, so it is a brake, not a wall.
+// A light daily limit per address for visitors, so the free model's quota is not used up by one person.
 const DAILY = 8;
-const seen = new Map();   // "date|address" -> count
-function overLimit(req) {
-  const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "").split(",")[0].trim() || "?";
-  const day = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
-  const k = `${day}|${ip}`;
-  const n = (seen.get(k) || 0) + 1;
-  seen.set(k, n);
-  if (seen.size > 5000) for (const key of seen.keys()) if (!key.startsWith(day)) seen.delete(key);
-  return n > DAILY;
-}
+const overLimit = dailyLimit("analyze", DAILY);
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return send(res, 405, { error: "POST only" });
