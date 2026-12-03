@@ -1271,6 +1271,7 @@
     fwd15: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">15</text></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    tuck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h11M11 7.5l4.5 4.5-4.5 4.5M19.5 5v14"/></svg>',
   };
   const art = a => a.cover || a.avatar || "";
   const coverHtml = (a, cls) => art(a)
@@ -1339,7 +1340,7 @@
         </button>
         <button type="button" class="pmini__go hidden" data-p="go">读原文</button>
         <button type="button" class="pmini__btn" data-p="toggle" aria-label="播放"></button>
-        <button type="button" class="pmini__btn pmini__x" data-p="close" aria-label="停止收听">${ICON.close}</button>
+        <button type="button" class="pmini__btn pmini__tuck" data-p="tuck" aria-label="收到边上">${ICON.tuck}</button>
         <span class="pmini__bar"><i></i></span>
       </div>
       <div class="psheet" aria-hidden="true" role="dialog" aria-label="播放器">
@@ -1381,7 +1382,7 @@
     // holds for this visit.
     let dragX = null, dragDX = 0, swallow = false;
     mini.addEventListener("pointerdown", e => {
-      if (mini.classList.contains("is-min") || e.target.closest('[data-p="toggle"], [data-p="close"], [data-p="go"]')) return;
+      if (mini.classList.contains("is-min") || e.target.closest('[data-p="toggle"], [data-p="tuck"], [data-p="go"]')) return;
       dragX = e.clientX; dragDX = 0;
     });
     mini.addEventListener("pointermove", e => {
@@ -1429,7 +1430,8 @@
     const act = b.dataset.p, a = E.meta?.article;
     if (act === "open") return openSheet(true);
     if (act === "collapse") return openSheet(false);
-    if (act === "close") return stopListening();
+    if (act === "close") return stopListening();   // in the full player only (owner, 2026-12-03: an × on the bar invited mistakes)
+    if (act === "tuck") return minimise(true);
     if (act === "toggle") { E.playing ? E.pause() : (offer ? listen(a, "en") : E.play()); offer = false; }
     if (act === "prev") E.skip(-1);
     if (act === "next") E.skip(1);
@@ -1539,7 +1541,7 @@
     if (mini.classList.contains("hidden")) {   // first time on this device: the swipe is not visible, so say it
       let seen = true;
       try { seen = localStorage.getItem("signal.miniHint.v1") === "1"; localStorage.setItem("signal.miniHint.v1", "1"); } catch {}
-      if (!seen) setTimeout(() => toast("向右滑收听条，可以收成边上的小圆点"), 1200);
+      if (!seen) setTimeout(() => toast("点右边的箭头或向右滑，收听条会收到边上"), 1200);
     }
     mini.classList.toggle("is-min", minimised);
     mini.classList.remove("hidden");
