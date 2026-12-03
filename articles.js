@@ -340,7 +340,10 @@
   let paste = null, pasteBusy = false;
   function pasteEl() {
     if (paste) return paste;
-    list.insertAdjacentHTML("beforeend", `
+    // At the app level, like the place picker, so it covers the tab bar from its first frame (inside the article page
+    // it sat above the tab bar, which then vanished when the field took focus: a visible flash).
+    const host = document.querySelector(".device");
+    host.insertAdjacentHTML("beforeend", `
       <div class="drawer-backdrop hidden" data-paste-back></div>
       <div class="drawer paste hidden" role="dialog" aria-label="分析一篇文章">
         <div class="drawer__handle"></div>
@@ -356,14 +359,14 @@
         <div class="paste__recent"></div>
       </div>`);
     paste = {
-      box: list.querySelector(".drawer.paste"), back: list.querySelector("[data-paste-back]"),
-      input: list.querySelector("#paste-url"), state: list.querySelector(".paste__state"),
-      recent: list.querySelector(".paste__recent"), go: list.querySelector(".paste__go"),
+      box: host.querySelector(".drawer.paste"), back: host.querySelector("[data-paste-back]"),
+      input: host.querySelector("#paste-url"), state: host.querySelector(".paste__state"),
+      recent: host.querySelector(".paste__recent"), go: host.querySelector(".paste__go"),
     };
     const close = () => { paste.box.classList.add("hidden"); paste.back.classList.add("hidden"); };   // generating goes on
     paste.back.addEventListener("click", close);
-    list.querySelector("[data-paste-close]").addEventListener("click", close);
-    list.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
+    host.querySelector("[data-paste-close]").addEventListener("click", close);
+    host.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
     paste.recent.addEventListener("click", e => {
       const b = e.target.closest("[data-recent-card]");
       if (b) openCard(recentCards()[+b.dataset.recentCard]);
