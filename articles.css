@@ -437,7 +437,7 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .screen--article .detail-title[lang="zh"] { font-size: 23px; font-weight: 600; line-height: 1.4; letter-spacing: 0.01em; }
 
 /* Long press must never start a text selection on the lists */
-#articles-list, #feed-list, #articles-scroll, .screen--feed .feed-scroll { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#articles-list, #feed-list, #articles-scroll, .screen--feed .feed-scroll, .screen--saved .saved-scroll { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
 /* iPad: reading sizes for the guide and its facts (the phone sizes looked small at reading width) */
 @media (min-width: 768px) {

@@ -659,6 +659,7 @@
   window.SignalEvents = {
     saved: () => EVENTS.filter(ev => state.saved.has(ev.id)).sort((a, b) => eventDate(a) - eventDate(b)),
     open: id => { state.fromSaved = true; openDetail(id); },
+    toggle: id => { toggleSave(id); return state.saved.has(id); },
   };
 
   function openCurrentEventSource() {

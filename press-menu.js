@@ -14,6 +14,7 @@ window.SignalPress = (() => {
   const ICONS = {
     save: '<path d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v15.1a.6.6 0 0 1-.93.5L12 16.9l-5.57 3.7a.6.6 0 0 1-.93-.5V5A1.5 1.5 0 0 1 7 3.5z"/>',
     saved: '<path fill="currentColor" d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v15.1a.6.6 0 0 1-.93.5L12 16.9l-5.57 3.7a.6.6 0 0 1-.93-.5V5A1.5 1.5 0 0 1 7 3.5z"/>',
+    remove: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>',
     hide: '<path d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4l16 16"/>',
   };
   let menu = null, back = null, lifted = null, holding = false, suppressUntil = 0;
