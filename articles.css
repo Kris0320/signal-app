@@ -165,7 +165,9 @@
   position: relative; touch-action: pan-y; transition: transform 0.18s ease, box-shadow 0.18s ease;
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
 }
-.is-pressed { transform: scale(0.98); box-shadow: 0 10px 28px rgba(20, 20, 30, 0.16); }
+/* The pressed card is marked in place with a soft grey, like a long-pressed WeChat message; it does not lift off a
+   flat list. */
+.is-pressed { background: var(--surface-container) !important; border-radius: 14px; transition: background 0.15s ease; }
 .press-back { position: fixed; inset: 0; z-index: 60; }  /* catches the tap that closes the menu; no dimming, which would cover the card too */
 .press-menu {
   position: fixed; z-index: 62; min-width: 168px; padding: 6px; border-radius: 14px;
@@ -218,6 +220,7 @@
    ============================================================ */
 .drawer.reader {
   height: 92%;
+  transition: transform 0.22s ease, height 0.22s ease;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -444,7 +447,7 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .psheet__text p.is-now small { color: #C9B8FF; }
 .psheet.show-text .psheet__art, .psheet.show-text .psheet__now { display: none; }
 .psheet.show-text .psheet__text { display: block; flex: 1; min-height: 0; }
-.psheet__art { cursor: pointer; }
+.psheet__art, .psheet__now { cursor: pointer; }
 @media (min-width: 900px) and (orientation: landscape) {
   .psheet__body { width: min(100%, 1100px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     grid-template-rows: minmax(0, 1fr) auto auto auto auto; column-gap: 64px; row-gap: 16px; padding: 8px 48px 0; }
@@ -463,3 +466,4 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 #city-drawer .city-row { padding-left: 4px; }
 #city-drawer .city-row.is-current { color: var(--on-surface); }
 #city-drawer .city-row.is-current .city-row__check { color: var(--primary); }
+.drawer.reader.is-lowered { box-shadow: 0 -8px 30px rgba(20, 20, 30, 0.18); }   /* lowered: the page above stays usable */
