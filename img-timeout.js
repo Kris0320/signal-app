@@ -24,6 +24,7 @@
       if (now - s.t < (img.dataset.patient ? PATIENT : TIMEOUT)) continue;
       seen.delete(img);
       const stuck = img.src;
+      img.dataset.timedout = "1";                    // the fallback may skip retrying a host that hangs
       img.dispatchEvent(new Event("error"));         // run the element's own fallback
       if (img.isConnected && img.src === stuck) img.removeAttribute("src");  // no fallback: stop waiting, show nothing
     }
