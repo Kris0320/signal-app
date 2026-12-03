@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css?v=20261203-5" />
   <link rel="stylesheet" href="videos.css?v=20261203-1" />
-  <link rel="stylesheet" href="articles.css?v=20261203-4" />
+  <link rel="stylesheet" href="articles.css?v=20261203-6" />
 </head>
 <body>
   <div class="device">
@@ -120,26 +120,8 @@
         <h2 class="detail-title" id="article-title"></h2>
         <div class="tag-row" id="article-tags"></div>
         <div class="art-promo-list hidden" id="article-promo"></div>
-        <div class="detail-meta">
-          <div class="detail-meta__row">
-            <span class="detail-meta__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-            </span>
-            <div>
-              <div class="detail-meta__primary" id="article-who"></div>
-              <div class="detail-meta__secondary" id="article-platform"></div>
-            </div>
-          </div>
-          <div class="detail-meta__row">
-            <span class="detail-meta__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
-            </span>
-            <div>
-              <div class="detail-meta__primary" id="article-date"></div>
-              <div class="detail-meta__secondary" id="article-length"></div>
-            </div>
-          </div>
-        </div>
+        <!-- One byline instead of two icon rows (owner, 2026-12-03): publisher · platform · date · age and length -->
+        <p class="art-byline"><b id="article-who"></b><span id="article-platform"></span><span id="article-date"></span><span id="article-length"></span></p>
         <p class="art-old hidden" id="article-old"></p>
         <p class="detail-desc" id="article-summary"></p>
         <div class="art-evidence vpanel" id="article-evidence"></div>

@@ -247,3 +247,9 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .art-promo-list { margin: 0 16px 12px; padding: 10px 14px; border-radius: 12px; background: var(--surface-container-low); font-size: 14px; line-height: 1.6; }
 .art-promo-list__title { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--on-surface-variant); }
 .art-promo-list ul { margin: 0; padding-left: 18px; }
+
+/* Article byline: one compact line (wraps if long) instead of the event-style icon rows */
+.art-byline { margin: 2px 24px 16px; font-size: 13px; line-height: 1.6; color: var(--on-surface-variant); }
+.art-byline b { font-weight: 600; color: var(--on-surface); }
+.art-byline > span:not(:empty)::before { content: " · "; }
+.art-byline #article-platform { display: none; }  /* the platform is already a tag just above */
