@@ -140,7 +140,10 @@ async function fromZhipu(prompt) {
         body: JSON.stringify({
           model,
           temperature: 0.3,
-          max_tokens: 4000,
+          max_tokens: 8000,
+          // Newer GLM models (5.3 and later, per Zhipu's API reference) can be held to JSON output; their "thinking"
+          // is switched off, since a card needs no long reasoning and the reader is waiting.
+          ...(/^glm-(5\.([3-9]|\d\d)|[6-9])/i.test(model) ? { response_format: { type: "json_object" }, thinking: { type: "disabled" } } : {}),
           messages: [{ role: "system", content: `${SYSTEM}\n\n${SHAPE}` }, { role: "user", content: prompt }],
         }),
         signal: AbortSignal.timeout(120000),
