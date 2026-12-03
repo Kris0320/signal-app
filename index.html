@@ -20,8 +20,8 @@
   <link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css?v=20261203-13" />
-  <link rel="stylesheet" href="videos.css?v=20261203-p4" />
-  <link rel="stylesheet" href="articles.css?v=20261203-28" />
+  <link rel="stylesheet" href="videos.css?v=20261203-p5" />
+  <link rel="stylesheet" href="articles.css?v=20261203-29" />
 </head>
 <body>
   <div class="device">
@@ -29,10 +29,6 @@
     <section class="screen screen--feed" data-screen="feed">
       <header class="topbar topbar--feed">
         <button class="location-switcher" data-action="open-city" aria-label="切换国家或地区">
-          <svg class="location-switcher__pin" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 21s-7-6.4-7-11.5a7 7 0 1 1 14 0c0 5.1-7 11.5-7 11.5Z"/>
-            <circle cx="12" cy="9.5" r="2.5"/>
-          </svg>
           <span class="location-switcher__label" id="location-label">AI 活动</span>
           <svg class="location-switcher__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
@@ -55,18 +51,11 @@
 
     <!-- ============ SEARCH ============ -->
     <section class="screen screen--search" data-screen="search">
-      <header class="search-bar">
-        <button class="icon-btn" data-action="close-search" aria-label="返回">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <input id="search-input" class="search-input" type="search" placeholder="搜索活动、讲者、场地" autocomplete="off" />
-        <button class="icon-btn" aria-label="语音搜索" disabled>
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="3" width="6" height="11" rx="3"/>
-            <path d="M5 11a7 7 0 0 0 14 0"/>
-            <path d="M12 18v3"/>
-          </svg>
-        </button>
+      <header class="topbar sbar-head">
+        <div class="sbar">
+          <label class="sbar__field"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="search-input" class="search-input" type="search" placeholder="搜索活动、讲者、场地" autocomplete="off" enterkeyhint="search" /></label>
+          <button class="sbar__cancel" data-action="close-search">取消</button>
+        </div>
       </header>
 
       <div class="chip-row chip-row--scroll" id="search-chips"></div>
@@ -88,7 +77,11 @@
       <!-- One compact header row: title and a search button (design review, 2026-12-03) -->
       <header class="topbar topbar--saved art-head">
         <h1 class="page-title">精选文章</h1>
-        <button class="icon-btn art-head__search" data-art-soon="搜索文章" aria-label="搜索文章、账号">
+        <div class="sbar hidden" id="art-search">
+          <label class="sbar__field"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="art-q" type="search" placeholder="搜索标题、作者、导读" autocomplete="off" enterkeyhint="search" /></label>
+          <button class="sbar__cancel" data-art-search-cancel>取消</button>
+        </div>
+        <button class="icon-btn art-head__search" data-art-search aria-label="搜索文章">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         </button>
       </header>
@@ -98,7 +91,7 @@
       <div class="feed-scroll" id="articles-scroll">
         <p class="art-sample hidden" id="articles-sample">示例数据，只用来展示界面</p>
         <div id="articles-list" class="feed-list"></div>
-        <div id="articles-empty" class="empty hidden"><p>这周还没有精选文章。</p></div>
+        <div id="articles-empty" class="empty hidden"><p id="articles-empty-text">这周还没有精选文章。</p></div>
       </div>
     </section>
 
@@ -151,9 +144,7 @@
           <button class="vtab is-on" aria-current="page">本周 <small id="videos-count"></small></button>
           <button class="vtab" data-soon="往期精选">往期</button>
         </nav>
-        <button class="vtop__ic" data-soon="搜索视频" aria-label="搜索">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        </button>
+        <span class="vtop__ic" aria-hidden="true"></span>   <!-- keeps the tabs centred; no search for a weekly list of ~15 -->
       </header>
       <div class="vfeed" id="videos-feed"></div>
       <div class="vtoast hidden" id="videos-toast" role="status" aria-live="polite"></div>
@@ -161,14 +152,8 @@
 
     <!-- ============ SAVED ============ -->
     <section class="screen screen--saved" data-screen="saved">
-      <header class="topbar topbar--saved">
+      <header class="topbar topbar--saved art-head">
         <h1 class="page-title">我的收藏</h1>
-        <button class="icon-btn" data-action="open-search" aria-label="搜索">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="M20 20l-3.5-3.5"/>
-          </svg>
-        </button>
       </header>
 
       <nav class="saved-tabs" id="saved-kinds" role="tablist" aria-label="收藏分类"></nav>
@@ -367,9 +352,9 @@
   <script src="saved-store.js?v=20261202-1"></script>
   <script src="press-menu.js?v=20261203-3"></script>
   <script src="edge-back.js?v=20261202-1"></script>
-  <script src="script.js?v=20261203-3"></script>
-  <script src="videos.js?v=20261203-p5"></script>
-  <script src="articles.js?v=20261203-31"></script>
+  <script src="script.js?v=20261203-4"></script>
+  <script src="videos.js?v=20261203-p6"></script>
+  <script src="articles.js?v=20261203-32"></script>
   <script src="saved.js?v=20261202-2"></script>
 </body>
 </html>

@@ -215,3 +215,29 @@
   .screen--videos .vsheet__grip { height: 52px; padding-top: 16px; pointer-events: none; }
   .vsheet__grip::before, .vsheet__title svg { display: none; }
 }
+
+/* Dark screens get the system's dark scrollbars (a light thumb), not black ones on black (owner, 2026-12-03). */
+.screen--videos { color-scheme: dark; }
+.vpanel { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
+
+/* Fullscreen button, bottom left of the video (sound sits bottom right) */
+.screen--videos .vfull {
+  position: absolute; left: 10px; bottom: 10px; z-index: 4; width: 32px; height: 30px; border-radius: 15px;
+  display: inline-flex; align-items: center; justify-content: center; color: #fff;
+  background: rgba(20, 20, 24, 0.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.vfull__out { display: none; }
+.vitem.is-full .vfull__in, .vitem.is-fs .vfull__in { display: none; }
+.vitem.is-full .vfull__out, .vitem.is-fs .vfull__out { display: inline; }
+/* Real fullscreen (computers, iPad, Android): the video fills the screen */
+.vwrap:fullscreen { background: #000; display: flex; align-items: center; }
+.vwrap:fullscreen .vvideo { width: 100%; height: 100%; aspect-ratio: auto; }
+.vwrap:-webkit-full-screen { background: #000; }
+.vwrap:-webkit-full-screen .vvideo { width: 100%; height: 100%; aspect-ratio: auto; }
+/* iPhone: the video box turns sideways and fills the screen */
+.vitem.is-full .vwrap {
+  position: fixed; z-index: 60; left: 50%; top: 50%; width: 100dvh; height: 100vw; background: #000;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.vitem.is-full .vvideo { width: 100%; height: 100%; aspect-ratio: auto; }
+.vitem.is-full .vfull { left: calc(10px + var(--safe-top)); }

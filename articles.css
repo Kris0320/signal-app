@@ -490,3 +490,29 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 @property --ps-mid { syntax: "<color>"; inherits: true; initial-value: #211F3B; }
 @property --ps-bot { syntax: "<color>"; inherits: true; initial-value: #121216; }
 :root { transition: --ps-top 0.8s ease, --ps-mid 0.8s ease, --ps-bot 0.8s ease; }
+
+/* Page headers, one pattern on every tab (owner, 2026-12-03): 52 px tall, the title (24 px) on the content edge, a
+   search button (where there is search) with the same right inset. Events: the place is the title, a small chevron
+   says it can be changed; no pin. */
+.topbar.art-head, .topbar--feed, .sbar-head { min-height: 52px; padding-top: 6px; padding-bottom: 2px; padding-right: 12px; }
+.screen--feed .location-switcher { gap: 4px; height: 44px; }
+.screen--feed .location-switcher__label { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.screen--feed .location-switcher__chev { width: 20px; height: 20px; color: var(--on-surface); margin-top: 3px; }
+
+/* Search, in place of the header (articles) or on its own screen (events), drawn the same */
+.sbar { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; }
+.sbar.hidden { display: none; }
+.sbar__field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 19px;
+  background: var(--surface-container); color: var(--on-surface-variant); }
+.sbar__field svg { flex: none; }
+.sbar__field input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 15.5px;
+  color: var(--on-surface); -webkit-appearance: none; appearance: none; }
+.sbar__field input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.sbar__cancel { flex: none; height: 44px; padding: 0 8px 0 10px; border: 0; background: none; font: inherit; font-size: 15.5px; color: var(--on-surface); cursor: pointer; }
+.art-head.is-searching .page-title, .art-head.is-searching .art-head__search { display: none; }
+.sbar-head { padding-left: var(--gutter); }
+/* Events search screen on the content edge */
+#search-chips { padding-left: var(--gutter); padding-right: var(--gutter); }
+.screen--search .section-label { padding-left: var(--gutter); padding-right: var(--gutter); }
+.screen--search .chip-grid { padding-left: var(--gutter); padding-right: var(--gutter); }
+.screen--search .search-scroll #search-results { padding: 0 calc(var(--gutter) - 8px); }
