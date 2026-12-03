@@ -197,15 +197,16 @@
   // ----------------------------------------------------------
   // Playback. Bilibili's player cannot be told to seek, so a jump there loads a new player at that time.
   // YouTube's embed takes commands by postMessage (enablejsapi=1) and reports its time, state and mute back, which
-  // drives our own progress bar. YouTube videos start muted on their own (browsers allow only silent autoplay);
-  // "开声音" turns the sound on and the choice holds for the next videos where the browser allows it.
+  // drives our own progress bar. YouTube videos start with sound, like a short-video app (owner, 2026-12-03). Where
+  // the browser refuses sound without a tap inside the player (iOS, mostly), the video plays muted instead and
+  // "开声音" appears; from then on this visit starts muted, unmuting at once where the browser allows it.
   // ----------------------------------------------------------
   const itemEl = i => feed.children[i];
   const videoOf = i => data.videos[i];
   const hasVideo = v => !!(v.bvid || v.youtube);
   const YT = "https://www.youtube-nocookie.com";
   const st = [];   // per video: { t, state, muted, k }
-  let soundOn = false;
+  let soundOn = false, mustMute = false;
   function stopAll(except = -1) {
     $$(".vitem").forEach((el, i) => {
       if (i === except) return;
@@ -233,15 +234,24 @@
       return;
     }
     if (v.youtube) {
-      const muted = !(soundOn && !IOS);
+      const muted = mustMute;
       const src = `${YT}/embed/${encodeURIComponent(v.youtube)}?start=${Math.floor(+t)}&autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0&controls=0&modestbranding=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
       box.innerHTML = `<iframe allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen src="${src}"></iframe>`;
       const frame = box.querySelector("iframe");
       frame.onload = () => {
         frame.dataset.ytReady = "1";
         frame.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: i, channel: "widget" }), YT);
-        // autoplay=1 alone is not always honoured; ask again once the player can hear us (muted play is allowed).
+        // autoplay=1 alone is not always honoured; ask again once the player can hear us.
         [300, 1200].forEach(ms => setTimeout(() => { if (st[i]?.state !== 1 && st[i]?.state !== 2) ytCommand(frame, "playVideo"); }, ms));
+        if (muted && soundOn && !IOS) setTimeout(() => { ytCommand(frame, "unMute"); ytCommand(frame, "setVolume", [100]); }, 400);
+        // Still not playing with sound: the browser wants a tap first. Play muted, offer "开声音".
+        if (!muted) setTimeout(() => {
+          if (!frame.isConnected || st[i]?.state === 1 || st[i]?.state === 2) return;
+          mustMute = true;
+          ytCommand(frame, "mute");
+          ytCommand(frame, "playVideo");
+          itemEl(i).querySelector("[data-sound]")?.classList.remove("hidden");
+        }, 2200);
       };
       st[i] = { t: +t, state: -1, muted, k: st[i]?.k };
       itemEl(i).querySelector("[data-sound]")?.classList.toggle("hidden", !muted);
