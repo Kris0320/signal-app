@@ -152,18 +152,21 @@
   // On error: if it was the pixel-reading request that failed, load the picture plainly (then fitted by shape only);
   // otherwise use the Signal tile.
   // The retry uses a slightly different address, so img-timeout.js sees that a fallback ran and keeps waiting.
-  const fallback = (a, cls) => `onerror="if(this.crossOrigin){this.removeAttribute('crossorigin');this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'}else{const f=this.closest('.art-art');f.outerHTML=f.dataset.tile}"`;
+  // With an original address (orig), a picture its host will not deliver on this network is asked for once through
+  // Signal's own relay (api/img.js, published pictures only) before the tile; one that hangs (img-timeout.js marks it)
+  // goes to the relay at once, since retrying the same host would only hang again (owner, 2026-12-03: mainland China).
+  const fallback = (a, cls, orig = "") => `${orig ? `data-orig="${esc(orig)}" ` : ""}onerror="const o=this.dataset.orig;if(o&&!this.dataset.relay&&(this.dataset.timedout||!this.crossOrigin)){this.dataset.relay=1;this.removeAttribute('crossorigin');this.src='/api/img?u='+encodeURIComponent(o)}else if(this.crossOrigin){this.removeAttribute('crossorigin');this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'}else{const f=this.closest('.art-art');f.outerHTML=f.dataset.tile}"`;
   // The picture for an item. Big frames (featured, detail) only ever get a content image.
   const artHtml = (a, cls = "", thumb = false) => {
     const tileAttr = `data-tile="${esc(tileHtml(a, cls))}"`;
     if (goodCover(a))
-      return `<span class="art-art ${cls}" ${tileAttr}>${pic(coverSrc(a.cover), "art-art__bg", `crossorigin="anonymous" onerror="this.removeAttribute('crossorigin');this.onerror=null;this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'"`)}${pic(coverSrc(a.cover), "art-art__img", `crossorigin="anonymous" onload="SignalFit(this)" ${fallback(a, cls)}`)}</span>`;
+      return `<span class="art-art ${cls}" ${tileAttr}>${pic(coverSrc(a.cover), "art-art__bg", `crossorigin="anonymous" onerror="this.removeAttribute('crossorigin');this.onerror=null;this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'"`)}${pic(coverSrc(a.cover), "art-art__img", `crossorigin="anonymous" onload="SignalFit(this)" ${fallback(a, cls, relayCovers.has(a.cover) ? "" : a.cover)}`)}</span>`;
     if (!thumb) return "";
     const mark = markOf(a);
     if (isAbstract(a))  // the brand's own abstract art, with its mark on it
-      return `<span class="art-art is-cover ${cls}" ${tileAttr}>${pic(a.cover, "art-art__img", fallback(a, cls))}${mark ? pic(mark, "art-art__badge", `onerror="this.remove()"`) : ""}</span>`;
+      return `<span class="art-art is-cover ${cls}" ${tileAttr}>${pic(a.cover, "art-art__img", fallback(a, cls, a.cover))}${mark ? pic(mark, "art-art__badge", `onerror="this.remove()"`) : ""}</span>`;
     if (mark) return `<span class="art-art is-cover ${cls}" ${tileAttr}>${pic(mark, "art-art__img", fallback(a, cls))}</span>`;
-    if (avatarOk(a)) return `<span class="art-art is-cover ${cls}" ${tileAttr}>${pic(a.avatar, "art-art__img", fallback(a, cls))}</span>`;
+    if (avatarOk(a)) return `<span class="art-art is-cover ${cls}" ${tileAttr}>${pic(a.avatar, "art-art__img", fallback(a, cls, a.avatar))}</span>`;
     return tileHtml(a, cls);
   };
   // Decide how a content image sits in its frame, from its shape and the colour of its edges.
