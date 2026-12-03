@@ -97,6 +97,114 @@
     "X": "https://abs.twimg.com/responsive-web/client-web/icon-ios.77d25eba.png",
   };
 
+  // ----------------------------------------------------------
+  // Pictures (design review, 2026-12-03). Never a careless crop:
+  // - A share image with content is shown whole. Once loaded, its edges are read: if they are one flat colour (a
+  //   designed cover on a plain background), the empty space is filled with that colour, so the picture looks
+  //   designed for the frame; if the shape is close to the frame's, it fills the frame; otherwise it sits on a soft
+  //   blur of itself. (All cover hosts allow reading the pixels; if one does not, the blur is used.)
+  // - Thumbnail ladder when there is no content image: the source's own brand imagery (an abstract brand cover with
+  //   the brand's mark on it, or the brand's square mark or artwork), then the author's photo, then a Signal tile.
+  //   Brand marks are the sources' own icons, linked like the share images, never copied.
+  // ----------------------------------------------------------
+  const ABSTRACT_COVERS = [/the-demand-for-frontier-intelligence-cover/];  // brand art without content (OpenAI)
+  const isAbstract = a => !!a.cover && (a.cover_ok === false || ABSTRACT_COVERS.some(re => re.test(a.cover)));
+  const goodCover = a => !!a.cover && !isAbstract(a);
+  const BRAND_MARKS = {
+    "OpenAI": "https://openai.com/apple-icon.png",
+    "Anthropic": "https://www.anthropic.com/images/icons/apple-touch-icon.png",
+    "allenai": "https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png",
+    "One Useful Thing": "https://substackcdn.com/image/fetch/$s_!_x4x!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F233e9990-95ea-44ab-afc4-5abfe44f24d4%2Fapple-touch-icon-1024x1024.png",
+    "Lenny's Podcast": "https://substackcdn.com/image/fetch/$s_!8MSN!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F441213db-4824-4e48-9d28-a3a18952cbfc_592x592.png",
+  };
+  const markOf = a => a.brand_mark || BRAND_MARKS[a.publisher] || "";
+  // Avatars that would lower the page (a plain text badge, a rough sketch) are skipped: the Signal tile is used
+  // instead. The daily run can mark one on the card (avatar_ok: false); this list covers older cards.
+  const POOR_AVATARS = new Set(["涛哥聊Python", "Immerse"]);
+  const avatarOk = a => !!a.avatar && a.avatar_ok !== false && !POOR_AVATARS.has(a.publisher);
+  const TILE_COLORS = ["#23283B", "#2E2A3E", "#3B2C57", "#1F3A35", "#4A2E2B", "#2C3A45", "#3A3426"];
+  const tileHtml = (a, cls = "") => {
+    let h = 0;
+    for (const c of a.publisher || a.platform || "") h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return `<span class="art-art art-art--tile ${cls}" style="--tile:${TILE_COLORS[h % TILE_COLORS.length]}" aria-hidden="true"><b>${esc(a.publisher || a.platform || "Signal")}</b></span>`;
+  };
+  const pic = (src, cls, extra = "") => `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="${refPolicy(src)}" ${extra}>`;
+  // On error: if it was the pixel-reading request that failed, load the picture plainly (then fitted by shape only);
+  // otherwise use the Signal tile.
+  const fallback = (a, cls) => `onerror="if(this.crossOrigin){this.removeAttribute('crossorigin');this.src=this.src}else{const f=this.closest('.art-art');f.outerHTML=f.dataset.tile}"`;
+  // The picture for an item. Big frames (featured, detail) only ever get a content image.
+  const artHtml = (a, cls = "", thumb = false) => {
+    const tileAttr = `data-tile="${esc(tileHtml(a, cls))}"`;
+    if (goodCover(a))
+      return `<span class="art-art ${cls}" ${tileAttr}>${pic(a.cover, "art-art__bg", `crossorigin="anonymous" onerror="this.removeAttribute('crossorigin');this.onerror=null;this.src=this.src"`)}${pic(a.cover, "art-art__img", `crossorigin="anonymous" onload="SignalFit(this)" ${fallback(a, cls)}`)}</span>`;
+    if (!thumb) return "";
+    const mark = markOf(a);
+    if (isAbstract(a))  // the brand's own abstract art, with its mark on it
+      return `<span class="art-art is-cover ${cls}" ${tileAttr}>${pic(a.cover, "art-art__img", fallback(a, cls))}${mark ? pic(mark, "art-art__badge", `onerror="this.remove()"`) : ""}</span>`;
+    if (mark) return `<span class="art-art is-cover ${cls}" ${tileAttr}>${pic(mark, "art-art__img", fallback(a, cls))}</span>`;
+    if (avatarOk(a)) return `<span class="art-art is-cover ${cls}" ${tileAttr}>${pic(a.avatar, "art-art__img", fallback(a, cls))}</span>`;
+    return tileHtml(a, cls);
+  };
+  // Decide how a content image sits in its frame, from its shape and the colour of its edges.
+  window.SignalFit = img => {
+    const f = img.closest(".art-art");
+    if (!f || !img.naturalWidth) return;
+    const r = f.getBoundingClientRect();
+    const fa = r.width / (r.height || 1), ia = img.naturalWidth / img.naturalHeight;
+    let edge = null;
+    try {
+      const W = 48, H = Math.max(8, Math.round(48 / ia));
+      const c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const x = c.getContext("2d", { willReadFrequently: true });
+      x.drawImage(img, 0, 0, W, H);
+      const d = x.getImageData(0, 0, W, H).data;
+      const px = [];
+      const at = (i, j) => { const k = (j * W + i) * 4; px.push([d[k], d[k + 1], d[k + 2]]); };
+      if (ia > fa) for (let i = 0; i < W; i++) { at(i, 0); at(i, H - 1); }   // bands above and below
+      else for (let j = 0; j < H; j++) { at(0, j); at(W - 1, j); }          // bands left and right
+      const mean = [0, 1, 2].map(ch => px.reduce((s, p) => s + p[ch], 0) / px.length);
+      const sd = Math.sqrt(px.reduce((s, p) => s + [0, 1, 2].reduce((t, ch) => t + (p[ch] - mean[ch]) ** 2, 0), 0) / (px.length * 3));
+      edge = { mean: mean.map(Math.round), sd };
+    } catch { /* a host that does not allow reading pixels */ }
+    if (edge && edge.sd < 14) { f.classList.add("is-fill"); f.style.background = `rgb(${edge.mean.join(",")})`; }
+    else if (Math.abs(ia - fa) / fa < 0.2 || f.classList.contains("art-item__art")) f.classList.add("is-cover");  // small squares: a centred crop reads best
+    else f.classList.add("is-blur");
+  };
+
+  // List: one featured item (the newest with a good picture) and compact rows, flat on the page like a music
+  // app's list, about six to a phone screen instead of two.
+  function metaHtml(a) {
+    const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);  // Beijing date
+    const promo = promoCount(a);
+    return `<div class="art-meta">${a.issue === today ? `<span class="art-meta__new">今天</span>` : ""}`
+      + `<span class="art-meta__src">${[a.publisher, readTime(a), a.published ? agoText(monthsAgo(a.published)) : ""].filter(Boolean).map(esc).join(" · ")}</span>`
+      + (promo ? `<span class="art-meta__promo">推广 ${promo}</span>` : "")
+      + (isSaved(a) ? `<span class="art-meta__saved"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>已收藏</span>` : "")
+      + `</div>`;
+  }
+  const guideOf = a => esc((a.summary || []).map(s => s.text).join(""));
+  function featureCard(a, i) {
+    const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    return `<article class="art-feature" data-art="${i}">
+      ${artHtml(a, "art-feature__art")}
+      <p class="art-feature__kicker">${a.issue === today ? "今日精选" : "精选"} · ${esc(tile(a).short)}</p>
+      <h3 class="art-feature__title"${hasChinese(a.title) ? ' lang="zh"' : ""}>${esc(a.title)}</h3>
+      <p class="art-feature__sum">${guideOf(a)}</p>
+      ${metaHtml(a)}
+    </article>`;
+  }
+  function itemRow(a, i) {
+    return `<article class="art-item" data-art="${i}">
+      ${artHtml(a, "art-item__art", true)}
+      <div class="art-item__main">
+        <h3 class="art-item__title"${hasChinese(a.title) ? ' lang="zh"' : ""}>${esc(a.title)}</h3>
+        <p class="art-item__sum">${guideOf(a)}</p>
+        ${metaHtml(a)}
+      </div>
+    </article>`;
+  }
+
   function feedCard(a, i) {
     const p = tile(a);
     const promo = promoCount(a);
@@ -198,7 +306,10 @@
     const hiddenId = a => "article:" + idOf(a);
     const hidden = arts.filter(a => window.SignalStore.has("hidden", hiddenId(a)));
     const shown = arts.map((a, i) => [a, i]).filter(([a]) => (filter === "all" || fmt(a) === filter) && !hidden.includes(a));
-    $("#articles-list").innerHTML = shown.map(([a, i]) => feedCard(a, i)).join("")
+    // The newest item with a good picture leads; the rest follow in order.
+    const lead = filter === "all" ? shown.find(([a]) => goodCover(a)) : null;
+    $("#articles-list").innerHTML = (lead ? featureCard(lead[0], lead[1]) : "")
+      + shown.filter(x => x !== lead).map(([a, i]) => itemRow(a, i)).join("")
       + (hidden.length ? `<button class="list-hidden" data-art-unhide>已隐藏 ${hidden.length} 条不感兴趣的内容 · 恢复</button>` : "");
     $("#articles-empty").classList.toggle("hidden", shown.length > 0);
     $("#articles-sample").classList.toggle("hidden", !data.sample);
@@ -222,6 +333,7 @@
     stopAudio();
     renderTop(a);
     $("#article-title").textContent = a.title;
+    $("#article-title").lang = hasChinese(a.title) ? "zh" : "en";
     const promo = promoCount(a);
     $("#article-tags").innerHTML = [
       a.format && a.format !== "article" ? `<span class="tag tag--source ${p.cls}">${esc(p.short)}</span>` : "",  // say what it is
@@ -286,9 +398,9 @@
           return `<button class="art-seg${g.promo ? " art-seg--promo" : ""}" data-t="${g.t}" style="left:${pct(g.t)}%;width:calc(${pct(end - g.t)}% - 2px)" aria-label="${mmss(g.t)}"></button>`;
         }).join("")}</div>
         <p class="art-tip" aria-live="polite">点一段或证据里的时间，从那里开始播。橙色是推广。</p>`;
-    } else if (a.cover) {  // a blog with a share image: show it where an event shows its poster
+    } else if (goodCover(a)) {  // a blog with a good share image: whole, on its own blur, never cropped
       media.classList.add("art-top--cover");
-      media.innerHTML = `<img class="art-top__cover" src="${esc(a.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+      media.innerHTML = artHtml(a, "art-top__frame");
     } else {  // nothing real to show: no placeholder tile on the article page (owner's feedback, 2026-12-01/02)
       media.classList.add("hidden");
     }
@@ -379,7 +491,7 @@
   let listTop = 0;  // where the list was, so coming back from an article lands on the same card
   // Long press on a card: 收藏 / 不感兴趣 (press-menu.js).
   window.SignalPress?.attach($("#articles-list"), {
-    selector: ".art-fcard, .art-row",
+    selector: ".art-feature, .art-item",
     actions: c => {
       const a = data.articles[+c.dataset.art];
       return [{ id: "save", label: isSaved(a) ? "取消收藏" : "收藏", icon: isSaved(a) ? "saved" : "save" }, { id: "hide", label: "不感兴趣", icon: "hide" }];
@@ -1086,11 +1198,21 @@
     const rail = navShown && nr.height > dr.height / 2;
     let bottom = 12, left = 8;
     if (readerOpen()) bottom = 12;
-    else if (detail.classList.contains("is-active") && !WIDE.matches) bottom = detail.querySelector(".detail-cta").offsetHeight + 8;
+    else if (detail.classList.contains("is-active") || (WIDE.matches && device.classList.contains("art-mode"))) bottom = detail.querySelector(".detail-cta").offsetHeight + 8;  // above the article's button row
     else if (navShown && !rail) bottom = nav.offsetHeight + 8;
     if (rail) left = nr.right - dr.left + 8;
+    // On a wide screen the bar does not stretch: at most 560 px, centred in the space it has.
+    if (WIDE.matches && device.classList.contains("art-mode")) {  // side by side: centre it under the article
+      const ar = detail.getBoundingClientRect();
+      left = ar.left - dr.left + 16;
+      var room = ar.width - 32;
+    } else var room = dr.width - left - 8;
+    const width = Math.min(room, 560);
+    if (room > width) left += (room - width) / 2;
     mini.style.bottom = `${bottom}px`;
     mini.style.left = `${left}px`;
+    mini.style.right = "auto";
+    mini.style.width = `${width}px`;
   }
 
   function render() {

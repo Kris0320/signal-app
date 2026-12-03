@@ -330,3 +330,93 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .psheet__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .psheet__chip { height: 34px; padding: 0 14px; border-radius: 17px; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 13.5px; font-weight: 600; }
 .psheet__offer { background: #fff; color: #1F1A2E; }
+
+/* ============================================================
+   Quality pass (design review, 2026-12-03): flat list on white with hairlines, one featured item, compact rows,
+   pictures shown whole on their own blur, neutral chips and tags; the violet accent only for actions, playing
+   and the 今天 mark.
+   ============================================================ */
+#articles-list { display: block; padding: 0 20px 24px; }
+.art-art { position: relative; display: block; overflow: hidden; background: var(--surface-container); isolation: isolate; }
+.art-art__img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+.art-art.is-cover .art-art__img { object-fit: cover; }
+/* fallback only, when the edges are busy and the shape differs: a soft, dim copy behind */
+.art-art__bg { display: none; position: absolute; inset: -14%; width: 128%; height: 128%; object-fit: cover; filter: blur(22px) saturate(1.1) brightness(0.9); }
+.art-art.is-blur .art-art__bg { display: block; }
+/* the brand's mark on its own abstract art */
+.art-art__badge { position: absolute; left: 6px; bottom: 6px; width: 24px; height: 24px; border-radius: 6px; object-fit: cover; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+/* last resort: the publisher's name, set small on a deep colour */
+.art-art--tile { display: flex; align-items: flex-end; padding: 8px; color: rgba(255, 255, 255, 0.92);
+  background: radial-gradient(120% 120% at 20% 10%, color-mix(in srgb, var(--tile) 70%, #fff 12%), var(--tile) 55%, color-mix(in srgb, var(--tile) 80%, #000)); }
+.art-art--tile b { font-size: 11.5px; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.art-feature { position: relative; padding: 6px 10px 18px; margin: 0 -10px; cursor: pointer; border-radius: 14px; }
+.art-feature__art { aspect-ratio: 16 / 10; border-radius: 14px; }
+.art-feature__kicker { margin: 14px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--primary); }
+.art-feature__title { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; color: var(--on-surface);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.art-feature__sum { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--on-surface-variant);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.art-item { position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 14px 10px; margin: 0 -10px; cursor: pointer; border-radius: 14px; }
+/* hairline separators, inset like iOS lists, straight even though rows have rounded corners for the selected state */
+.art-feature::after, .art-item::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 0.5px; background: var(--outline-variant); }
+.art-item::after { left: 100px; }
+.is-current::after, .is-current + .art-item::after { opacity: 0; }
+.art-item__art { width: 76px; height: 76px; flex: none; border-radius: 10px; }
+.art-item__main { flex: 1; min-width: 0; }
+.art-item__title { margin: 0; font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--on-surface);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.art-item__sum { margin: 3px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--on-surface-variant);
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.art-item:active, .art-feature:active { background: var(--surface-container-low); }
+
+.art-meta { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--outline); white-space: nowrap; min-width: 0; }
+.art-meta__src { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.art-meta__new { flex: none; color: var(--primary); font-weight: 600; }
+.art-meta__promo { flex: none; color: #B4521F; }
+.art-meta__saved { flex: none; display: inline-flex; align-items: center; gap: 2px; }
+
+/* Chips and search: neutral; the selected chip is ink, not tinted */
+.screen--articles .chip { background: var(--surface-container); border-color: transparent; color: var(--on-surface); }
+.screen--articles .chip.is-selected { background: var(--on-surface); color: #fff; }
+.screen--articles .chip.is-selected .chip__check { display: none; }
+.screen--articles .search-trigger { background: var(--surface-container); }
+
+/* Detail: neutral tags; the picture whole on its blur */
+.screen--article .tag, .screen--article .tag--source { background: var(--surface-container); color: var(--on-surface-variant); }
+.screen--article button.art-tag--promo { background: #FFF1EA; color: #B4521F; }
+.art-top--cover { margin: 4px 16px 12px; }
+.art-top__frame { aspect-ratio: 16 / 10; border-radius: 16px; }
+
+/* iPad: the open item is a soft grey row, not an outline */
+@media (min-width: 768px) {
+  #articles-list .is-current { outline: none; background: var(--surface-container); }
+}
+
+/* Compact header: title and search in one row, one row of small chips (~100 px instead of ~190 px) */
+.art-head { min-height: 52px; padding: 6px 12px 2px 20px; }
+.art-head .page-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.art-head__search { color: var(--on-surface); }
+.screen--articles #articles-chips { padding: 4px 20px 10px; gap: 8px; }
+.screen--articles #articles-chips .chip { height: 32px; padding: 0 14px; font-size: 13.5px; border-radius: 16px; }
+
+/* Events, same quality pass: one header row (place + search), one row of small chips, neutral tags */
+.topbar--feed { min-height: 52px; padding: 6px 12px 2px 12px; }
+.screen--feed .location-switcher__label { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.feed-head__search { color: var(--on-surface); }
+.screen--feed #feed-chips { padding: 4px 20px 10px; gap: 8px; }
+.screen--feed #feed-chips .chip { height: 32px; padding: 0 14px; font-size: 13.5px; border-radius: 16px; background: var(--surface-container); border-color: transparent; color: var(--on-surface); }
+.screen--feed #feed-chips .chip.is-selected { background: var(--on-surface); color: #fff; }
+.screen--feed #feed-chips .chip.is-selected .chip__check { display: none; }
+.screen--feed .event-card .tag, .screen--feed .event-card .source-badge { background: var(--surface-container); color: var(--on-surface-variant); }
+.screen--feed .event-card { border-bottom: 0; }
+.screen--feed .event-card::after { content: ""; position: absolute; left: 84px; right: 8px; bottom: 0; height: 0.5px; background: var(--outline-variant); }
+.screen--feed .event-card:last-child::after { display: none; }
+
+/* Chinese titles: a size down and a lighter weight. A Chinese character fills its whole square and bold strokes are
+   dense, so at the same size two lines of Chinese look heavier than two lines of English (design review). */
+.art-item__title[lang="zh"] { font-size: 15px; line-height: 1.45; letter-spacing: 0.01em; }
+.art-feature__title[lang="zh"] { font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 0.01em; }
+.screen--article .detail-title[lang="zh"] { font-size: 23px; font-weight: 600; line-height: 1.4; letter-spacing: 0.01em; }

@@ -3,27 +3,27 @@
    ============================================================ */
 
 :root {
-  /* M3 tonal palette (indigo accent) */
+  /* Neutral surfaces and text, one accent used sparingly (design review, 2026-12-03) */
   --primary: #6A3DFF;  /* vivid violet (owner, 2026-12-03: the old dusty indigo felt dated) */
   --on-primary: #FFFFFF;
-  --primary-container: #EDE7FF;
+  --primary-container: #EFEAFF;
   --on-primary-container: #22105E;
 
-  --secondary-container: #ECE8FB;
-  --on-secondary-container: #1E1838;
+  --secondary-container: #EFEFF2;
+  --on-secondary-container: #111114;
 
-  --surface: #FBF8FD;
-  --surface-dim: #DCD9DE;
+  --surface: #FFFFFF;
+  --surface-dim: #D9D9DE;
   --surface-container-lowest: #FFFFFF;
-  --surface-container-low: #F5F2F7;
-  --surface-container: #EFEDF1;
-  --surface-container-high: #E9E7EC;
-  --surface-container-highest: #E3E1E6;
+  --surface-container-low: #F7F7F8;
+  --surface-container: #F1F1F3;
+  --surface-container-high: #EAEAED;
+  --surface-container-highest: #E2E2E6;
 
-  --on-surface: #1B1B21;
-  --on-surface-variant: #46464F;
-  --outline: #76767F;
-  --outline-variant: #C7C5D0;
+  --on-surface: #111114;
+  --on-surface-variant: #5F5F68;
+  --outline: #8A8A93;
+  --outline-variant: #DCDCE1;
 
   --tag-pink: #F5D3E3;
   --tag-pink-on: #5A1F3C;
@@ -879,7 +879,7 @@ input { font-family: inherit; }
 .nav-btn__icon svg { width: 26px; height: 26px; transition: transform 0.2s ease; }
 .nav-btn .ic-dot { fill: currentColor; }
 .nav-btn { color: #8A8A94; }
-.nav-btn.is-active { color: var(--primary); }
+.nav-btn.is-active { color: var(--on-surface); }  /* neutral: the accent is kept for actions and playing */
 .nav-btn.is-active .nav-btn__label { font-weight: 600; }
 .nav-btn.is-active .ic-body { fill: currentColor; }
 .nav-btn.is-active .ic-line { stroke: var(--surface); }  /* cut-outs in the bar's own colour */
@@ -1166,3 +1166,9 @@ html.on-videos, html.on-videos body { background: #0E0E12; }
   html.on-videos #bottom-nav .nav-btn.is-active .ic-line { stroke: #0E0E12; }
   html.on-videos #bottom-nav .nav-btn.is-active .ic-dot { fill: #0E0E12; }
 }
+
+/* Event pictures shown whole (frame.js): the poster contained, a dim blur of it behind */
+.is-framed { position: relative; isolation: isolate; background: #1B1B1F; }
+.is-framed > img:not(.frame-bg) { position: relative; object-fit: contain !important; transform: none !important; }
+.frame-bg { position: absolute; inset: -16%; width: 132% !important; height: 132% !important; object-fit: cover !important; transform: none !important;
+  filter: blur(14px) saturate(1.15) brightness(0.8); }

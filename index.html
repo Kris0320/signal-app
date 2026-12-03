@@ -11,14 +11,14 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Signal" />
-  <meta name="theme-color" content="#FBF8FD" id="theme-color" />
+  <meta name="theme-color" content="#FFFFFF" id="theme-color" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="styles.css?v=20261203-7" />
+  <link rel="stylesheet" href="styles.css?v=20261203-9" />
   <link rel="stylesheet" href="videos.css?v=20261203-3" />
-  <link rel="stylesheet" href="articles.css?v=20261203-11" />
+  <link rel="stylesheet" href="articles.css?v=20261203-20" />
 </head>
 <body>
   <div class="device">
@@ -33,15 +33,11 @@
           <span class="location-switcher__label" id="location-label">AI 活动</span>
           <svg class="location-switcher__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
+        <!-- search moved into the header row (design review, 2026-12-03) -->
+        <button class="icon-btn feed-head__search" data-action="open-search" aria-label="搜索活动、讲者、场地">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
       </header>
-
-      <div class="search-trigger" data-action="open-search" role="button" tabindex="0">
-        <svg class="search-trigger__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"/>
-          <path d="M20 20l-3.5-3.5"/>
-        </svg>
-        <span class="search-trigger__text">搜索活动、讲者、场地</span>
-      </div>
 
       <div class="chip-row" id="feed-chips" role="tablist" aria-label="快捷筛选"></div>
 
@@ -86,17 +82,13 @@
 
     <!-- ============ ARTICLES (logic in articles.js, styles in articles.css; layout copied from Discover) ============ -->
     <section class="screen screen--articles is-active" data-screen="articles" lang="zh-CN">
-      <header class="topbar topbar--saved">
+      <!-- One compact header row: title and a search button (design review, 2026-12-03) -->
+      <header class="topbar topbar--saved art-head">
         <h1 class="page-title">精选文章</h1>
+        <button class="icon-btn art-head__search" data-art-soon="搜索文章" aria-label="搜索文章、账号">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
       </header>
-
-      <div class="search-trigger" data-art-soon="搜索文章" role="button" tabindex="0">
-        <svg class="search-trigger__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"/>
-          <path d="M20 20l-3.5-3.5"/>
-        </svg>
-        <span class="search-trigger__text">搜索文章、账号</span>
-      </div>
 
       <div class="chip-row" id="articles-chips" role="tablist" aria-label="按平台筛选"></div>
 
@@ -364,13 +356,14 @@
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
   </div>
 
+  <script src="frame.js?v=20261203-1"></script>
   <script src="img-timeout.js?v=20261202-2"></script>
   <script src="saved-store.js?v=20261202-1"></script>
   <script src="press-menu.js?v=20261203-1"></script>
   <script src="edge-back.js?v=20261202-1"></script>
-  <script src="script.js?v=20261203-1"></script>
+  <script src="script.js?v=20261203-2"></script>
   <script src="videos.js?v=20261203-5"></script>
-  <script src="articles.js?v=20261203-11"></script>
+  <script src="articles.js?v=20261203-20"></script>
   <script src="saved.js?v=20261202-2"></script>
 </body>
 </html>
