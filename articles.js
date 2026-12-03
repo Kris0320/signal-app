@@ -608,16 +608,20 @@
     // Drag the top bar to any height and the drawer stays there (owner's request, 2026-12-03), so the guide above
     // and the original below can be read side by side. Low enough, the page above takes taps and scrolls again;
     // dragged near the bottom, it closes. The height holds for this visit.
+    // A tap on the bar switches between full height and the last lowered height (half the first time), like the
+    // sheets in Apple Maps; ✕, a tap on the dimmed page, or a drag to the bottom closes it.
     const grab = detail.querySelector(".reader__grab");
-    let y0 = null, h0 = 0, h = 0;
+    let y0 = null, h0 = 0, h = 0, moved = false, lastLow = null;
     const maxH = () => detail.clientHeight * 0.92;
     grab.addEventListener("pointerdown", e => {
       if (e.target.closest("a, button")) return;
-      y0 = e.clientY; h0 = h = reader.box.offsetHeight; grab.setPointerCapture(e.pointerId);
+      y0 = e.clientY; h0 = h = reader.box.offsetHeight; moved = false; grab.setPointerCapture(e.pointerId);
       reader.box.style.transition = "none";
     });
     grab.addEventListener("pointermove", e => {
       if (y0 == null) return;
+      if (Math.abs(e.clientY - y0) > 6) moved = true;
+      if (!moved) return;
       h = Math.max(60, Math.min(maxH(), h0 - (e.clientY - y0)));
       reader.box.style.height = `${h}px`;
       setReaderHeight(h, false);
@@ -626,8 +630,15 @@
       if (y0 == null) return;
       y0 = null;
       reader.box.style.transition = "";
+      if (!moved) {   // a tap
+        const full = !reader.box.classList.contains("is-lowered");
+        const low = lastLow || detail.clientHeight * 0.5;
+        setReaderHeight(full ? low : maxH(), true);
+        return;
+      }
       if (h < 150) { closeReader(); return; }
       if (h > maxH() - 40) h = maxH();   // near the top: snap to full
+      else lastLow = h;
       setReaderHeight(h, true);
     };
     grab.addEventListener("pointerup", end);
