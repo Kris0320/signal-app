@@ -60,7 +60,7 @@ A blog post or article's 读原文 button opens the text in a bottom drawer inst
 Open the site once with `#readkey=<key>` on a device to save the key (`#readkey=off` removes it). A home-screen app has its own storage: there, tap the 精选文章 title five times to enter the key. Redeploy after changing the variables.
 
 ### Listening voice (Google Chirp 3 HD)
-`api/tts.js` turns a passage into speech with Google Cloud Text-to-Speech. To set it up: in a Google Cloud project, enable the Cloud Text-to-Speech API (billing must be on; the first million characters a month of Chirp 3 HD voices are free), create an API key restricted to that API, and add it to the Vercel project as `GOOGLE_TTS_KEY`, then redeploy. Voices can be changed with `GOOGLE_TTS_VOICE_ZH` / `GOOGLE_TTS_VOICE_EN` (default `cmn-CN-Chirp3-HD-Aoede`, `en-US-Chirp3-HD-Aoede`). Without the key, listening uses the device's own voice.
+`api/tts.js` turns a passage into speech with Google Cloud Text-to-Speech. To set it up: in a Google Cloud project, enable the Cloud Text-to-Speech API (billing must be on; the first million characters a month of Chirp 3 HD voices are free), create an API key restricted to that API, and add it to the Vercel project as `GOOGLE_TTS_KEY`, then redeploy. Voices can be changed with `GOOGLE_TTS_VOICE_ZH` / `GOOGLE_TTS_VOICE_EN` (default `cmn-CN-Chirp3-HD-Aoede`, `en-US-Chirp3-HD-Aoede`). Visitors hear the guide and the original's opening in this voice too; the whole original needs a read key. Without the key, listening uses the device's own voice.
 
 ### Curated events
 `data/events.curated.json` holds the hand-picked AI events for cities without a connector. Only what the listing shows is recorded; unknown times and prices are left out.

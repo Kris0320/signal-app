@@ -995,8 +995,10 @@
     if (!a) return;
     offer = false;
     E.stop();
-    Cloud.unlock();  // inside the tap, before anything waits
-    let passages, part = "", full = false;
+    // Inside the tap, before anything waits: iOS lets audio and speech start only from a tap.
+    Cloud.unlock();
+    if (CAN_SPEAK) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); }
+    let passages, part = "";
     if (kind === "zh") passages = guidePassages(a);
     else {
       showMini(a, "正在获取原文…");
@@ -1004,10 +1006,10 @@
       if (error) { toast(error); if (!E.q.length) hideMini(); return; }
       passages = originalPassages(a, body);
       part = body.access === "full" ? "全文" : "开头部分";
-      full = body.access === "full";
     }
-    // The natural voice when it is set up (the original only with a read key); else the device's own voice.
-    const cloud = (kind === "zh" || full) && await probeTts();
+    // The natural voice when it is set up (for everyone: the guide, and the original's opening or, with a key, all of
+    // it); else the device's own voice.
+    const cloud = await probeTts();
     if (!cloud && !CAN_SPEAK) { toast("这个浏览器不支持朗读"); return; }
     E = cloud ? Cloud : Speaker;
     E.load(passages, kind, { article: a, kind, part, passages, voice: cloud ? "natural" : "device" });
