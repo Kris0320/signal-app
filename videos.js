@@ -56,11 +56,14 @@
     if (m >= 1) return `${m} 个月前`;
     const [y, mo, d] = iso.split("-").map(Number);
     const days = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(y, mo - 1, d)) / 864e5);
-    if (days <= 0) return "今天发布";
+    if (days <= 0) return "今天";
     if (days === 1) return "昨天";
     if (days < 7) return `${days} 天前`;
     return `${Math.floor(days / 7)} 周前`;
   }
+  // On list cards, where a purple "今天" can sit next to it (added to Signal today), the age says what it counts: the
+  // author's publishing (owner, 2026-12-03). Next to a date that already says 发布, the plain form is used.
+  const agoPub = iso => `${ago(iso)}发布`;
   const viewsText = v => (v == null ? "" : v >= 10000 ? `${+(v / 10000).toFixed(1)}万播放` : `${v}播放`);
   const OLD_NOTICE = "发布已超过 12 个月，里面的数据和产品情况可能已经变化。";
 
@@ -158,7 +161,7 @@
         <div class="vhead">
           ${i === 0 && data.sample ? `<p class="vsample">示例数据，只用来展示界面</p>` : ""}
           <h2 class="vtitle">${esc(v.title)}</h2>
-          <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· ${esc(viewsText(v.views))}${v.published ? ` · ${ago(v.published)}` : ""}</span>${chip}${saveBtn(v)}</div>
+          <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· ${esc(viewsText(v.views))}${v.published ? ` · ${agoPub(v.published)}` : ""}</span>${chip}${saveBtn(v)}</div>
           ${months != null && months > 12 ? `<div class="vold">${OLD_NOTICE}</div>` : ""}
         </div>
         <p class="vlede">${(v.summary || []).map(s => esc(s.text)).join("")}</p>
