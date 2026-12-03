@@ -12,7 +12,9 @@
     "dev": "node scripts/dev-server.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@mozilla/readability": "^0.6.0",
-    "linkedom": "^0.18.15"
+    "linkedom": "^0.18.15",
+    "zod": "^4.6.7"
   }
 }

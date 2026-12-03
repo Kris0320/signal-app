@@ -9,6 +9,9 @@
     },
     "api/img.js": {
       "includeFiles": "data/videos.published.json"
+    },
+    "api/analyze.js": {
+      "maxDuration": 300
     }
   }
 }
