@@ -45,11 +45,14 @@
     if (m >= 1) return `${m} 个月前`;
     const [y, mo, d] = iso.split("-").map(Number);
     const days = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(y, mo - 1, d)) / 864e5);
-    if (days <= 0) return "今天发布";
+    if (days <= 0) return "今天";
     if (days === 1) return "昨天";
     if (days < 7) return `${days} 天前`;
     return `${Math.floor(days / 7)} 周前`;
   }
+  // On list cards, where a purple "今天" can sit next to it (added to Signal today), the age says what it counts: the
+  // author's publishing (owner, 2026-12-03). Next to a date that already says 发布, the plain form is used.
+  const agoPub = iso => `${ago(iso)}发布`;
   const OLD_NOTICE = "发布已超过 12 个月，里面的数据和产品情况可能已经变化。";
   const promoCount = a => (a.promotion || []).filter(p => p.kind === "promo").length;
 
@@ -196,7 +199,7 @@
     const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);  // Beijing date
     const promo = promoCount(a);
     return `<div class="art-meta">${a.issue === today ? `<span class="art-meta__new">今天</span>` : ""}`
-      + `<span class="art-meta__src">${[a.publisher, readTime(a), a.published ? ago(a.published) : ""].filter(Boolean).map(esc).join(" · ")}</span>`
+      + `<span class="art-meta__src">${[a.publisher, readTime(a), a.published ? agoPub(a.published) : ""].filter(Boolean).map(esc).join(" · ")}</span>`
       + (promo ? `<span class="art-meta__promo">推广 ${promo}</span>` : "")
       + (isSaved(a) ? `<span class="art-meta__saved"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>已收藏</span>` : "")
       + `</div>`;
@@ -227,7 +230,7 @@
     const p = tile(a);
     const promo = promoCount(a);
     const saved = isSaved(a);
-    const meta = [a.publisher, readTime(a), a.published ? ago(a.published) : ""].filter(Boolean).map(esc).join(" · ");
+    const meta = [a.publisher, readTime(a), a.published ? agoPub(a.published) : ""].filter(Boolean).map(esc).join(" · ");
     // Saving is a swipe action now (owner's call, 2026-12-02); the card only shows whether it is saved.
     const savedMark = saved ? ` <span class="saved-tag"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>已收藏</span>` : "";  // status text, not a button
     const promoTag = promo ? `<span class="art-promo">推广 ${promo}</span>` : "";
@@ -257,7 +260,7 @@
       ? `<img class="art-row__thumb" src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="${refPolicy(a.avatar)}" onerror="this.outerHTML=this.dataset.next" data-next="${esc(logoHtml)}">`
       : logoHtml;
     // The platform is named once, as text at the start of the meta line (no separate tag).
-    const rowMeta = [a.format === "post" ? a.platform : (a.platform || p.short).replace("微信", ""), a.publisher, readTime(a), a.published ? ago(a.published) : ""]
+    const rowMeta = [a.format === "post" ? a.platform : (a.platform || p.short).replace("微信", ""), a.publisher, readTime(a), a.published ? agoPub(a.published) : ""]
       .filter(Boolean).map(esc).join(" · ");
     return `<article class="art-row" data-art="${i}">
       <div class="art-row__main">
@@ -307,7 +310,7 @@
         <div class="event-card__meta">
           <span>${esc(a.publisher)}</span>
           ${a.format && a.format !== "article" && a.platform ? `<span class="dot"></span><span>${esc(a.platform)}</span>` : ""}
-          ${a.published ? `<span class="dot"></span><span>${ago(a.published)}</span>` : ""}
+          ${a.published ? `<span class="dot"></span><span>${agoPub(a.published)}</span>` : ""}
           ${a.length ? `<span class="dot"></span><span>${esc(a.length.split("，")[0])}</span>` : ""}
           ${promo ? `<span class="dot"></span><span class="art-promo">推广 ${promo}</span>` : ""}
         </div>
