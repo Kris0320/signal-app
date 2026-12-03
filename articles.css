@@ -437,7 +437,7 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 }
 
 /* Full player text view (read along): passages in reading layout, the current one bright, the rest faded back,
-   soft fades at the top and bottom. Phone: tap the cover to switch. iPad landscape: always beside the controls. */
+   soft fades at the top and bottom. Phone: the whole player. iPad landscape: beside the cover and controls. */
 .psheet__text { display: none; overflow-y: auto; overscroll-behavior: contain; padding: 30% 0 40%;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 78%, transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 78%, transparent 100%); }
@@ -446,16 +446,23 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .psheet__text p small { display: block; margin-bottom: 2px; font-size: 12px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.45); }
 .psheet__text p.is-now { color: #fff; font-size: 19px; font-weight: 600; }
 .psheet__text p.is-now small { color: #C9B8FF; }
-.psheet.show-text .psheet__art, .psheet.show-text .psheet__now { display: none; }
-.psheet.show-text .psheet__text { display: block; flex: 1; min-height: 0; }
-.psheet__art, .psheet__now { cursor: pointer; }
+/* Phone: the text is the player (owner, 2026-12-03); the cover is a small picture beside the title. */
+.psheet__art, .psheet__now { display: none; }
+.psheet__text { display: block; flex: 1; min-height: 0; }
+.psheet__meta { flex-direction: row; align-items: center; gap: 12px; }
+.psheet__mt { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.psheet__meta .psheet__title { font-size: 18px; }
+.psheet__thumb { flex: none; display: inline-flex; }
+.psheet__thumbimg { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; background: #3A3152; color: #EDE7FF; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
 @media (min-width: 900px) and (orientation: landscape) {
   .psheet__body { width: min(100%, 1100px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     grid-template-rows: minmax(0, 1fr) auto auto auto auto; column-gap: 64px; row-gap: 16px; padding: 8px 48px 0; }
   .psheet__body > :not(.psheet__text) { grid-column: 1; }
-  .psheet__now { display: none; }
-  .psheet__text, .psheet.show-text .psheet__text { display: block; grid-column: 2; grid-row: 1 / -1; min-height: 0; }
-  .psheet.show-text .psheet__art { display: flex; }
+  .psheet__text { display: block; grid-column: 2; grid-row: 1 / -1; min-height: 0; }
+  .psheet__art { display: flex; }   /* room for the big cover beside the text */
+  .psheet__thumb { display: none; }
+  .psheet__meta .psheet__title { font-size: 21px; }
   .psheet__text p { font-size: 18px; }
   .psheet__text p.is-now { font-size: 22px; }
 }
