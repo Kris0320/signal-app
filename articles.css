@@ -519,11 +519,12 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .screen--search .section-label { padding-left: var(--gutter); padding-right: var(--gutter); }
 .screen--search .chip-grid { padding-left: var(--gutter); padding-right: var(--gutter); }
 .screen--search .search-scroll #search-results { padding: 0 calc(var(--gutter) - 8px); }
-/* A pop-up panel (place picker, event dates, the long-press menu) is on top of everything, the listening bar
-   included: the bar steps aside while one is open (owner, 2026-12-03). The reading drawer is the exception: the bar
+/* A pop-up panel (any bottom drawer, the long-press menu) is on top of everything, the listening bar included: the
+   bar steps aside while one is open (owner, 2026-12-03; made general the same day, after the paste panel hit it too). The reading drawer is the exception: the bar
    sits at its bottom on purpose, to listen to the text being read. */
-.device:has(#city-drawer:not(.hidden), #calendar-drawer:not(.hidden)) .pmini,
+.device:has(.drawer:not(.hidden):not(.reader)) .pmini,   /* every pop-up panel (place, dates, paste a link, ...) */
 body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: translateY(12px); }
+.device.is-listening .atoast { bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 84px); }   /* above the listening bar */
 .pmini { transition: opacity 0.18s ease, transform 0.18s ease; }
 
 /* Paste a link (articles.js "Paste a link") */
