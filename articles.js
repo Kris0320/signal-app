@@ -1066,16 +1066,19 @@
         const g = c.getContext("2d", { willReadFrequently: true });
         g.drawImage(img, 0, 0, n, n);
         const d = g.getImageData(0, 0, n, n).data;
-        let x = 0, y = 0, w = 0;   // saturation-weighted mean hue, so a white page with a red logo reads as red
+        let x = 0, y = 0, w = 0, light = 0;   // saturation-weighted mean hue, so a white page with a red logo reads as red
         for (let i = 0; i < d.length; i += 4) {
           const r = d[i] / 255, gg = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
           const sat = mx - mn;
+          light += (mx + mn) / 2;
           if (sat < 0.12 || mx < 0.12) continue;
           let h = mx === r ? ((gg - b) / sat) % 6 : mx === gg ? (b - r) / sat + 2 : (r - gg) / sat + 4;
           h *= 60;
           x += Math.cos(h * Math.PI / 180) * sat; y += Math.sin(h * Math.PI / 180) * sat; w += sat;
         }
-        if (w > 4) {
+        // A light cover with little colour (paper, beige, white designs) gets the warm tone (owner, 2026-12-03).
+        if (light / (n * n) > 0.6 && w / (n * n) < 0.08) t = "ember";
+        else if (w > 4) {
           const hue = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
           t = hue >= 75 && hue < 195 ? "teal" : hue >= 195 && hue < 300 ? "indigo" : "ember";
         }
@@ -1084,7 +1087,8 @@
       if (E.meta?.article === a) set(t);
     };
     img.onerror = () => tones.set(src, "indigo");
-    img.src = src;
+    // Its own address: a copy of the cover already cached without CORS (the page's <img>) would refuse to be read.
+    img.src = src + (src.includes("?") ? "&" : "?") + "tone=1";
   }
 
   let mini = null, sheet = null, lit = null, offer = false, tick = null, shownArt = null, textFor = null, lastK = -1;
