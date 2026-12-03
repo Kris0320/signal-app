@@ -1275,6 +1275,331 @@
       ]
     },
     {
+      "n": "D20261203-3",
+      "issue": "2026-12-03",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+      "cover": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/CellGemma-V2.width-1300.png",
+      "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+      "publisher": "Google DeepMind",
+      "platform": "Google DeepMind 网站",
+      "length": "约 1200 词",
+      "published": "2026-12-01",
+      "summary": [
+        {
+          "text": "文章发布开源模型 CellGemma，用来预测人体细胞对候选药物、免疫信号和基因改动的反应，帮助研究者先做大规模的虚拟筛选。",
+          "a": [
+            "predicting cellular responses to candidate treatments"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中说，团队与学术伙伴在实验室验证了模型的预测：模型挑出的药物让原本对 CAR T 免疫疗法不敏感的肿瘤细胞变得敏感。",
+          "a": [
+            "identified candidate drugs that sensitize previously resistant tumor cells"
+          ],
+          "t": []
+        },
+        {
+          "text": "模型以 Apache 2.0 许可开放，文中说可以在单块工作站显卡上运行。",
+          "a": [
+            "directly on a single modern workstation GPU"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（介绍一个开源模型的设计，以及一次实验室验证）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者介绍 CellGemma 的用途：通过预测细胞对药物的反应，帮研究者虚拟筛选上千种药物和基因靶点，再挑最有希望的去做实验。{a:helps researchers screen thousands of drugs and gene targets virtually}"
+        },
+        {
+          "h": "The challenge: Predicting how cells adapt",
+          "text": "作者说，一种药在细胞内往往引发连锁反应，结果还取决于细胞类型，研究者常凭直觉在实验台上逐个试，又慢又贵。{a:This physical trial-and-error process is slow and expensive}"
+        },
+        {
+          "h": "Our approach: A single, lightweight model for all lab environments",
+          "text": "模型基于 Gemma 4 E4B 架构，用超过 5.64 亿个细胞状态训练，能预测四类干预的效果，还能模拟多个基因同时改动。{a:Trained on more than 564 million cell states}"
+        },
+        {
+          "h": "Under the hood: How CellGemma captures biological signal",
+          "text": "文中列出三个设计：每个基因作为一个完整的词、给细胞配上药物分子结构和蛋白网络等背景、只预测相对平均反应发生变化的基因。{a:we made three key design choices}"
+        },
+        {
+          "h": "From prediction to the lab: What CellGemma achieved",
+          "text": "团队用模型做了超过一百万次虚拟模拟，筛出能提高肿瘤细胞表面 GPNMB 的药物；在甲状腺癌细胞系上，预先用药后 CAR T 细胞清除了肿瘤细胞。{a:run over a million virtual simulations}"
+        },
+        {
+          "h": "Getting started with CellGemma",
+          "text": "文中给出预印本、试用和下载渠道，并邀请研究团队提交合作意向。{a:Express interest in collaboration}"
+        }
+      ],
+      "tools": [
+        "CellGemma",
+        "Gemma 4 E4B",
+        "Hugging Face",
+        "Google Colab",
+        "Google AI Studio"
+      ],
+      "content": [
+        "模型基于 Gemma 4 E4B 架构，文中说不需要昂贵的云计算集群。{a:Built on the Gemma 4 E4B architecture}（§Our approach: A single, lightweight model for all lab environments）",
+        "训练数据超过 5.64 亿个细胞状态，覆盖四类干预：化学药物、细胞因子、CRISPR 基因改动、患者肿瘤数据中的真实治疗。{a:Trained on more than 564 million cell states}（§Our approach: A single, lightweight model for all lab environments）",
+        "模型大小是团队去年 27B 模型的六分之一。{a:At one-sixth the size of our 27B model from last year}（§Under the hood: How CellGemma captures biological signal）",
+        "模型为近 2 万个人类基因各设一个专用 token，把每个细胞表示为按活跃基因排列的\"细胞句子\"。{a:we gave CellGemma nearly 20,000 dedicated tokens}（§Under the hood: How CellGemma captures biological signal）",
+        "文中说它是研究中唯一在全部 32 项基准评测上都超过群体平均的模型。{a:the only model in our study to beat the population average across all 32 benchmark evaluations}（§Under the hood: How CellGemma captures biological signal）",
+        "实验目标是让抗原低或阴性的肿瘤细胞对靶向 GPNMB 的 CAR T 细胞敏感；虚拟筛选覆盖近 2 万个人类基因和 1.5 万种药物。{a:a chemical screen of 15,000 drugs}（§From prediction to the lab: What CellGemma achieved）",
+        "在 GPNMB 低或检测不到的甲状腺癌细胞系上，几种被优先推荐的药物提高了 GPNMB 蛋白表达；预处理后 CAR T 细胞清除了肿瘤细胞，单用 CAR T 不能。{a:while CAR T cells alone could not}（§From prediction to the lab: What CellGemma achieved）",
+        "模型可在 Hugging Face、Google Colab 和 Google AI Studio 上试用。{a:Available on Hugging Face, Google Colab, and Google AI Studio}（§Getting started with CellGemma）"
+      ],
+      "quotes": [
+        "「A prediction is only valuable if it works in real cells.」（中文：预测只有在真实细胞里成立才有价值。）{a:A prediction is only valuable if it works in real cells}",
+        "「A drug rarely does just one thing inside a cell.」（中文：一种药在细胞内很少只做一件事。）{a:A drug rarely does just one thing inside a cell}"
+      ],
+      "promotion": [
+        {
+          "text": "文中邀请研究团队通过表单申请合作：「We are looking to partner with a select number of research teams」（中文：我们正在寻找少数几个研究团队合作）{a:We are looking to partner with a select number of research teams}",
+          "kind": "promo"
+        },
+        {
+          "text": "作者用\"我们\"介绍自家模型：「CellGemma captures nearly 50% more true biological signal than a simple statistical average」（中文：CellGemma 捕捉到的真实生物信号比简单统计平均多近 50%）{a:CellGemma captures nearly 50% more true biological signal than a simple statistical average}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "文中给出预印本题目《Predicting Transcriptional Responses to Diverse Perturbations with CellGemma》和模型下载渠道。"
+        ]
+      },
+      "audience": [
+        "关心 AI 怎么用在药物研发和生物医学上的读者。文中有 CAR T、CRISPR、基因表达等术语，需要一点生物学背景，不需要会编程。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261203-4",
+      "issue": "2026-12-03",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/training-swarms",
+      "cover": "https://huggingface.co/blog/assets/training-swarms/thumbnail.png",
+      "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
+      "publisher": "Hugging Face",
+      "platform": "Hugging Face 博客",
+      "length": "约 2800 词",
+      "published": "2026-11-26",
+      "summary": [
+        {
+          "text": "文章是系列的第一篇，讨论多个智能体互相沟通是真的有帮助，还是只是多花了算力。",
+          "a": [
+            "does it actually help, or are we just spending more compute"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者让四个共用同一个小模型的智能体合作排序数字，用强化学习训练它们传递信息，训练成功率从 6.6% 升到 82.3%。",
+          "a": [
+            "training success rose from 6.6% to 82.3%"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中附有在 Hugging Face Jobs 上复现的步骤，作者说约需五小时、两块 H200、约 50 美元。",
+          "a": [
+            "which costs roughly $50"
+          ],
+          "t": []
+        }
+      ],
+      "type": "实操演示（带可复现的训练示例）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者说这是一个系列，每篇附可复现的例子；多智能体系统难以调好，智能体需要通过训练才能学会沟通。{a:The model needs to learn to communicate through training}"
+        },
+        {
+          "h": "The rise of the swarms",
+          "text": "作者列举近期的智能体群案例，有成果也有失控，并说规模大本身不能证明合作起了作用。{a:A big swarm isn't, by itself, evidence that cooperation helped}"
+        },
+        {
+          "h": "Did cooperation help, or did we just spend more?",
+          "text": "作者说公平的比较要在相同预算下进行：把总 token 平分给四个智能体，看它们能否胜过独自用完全部预算的一个智能体。{a:the fairer comparison is at an equal budget}"
+        },
+        {
+          "h": "Multi-agent Systems and Reinforcement Learning",
+          "text": "文中介绍多智能体强化学习的三个难点，以及\"集中训练、分散执行\"的做法和两种组织方式。{a:centralized training with decentralized execution}"
+        },
+        {
+          "h": "Our first experiment: four agents ordering numbers",
+          "text": "四个智能体各拿到一个 1 到 99 的数字，只有互相传递信息才能交出完整排好序的列表；它们共用一个 Qwen3-0.6B 模型。{a:one shared Qwen3-0.6B policy}"
+        },
+        {
+          "h": "A team reward and eight attempts at each problem",
+          "text": "成功的团队按用掉的 token 扣减奖励，失败得零分；每个问题采样八次，按组内平均计算优劣。{a:A successful team receives a reward reduced by the tokens it uses}"
+        },
+        {
+          "h": "Our Results",
+          "text": "75 次更新后，团队在 32 道留出题中解出 26 道，每次尝试用的 token 少了 37.4%，广播消息反而增多。{a:the four-agent team solved 26 of 32 held-out problems}"
+        },
+        {
+          "h": "More retries or a trained team?",
+          "text": "作者比较未训练的团队试八次取最好、与训练后的团队试一次：前者成功率 37.5%、约 10.3 万 token，后者 82.3%、约 8000 token。{a:spends about 13 times as many tokens}"
+        },
+        {
+          "h": "Infrastructure",
+          "text": "原实验用一块 H200 训练、七块 H200 生成对话，文中列出全部训练参数。{a:one H200 for the trainer and seven H200s running vLLM rollout engines}"
+        },
+        {
+          "h": "Practical example: Train your own swarm",
+          "text": "文中给出在 Hugging Face Jobs 上运行 TRL 示例的步骤；作者说这个缩短版在两块 H100 上约 4.8 小时，留出成功率 60.9%。{a:reached 60.9% held-out success at checkpoint 50}"
+        },
+        {
+          "h": "What we'll try next",
+          "text": "作者说下一篇会先放下训练，转向如何评估和分析智能体群。{a:look at how we evaluate and analyze swarms}"
+        }
+      ],
+      "tools": [
+        "TRL",
+        "Hugging Face Jobs",
+        "Qwen3-0.6B",
+        "vLLM"
+      ],
+      "content": [
+        "作者说这个示例在两块 H200 上约需五小时，花费约 50 美元。{a:This post's example takes about five hours on two H200s}（§开头）",
+        "文中引用 Noam Brown 的估计：Navier-Stokes 的结果中，来自多智能体合作的部分不到 10%。{a:Noam Brown estimates that less than 10% of the Navier-Stokes result came from multi-agent cooperation}（§The rise of the swarms）",
+        "文中说，在 Anthropic 的找漏洞实验里，协作的智能体找到更多漏洞，但也搜了更多代码、用了更多 token；限定在相同目录后，每百万 token 的结果差不多。{a:the results per million tokens were about the same}（§The rise of the swarms）",
+        "奖励只看团队是否成功和用了多少 token，没有单独奖励发消息。{a:There is no separate reward for sending messages}（§A team reward and eight attempts at each problem）",
+        "原实验每次更新收集 256 次团队尝试（32 个问题各 8 次）。{a:used 256 team attempts per update}（§A team reward and eight attempts at each problem）",
+        "每个团队的广播从 2.38 次增到 5.73 次，生成 token 从约 1.3 万降到约 8000。{a:broadcasts increased from 2.38 to 5.73 per team}（§Our Results）",
+        "作者引用的论文报告，200 次更新后四智能体成功率为 93.2%。{a:The paper reports 93.2% four-agent success after 200 updates}（§Our Results）",
+        "作者提醒这组对比只是估计：两组数据用的都是训练题，不是留出题。{a:Read this as an estimate}（§More retries or a trained team?）"
+      ],
+      "quotes": [
+        "「A big swarm isn't, by itself, evidence that cooperation helped.」（中文：智能体群规模大，本身并不能证明合作起了作用。）{a:A big swarm isn't, by itself, evidence that cooperation helped}",
+        "「Notice that fewer tokens did not mean fewer messages.」（中文：注意，token 少了并不意味着消息少了。）{a:Notice that fewer tokens did not mean fewer messages}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "主体是作者团队自己的实验，并给出复现方法和所依据的论文《s³: Simple Scaling of Swarms via Cooperative Multi-agent RL》。部分说法提到了但查不到：开头引用的 OpenAI 智能体群、METR 调查和 Noam Brown 的估计，抓取的正文里没有链接。"
+        ]
+      },
+      "audience": [
+        "想了解多智能体系统怎么训练和评估的读者。文中有大量强化学习术语和训练细节，适合有机器学习基础的人；复现需要会用命令行和云端 GPU。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261203-5",
+      "issue": "2026-12-03",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "cover": "https://img.youtube.com/vi/9RKrSF9d2SE/maxresdefault.jpg",
+      "title": "Three LLM inflection points in twelve months",
+      "publisher": "Simon Willison",
+      "platform": "个人博客",
+      "length": "约 1300 词",
+      "published": "2026-11-24",
+      "summary": [
+        {
+          "text": "作者根据自己在 AI Engineer Code Summit 的主题演讲，回顾过去十二个月里大模型和编程智能体的三次能力拐点。",
+          "a": [
+            "three significant inflection points in the abilities of LLMs and coding agents"
+          ],
+          "t": []
+        },
+        {
+          "text": "三次分别是：2025 年 11 月编程智能体变得可靠、6 到 7 月出现\"Fable 级\"模型、9 到 10 月模型擅长 3D 建模和做游戏。",
+          "a": [
+            "3D modeling and game development in September/October"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者还在考虑 Fable 5.2 算不算新的拐点，并说自己不会再回到手写大部分代码。",
+          "a": [
+            "I don’t think I’ll ever go back to typing most of my code by hand"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（作者回顾过去一年的三次能力跃升）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者说这篇把演讲中\"三次拐点\"的主题拿出来深入讨论。{a:pull out the major inflection point theme and interrogate it more deeply}"
+        },
+        {
+          "h": "Coding agents in November 2025",
+          "text": "作者说 Claude Opus 4.5 是他用 Claude Code 时第一个默认结果基本正确的模型；同月 OpenAI 的 GPT-5.1 系列也让 Codex 变得可靠。{a:the default result was generally the right thing}"
+        },
+        {
+          "h": "Fable class models in June/July",
+          "text": "作者把能主动找工具、自己解决问题的模型称为\"Fable 级\"，举了用五个麦克风定位怪声的例子，并说这已是他对前沿模型的基本预期。{a:These now represent the baseline for what I expect from a frontier model}"
+        },
+        {
+          "h": "3D modeling and game development in September/October",
+          "text": "作者说模型最近四个月变得很擅长 3D 建模；Opus 5.5 是他用过的第一个\"懂好玩\"的模型。{a:Opus 5.5 was the first model I’d used that appeared to understand fun}"
+        },
+        {
+          "h": "Is Fable 5.2 an inflection point too?",
+          "text": "作者说还没想好 Fable 5.2 算不算新拐点，但最近三周发布了大量更新，并说只要能清楚描述一个软件，Fable 就能做出来。{a:if you can imagine and then clearly describe a piece of software, Fable can build it}"
+        }
+      ],
+      "tools": [
+        "Claude Code",
+        "Claude Opus 4.5",
+        "Claude Opus 5.5",
+        "Claude Fable 5",
+        "Claude Fable 5.2",
+        "Codex",
+        "GPT-5.1",
+        "GPT-6 Astra",
+        "Gemini 4 Neon",
+        "Blender",
+        "Three.js"
+      ],
+      "content": [
+        "作者说 2026 年 11 月 24 日是 Claude Opus 4.5 发布一周年。{a:is the one year anniversary of the release of Claude Opus 4.5}（§Coding agents in November 2025）",
+        "Claude Code 于 2025 年 2 月 24 日随 Claude 3.7 Sonnet 一起推出。{a:introduced alongside Claude 3.7 Sonnet on February 24th, 2025}（§Coding agents in November 2025）",
+        "作者说 Claude Fable 5 在 6 月发布三天后被列入美国出口管制，直到 7 月 1 日才恢复使用。{a:We wouldn’t get it back until July 1st}（§Fable class models in June/July）",
+        "作者让模型通过五个 WebAudio 麦克风定位一个怪声，误差在约 40 厘米内。{a:to within about 40cm}（§Fable class models in June/July）",
+        "作者把 Claude Fable 5、5.1、5.2 和 Claude Opus 5.5 归为 Fable 级，并认为 GPT-6 Astra 和 Gemini 4 Neon 也可能算。{a:I’d currently class Claude Fable 5, 5.1, 5.2 and Claude Opus 5.5 as Fable class}（§Fable class models in June/July）",
+        "作者说 Opus 5.5 花了 12 小时试玩并调整，让他的即时战略游戏从无聊变得有趣。{a:after Opus spent 12 hours playtesting new features}（§3D modeling and game development in September/October）",
+        "Opus 5.5 于 2026 年 9 月 22 日发布。{a:Opus 5.5 came out on September 22nd, 2026}（§3D modeling and game development in September/October）"
+      ],
+      "quotes": [
+        "「Give it a goal, give it the right tools, and watch it cook.」（中文：给它一个目标、合适的工具，然后看它发挥。）{a:Give it a goal, give it the right tools, and watch it cook}",
+        "「Software development has transformed beyond recognition in the last year.」（中文：过去一年，软件开发已经变得面目全非。）{a:Software development has transformed beyond recognition in the last year}"
+      ],
+      "promotion": [
+        {
+          "text": "作者提到自己开源项目的近期更新：「represent a flood of fixes, features and improvements」（中文：代表了大量的修复、功能和改进）{a:represent a flood of fixes, features and improvements}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "主要是作者自己的使用经验；文中引用了 Anthropic 发布 Opus 4.5 时的原话。"
+        ]
+      },
+      "audience": [
+        "想快速了解过去一年 AI 编程工具变化的人，不需要技术背景；文中模型名称较多。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261202-1",
       "issue": "2026-12-02",
       "kind": "article",
