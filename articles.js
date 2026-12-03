@@ -1366,7 +1366,7 @@
         </div>
         <div class="psheet__body">
           <div class="psheet__art"></div>
-          <div class="psheet__meta"><b class="psheet__title"></b><span class="psheet__sub"></span></div>
+          <div class="psheet__meta"><span class="psheet__thumb" aria-hidden="true"></span><span class="psheet__mt"><b class="psheet__title"></b><span class="psheet__sub"></span></span></div>
           <p class="psheet__now"></p>
           <div class="psheet__text" aria-label="正在收听的文字"></div>
           <div class="psheet__seek">
@@ -1420,11 +1420,9 @@
       if (mini.classList.contains("is-min")) { e.stopPropagation(); e.preventDefault(); minimise(false); }
     }, true);
     [mini, sheet].forEach(el => el.addEventListener("click", onControl));
-    // Text view, like a lyrics page: tap the cover or the line being read for all the passages, tap the text
-    // area's empty space to go back; tap a passage to jump.
-    const showText = () => { sheet.classList.add("show-text"); lastK = -1; render(); };
-    sheet.querySelector(".psheet__art").addEventListener("click", showText);
-    sheet.querySelector(".psheet__now").addEventListener("click", showText);
+    // The player opens on the text, like a lyrics page (owner, 2026-12-03: the big cover hid the text behind a tap
+    // nobody would guess, and the text is what the reader came for); the cover is a small picture by the title.
+    // Tap a passage to jump there.
     // Translating what the reader scrolls to, not only what is being read.
     let trScroll = null;
     sheet.querySelector(".psheet__text").addEventListener("scroll", e => {
@@ -1439,7 +1437,7 @@
     }, { passive: true });
     sheet.querySelector(".psheet__text").addEventListener("click", e => {
       const p = e.target.closest("[data-k]");
-      if (!p) { sheet.classList.remove("show-text"); return; }
+      if (!p) return;
       const first = E.q.findIndex(x => x.k === +p.dataset.k);
       if (first >= 0) { E.seekTo(E.before[first], true); render(); }
     });
@@ -1583,6 +1581,7 @@
       mini.querySelector(".pmini__art").innerHTML = coverHtml(a, "pmini__img");
       mini.querySelector(".pmini__title").textContent = a.title;
       sheet.querySelector(".psheet__art").innerHTML = coverHtml(a, "psheet__img");
+      sheet.querySelector(".psheet__thumb").innerHTML = coverHtml(a, "psheet__thumbimg");
       toneFor(a);
       sheet.querySelector(".psheet__title").textContent = a.title;
     }

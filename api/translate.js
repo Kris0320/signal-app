@@ -43,6 +43,10 @@ const PROMPT = `把下面编号的英文段落逐段翻译成简体中文，供�
 输出
 {"t": ["你好，世界。", "智能体会使用工具。"]}`;
 
+// Names in a passage: words with a capital inside or a digit (MolmoWeb, GPT-5, 27B). A translation should keep one.
+const names = p => (String(p).match(/\b[A-Za-z]*(?:[a-z][A-Z]|\d)[A-Za-z0-9.-]*\b/g) || []).filter(w => /[A-Za-z]/.test(w));
+const keepsNames = (p, zh) => { const n = names(p); return !n.length || n.some(w => zh.includes(w)); };
+
 const firstJson = t => {
   const s = String(t || "");
   const i = s.indexOf("{"), j = s.lastIndexOf("}");
@@ -86,9 +90,11 @@ export default async function handler(req, res) {
     if (r.status === 429) return send(res, 429, { error: "translator busy" });
     if (!r.ok) return send(res, 502, { error: `translator answered ${r.status}` });
     const json = await r.json().catch(() => ({}));
-    const t = firstJson(json?.choices?.[0]?.message?.content)?.t;
-    // A placeholder copied from the instructions is not a translation.
-    const real = Array.isArray(t) && t.length === chunk.length && t.every(x => typeof x === "string" && x.trim() && !/^第\s*\d+\s*段(译文)?$/.test(x.trim()));
+    // A number the model put in front ("第0段：") is not part of the translation.
+    const t = firstJson(json?.choices?.[0]?.message?.content)?.t?.map?.(x => typeof x === "string" ? x.trim().replace(/^(第\s*\d+\s*段|\[\d+\])\s*[:：.、]?\s*/, "") : x);
+    // A placeholder copied from the instructions is not a translation, nor is one that drops every name its passage
+    // has (owner, 2026-12-03: a title came back as an unrelated sentence); names are kept in English.
+    const real = Array.isArray(t) && t.length === chunk.length && t.every((x, i) => typeof x === "string" && x && !/^第\s*\d+\s*段(译文)?$/.test(x) && keepsNames(chunk[i], x));
     if (real) return send(res, 200, { k, t });
   }
   return send(res, 502, { error: "translation did not fit" });
