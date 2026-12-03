@@ -18,7 +18,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { parseHTML } from "linkedom";
-import { access, extract, publicUrl, dailyLimit } from "../lib/article.js";
+import { access, extract, publicUrl, dailyLimit, guidePassages, voiceSig } from "../lib/article.js";
 
 const MAX_CHARS = 200_000;   // about 35,000 words; longer pieces are refused rather than cut
 
@@ -206,7 +206,7 @@ export default async function handler(req, res) {
   const words = (text.match(/[A-Za-z0-9'’-]+/g) || []).length + (text.match(/[㐀-鿿]/g) || []).length / 2;
   const host = u.hostname.replace(/^www\./, "");
 
-  send(res, 200, {
+  const out = {
     kind: "article",
     format: "blog",
     adhoc: true,
@@ -229,5 +229,8 @@ export default async function handler(req, res) {
     notes: [
       `这张卡片由 AI（${made.model}）即时生成，没有经过挑选和人工审核${dropped ? `；有 ${dropped} 条在原文里找不到原话，已删除` : ""}。原话后面括号里的中文是 AI 翻译。`,
     ],
-  });
+  };
+  // The natural voice reads our own guide only with our signature on each passage (api/tts.js).
+  out.voice = guidePassages(out).map(voiceSig);
+  send(res, 200, out);
 }

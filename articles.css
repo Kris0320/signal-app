@@ -628,15 +628,10 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
           mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); }
 
-/* Listening bar as light frosted glass (owner, 2026-12-03: the dark bar covered the page completely). The page shows
-   through, blurred; dark text and controls keep it readable. Stopping lives in the full player, so the bar has no ×;
-   its right-hand button tucks it to the edge instead. */
-.pmini { background: rgba(255, 255, 255, 0.66); color: var(--on-surface);
-  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
-  border: 0.5px solid rgba(20, 20, 30, 0.10); box-shadow: 0 8px 28px rgba(20, 20, 30, 0.14), inset 0 0.5px 0 rgba(255, 255, 255, 0.7); }
-.pmini__sub { color: var(--on-surface-variant); }
-.pmini__btn { color: var(--on-surface); }
-.pmini__btn[data-p="toggle"]::before { background: conic-gradient(var(--on-surface) var(--p, 0%), rgba(20, 20, 30, 0.14) 0); }
-.pmini__img { box-shadow: 0 0 0 1px rgba(20, 20, 30, 0.08); }
-.pmini__tuck svg { width: 18px; height: 18px; opacity: 0.55; }
-.pmini.is-min .pmini__art::after { background: conic-gradient(var(--on-surface) var(--p, 0%), rgba(20, 20, 30, 0.14) 0); }
+/* Listening bar: dark, translucent, and tinted with the full player's colour (owner, 2026-12-03): it is the folded-up
+   player, so it shares its colour (picked from the cover, see "Player tones"); the page shows through, blurred.
+   Stopping lives in the full player, so the bar has no ×; its right-hand button tucks it to the edge instead. */
+.pmini { background: color-mix(in srgb, var(--ps-mid, #352D55) 74%, transparent); color: #fff;
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
+  border: 0.5px solid rgba(255, 255, 255, 0.16); box-shadow: 0 10px 30px rgba(10, 8, 20, 0.25), inset 0 0.5px 0 rgba(255, 255, 255, 0.2); }
+.pmini__tuck svg { width: 18px; height: 18px; opacity: 0.7; }

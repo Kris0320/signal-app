@@ -1185,8 +1185,13 @@
       if (this.urls.has(i)) return this.urls.get(i);
       const m = this.meta, p = this.q[i];
       const key = readKey();
-      const url = `/api/tts?url=${encodeURIComponent(m.article.url)}&kind=${this.lang}&k=${i}&v=${hash(p.text)}`;
-      const job = fetch(url, { headers: this.lang === "en" && key ? { "X-Signal-Key": key } : {} })
+      const own = m.article.adhoc ? "&own=1" : "";
+      const url = `/api/tts?url=${encodeURIComponent(m.article.url)}&kind=${this.lang}&k=${i}&v=${hash(p.text)}${own}`;
+      // A pasted article's guide goes with our server's signature on it (api/analyze.js); everything else by name.
+      const signed = m.article.adhoc && this.lang === "zh";
+      const job = fetch(url, signed
+        ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: p.text, sig: m.article.voice?.[i] || "" }) }
+        : { headers: this.lang === "en" && key ? { "X-Signal-Key": key } : {} })
         .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
         .then(b => URL.createObjectURL(b));
       this.urls.set(i, job);
@@ -1473,7 +1478,9 @@
     }
     // The natural voice when it is set up (for everyone: the guide, and the original's opening or, with a key, all of
     // it); else the device's own voice.
-    const cloud = !a.adhoc && await probeTts();   // the natural voice only knows published cards
+    // A pasted article: the natural voice for its original, and for its guide when the card carries our signatures
+    // (cards made before 2026-12-03 evening do not); else the device's voice, which iPhone mutes on silent.
+    const cloud = (!a.adhoc || kind === "en" || !!a.voice?.length) && await probeTts();
     if (!cloud && !CAN_SPEAK) { toast("这个浏览器不支持朗读"); return; }
     E = cloud ? Cloud : Speaker;
     E.load(passages, kind, { article: a, kind, part, passages, voice: cloud ? "natural" : "device" });
