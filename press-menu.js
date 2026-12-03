@@ -45,12 +45,15 @@ window.SignalPress = (() => {
       onAction(c, b.dataset.act);
     });
     document.body.append(back, menu);
-    // Below the card if it fits, else above it; horizontally near the finger, kept on screen.
+    // Always attached to the card, like an iOS context menu: right-aligned just below it, or just above it when
+    // there is no room below; never wherever the finger happened to be.
+    window.getSelection?.()?.removeAllRanges();
     const r = card.getBoundingClientRect(), m = menu.getBoundingClientRect();
     const vw = window.innerWidth, vh = window.innerHeight, pad = 12;
-    let top = Math.min(r.bottom, y + 40) + 8;
-    if (top + m.height > vh - pad) top = Math.max(pad, Math.max(r.top, y - 40) - m.height - 8);
-    const left = Math.max(pad, Math.min(vw - m.width - pad, x - m.width / 2));
+    const below = r.bottom + 8 + m.height <= vh - pad - 80;  // keep clear of the tab bar
+    const top = below ? r.bottom + 8 : Math.max(pad, r.top - m.height - 8);
+    const left = Math.max(pad, Math.min(vw - m.width - pad, r.right - m.width - 4));
+    menu.style.transformOrigin = below ? "top right" : "bottom right";
     menu.style.top = `${top}px`;
     menu.style.left = `${left}px`;
     requestAnimationFrame(() => menu?.classList.add("is-open"));

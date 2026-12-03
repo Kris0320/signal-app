@@ -128,15 +128,16 @@
     for (const c of a.publisher || a.platform || "") h = (h * 31 + c.charCodeAt(0)) >>> 0;
     return `<span class="art-art art-art--tile ${cls}" style="--tile:${TILE_COLORS[h % TILE_COLORS.length]}" aria-hidden="true"><b>${esc(a.publisher || a.platform || "Signal")}</b></span>`;
   };
-  const pic = (src, cls, extra = "") => `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="${refPolicy(src)}" ${extra}>`;
+  const pic = (src, cls, extra = "") => `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" data-patient="1" referrerpolicy="${refPolicy(src)}" ${extra}>`;
   // On error: if it was the pixel-reading request that failed, load the picture plainly (then fitted by shape only);
   // otherwise use the Signal tile.
-  const fallback = (a, cls) => `onerror="if(this.crossOrigin){this.removeAttribute('crossorigin');this.src=this.src}else{const f=this.closest('.art-art');f.outerHTML=f.dataset.tile}"`;
+  // The retry uses a slightly different address, so img-timeout.js sees that a fallback ran and keeps waiting.
+  const fallback = (a, cls) => `onerror="if(this.crossOrigin){this.removeAttribute('crossorigin');this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'}else{const f=this.closest('.art-art');f.outerHTML=f.dataset.tile}"`;
   // The picture for an item. Big frames (featured, detail) only ever get a content image.
   const artHtml = (a, cls = "", thumb = false) => {
     const tileAttr = `data-tile="${esc(tileHtml(a, cls))}"`;
     if (goodCover(a))
-      return `<span class="art-art ${cls}" ${tileAttr}>${pic(a.cover, "art-art__bg", `crossorigin="anonymous" onerror="this.removeAttribute('crossorigin');this.onerror=null;this.src=this.src"`)}${pic(a.cover, "art-art__img", `crossorigin="anonymous" onload="SignalFit(this)" ${fallback(a, cls)}`)}</span>`;
+      return `<span class="art-art ${cls}" ${tileAttr}>${pic(a.cover, "art-art__bg", `crossorigin="anonymous" onerror="this.removeAttribute('crossorigin');this.onerror=null;this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'"`)}${pic(a.cover, "art-art__img", `crossorigin="anonymous" onload="SignalFit(this)" ${fallback(a, cls)}`)}</span>`;
     if (!thumb) return "";
     const mark = markOf(a);
     if (isAbstract(a))  // the brand's own abstract art, with its mark on it
@@ -680,8 +681,11 @@
     .hit { background: #FFF1B8; border-radius: 6px; box-shadow: 0 0 0 6px #FFF1B8; transition: background 1.2s ease, box-shadow 1.2s ease; }
     .hit.fade { background: #FFF8DB; box-shadow: 0 0 0 6px #FFF8DB; }
     .miss { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #EFEDF1; font-size: 14px; line-height: 1.6; color: #46464F; }
-    .more { margin: 28px 0 0; padding: 20px 0 0; border-top: 1px solid #E3E1E6; text-align: center; }
-    .more p { margin: 0 0 12px; font-size: 14px; color: #76767F; }
+    .more { position: relative; margin: -150px 0 0; padding: 160px 0 8px; text-align: center;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 130px); }
+    .more__tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #EFEAFF; color: #6A3DFF; font-size: 12px; font-weight: 600; }
+    .more__title { margin: 12px 0 4px; font-size: 20px; font-weight: 700; color: #111114; }
+    .more__sub { margin: 0 0 18px; font-size: 14px; color: #6B6B73; }
     .more__btn { display: inline-block; padding: 12px 22px; border-radius: 24px; background: #6A3DFF; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }`;
 
   function renderDoc(a, body) {
@@ -693,7 +697,12 @@
       <div class="miss" hidden></div>
       <h1>${esc(body.title || a.title)}</h1>${body.byline ? `<p class="by">${esc(body.byline)}</p>` : ""}`;
     doc.append(cleanNode(src, a.url));
-    if (body.access !== "full") doc.insertAdjacentHTML("beforeend", `<div class="more"><p>以上是开头部分。</p><a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">继续在原网站阅读<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>`);
+    // Excerpt end, after Medium: the last lines fade into the page, then a plain panel says how much more there is.
+    const EXT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+    if (body.access !== "full") doc.insertAdjacentHTML("beforeend", `<div class="more"><span class="more__tag">开头部分</span>
+      <p class="more__title">后面还有${a.length ? `（全文${esc(a.length.replace(/^约?\s*/, "约 "))}）` : ""}</p>
+      <p class="more__sub">Signal 只展示开头，完整内容在原网站阅读</p>
+      <a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">继续在原网站阅读${EXT}</a></div>`);
     r.root.innerHTML = `<style>${READER_CSS}</style>`;
     r.root.append(doc);
     r.shown = { a, access: body.access };
@@ -1016,7 +1025,8 @@
     ? `<img class="${cls}" src="${esc(art(a))}" alt="" referrerpolicy="${refPolicy(art(a))}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'${cls} ${cls}--tile',textContent:'${esc(tile(a).short)}'}))">`
     : `<span class="${cls} ${cls}--tile">${esc(tile(a).short)}</span>`;
 
-  let mini = null, sheet = null, lit = null, offer = false, tick = null, shownArt = null;
+  let mini = null, sheet = null, lit = null, offer = false, tick = null, shownArt = null, textFor = null, lastK = -1;
+  const resume = new Map();  // "url|zh" or "url|en" -> characters already read, for this visit
   ["play", "pause", "ended"].forEach(ev => Cloud.el.addEventListener(ev, () => {
     if (E !== Cloud || !Cloud.q.length || Cloud.el.src.startsWith("data:")) return;  // not the unlock clip
     if (ev !== "ended") Cloud.playing = ev === "play";
@@ -1048,6 +1058,7 @@
           <div class="psheet__art"></div>
           <div class="psheet__meta"><b class="psheet__title"></b><span class="psheet__sub"></span></div>
           <p class="psheet__now"></p>
+          <div class="psheet__text" aria-label="正在收听的文字"></div>
           <div class="psheet__seek">
             <input type="range" min="0" max="1000" value="0" aria-label="进度" data-p="seek">
             <div class="psheet__times"><span class="psheet__t0">0:00</span><span class="psheet__t1">-0:00</span></div>
@@ -1069,6 +1080,14 @@
     mini = device.querySelector(".pmini");
     sheet = device.querySelector(".psheet");
     [mini, sheet].forEach(el => el.addEventListener("click", onControl));
+    // Text view: tap the cover for the passages, tap the text area's empty space to go back; tap a passage to jump.
+    sheet.querySelector(".psheet__art").addEventListener("click", () => { sheet.classList.add("show-text"); lastK = -1; render(); });
+    sheet.querySelector(".psheet__text").addEventListener("click", e => {
+      const p = e.target.closest("[data-k]");
+      if (!p) { sheet.classList.remove("show-text"); return; }
+      const first = E.q.findIndex(x => x.k === +p.dataset.k);
+      if (first >= 0) { E.seekTo(E.before[first], true); render(); }
+    });
     sheet.querySelector('[data-p="seek"]').addEventListener("input", e => {
       E.seekTo(e.target.value / 1000 * E.total);
       render();
@@ -1097,6 +1116,7 @@
 
   function openSheet(on) {
     sheet.classList.toggle("is-open", on);
+    document.documentElement.classList.toggle("on-player", on);  // iOS tints the top edge from the page base
     sheet.setAttribute("aria-hidden", String(!on));
     render();
   }
@@ -1106,6 +1126,7 @@
   async function listen(a, kind, fromK = 0) {
     if (!a) return;
     offer = false;
+    if (E.meta && E.q.length) resume.set(`${E.meta.article.url}|${E.meta.kind}`, E.pos());  // remember where this one was
     E.stop();
     // Inside the tap, before anything waits: iOS lets audio and speech start only from a tap.
     Cloud.unlock();
@@ -1131,6 +1152,9 @@
       offer = kind === "zh" && canRead(a);
       render();
     };
+    // Coming back to something already started (e.g. guide → original → guide): carry on where it was paused.
+    const was = resume.get(`${a.url}|${kind}`);
+    if (!fromK && was > 0 && was < E.total - 1) { E.seekTo(was, true); render(); return; }
     E.i = Math.max(0, E.q.findIndex(x => x.k === fromK));
     E.play();
     render();
@@ -1236,6 +1260,27 @@
     // full player
     sheet.querySelector(".psheet__sub").textContent = `${m.article.publisher || ""} · ${label}`;
     sheet.querySelector(".psheet__now").textContent = offer ? "导读读完了。" : (m.passages[k]?.text || "");
+    // The passages, read along: built once per article and part, the current one lit and kept in view.
+    const box = sheet.querySelector(".psheet__text");
+    const id = `${m.article.url}|${m.kind}|${m.passages.length}`;
+    if (textFor !== id) {
+      textFor = id; lastK = -1;
+      box.lang = m.kind === "zh" ? "zh-CN" : "en";
+      box.innerHTML = m.passages.map((p, i) => {
+        const [h, ...rest] = m.kind === "zh" ? p.text.split("：") : [""];
+        const head = m.kind === "zh" && rest.length && h.length < 40 ? `<small>${esc(h)}</small>` : "";
+        return `<p data-k="${i}">${head}${esc(head ? rest.join("：") : p.text)}</p>`;
+      }).join("");
+    }
+    if (k !== lastK) {
+      lastK = k;
+      box.querySelectorAll(".is-now").forEach(x => x.classList.remove("is-now"));
+      const now = box.querySelector(`[data-k="${k}"]`);
+      if (now) {
+        now.classList.add("is-now");
+        if (box.offsetParent) box.scrollTo({ top: now.offsetTop - box.clientHeight * 0.36, behavior: "smooth" });
+      }
+    }
     sheet.querySelector(".psheet__now").lang = m.kind === "zh" ? "zh-CN" : "en";
     const seek = sheet.querySelector('[data-p="seek"]');
     if (document.activeElement !== seek) seek.value = Math.round((pos / total) * 1000);

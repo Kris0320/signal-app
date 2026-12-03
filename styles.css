@@ -1172,3 +1172,9 @@ html.on-videos, html.on-videos body { background: #0E0E12; }
 .is-framed > img:not(.frame-bg) { position: relative; object-fit: contain !important; transform: none !important; }
 .frame-bg { position: absolute; inset: -16%; width: 132% !important; height: 132% !important; object-fit: cover !important; transform: none !important;
   filter: blur(14px) saturate(1.15) brightness(0.8); }
+
+/* iOS draws a soft blur under the status bar; in the home-screen app, headers start a little lower so they stay sharp */
+html.standalone .screen { padding-top: calc(var(--safe-top) + 10px); }
+html.standalone .psheet { padding-top: calc(var(--safe-top) + 18px); }
+/* While the full player is open, the page base takes its top colour (iOS tints the status bar area from it) */
+html.on-player, html.on-player body { background: #4A2FB8; }
