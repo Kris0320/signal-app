@@ -131,7 +131,8 @@ const Loose = Card.extend({ provenance: z.object({ value: z.string(), detail: z.
   .partial({ promotion: true, tools: true, quotes: true, published: true, type: true, audience: true });
 async function fromZhipu(prompt) {
   const model = process.env.ZHIPU_MODEL || "glm-4-flash-250414";
-  for (let attempt = 0; attempt < 2; attempt++) {
+  let extras = /^glm-(5\.([3-9]|\d\d)|[6-9])/i.test(model);   // JSON output and no thinking, where offered
+  for (let attempt = 0; attempt < 3; attempt++) {
     let r;
     try {
       r = await fetch("https://open.bigmodel.cn/api/paas/v4/chat/completions", {
@@ -143,14 +144,18 @@ async function fromZhipu(prompt) {
           max_tokens: 8000,
           // Newer GLM models (5.3 and later, per Zhipu's API reference) can be held to JSON output; their "thinking"
           // is switched off, since a card needs no long reasoning and the reader is waiting.
-          ...(/^glm-(5\.([3-9]|\d\d)|[6-9])/i.test(model) ? { response_format: { type: "json_object" }, thinking: { type: "disabled" } } : {}),
+          ...(extras ? { response_format: { type: "json_object" }, thinking: { type: "disabled" } } : {}),
           messages: [{ role: "system", content: `${SYSTEM}\n\n${SHAPE}` }, { role: "user", content: prompt }],
         }),
         signal: AbortSignal.timeout(120000),
       });
     } catch { return { error: "模型服务连不上" }; }
     if (r.status === 429) return { status: 429, error: "免费模型的调用次数到上限了，请稍后再试" };
-    if (!r.ok) return { error: `模型服务出错（${r.status}）` };
+    if (!r.ok) {
+      const why = await r.json().then(j => j?.error?.message || j?.msg || "").catch(() => "");
+      if (r.status === 400 && extras) { extras = false; continue; }   // the extra options were refused: plain request
+      return { error: `模型服务出错（${r.status}${why ? `：${String(why).slice(0, 80)}` : ""}）` };
+    }
     const json = await r.json().catch(() => ({}));
     const parsed = Loose.safeParse(firstJson(json?.choices?.[0]?.message?.content));
     if (parsed.success) {
