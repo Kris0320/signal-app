@@ -16,7 +16,18 @@
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // 分析 (owner, 2026-12-03): articles the reader had Signal analyse (paste a link), kept on this device.
   const KINDS = [["articles", "文章"], ["videos", "视频"], ["events", "活动"], ["analyses", "分析"]];
-  let kind = "articles";
+  // The page opens on an overview (owner, 2026-12-03: four tabs straight away felt like a filing cabinet): a count of
+  // each kind, then a short row of each, then what Signal is. "全部" goes to the full list of that kind.
+  let kind = "home";
+  const scroll = screen.querySelector(".saved-scroll");
+  const home = document.createElement("div");
+  home.id = "saved-home";
+  home.className = "saved-home";
+  scroll.prepend(home);
+  const title = screen.querySelector(".page-title");
+  title.insertAdjacentHTML("beforebegin", `<button class="icon-btn saved-back hidden" data-saved-home aria-label="回到我的"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`);
+  const back = screen.querySelector("[data-saved-home]");
+  const TITLES = { articles: "收藏的文章", videos: "收藏的视频", events: "收藏的活动", analyses: "我的分析" };
 
   const count = k => (k === "analyses" ? (window.SignalArticles?.recent?.() || []).length : window.SignalStore.list(k).length);
   function renderKinds() {
@@ -91,7 +102,58 @@
     }
   }
 
+  const COVER_TILE = a => `<span class="mh-card__tile">${esc((a.publisher || a.platform || "Signal").slice(0, 14))}</span>`;
+  const sec = (id, label, n, body) => `<section class="mh-sec"><div class="mh-sec__head"><h2>${label}</h2>${n ? `<button class="mh-more" data-saved-kind="${id}">全部 ${n} ›</button>` : ""}</div>${body}</section>`;
+  async function renderHome() {
+    const [arts, vids] = await Promise.all([
+      window.SignalArticles?.all?.() || [],
+      count("videos") ? window.SignalVideos?.all?.() || [] : [],
+    ]);
+    const artById = new Map(arts.map(a => [window.SignalIds.article(a), a]));
+    const vidById = new Map(vids.map(v => [window.SignalIds.video(v), v]));
+    const savedArts = window.SignalStore.list("articles").map(x => artById.get(x.id)).filter(Boolean);
+    const savedVids = window.SignalStore.list("videos").map(x => vidById.get(x.id)).filter(Boolean);
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    const evs = (window.SignalEvents?.saved?.() || []);
+    const upcoming = evs.filter(ev => new Date(ev.date) >= now);
+    const ans = window.SignalArticles?.recent?.() || [];
+    const tiles = [["articles", "文章", savedArts.length], ["videos", "视频", savedVids.length], ["events", "活动", evs.length], ["analyses", "分析", ans.length]]
+      .map(([id, label, n]) => `<button class="mh-tile" data-saved-kind="${id}"><b>${n}</b><span>${label}</span></button>`).join("");
+    const W = ["日", "一", "二", "三", "四", "五", "六"];
+    const evRows = upcoming.slice(0, 3).map(ev => {
+      const d = new Date(ev.date);
+      return `<button class="mh-ev" data-home-event="${esc(ev.id)}"><span class="mh-ev__date"><small>${d.getMonth() + 1}月</small><b>${d.getDate()}</b><small>周${W[d.getDay()]}</small></span>
+        <span class="mh-ev__body"><b>${esc(ev.title)}</b><small>${esc([ev.city, ev.venue].filter(Boolean).join(" · ").slice(0, 40))}</small></span></button>`;
+    }).join("");
+    const artCards = savedArts.slice(0, 8).map(a => `<button class="mh-card" data-saved-art="${esc(window.SignalIds.article(a))}">
+        <span class="mh-card__pic">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mh-card__tile',textContent:${JSON.stringify((a.publisher || "Signal").slice(0, 14)).replace(/"/g, "&quot;")}}))">` : COVER_TILE(a)}</span>
+        <b>${esc(a.title)}</b><small>${esc(a.publisher || "")}</small></button>`).join("");
+    const vidCards = savedVids.slice(0, 8).map(v => `<button class="mh-card mh-card--video" data-saved-video="${esc(window.SignalIds.video(v))}">
+        <span class="mh-card__pic">${v.youtube ? `<img src="https://i.ytimg.com/vi/${esc(v.youtube)}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="mh-card__tile">B 站</span>`}</span>
+        <b>${esc(v.title)}</b><small>${esc(v.publisher || "")}</small></button>`).join("");
+    const anRows = ans.slice(0, 3).map(c => `<button class="mh-an" data-saved-analysis="${esc(c.url)}"><span class="mh-an__mark">AI</span><span><b>${esc(c.title)}</b><small>${esc(c.platform || "")}</small></span></button>`).join("");
+    const nothing = !savedArts.length && !savedVids.length && !evs.length;
+    home.innerHTML = `
+      <div class="mh-tiles">${tiles}</div>
+      ${nothing ? `<p class="mh-hint">在文章、视频或活动上点书签，或者长按列表里的卡片收藏，收藏的内容会出现在这里。</p>` : ""}
+      ${upcoming.length ? sec("events", "接下来的活动", evs.length, `<div class="mh-evs">${evRows}</div>`) : ""}
+      ${savedArts.length ? sec("articles", "收藏的文章", savedArts.length, `<div class="mh-row">${artCards}</div>`) : ""}
+      ${savedVids.length ? sec("videos", "收藏的视频", savedVids.length, `<div class="mh-row">${vidCards}</div>`) : ""}
+      ${sec("analyses", "我的分析", ans.length, `${anRows ? `<div class="mh-ans">${anRows}</div>` : `<p class="mh-note">粘贴任意一篇文章的链接，Signal 会按同样的规则写导读和证据卡。</p>`}
+        <button class="mh-cta" data-home-paste><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>分析一篇文章</button>`)}
+      <section class="mh-about">
+        <h2>关于 Signal</h2>
+        <p>Signal 每天挑几篇前沿 AI 内容。每一条都配中文导读和证据卡：事实和原话都标出在原文里的位置，你可以自己点过去核对。Signal 不打分，结论留给你。</p>
+        <p class="mh-about__key">全文阅读：${window.SignalArticles?.hasKey?.() ? "已开启" : "未开启（可以读每篇文章的开头部分）"}</p>
+      </section>`;
+  }
+
   function render() {
+    const atHome = kind === "home";
+    screen.classList.toggle("is-home", atHome);
+    back.classList.toggle("hidden", atHome);
+    title.textContent = atHome ? "我的" : TITLES[kind];
+    if (atHome) { renderHome(); return; }
     screen.classList.toggle("is-media", kind !== "events");
     screen.classList.toggle("is-empty-events", count("events") === 0);  // no grouping or clash card for nothing
     renderKinds();
@@ -100,7 +162,11 @@
 
   screen.addEventListener("click", e => {
     const k = e.target.closest("[data-saved-kind]");
-    if (k) { kind = k.dataset.savedKind; render(); return; }
+    if (k) { kind = k.dataset.savedKind; render(); scroll.scrollTop = 0; return; }
+    if (e.target.closest("[data-saved-home]")) { kind = "home"; render(); scroll.scrollTop = 0; return; }
+    if (e.target.closest("[data-home-paste]")) { window.SignalArticles.paste(); return; }
+    const hev = e.target.closest("[data-home-event]");
+    if (hev) { e.stopPropagation(); window.SignalEvents?.open(hev.dataset.homeEvent); return; }
     const un = e.target.closest("[data-art-save], [data-saved-unsave]");
     if (un && host.contains(un)) {
       e.stopPropagation();
@@ -123,7 +189,7 @@
   let wasActive = false;
   new MutationObserver(() => {
     const active = screen.classList.contains("is-active");
-    if (active && !wasActive && count(kind) === 0) kind = (KINDS.find(([id]) => count(id) > 0) || [kind])[0];
+    if (active && !wasActive && kind !== "home" && count(kind) === 0) kind = "home";
     wasActive = active;
     if (active) render();
   })

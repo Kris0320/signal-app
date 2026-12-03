@@ -79,7 +79,7 @@ const SYSTEM = `你为 Signal 写证据卡。Signal 帮中文读者在花时间�
 规则（来自产品需求，必须遵守）：
 - 只写原文里有的。不补充版本、单位、背景或推测；某项原文没提，就如实说没提。
 - 导读：2 到 3 句，说文章讲了什么。不用评价词（值得一看、优质、必看、低质量等），不打分。
-- 分节导读：原文每一节一条，按顺序；用自己的话概括，每条最多两句，绝不翻译原文段落。原文没有小标题时，按主要转折分段（最多 8 条），标题写"开头""中段""结尾"或简短中文标签；有小标题就照原文写小标题。
+- 分节导读：按原文顺序，最多 10 条；原文小节很多时，把相邻的小节合并成一条，标题用第一个小节的标题。用自己的话概括，每条最多两句，绝不翻译原文段落。原文没有小标题时，按主要转折分段（最多 8 条），标题写"开头""中段""结尾"或简短中文标签。
 - 具体内容：3 到 12 条事实，只写原文说的；section 填它所在那一节的标题（和分节导读的标题一致）。
 - anchor（定位短语）：从原文逐字复制 3 到 12 个词的一段，要足够独特，能在原文里找到。每条导读、分节导读、事实、推广信息都要有一个。
 - 关键原话：1 到 4 句，从原文逐字照抄完整的句子，zh 是你的中文翻译。
@@ -244,7 +244,7 @@ export default async function handler(req, res) {
     length: `约 ${Math.round(words / 100) * 100 || Math.round(words)} 词`,
     type: /实操演示|测评对比|原理讲解|观点评论/.test(card.type || "") ? card.type : "",   // one of the four, or nothing
     summary: clean(card.summary).map(s => ({ text: s.text })),
-    sections: clean(card.sections).map(s => ({ h: s.heading, text: mark(twoSentences(s.guide), s.anchor) })),
+    sections: clean(card.sections).slice(0, 10).map(s => ({ h: s.heading, text: mark(twoSentences(s.guide), s.anchor) })),
     content: keep(card.facts, f => found(f.anchor)).slice(0, 12).map(f => `${f.text}{a:${f.anchor}}（${f.section}）`),
     quotes: keep(card.quotes, q => found(q.original)).slice(0, 4).map(q => `「${q.original}」（中文：${q.zh}）{a:${q.original.split(/\s+/).slice(0, 10).join(" ")}}`),
     promotion: keep(card.promotion, p => found(p.anchor)).map(p => ({ kind: "promo", text: `${p.text}{a:${p.anchor}}` })),
