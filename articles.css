@@ -644,3 +644,14 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
 .screen--article .detail-cta #article-open { flex: 1.25; }
 .art-save-top { margin-right: 4px; color: var(--on-surface); }
 .art-save-top.is-active { color: var(--primary); }
+
+/* Bilingual reading in the player (articles.js "Bilingual reading") */
+.psheet__zh { display: block; margin-top: 6px; font-size: 0.84em; font-weight: 400; line-height: 1.6; color: rgba(255, 255, 255, 0.55); }
+.psheet__zh:empty { display: none; }
+.psheet__text p.is-now .psheet__zh { color: rgba(255, 255, 255, 0.86); }
+.psheet__now .psheet__zh { font-size: 14px; color: rgba(255, 255, 255, 0.7); }
+.psheet__chip.psheet__tr { min-width: 40px; }
+.psheet__chip.psheet__tr.is-on { background: #fff; color: #1F1A2E; }
+.psheet__foot { gap: 8px; }
+.psheet__foot { justify-content: flex-start; }
+.psheet__foot [data-p="where"] { margin-left: auto; }
