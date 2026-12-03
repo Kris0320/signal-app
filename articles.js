@@ -326,10 +326,16 @@
   // ----------------------------------------------------------
   const ADHOC_STORE = "signal.adhoc.v1";
   const recentCards = () => { try { return JSON.parse(localStorage.getItem(ADHOC_STORE) || "[]"); } catch { return []; } };
+  const ADHOC_MAX = 30;
   const keepCard = card => {
     const l = recentCards().filter(c => c.url !== card.url);
-    l.unshift(card);
-    try { localStorage.setItem(ADHOC_STORE, JSON.stringify(l.slice(0, 10))); } catch {}
+    l.unshift({ ...card, made: Date.now() });
+    try { localStorage.setItem(ADHOC_STORE, JSON.stringify(l.slice(0, ADHOC_MAX))); } catch {}
+    dispatchEvent(new Event("signal:adhoc"));   // 我的 → 我的分析 updates its count
+  };
+  const dropCard = url => {
+    try { localStorage.setItem(ADHOC_STORE, JSON.stringify(recentCards().filter(c => c.url !== url))); } catch {}
+    dispatchEvent(new Event("signal:adhoc"));
   };
   let paste = null, pasteBusy = false;
   function pasteEl() {
@@ -341,7 +347,7 @@
         <div class="paste__head"><b>分析一篇文章</b>
           <button class="icon-btn" data-paste-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
-        <p class="paste__hint">粘贴任意一篇文章的链接，按 Signal 的规则生成导读和证据卡。大约要 30 到 60 秒；卡片由 AI 即时生成，不经挑选和人工审核。</p>
+        <p class="paste__hint">粘贴任意一篇文章的链接，按 Signal 的规则生成导读和证据卡。大约要一分钟，可以先关掉这里去看别的，好了会提醒你；生成的文章在「我的 · 分析」里。卡片由 AI 即时生成，不经挑选和人工审核。</p>
         <form class="paste__form" novalidate>
           <input id="paste-url" type="url" inputmode="url" enterkeyhint="go" placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false">
           <button class="paste__go" type="submit">生成导读</button>
@@ -354,7 +360,7 @@
       input: list.querySelector("#paste-url"), state: list.querySelector(".paste__state"),
       recent: list.querySelector(".paste__recent"), go: list.querySelector(".paste__go"),
     };
-    const close = () => { if (!pasteBusy) { paste.box.classList.add("hidden"); paste.back.classList.add("hidden"); } };
+    const close = () => { paste.box.classList.add("hidden"); paste.back.classList.add("hidden"); };   // generating goes on
     paste.back.addEventListener("click", close);
     list.querySelector("[data-paste-close]").addEventListener("click", close);
     list.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
@@ -382,9 +388,26 @@
     let i = data.articles.findIndex(a => a.adhoc && a.url === card.url);
     if (i < 0) { data.articles.push({ ...card }); i = data.articles.length - 1; }
     else data.articles[i] = { ...card };
-    paste.box.classList.add("hidden");
-    paste.back.classList.add("hidden");
+    paste?.box.classList.add("hidden");
+    paste?.back.classList.add("hidden");
     openArticle(i);
+  }
+  // A notice with one button, for when the panel was closed while the card was being made.
+  function notice(text, label, act) {
+    let n = document.querySelector(".atoast");
+    if (!n) {
+      n = document.createElement("div");
+      n.className = "atoast";
+      n.setAttribute("role", "status");
+      document.querySelector(".device").appendChild(n);
+    }
+    n.innerHTML = `<span></span><button type="button"></button>`;
+    n.querySelector("span").textContent = text;
+    n.querySelector("button").textContent = label;
+    n.querySelector("button").onclick = () => { n.classList.remove("is-on"); act(); };
+    requestAnimationFrame(() => n.classList.add("is-on"));
+    clearTimeout(n._t);
+    n._t = setTimeout(() => n.classList.remove("is-on"), 9000);
   }
   async function analyse(raw) {
     const url = String(raw || "").trim();
@@ -392,6 +415,9 @@
     if (!/^https?:\/\/\S+\.\S+/.test(url)) { paste.state.textContent = "请粘贴一个以 http 或 https 开头的完整链接。"; return; }
     pasteBusy = true;
     paste.go.disabled = true;
+    const btn = list.querySelector("[data-art-paste]");
+    btn?.classList.add("is-busy");
+    const panelOpen = () => !paste.box.classList.contains("hidden");
     const t0 = Date.now();
     const tick = () => {
       const s = Math.round((Date.now() - t0) / 1000);
@@ -406,21 +432,39 @@
         body: JSON.stringify({ url }),
       });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok) { paste.state.textContent = json.error || `出错了（${res.status}）`; return; }
+      if (!res.ok) {
+        const msg = json.error || `出错了（${res.status}）`;
+        paste.state.textContent = msg;
+        if (!panelOpen()) notice(msg, "重试", () => { openPaste(); paste.input.value = url; });
+        return;
+      }
       keepCard(json);
       paste.input.value = "";
       paste.state.textContent = "";
       pasteBusy = false;
-      openCard(json);
+      // Still watching the panel: open it. Gone elsewhere: say it is ready, and open it only when asked.
+      if (panelOpen()) openCard(json);
+      else notice("导读已生成", "查看", () => openCard(json));
     } catch {
       paste.state.textContent = "网络出错，没能连上服务器。";
+      if (!panelOpen()) notice("网络出错，导读没有生成", "重试", () => { openPaste(); paste.input.value = url; });
     } finally {
       clearInterval(timer);
       pasteBusy = false;
       paste.go.disabled = false;
+      btn?.classList.remove("is-busy");
     }
   }
   list.querySelector("[data-art-paste]")?.classList.remove("hidden");   // open to everyone (owner, 2026-12-03)
+
+  // Typing (owner, 2026-12-03): on a phone the keyboard pushed the tab bar up into the middle of the page. While a
+  // text field has focus, the tab bar steps aside and the page reaches the bottom.
+  document.addEventListener("focusin", e => {
+    if (e.target.matches?.("input:not([type=checkbox]):not([type=radio]), textarea")) document.documentElement.classList.add("kb-open");
+  });
+  document.addEventListener("focusout", () => setTimeout(() => {
+    if (!document.activeElement?.matches?.("input, textarea")) document.documentElement.classList.remove("kb-open");
+  }, 60));
 
   // Search, in place (owner, 2026-12-03): the header turns into a field; the list below narrows as you type, over
   // title, publisher, guide and type. 取消 clears it. The events search looks the same (index.html .sbar).
@@ -1648,6 +1692,15 @@
   window.SignalArticles = {
     async all() { if (!data) data = await load(); return data.articles; },
     cardHtml: (a, i) => card(a, i, "data-saved-art"),
+    recent: () => recentCards(),
+    async openRecent(url) {
+      if (!data) data = await load();
+      const c = recentCards().find(x => x.url === url);
+      if (!c) return;
+      returnTo = "saved";
+      openCard(c);
+    },
+    dropRecent: dropCard,
     async open(id) {
       const arts = await this.all();
       const i = arts.findIndex(a => idOf(a) === id);
