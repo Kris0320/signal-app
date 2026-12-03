@@ -42,7 +42,7 @@
 .vitem {
   height: 100%;
   overflow: hidden;
-  position: relative;   /* for the rail and the evidence card */
+  position: relative;   /* for the evidence card */
   --peek: calc(64px + var(--safe-bottom));
 }
 /* Watching: the video, its chapter bar, the title, the guide and the chapter now playing. */
@@ -127,10 +127,6 @@
 
 .vempty { font-size: 13px; color: var(--v-muted); padding: 24px 18px; }   /* "no videos this week" (restored: dropped by accident in #21) */
 
-/* Page rail on the right edge: one dot per item; a swipe that starts here changes the video (videos.js EDGE) */
-.vrail { position: absolute; right: 6px; top: 58%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
-.vrail i { width: 4px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); }
-.vrail i.is-on { height: 14px; background: rgba(255, 255, 255, 0.75); }
 
 /* Save button at the end of the info line under the title */
 .screen--videos .vsave { flex: 0 0 auto; margin-left: auto; width: 32px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--v-muted); }
@@ -214,10 +210,7 @@
 .vsheet__title svg { transition: transform 0.3s ease; }
 .vsheet.is-open .vsheet__title svg { transform: rotate(180deg); }
 .vsheet__sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--v-muted); }
-.vitem.is-reading .vrail { opacity: 0; }
 .vp__segments > li.is-now { margin-left: -10px; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
-.vlede, .vnow { margin-right: 24px; } .vhead { padding-right: 24px; }   /* clear of the page rail */
-@media (min-width: 1024px) { .vlede, .vnow { margin-right: 18px; } .vhead { padding-right: 18px; } }
 @media (min-width: 1024px) {   /* the card is always open here: its handle becomes a plain column header */
   .screen--videos .vsheet__grip { height: 52px; padding-top: 16px; pointer-events: none; }
   .vsheet__grip::before, .vsheet__title svg { display: none; }

@@ -133,7 +133,6 @@
          <div class="vflash hidden" aria-hidden="true"></div>`
       : `<div class="vvideo"><span>示例条目，没有视频</span></div>`;
     const n = data.videos.length;
-    const rail = `<div class="vrail" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<i${k === i ? ' class="is-on"' : ""}></i>`).join("")}</div>`;
     const segN = (v.segments || []).length, qN = (v.quotes || []).length;
     const sub = [segN ? `分段导读 ${segN}` : `内容 ${(v.content || []).length}`, qN ? `原话 ${qN}` : "", promo ? `推广 ${promo}` : "", "出处"].filter(Boolean).join(" · ");
     return `<article class="vitem" data-i="${i}">
@@ -159,7 +158,6 @@
         </button>
         <div class="vpanel">${evidenceHtml(v, i === data.videos.length - 1)}</div>
       </section>
-      ${n > 1 ? rail : ""}
     </article>`;
   }
 
@@ -468,14 +466,26 @@
   // pulled down from its handle, or from its top when scrolled back up. On a wide landscape screen the card sits
   // beside the video and always shows; there the video side changes videos (videos.css).
   // ----------------------------------------------------------
+  // The evidence card has the reading drawer's manners (articles.js): drag it to any height and it stays there;
+  // a tap on its bar switches between full height and the last height it was left at (the peek the first time).
+  let lastLow = null;   // px the card was last left lowered at, this visit
   function sheet(el, open) {
     const sh = el?.querySelector(".vsheet");
     if (!sh) return;
     sh.style.transform = "";
+    sh._y = 0;
+    sh.querySelector(".vpanel").style.paddingBottom = "";
     sh.classList.toggle("is-open", open);
     el.classList.toggle("is-reading", open);
     sh.querySelector("[data-grip]").setAttribute("aria-expanded", String(open));
     if (!open) sh.querySelector(".vpanel").scrollTop = 0;
+  }
+  function sheetAt(el, y) {   // open, lowered by y px; the panel gets room so its end can still be scrolled to
+    const sh = el.querySelector(".vsheet");
+    sheet(el, true);
+    sh._y = y;
+    sh.style.transform = `translateY(${y}px)`;
+    sh.querySelector(".vpanel").style.paddingBottom = `calc(${y + 24}px + var(--safe-bottom))`;
   }
   function placeSheet(el) {  // the open card starts right under the chapter bar, so the video stays in view
     const info = el.querySelector(".vbar__info");
@@ -599,7 +609,7 @@
           if (Math.abs(dx) > Math.abs(dy) || (g.kind === "maybe-sheet" && dy < 0)) { g = null; return; }  // sideways, or reading on
           g.on = true;
           if (g.kind === "maybe-sheet") g.kind = "sheet";
-          if (g.kind === "sheet") { g.base = sh.classList.contains("is-open") ? 0 : sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight; sh.style.transition = "none"; }
+          if (g.kind === "sheet") { g.base = sh.classList.contains("is-open") ? sh._y || 0 : sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight; sh.style.transition = "none"; }
           if (g.kind === "feed") g.base = current * feed.clientHeight;
         }
         e.preventDefault();
@@ -618,16 +628,18 @@
       }, { passive: false });
       el.addEventListener("touchend", () => {
         if (!g) return;
-        const { kind, dy, on } = g;
+        const { kind, dy, on } = g, g0base = g.base || 0;
         const v1 = (g.last[0] - g.prev[0]) / Math.max(1, g.last[1] - g.prev[1]);   // px per ms at release
         g = null;
         if (kind === "close" && on && dy > 30) { sheet(el, false); return; }
         if (!on) return;
         if (kind === "sheet") {
           sh.style.transition = "";
-          const wasOpen = sh.classList.contains("is-open");
-          const open = wasOpen ? !(dy > 80 || v1 > 0.5) : (dy < -40 || v1 < -0.4);
-          sheet(el, open);
+          const max = sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight;
+          const y = Math.max(0, Math.min(max, g0base + dy));
+          if (v1 > 0.6 || y > max - 70) sheet(el, false);        // flicked down, or near the bottom: back to the peek
+          else if (v1 < -0.6 || y < 40) sheet(el, true);         // flicked up, or near the top: full
+          else { sheetAt(el, y); lastLow = y; }                   // anywhere else: stays there
           return;
         }
         if (kind === "feed") {
@@ -637,7 +649,12 @@
           else feed.scrollTo({ top: current * h, behavior: "smooth" });
         }
       }, { passive: true });
-      el.querySelector("[data-grip]").addEventListener("click", () => sheet(el, !sh.classList.contains("is-open")));
+      el.querySelector("[data-grip]").addEventListener("click", () => {
+        const full = sh.classList.contains("is-open") && !sh._y;
+        if (!full) sheet(el, true);
+        else if (lastLow) sheetAt(el, lastLow);
+        else sheet(el, false);
+      });
 
       showChapter(i, (st[i] = { t: 0, state: -1, muted: true, k: v._ch[0]?.cat === "empty" && v._ch[1] ? 1 : 0 }).k);
       panel.querySelector(".vp__summary")?.remove();   // the guide already shows above the card
