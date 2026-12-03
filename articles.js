@@ -588,6 +588,7 @@
     }
     updateDetailSave();
     detail.querySelector("[data-art-save-detail]").classList.toggle("hidden", !!a.adhoc);   // kept under 最近分析 instead
+    listenLabel();
     markCurrent();
     window.SignalPlayer?.rebind();
     $("#article-scroll").scrollTop = 0;
@@ -1595,7 +1596,19 @@
     mini.style.width = `${width}px`;
   }
 
+  // The listen button on the article page: the guide's rough length, or the state while it is this guide playing.
+  function listenLabel() {
+    const b = detail.querySelector("[data-art-speak]");
+    if (!b || !current) return;
+    const m = E.meta, mine = m?.article === current && m.kind === "zh" && E.q.length;
+    const label = mine ? (E.playing ? "暂停" : "继续听") : "听导读";
+    b.querySelector(".art-listen__label").textContent = label;
+    b.classList.toggle("is-on", !!(mine && E.playing));
+    const chars = guidePassages(current).reduce((n, p) => n + p.text.length, 0);
+    b.querySelector(".art-listen__len").textContent = mine ? "" : `约 ${Math.max(1, Math.round(chars / 4.2 / 60))} 分钟`;
+  }
   function render() {
+    listenLabel();
     if (!mini) return;
     const m = E.meta;
     if (!m) return;
@@ -1659,8 +1672,10 @@
 
   {
     build();
-    const speakBtn = `<button class="icon-btn icon-btn--surface" data-art-speak aria-label="收听导读"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`;
-    detail.querySelector("[data-art-save-detail]").insertAdjacentHTML("afterend", speakBtn);
+    // Listening, given room and a label (owner, 2026-12-03: the small speaker icon undersold it): the bottom row is
+    // the two ways to take in an article, 听导读 and 读原文; save moved to the top bar.
+    const speakBtn = `<button class="art-listen" data-art-speak aria-label="收听导读"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span class="art-listen__label">听导读</span><small class="art-listen__len"></small></button>`;
+    detail.querySelector("#article-open").insertAdjacentHTML("beforebegin", speakBtn);
     // On the article page: listen to the guide (or pause it if it is this article's guide that is playing).
     detail.querySelector("[data-art-speak]").addEventListener("click", () => {
       const m = E.meta;

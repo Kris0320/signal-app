@@ -635,3 +635,12 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
   -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
   border: 0.5px solid rgba(255, 255, 255, 0.16); box-shadow: 0 10px 30px rgba(10, 8, 20, 0.25), inset 0 0.5px 0 rgba(255, 255, 255, 0.2); }
 .pmini__tuck svg { width: 18px; height: 18px; opacity: 0.7; }
+
+/* Article page: 听导读 next to 读原文, save in the top bar (owner, 2026-12-03) */
+.art-listen { flex: 1; min-width: 0; height: 52px; border: 0; border-radius: 26px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 7px; background: var(--surface-container); color: var(--on-surface); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.art-listen__len { font-size: 12.5px; font-weight: 500; color: var(--on-surface-variant); }
+.art-listen.is-on { background: color-mix(in srgb, var(--primary) 12%, var(--surface)); color: var(--primary); }
+.screen--article .detail-cta #article-open { flex: 1.25; }
+.art-save-top { margin-right: 4px; color: var(--on-surface); }
+.art-save-top.is-active { color: var(--primary); }
