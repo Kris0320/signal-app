@@ -139,7 +139,7 @@ async function fromZhipu(prompt) {
     ? [{ response_format: { type: "json_object" }, thinking: { type: "disabled" } }, { thinking: { type: "disabled" } }, { response_format: { type: "json_object" } }, {}]
     : [{}];
   const refused = [];
-  let badShape = 0;
+  let badShape = 0, lastSeen = model;
   for (let k = 0; k < sets.length && badShape < 2; ) {
     let r;
     try {
@@ -149,7 +149,7 @@ async function fromZhipu(prompt) {
         body: JSON.stringify({
           model,
           temperature: 0.3,
-          max_tokens: 8000,
+          max_tokens: newer ? 8000 : 4000,   // the GLM-4 free model worked at 4000 (2026-12-03 test)
           ...sets[k],
           messages: [{ role: "system", content: `${SYSTEM}\n\n${SHAPE}` }, { role: "user", content: prompt }],
         }),
@@ -164,14 +164,16 @@ async function fromZhipu(prompt) {
       return { error: `模型服务出错（${r.status}：${refused.join(" / ")}）` };
     }
     const json = await r.json().catch(() => ({}));
-    const parsed = Loose.safeParse(firstJson(json?.choices?.[0]?.message?.content));
+    const reply = json?.choices?.[0]?.message?.content || "";
+    lastSeen = `${model}, ${json?.choices?.[0]?.finish_reason || "?"}, ${reply.length} 字`;
+    const parsed = Loose.safeParse(firstJson(reply));
     if (parsed.success) {
       const c = parsed.data;
       return { model: "智谱 GLM", card: { promotion: [], tools: [], quotes: [], published: "", type: "", audience: "", ...c } };
     }
     badShape++;   // an answer, but not a card: ask once more with the same options
   }
-  return { error: "生成的卡片格式不对，请再试一次" };
+  return { error: `生成的卡片格式不对，请再试一次（${lastSeen}）` };
 }
 
 // A light daily limit per address for visitors, so the free model's quota is not used up by one person. Kept in this
