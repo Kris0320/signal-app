@@ -1,150 +1,22 @@
 [
   {
-    "id": "kcl:compassionate-leadership",
-    "sourceEventId": "30aac43e-30e7-4cbb-aa3a-f7f3e36d81fe",
-    "title": "Compassionate Leadership",
-    "desc": "We're pleased to announce that Dr Rachna Chowla (Joint Director of Clinical Strategy at King's Health Partners) will deliver a department seminar in the first week of December. Rachna is based in the Dept of Primary Care & Data Science.",
+    "id": "kcl:undergraduate-info-session-the-dentistry-pathway-for-medical-graduates-2-december-2026",
+    "sourceEventId": "45638aa1-7bb0-464c-8db6-790ee0df0ccb",
+    "title": "Undergraduate Info Session: The Dentistry Pathway for Medical Graduates - 2 December 2026",
+    "desc": "Join us on campus at our first of two events for medics interested in studying dentistry: The Dentistry Pathway for Medical Graduates (DPMG)",
     "source": "KCL",
-    "date": "2026-12-01T14:00:00",
-    "durationMin": 60,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Health",
-      "Faculty of Life Sciences & Medicine"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/compassionate-leadership",
-    "image": "data/images/23ca3ec2528c1c2a.jpg"
-  },
-  {
-    "id": "kcl:stem-cells-at-lunch-dr-elvira-infante-francis-crick-institute-dr-david-willnow-francis-crick-institute-copy",
-    "sourceEventId": "adabb9a0-e460-4bf9-a7bd-6c8f213ebc8f",
-    "title": "Stem Cells @ Lunch -  Dr Berta Font Cunill (Francis Crick Institute)",
-    "desc": "Stem Cells @ Lunch - Dr Berta Font Cunill (Francis Crick Institute): Using chemical biology and phenotypic screening to uncover regulators of human cell fate",
-    "source": "KCL",
-    "date": "2026-12-01T14:00:00",
-    "durationMin": 60,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Health",
-      "Technology & Science"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/stem-cells-at-lunch-dr-elvira-infante-francis-crick-institute-dr-david-willnow-francis-crick-institute-copy",
-    "image": "data/images/f8e23aa43f420cc2.png"
-  },
-  {
-    "id": "kcl:kings-law-technology-guest-lecture-generative-ai-and-the-gdprs-household-exemption",
-    "sourceEventId": "edf7d5c0-6d96-4235-824e-2e9bc9e78c6a",
-    "title": "King’s Law & Technology Guest Lecture: Generative AI and the GDPR’s Household Exemption",
-    "desc": "Join us for a guest lecture by Dr Henry Pearce, Senior Lecturer in Internet Law at Queen Mary University of London, exploring the data protection implications of individuals sharing other people’s personal data with generative AI systems.",
-    "source": "KCL",
-    "date": "2026-12-01T16:30:00",
-    "durationMin": 90,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Law",
-      "The Dickson Poon School of Law",
-      "King’s Institute for Artificial Intelligence"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/kings-law-technology-guest-lecture-generative-ai-and-the-gdprs-household-exemption",
-    "image": "data/images/5da5c2c117afef2a.png"
-  },
-  {
-    "id": "kcl:annual-computing-schools-lecture-from-data-to-decisions-copy",
-    "sourceEventId": "6f0bee84-3e91-4667-ab49-970654fb0308",
-    "title": "Python Teaching Masterclass: Teaching Python in Secondary School with Strype",
-    "desc": "Teaching Python in Secondary School with Strype",
-    "source": "KCL",
-    "date": "2026-12-01T16:30:00",
-    "durationMin": 480,
-    "venue": "Online",
-    "area": "Online",
-    "price": 0,
-    "tags": [
-      "Technology & Science",
-      "Faculty of Natural, Mathematical & Engineering Sciences",
-      "Department of Informatics"
-    ],
-    "format": "Online",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/annual-computing-schools-lecture-from-data-to-decisions-copy",
-    "image": "data/images/7a40854441362e24.png"
-  },
-  {
-    "id": "kcl:the-david-d.-caron-praelium-copy-1",
-    "sourceEventId": "5b56ce33-ff40-4d9c-aec6-b90cd66353ef",
-    "title": "The David D. Caron Praelium 2026",
-    "desc": "An annual celebration of advocacy, with two leading international advocates deploying their oratorical and advocacy skills in the service of important current legal issues before a distinguished three-member tribunal.",
-    "source": "KCL",
-    "date": "2026-12-01T17:30:00",
-    "durationMin": 120,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Public lecture",
-      "Law",
-      "International"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/the-david-d.-caron-praelium-copy-1",
-    "image": "data/images/0eba11444221c0c1.png"
-  },
-  {
-    "id": "kcl:the-sir-michael-howard-centre-for-the-history-of-war-annual-lecture-new-directions-in-the-history-of-the-second-world-war-in-south-asia",
-    "sourceEventId": "1fb8bfc8-3beb-4b14-a44c-c989e5ea09c2",
-    "title": "The Sir Michael Howard Centre for the History of War Annual Lecture - 'New Directions in the History of the Second World War in South Asia'",
-    "desc": "Professor Yasmin Khan will examine the idea of the Second World War and the Partition of 1947 as part of a historical continuum, arguing that the Second World War did not simply end at VJ day in 1945 in Asia.",
-    "source": "KCL",
-    "date": "2026-12-01T18:00:00",
+    "date": "2026-12-02T09:30:00",
     "durationMin": 150,
     "venue": "Strand",
     "area": "Strand",
     "price": 0,
     "tags": [
-      "Public lecture",
-      "Seminar",
-      "International"
+      "Health"
     ],
     "format": "In person",
     "match": 70,
-    "url": "https://www.kcl.ac.uk/events/the-sir-michael-howard-centre-for-the-history-of-war-annual-lecture-new-directions-in-the-history-of-the-second-world-war-in-south-asia",
-    "image": "data/images/47fbe34d8efd1f28.png"
-  },
-  {
-    "id": "kcl:kings-alumni-reception-new-york",
-    "sourceEventId": "234e5ba5-4033-4e5d-a69a-305b39603c51",
-    "title": "King's Alumni Reception – New York",
-    "desc": "Meet fellow alumni in New Yok City and hear the latest news from King's at our exclusive alumni event.",
-    "source": "KCL",
-    "date": "2026-12-01T18:30:00",
-    "durationMin": 180,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "University",
-      "King’s alumni"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/kings-alumni-reception-new-york",
-    "image": "data/images/5e7d7b2bac7b1cc2.png"
+    "url": "https://www.kcl.ac.uk/events/undergraduate-info-session-the-dentistry-pathway-for-medical-graduates-2-december-2026",
+    "image": "data/images/4d782de7350834ef.png"
   },
   {
     "id": "kcl:undergraduate-virtual-info-session-the-dentistry-pathway-for-medical-graduates-2-december-2026",
@@ -163,25 +35,6 @@
     "format": "Online",
     "match": 70,
     "url": "https://www.kcl.ac.uk/events/undergraduate-virtual-info-session-the-dentistry-pathway-for-medical-graduates-2-december-2026",
-    "image": "data/images/4d782de7350834ef.png"
-  },
-  {
-    "id": "kcl:undergraduate-info-session-the-dentistry-pathway-for-medical-graduates-2-december-2026",
-    "sourceEventId": "45638aa1-7bb0-464c-8db6-790ee0df0ccb",
-    "title": "Undergraduate Info Session: The Dentistry Pathway for Medical Graduates - 2 December 2026",
-    "desc": "Join us on campus at our first of two events for medics interested in studying dentistry: The Dentistry Pathway for Medical Graduates (DPMG)",
-    "source": "KCL",
-    "date": "2026-12-02T09:30:00",
-    "durationMin": 150,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Health"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/undergraduate-info-session-the-dentistry-pathway-for-medical-graduates-2-december-2026",
     "image": "data/images/4d782de7350834ef.png"
   },
   {
@@ -226,46 +79,45 @@
     "image": "data/images/8c7bf855cd7bad43.png"
   },
   {
-    "id": "kcl:praying-the-holy-rosary-at-guys-13",
-    "sourceEventId": "66fc2e99-90ac-445a-a601-e1ad9cf84fae",
-    "title": "Praying the Holy Rosary at Guy's",
-    "desc": "An opportunity to pray the Holy Rosary every Wednesday in term time in the Guy's Chapel.",
+    "id": "kcl:co-opting-cells-for-mechanosensation-copy-1",
+    "sourceEventId": "71f343b1-ca29-4748-a160-9128fda93e6a",
+    "title": "Randall Seminar: Dr William Faller. Wednesday 2nd December 2026. 13:00pm - 14:00pm. NHH G.8. In-Person Only.",
+    "desc": "Randall Seminar: Dr William Faller. Wednesday 2nd December 2026. 13:00pm - 14:00pm. NHH G.8. In-Person Only.",
     "source": "KCL",
-    "date": "2026-12-02T12:15:00",
-    "durationMin": 30,
+    "date": "2026-12-02T13:00:00",
+    "durationMin": 60,
     "venue": "Strand",
     "area": "Strand",
     "price": 0,
     "tags": [
-      "Student",
-      "International",
-      "University"
+      "Seminar",
+      "Technology & Science",
+      "Health"
     ],
     "format": "In person",
     "match": 70,
-    "url": "https://www.kcl.ac.uk/events/praying-the-holy-rosary-at-guys-13",
-    "image": "data/images/7f54eb4162a38a4b.jpg"
+    "url": "https://www.kcl.ac.uk/events/co-opting-cells-for-mechanosensation-copy-1",
+    "image": "data/images/81125d63941e3f97.jpg"
   },
   {
-    "id": "kcl:sacrament-of-confession-at-guys-12",
-    "sourceEventId": "178657d5-50ad-463a-8981-8d7ded90c907",
-    "title": "Sacrament of Confession at Guy's",
-    "desc": "A Catholic priest is available to hear Confessions before the celebration of Holy Mass.",
+    "id": "kcl:executive-mba-information-session-and-alumni-panel-2-december-2026",
+    "sourceEventId": "e24e79c9-05b4-4450-8f42-230f9aff17de",
+    "title": "Executive MBA - Information Session and Alumni Panel | 2 December 2026",
+    "desc": "Join our Executive Education team for an information session diving into our Executive MBA, with the chance to hear from programme alumni.",
     "source": "KCL",
-    "date": "2026-12-02T12:30:00",
-    "durationMin": 30,
-    "venue": "Strand",
-    "area": "Strand",
+    "date": "2026-12-02T13:00:00",
+    "durationMin": 60,
+    "venue": "Online",
+    "area": "Online",
     "price": 0,
     "tags": [
-      "International",
-      "Student",
-      "University"
+      "Business & Finance",
+      "King’s Business School"
     ],
-    "format": "In person",
+    "format": "Online",
     "match": 70,
-    "url": "https://www.kcl.ac.uk/events/sacrament-of-confession-at-guys-12",
-    "image": "data/images/58f3ebd855197b06.jpg"
+    "url": "https://www.kcl.ac.uk/events/executive-mba-information-session-and-alumni-panel-2-december-2026",
+    "image": "data/images/9543fb31dcd5e2ce.jpg"
   },
   {
     "id": "kcl:test-dynamics-form",
@@ -474,6 +326,23 @@
     "image": "data/images/c79e65ee256c2956.png"
   },
   {
+    "id": "kcl:postgraduate-virtual-open-week-2061",
+    "sourceEventId": "780f2944-4dd8-4df9-be38-e6c30379b0ae",
+    "title": "Postgraduate Virtual Open Week",
+    "desc": "Explore our campuses, get application advice, and connect with the King's community at our virtual open day.",
+    "source": "KCL",
+    "date": "2027-01-18T09:00:00",
+    "durationMin": 480,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/postgraduate-virtual-open-week-2061",
+    "image": "data/images/7d3e2a3ec8f9a786.jpg"
+  },
+  {
     "id": "kcl:kaizen-collab-ai-showcase-learnhack-2027",
     "sourceEventId": "23ef46b4-6470-4b0c-b172-d0501e46c74e",
     "title": "KAIZEN Collab! AI Showcase & LearnHack 2027",
@@ -493,23 +362,6 @@
     "match": 70,
     "url": "https://www.kcl.ac.uk/events/kaizen-collab-ai-showcase-learnhack-2027",
     "image": "data/images/ba9b05f1dcd326c1.jpg"
-  },
-  {
-    "id": "kcl:postgraduate-virtual-open-week-2061",
-    "sourceEventId": "780f2944-4dd8-4df9-be38-e6c30379b0ae",
-    "title": "Postgraduate Virtual Open Week",
-    "desc": "Explore our campuses, get application advice, and connect with the King's community at our virtual open day.",
-    "source": "KCL",
-    "date": "2027-01-18T09:00:00",
-    "durationMin": 480,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/postgraduate-virtual-open-week-2061",
-    "image": "data/images/7d3e2a3ec8f9a786.jpg"
   },
   {
     "id": "kcl:network-analysis",
@@ -533,6 +385,26 @@
     "image": "data/images/cb718ff7432f3041.png"
   },
   {
+    "id": "kcl:theorising-childrens-resistance",
+    "sourceEventId": "bd38b703-34ab-436b-ba88-8d14961485ab",
+    "title": "Theorising children's resistance",
+    "desc": "This talk will present ongoing reflections shaping the current book project, Minor Revolution, introducing elements of a theory of children's resistance.",
+    "source": "KCL",
+    "date": "2027-01-19T13:00:00",
+    "durationMin": 60,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "School of Education, Communication & Society",
+      "Faculty of Social Science & Public Policy"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/theorising-childrens-resistance",
+    "image": "data/images/8ae104127e08fd51.jpg"
+  },
+  {
     "id": "kcl:listening-to-the-crowd",
     "sourceEventId": "97044dc4-7de8-4281-8c2a-415b6118d7c4",
     "title": "Listening to the Crowd: Using Online Search Data and Recurrent Neural Networks to Predict Infectious Diseases",
@@ -552,26 +424,6 @@
     "match": 70,
     "url": "https://www.kcl.ac.uk/events/listening-to-the-crowd",
     "image": "data/images/1824ff05bfc923ee.png"
-  },
-  {
-    "id": "kcl:theorising-childrens-resistance",
-    "sourceEventId": "bd38b703-34ab-436b-ba88-8d14961485ab",
-    "title": "Theorising children's resistance",
-    "desc": "This talk will present ongoing reflections shaping the current book project, Minor Revolution, introducing elements of a theory of children's resistance.",
-    "source": "KCL",
-    "date": "2027-01-19T13:00:00",
-    "durationMin": 60,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "School of Education, Communication & Society",
-      "Faculty of Social Science & Public Policy"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/theorising-childrens-resistance",
-    "image": "data/images/8ae104127e08fd51.jpg"
   },
   {
     "id": "ic:215848",
@@ -595,29 +447,6 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/215848/imperial-lates-science-across-africa/",
     "image": "data/images/a00b0ab708d48c5e.jpg"
-  },
-  {
-    "id": "ic:212662",
-    "sourceEventId": "212662",
-    "title": "Who creates, who captures? Value, power, and the future of digital ecosystems",
-    "desc": "Digital platforms have transformed how we work, create and consume. Professor Tobias Kretschmer, Professor of Strategy, Technology and Organisation at Imperial Business School, sheds light on the shifting balance of power between platforms and creators and what AI and regulation could mean for the digital economy.\n\nRegistration for in person attendance is now full. We welcome guests to join us on our live stream for online attendance.\n\nWe look forward to seeing you on Wednesday 2 December!\n\nImperial Inaugurals are term-time lectures that celebrate our newest Professors, recognising their academic journey and showcasing their research.\n\nAbstract\n\nDigital platforms — from app stores and music streaming to freelance marketplaces — have become the defining economic infrastructure of our…",
-    "source": "IC",
-    "date": "2026-12-02T17:30:00+00:00",
-    "durationMin": 60,
-    "venue": "Lecture theatre 200, City and Guilds Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Lecture",
-      "Institutional Event",
-      "Imperial Inaugurals",
-      "Faculty staff",
-      "Business School promoted"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/212662/who-creates-who-captures-value-power-and-the-future-of-digital-ecosystems/",
-    "image": "data/images/6ced98add2dd3db4.jpg"
   },
   {
     "id": "ic:217350",
@@ -685,313 +514,6 @@
     "image": "data/images/6dce13c3cde0537c.jpg"
   },
   {
-    "id": "ic:214623",
-    "sourceEventId": "214623",
-    "title": "Imperial Grand Rounds: ‘The race against time: neonatal brain injury, and consent when every minute matters’ – Professor Sudhin Thayyil, Professor of Perinatal Neuroscience and Dr Stuti Pant, Senior Programme Manager",
-    "desc": "The Imperial Grand Round series brings together academics and clinicians across the University and our NHS partners to explore and showcase how engagement with patients and treating clinical cases leads to scientific research which can benefit patients and populations.\n\nChair:\n\nMr Barry Paraskeva\n\nSpeaker details:\n\n12.30 to 13.30\n\nThis is an internal only event . On-campus venues and online streaming details for this session can be found on the FoM Staff Round webpage (requires log-in): https://www.imperial.ac.uk/medicine/fom-staff/staff-rounds/",
-    "source": "IC",
-    "date": "2026-12-02T12:30:00+00:00",
-    "durationMin": 60,
-    "venue": "Online",
-    "area": "Online",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "brain",
-      "Event",
-      "Open to all"
-    ],
-    "format": "Online",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/214623/02-dec-2026/",
-    "image": "data/images/29226a33d2e41291.jpg"
-  },
-  {
-    "id": "ic:213754",
-    "sourceEventId": "213754",
-    "title": "Control and Optimisation seminar – PhD Research Presentations 2026",
-    "desc": "Imperial PhD Research Presentations\n\nThis is a special session of control and optimization seminar program, featuring short talks by Imperial PhD students.\n\n14:00-14:15 Emma Rothwell (Mathematics)\n\nClimate Resilient Trajectory Optimisation for Air Transport\n\n14:15-14:30 Matthew Marsh (Chemical Engineering)\n\nEmbedding Physics as Evidence: Physics Conditioned Bayesian Neural Networks for Chance Constrained MPC\n\n14:30-14:45 Edoardo Scaccia (Electrical and Electronic Engineering)\n\nAdaptive Discretization Methods for Solving Two-Stage Robust Problems with Applications in Power Systems\n\n14:45-15:15 Coffee Break\n\n15:15-15:30 Sarah Boufelja (Design Engineering)\n\nRandomised Optimal Transport: Distributions over Transport Plans for Fair Matching and Cell-fate Dynamics\n\n15:30-15:45 Rihan Dsilva…",
-    "source": "IC",
-    "date": "2026-12-02T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "410, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/213754/control-and-optimisation-seminar-phd-research-presentations-2026/",
-    "image": "data/images/263a03c01b826444.jpg"
-  },
-  {
-    "id": "ic:214954",
-    "sourceEventId": "214954",
-    "title": "Junior Analysis Seminar – Zhuoya Yao (Lyon)",
-    "desc": "Title\n\nAbstract\n\nPlease note that the seminar will take place in person in room 140 of Huxley Building .\n\nClick here to get to the Junior Analysis Seminar webpage .",
-    "source": "IC",
-    "date": "2026-12-02T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "140, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/214954/junior-analysis-seminar-zhuoya-yao-lyon/",
-    "image": "data/images/f307df66c1f6d553.jpg"
-  },
-  {
-    "id": "ic:215858",
-    "sourceEventId": "215858",
-    "title": "Digital Foundry Seminar Series: I, Scientist: Evidence, Deception, and Conflict in Automated Science with Bálint Gyevnár",
-    "desc": "The Digital Foundry, Imperial College London’s pioneering, cross-disciplinary innovation hub embedded within the university’s new School of Convergence Science, is a strategic hub for digital convergence, bringing together expertise in artificial intelligence, robotics, data science and digital technologies within a shared environment at the White City Campus. Through co-location, community building and access to specialist facilities, the Digital Foundry connects researchers, innovators, students, and industry partners from across disciplines to tackle complex challenges, accelerate translational research and create new opportunities at the intersection of science, engineering, medicine and technology.\n\nAbstract:\n\nAs scientists increasingly delegate their work to AI systems, questions…",
-    "source": "IC",
-    "date": "2026-12-02T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "LRT 608 A+B, Digital Foundry Level 6, Translation and Innovation Hub (I-HUB), White City Campus",
-    "area": "White City",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "maths",
-      "Department of Electrical and Electronic Engineering",
-      "Artificial intelligence",
-      "Event"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/215858/digital-foundry-seminar-series-i-scientist-evidence-deception-and-conflict-in-automated-science/",
-    "image": "data/images/c1ec00cd19294e9e.jpg"
-  },
-  {
-    "id": "ic:217282",
-    "sourceEventId": "217282",
-    "title": "SPC Seminar – Space – Dr. Niklas Grimmich (Imperial)",
-    "desc": "Title: Insights into the magnetopause: A comparison of models and observations of the dynamic boundary between the solar wind and the Earth’s magnetic field\n\nSpeaker: Dr. Niklas Grimmich (Imperial)\n\nAbstract: The planetary magnetic field surrounds the Earth like an invisible shield. It forms a barrier to the stream of high-energy particles emanating from the Sun, known as solar wind. Similar to a river flowing around a rock, the solar wind is slowed down and diverted around the Earth’s magnetic field in what is known as the magnetosheath. The boundary between this flow region and the sphere of influence of the planetary magnetic field, called the magnetosphere, is the magnetopause. Satellite observations and simulations can be used to model the shape and location of the boundary, as well…",
-    "source": "IC",
-    "date": "2026-12-02T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "711c, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "The Space, Plasma and Climate Community",
-      "Space",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217282/spc-seminar-space-dr-niklas-grimmich-imperial/",
-    "image": "data/images/b86d11f01e230b11.jpg"
-  },
-  {
-    "id": "ic:217352",
-    "sourceEventId": "217352",
-    "title": "Mathematical Physics Seminar (December 2nd) – David Dean (Bordeaux) – Destruction of Van der Waals screening in driven electrolytes",
-    "desc": "Abstract: Two dielectric bodies separated by water interact through long-range Van der Waals forces, which have both quantum and thermal components. Adding an electrolyte to the water screens the long-range thermal component, substantially reducing the interaction. In this talk, I will first explain how screening arises at equilibrium through a surprising cancellation between contributions from dipole fluctuations in the dielectrics and charge and image-charge fluctuations associated with the electrolyte. I will then describe how an electric field applied parallel to the dielectric plates destroys this screening, giving rise to a long-range repulsive force, and explain this behaviour in terms of a novel mechanism involving the decoupling of charge fluctuations.\n\nLocation : Huxley 144,…",
-    "source": "IC",
-    "date": "2026-12-02T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "Huxley 144, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217352/mathematical-physics-seminar-december-2nd-david-dean-bordeaux-destruction-of-van-der-waals-screening-in-driven-electrolytes/",
-    "image": "data/images/5f47d88be043d445.jpg"
-  },
-  {
-    "id": "ic:212634",
-    "sourceEventId": "212634",
-    "title": "HEP seminar: Matthew Birch (Imperial) – Searching for New Physics in b -> s mu mu transitions at the LHCb experiment",
-    "desc": "Flavour-changing neutral currents are highly suppressed in the Standard Model, making them sensitive probes of New Physics. Measurements of b -> s mu mu transitions have shown tensions with Standard Model predictions, particularly in the angular observables of B0->K*mumu, such as P5’. In this talk, I will present recent results involving these decay processes performed with the LHCb experiment at CERN. In particular, I will present a new measurement of B0->K*mumu, using data collected by LHCb in 2011-2012 and 2016-2018, corresponding to an integrated luminosity of 8.4fb^-1. The analysis uses an empirical parameterisation of the decay amplitudes to describe their dimuon invariant mass-squared dependence. This approach avoids relying on a specific theoretical model for the decay…",
-    "source": "IC",
-    "date": "2026-12-02T14:45:00+00:00",
-    "durationMin": 60,
-    "venue": "630, Blackett Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Physics of Particles",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/212634/hep-seminar-matthew-birch/",
-    "image": "data/images/89ae9f5af0cf5a61.jpg"
-  },
-  {
-    "id": "ic:216799",
-    "sourceEventId": "216799",
-    "title": "CLAW: AI in Science Seminar Series – Foundation Models as Autonomous Reaction Optimizers with Dr Gabriel Dos Passos Gomes, Carnegie Mellon University",
-    "desc": "Abstract:\n\nHow much of what a language model knows about chemistry survives contact with an experiment? This online talk explores Coscientist, which connects large language models to experimental tools, and Iron Mind, which tests reaction-optimisation strategies against fully mapped chemical datasets. These studies reveal where pre-trained knowledge helps, how performance depends on the search space, and why richer measurements of successful and failed reactions matter. The talk concludes by examining the role of provenance in making autonomous chemistry reproducible and its claims independently testable.\n\nBio:\n\nDr Gabriel dos Passos Gomes (Gabe Gomes) is a Research Scientist at X, The Moonshot Factory, and an Assistant Professor at Carnegie Mellon University, with appointments in the…",
-    "source": "IC",
-    "date": "2026-12-02T15:00:00+00:00",
-    "durationMin": 60,
-    "venue": "Imperial College London",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "maths",
-      "Artificial intelligence",
-      "Science",
-      "Event"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216799/claw-ai-in-science-seminar-series-foundation-models-as-autonomous-reaction-optimizers-with-dr-gabriel-dos-passos-gomes-carnegie-mellon-university/",
-    "image": "data/images/ef4078037120d0ca.jpg"
-  },
-  {
-    "id": "ic:217603",
-    "sourceEventId": "217603",
-    "title": "SPC Seminar – Plasma – Dr. Sam O’Neill (UoY)",
-    "desc": "Title: Kinetic electron transport modelling for inertial fusion simulations\n\nSpeaker: Dr. Sam O’Neill (University of York)\n\nAbstract: The coupling of drive energy to the target through electron thermal conduction plays an important role in determining implosion performance for direct drive inertial confinement fusion. In this talk, I will introduce the electron Vlasov-Fokker-Planck code k2, which has recently been coupled to the magnetohydrodynamics code Gorgon. This tool provides a fully-kinetic closure for electron transport in multidimensional implosion simulations. I will introduce a number of studies carried out with k2 which aim to better understand the potential role of non-local thermal and magnetic transport. These include modelling of magnetised laser heated gas jet experiments…",
-    "source": "IC",
-    "date": "2026-12-02T15:00:00+00:00",
-    "durationMin": 60,
-    "venue": "741, Blackett Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "The Space, Plasma and Climate Community",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217603/spc-seminar-plasma-dr-sam-oneill-uoy/",
-    "image": "data/images/5378b299790f4be0.jpg"
-  },
-  {
-    "id": "ic:216903",
-    "sourceEventId": "216903",
-    "title": "The Trajectory of Electromagnetic Metamaterials: From Basic Science to Commercial Technology",
-    "desc": "Join the Department of Physics for a keynote talk by Dr David R. Smith, James B. Duke Distinguished Professor of the Electrical and Computer Engineering Department at Duke University, and Director for the Center for Metamaterial and Integrated Plasmonics.\n\nPlease note – The lecture will run from 3:45pm-5pm in Lecture Theatre 1 followed by refreshments in the Level 8 Common Room.\n\nAbstract\n\nA pioneer in the field of metamaterials, Dr David Smith’s group (then at UCSD) reported an artificially structured medium that had the unusual property of a negative index-of-refraction in 2000 . This experimental milestone not only confirmed a nearly forty-year-old conjecture from Russian physicist Viktor Veselago but also represented the first physical realization of what is now commonly known as a…",
-    "source": "IC",
-    "date": "2026-12-02T15:45:00+00:00",
-    "durationMin": 165,
-    "venue": "Lecture Theatre 1, Blackett Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Departmental event",
-      "Physics",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216903/the-trajectory-of-electromagnetic-metamaterials-from-basic-science-to-commercial-technology/",
-    "image": "data/images/00cb5e6472c9854e.jpg"
-  },
-  {
-    "id": "ic:217234",
-    "sourceEventId": "217234",
-    "title": "Number Theory Seminar – Yuanyang Jiang",
-    "desc": "Yuanyang Jiang : tba\n\nMore information available on the Number Theory seminar website",
-    "source": "IC",
-    "date": "2026-12-02T16:00:00+00:00",
-    "durationMin": 60,
-    "venue": "139, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217234/number-theory-seminar-yuanyang-jiang/",
-    "image": "data/images/512d103d5423a9c7.jpg"
-  },
-  {
-    "id": "ic:212559",
-    "sourceEventId": "212559",
-    "title": "College Evensong: Advent",
-    "desc": "Evensong is open to all members of the College, the RCA and RCM, alumni, and the public. The service happens every two weeks in term-time. You can engage with the service in your own way. We know that people of different faith traditions and world views find Choral Evensong a welcoming meditative time.\n\nIf you’d like to be notified of the dates of Evensongs, please subscribe to our newsletter or follow us on Twitter .\n\nYou can visit our Events pages for details of the next Evensongs services.",
-    "source": "IC",
-    "date": "2026-12-02T17:30:00+00:00",
-    "durationMin": 60,
-    "venue": "Holy Trinity Church, next to Beit Quad",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "General",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/212559/college-evensong-advent-4/",
-    "image": "data/images/364b4d487ec17852.jpg"
-  },
-  {
-    "id": "ic:213804",
-    "sourceEventId": "213804",
-    "title": "33rd Annual Roger W.H. Sargent Lecture",
-    "desc": "Direct Air Capture in support of a Circular Carbon Economy\n\nOur current liquid fossil fuel infrastructure is a linear progression from well to wheel to atmospheric CO 2 . This infrastructure is very efficient, globally interlinked and has developed over a century of practice. How can we leverage this infrastructure in the context of the energy transition from fossil resources to renewables? Where does it provide distinct advantages relative to infrastructure that moves electrons rather than hydrocarbons? In this talk I will address some of the challenges and opportunities with the integration of renewable energy and direct air carbon capture to produce synthetic hydrocarbons that circularize our technological carbon cycle.\n\nBiography\n\nProfessor Realff (BChE, Imperial College, U.K., Ph.D.…",
-    "source": "IC",
-    "date": "2026-12-02T17:30:00+00:00",
-    "durationMin": 60,
-    "venue": "ACE250 LT1, ACE Extension, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Lecture",
-      "Chemical engineering",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/213804/33rd-annual-roger-w-h-sargent-lecture/",
-    "image": "data/images/5378b299790f4be0.jpg"
-  },
-  {
-    "id": "ic:216215",
-    "sourceEventId": "216215",
-    "title": "Imperial College Chamber Choir Evensong – Advent",
-    "desc": "You are all welcome to attend Imperial College Chamber Choir’s Evensong for Advent\n\nProgramme to include works by\n\narr. Vaughan Williams – This is the Truth Sent from Above\n\nTomkins – Responses\n\nMagnificat and Nunc Dimittis in C – Charles Wood\n\nA Tender Shoot – Kerensa Briggs",
-    "source": "IC",
-    "date": "2026-12-02T17:30:00+00:00",
-    "durationMin": 60,
-    "venue": "Holy Trinity Church Prince Consort Road London SW7 2BA, Holy Trinity Church, Off campus",
-    "area": "Off",
-    "price": 0,
-    "tags": [
-      "Social",
-      "Concerts",
-      "Arts",
-      "Creative",
-      "Event"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216215/imperial-college-chamber-choir-evensong-advent/",
-    "image": "data/images/e555dd1b1271d430.jpg"
-  },
-  {
     "id": "ic:212792",
     "sourceEventId": "212792",
     "title": "Lunchtime Concert – Trio Balthasar",
@@ -1033,7 +555,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217595/cow-seminar-10/",
-    "image": "data/images/512d103d5423a9c7.jpg"
+    "image": "data/images/1a84b406c80838f1.jpg"
   },
   {
     "id": "ic:212859",
@@ -1076,6 +598,308 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/212891/rooms-of-her-own-victorian-and-edwardian-womens-clubs-as-incubators-for-social-change-with-dr-bethany-claus-widick/",
     "image": "data/images/52579f9485272f15.jpg"
+  },
+  {
+    "id": "ic:217591",
+    "sourceEventId": "217591",
+    "title": "Algebra Colloquium – Simon Smith (Lincoln)",
+    "desc": "Simon Smith (Lincoln): The local isomorphism relation for locally compact groups\n\nMore details available on Algebra Colloquium website .",
+    "source": "IC",
+    "date": "2026-12-03T15:00:00+00:00",
+    "durationMin": 60,
+    "venue": "642, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Colloquium",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217591/algebra-colloquium-simon-smith-lincoln/",
+    "image": "data/images/b4f3c036c0b69eb4.jpg"
+  },
+  {
+    "id": "ic:217600",
+    "sourceEventId": "217600",
+    "title": "Analysis and Probability Seminar – Theo McKenzie (Yale)",
+    "desc": "Theo McKenzie (Yale): tbc\n\nMore details on the website",
+    "source": "IC",
+    "date": "2026-12-03T15:00:00+00:00",
+    "durationMin": 60,
+    "venue": "UCL",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217600/analysis-and-probability-seminar-theo-mckenzie-yale/",
+    "image": "data/images/512d103d5423a9c7.jpg"
+  },
+  {
+    "id": "ic:217598",
+    "sourceEventId": "217598",
+    "title": "Analysis and Probability Seminar – Bram Petri (Jussieu)",
+    "desc": "Bram Petri (Jussieu): tbc\n\nMore details on the website",
+    "source": "IC",
+    "date": "2026-12-03T16:30:00+00:00",
+    "durationMin": 60,
+    "venue": "UCL",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217598/analysis-and-probability-seminar-bram-petri-jussieu/",
+    "image": "data/images/512d103d5423a9c7.jpg"
+  },
+  {
+    "id": "ic:216748",
+    "sourceEventId": "216748",
+    "title": "Invisible Warrior SCD at the Imperial Lates – Science Across Africa",
+    "desc": "Please join Invisible Warrior at Imperial Lates: Science Across Africa.",
+    "source": "IC",
+    "date": "2026-12-03T18:00:00+00:00",
+    "durationMin": 180,
+    "venue": "Exhibition Road, Main Entrance, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Exhibition",
+      "Exhibition Road",
+      "Invisible Warrior",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/216748/invisible-warrior-scd-at-the-imperial-lates-science-across-africa/",
+    "image": "data/images/cc42c60804612a1d.jpg"
+  },
+  {
+    "id": "ic:216743",
+    "sourceEventId": "216743",
+    "title": "Junior Geometry Seminar – Oliver Sokvari",
+    "desc": "Title: A Gentle Introduction to Hodge Theory\n\nSpeaker: Oliver Sokvari\n\nAbstract: Hodge theory can be quite mysterious when you first encounter it. So, in the first half of the talk I will recall and motivate some of the basic objects of the theory. Please bring the questions that you feel uncomfortable with or have been afraid to ask. Then, we will move on to some of my favourite topics, like birational geometry and automorphism groups of curves. If time permits, I will also mention some connections to number theory.\n\nSome snacks will be provided before and after the talk.\n\nGo to the seminar main page.\n\nSubscribe to the mailing list.",
+    "source": "IC",
+    "date": "2026-12-04T12:00:00+00:00",
+    "durationMin": 60,
+    "venue": "Room 140, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/216743/junior-geometry-seminar-oliver-sokvari/",
+    "image": "data/images/f0ee1dbe9a1d5f2b.jpg"
+  },
+  {
+    "id": "ic:216874",
+    "sourceEventId": "216874",
+    "title": "Junior Geometry Seminar – Oliver Sokvari",
+    "desc": "Title: A Gentle Introduction to Hodge Theory\n\nSpeaker: Oliver Sokvari\n\nAbstract: Hodge theory can be quite mysterious when you first encounter it. So, in the first half of the talk I will recall and motivate some of the basic objects of the theory. Please bring the questions that you feel uncomfortable with or have been afraid to ask. Then, we will move on to some of my favourite topics, like birational geometry and automorphism groups of curves. If time permits, I will also mention some connections to number theory.\n\nSome snacks will be provided before and after the talk.\n\nGo to the seminar main page.\n\nSubscribe to the mailing list.",
+    "source": "IC",
+    "date": "2026-12-04T12:00:00+00:00",
+    "durationMin": 60,
+    "venue": "Room 140, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/216874/junior-geometry-seminar-oliver-sokvari-2/",
+    "image": "data/images/f0ee1dbe9a1d5f2b.jpg"
+  },
+  {
+    "id": "ic:217241",
+    "sourceEventId": "217241",
+    "title": "Geometry and Topology Seminar – Tyler Kelly (QMUL)",
+    "desc": "Tyler Kelly (QMUL): tba\n\nMore information on the GT seminar website",
+    "source": "IC",
+    "date": "2026-12-04T13:30:00+00:00",
+    "durationMin": 60,
+    "venue": "642, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217241/geometry-and-topology-seminar-tyler-kelly-qmul/",
+    "image": "data/images/263a03c01b826444.jpg"
+  },
+  {
+    "id": "ic:214587",
+    "sourceEventId": "214587",
+    "title": "Fluid Dynamics Seminar: Clément Moreau (CNRS Nantes)",
+    "desc": "Spherical cubes and isotropic helicoids: particle symmetry in Stokes flow",
+    "source": "IC",
+    "date": "2026-12-04T14:00:00+00:00",
+    "durationMin": 60,
+    "venue": "139, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/214587/fluid-dynamics-seminar-clement-moreau-cnrs-nantes/",
+    "image": "data/images/263a03c01b826444.jpg"
+  },
+  {
+    "id": "ic:217243",
+    "sourceEventId": "217243",
+    "title": "London Heilbronn Colloquium: Luis Martínez Zoroa (CUNEF Universidad)",
+    "desc": "Speaker: Luis Martínez Zoroa, CUNEF Universidad\n\nTitle: Singularity formation in incompressible fluids\n\nAbstract: Singularity formation deals with a very fundamental question in fluid dynamics: Whether solutions exist globally in time, or if it is possible to construct solutions that lose regularity after some time. In this talk we will discuss the recent developments, covering some important results of the last decade, the advances our group has obtained the last few years, and finally discussing the very recent developments in the field.\n\nFor information about Heilbronn sponsored events please visit the Heilbronn Institute website",
+    "source": "IC",
+    "date": "2026-12-04T16:00:00+00:00",
+    "durationMin": 60,
+    "venue": "UCL",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Colloquium",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217243/london-heilbronn-colloquium-luis-martinez-zoroa-cunef-universidad/",
+    "image": "data/images/67ebe7c120a4f32b.jpg"
+  },
+  {
+    "id": "ic:215785",
+    "sourceEventId": "215785",
+    "title": "Imperial Junior Girls Maths Contest",
+    "desc": "Registration is now closed\n\nCompetition Overview\n\nA day of mathematical discovery, collaboration, and inspiration designed to encourage enthusiasm and confidence in mathematics among young women.\n\nInspiring the Next Generation of Female Mathematicians\n\nJoin us for an exciting day of mathematical challenges, inspiring talks, and collaborative problem-solving designed specifically for girls in Years 10-11 across Greater London.\n\nOur Mission\n\n• Encourage enthusiasm and confidence in mathematics\n\n• Provide academic challenges beyond the classroom\n\n• Foster collaboration through problem-solving\n\n• Inspire future STEM applications\n\n• Promote gender diversity in mathematics\n\nWho Can Participate\n\n• Girls in Years 10-11 (ages 14-16)\n\nWhat’s Included\n\n• Individual written competition round\n\n•…",
+    "source": "IC",
+    "date": "2026-12-05T09:00:00+00:00",
+    "durationMin": 420,
+    "venue": "check the schedule below, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Event for schools",
+      "Outreach",
+      "maths",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/215785/imperial-junior-girls-maths-contest-2/",
+    "image": "data/images/b86d11f01e230b11.jpg"
+  },
+  {
+    "id": "ic:217649",
+    "sourceEventId": "217649",
+    "title": "SPC Seminar – Climate – Mathilde Ritman (Oxford)",
+    "desc": "Title: Do tropical clouds matter for climate sensitivity?\n\nSpeaker: Mathilde Ritman (Oxford)\n\nAbstract: In the present climate, the (very large) short- and long-wave radiative effects of the tropical atmosphere are roughly balanced. Tropical deep convective clouds are changing as the climate warms, making it unclear whether this balance will be maintained. This begs the question: what effect, if any, will changes in tropical convective clouds have on the rate of warming? In this seminar, I will discuss two projected changes: reductions in high cloud amount and thickness, the physical mechanisms for which remain uncertain. I will use new global storm-resolving simulations and multi-sensor satellite observations to ask whether changes in convection could cause the projected changes, with…",
+    "source": "IC",
+    "date": "2026-12-08T11:30:00+00:00",
+    "durationMin": 60,
+    "venue": "711c, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "The Space, Plasma and Climate Community",
+      "Climate change",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217649/spc-seminar-climate-mathilde-ritman-oxford/",
+    "image": "data/images/263a03c01b826444.jpg"
+  },
+  {
+    "id": "ic:217395",
+    "sourceEventId": "217395",
+    "title": "IDE Seminar Series – Dr Rory Gibb",
+    "desc": "Dr. Rory Gibb is an ecologist and epidemiologist whose research seeks to understand how changes in climate, ecological and social systems combine to drive infectious disease in people and animals. His work applies computational and data science approaches to study general principles of infection in complex social-ecological systems, to measure the impacts of climate and ecosystem change on wildlife populations and disease dynamics, and to identify critical system drivers for high-consequence infections — particularly mosquito-, tick- and rodent-borne viruses. He is motivated by applying fundamental insights about the relationship between ecological change and disease to improve human and ecosystem health, and has collaborated with national and international health research and policy…",
+    "source": "IC",
+    "date": "2026-12-08T12:30:00+00:00",
+    "durationMin": 60,
+    "venue": "202, School of Public Health, White City Campus",
+    "area": "White City",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Infectious diseases",
+      "MRC Centre for Global Infectious Disease Analysis",
+      "Modelling",
+      "Event"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217395/ide-seminar-series-dr-rory-gibb/",
+    "image": "data/images/01430e9e333a3bad.jpg"
+  },
+  {
+    "id": "ic:217756",
+    "sourceEventId": "217756",
+    "title": "Dynamical Systems Seminar – Ben Moseley (Imperial College London)",
+    "desc": "Speaker : Ben Moseley\n\nTitle : Efficient Finite Basis Physics-Informed Neural Networks\n\nAbstract : Physics-informed neural networks (PINNs) offer promising advantages over traditional numerical methods for solving PDEs, such as being mesh-free and naturally suited for inverse problems, yet they often struggle to converge and scale to more complex, multi-scale problems. A promising way to scale PINNs is to use domain decomposition; for instance, finite basis physics-informed neural networks (FBPINNs) replace the global PINN with multiple local networks whose sum approximates the PDE solution. Whilst this divide-and-conquer strategy achieves better convergence and accuracy than PINNs, FBPINNs are still relatively slow to train compared to numerical methods. In this talk, we show it is…",
+    "source": "IC",
+    "date": "2026-12-08T13:00:00+00:00",
+    "durationMin": 60,
+    "venue": "145, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217756/dynamical-systems-seminar-ben-moseley-imperial-college-london/",
+    "image": "data/images/b86d11f01e230b11.jpg"
+  },
+  {
+    "id": "ic:214002",
+    "sourceEventId": "214002",
+    "title": "Finance and Stochastics Seminar – Felix Hoefer",
+    "desc": "Speaker : Felix Hoefer\n\nTitle : Decentralized Bandit Learning in Markov Games\n\nAbstract : We consider general-sum Markov games within the framework of Markov perfect equilibria (MPE). While such games generally do not admit unique MPE, we show that uniqueness is remarkably recovered when the time steps are small. We then consider decentralized learning, where agents observe only the public state and their own rewards, without knowing the model or even that others exist. Agents estimate value functions and update their controls by gradient descent, using simultaneous perturbation stochastic approximation. Under strong monotonicity and small time steps, the algorithm converges almost surely to the unique MPE, and we establish an optimal rate of convergence.",
+    "source": "IC",
+    "date": "2026-12-08T14:00:00+00:00",
+    "durationMin": 60,
+    "venue": "140, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/214002/finance-and-stochastics-seminar-felix-hoefer/",
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "lse:ai-democracy",
