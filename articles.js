@@ -1442,6 +1442,7 @@
       if (first >= 0) { E.seekTo(E.before[first], true); render(); }
     });
     sheet.querySelector('[data-p="seek"]').addEventListener("input", e => {
+      e.target.style.setProperty("--v", `${e.target.value / 10}%`);
       E.seekTo(e.target.value / 1000 * E.total);
       render();
     });
@@ -1723,6 +1724,7 @@
     sheet.querySelector(".psheet__now").lang = m.kind === "zh" ? "zh-CN" : "en";
     const seek = sheet.querySelector('[data-p="seek"]');
     if (document.activeElement !== seek) seek.value = Math.round((pos / total) * 1000);
+    seek.style.setProperty("--v", `${seek.value / 10}%`);
     sheet.querySelector(".psheet__t0").textContent = clock(E.secs(pos));
     sheet.querySelector(".psheet__t1").textContent = `-${clock(E.secs(total - pos))}`;
     sheet.querySelector('.psheet__play').innerHTML = playing ? ICON.pause : ICON.play;
