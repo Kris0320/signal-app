@@ -14,10 +14,11 @@
   if (!screen || !kinds || !host || !window.SignalStore) return;
 
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const KINDS = [["articles", "文章"], ["videos", "视频"], ["events", "活动"]];  // same order as the bottom nav
+  // 分析 (owner, 2026-12-03): articles the reader had Signal analyse (paste a link), kept on this device.
+  const KINDS = [["articles", "文章"], ["videos", "视频"], ["events", "活动"], ["analyses", "分析"]];
   let kind = "articles";
 
-  const count = k => window.SignalStore.list(k).length;
+  const count = k => (k === "analyses" ? (window.SignalArticles?.recent?.() || []).length : window.SignalStore.list(k).length);
   function renderKinds() {
     // A tab bar, not chips: it switches what the page is about. The event grouping below stays chips-as-options.
     kinds.innerHTML = KINDS.map(([id, label]) => `<button class="saved-tab${kind === id ? " is-on" : ""}" data-saved-kind="${id}" role="tab" aria-selected="${kind === id}">
@@ -51,8 +52,26 @@
     </article>`;
   }
 
+  function analysisRow(c) {
+    const when = c.made ? new Date(c.made).toLocaleDateString("zh-CN", { month: "long", day: "numeric" }) : "";
+    return `<article class="event-card art-card saved-analysis" data-saved-analysis="${esc(c.url)}">
+      <span class="event-card__thumb saved-analysis__mark">AI</span>
+      <div class="event-card__body">
+        <h3 class="event-card__title">${esc(c.title)}</h3>
+        <div class="event-card__meta"><span>${esc(c.platform || "")}</span>${when ? `<span class="dot"></span><span>${esc(when)}分析</span>` : ""}</div>
+      </div>
+      <button class="event-card__save" data-analysis-drop="${esc(c.url)}" aria-label="删除这篇分析"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </article>`;
+  }
+
   async function renderMedia() {
     if (kind === "events") { host.innerHTML = ""; return; }
+    if (kind === "analyses") {
+      const l = window.SignalArticles?.recent?.() || [];
+      host.innerHTML = l.length ? l.map(analysisRow).join("")
+        : `<div class="empty"><p>还没有分析过文章。在文章页顶部点链接图标，粘贴任意一篇文章的链接试试。</p></div>`;
+      return;
+    }
     const saved = window.SignalStore.list(kind);
     if (!saved.length) {
       host.innerHTML = `<div class="empty"><p>${kind === "articles" ? "还没有收藏文章。在文章列表或文章页点书签收藏。" : "还没有收藏视频。在视频标题下面那一行点书签收藏。"}</p></div>`;
@@ -88,6 +107,10 @@
       window.SignalStore.toggle(kind, un.dataset.artSave || un.dataset.savedUnsave);
       return;
     }
+    const drop = e.target.closest("[data-analysis-drop]");
+    if (drop) { e.stopPropagation(); window.SignalArticles.dropRecent(drop.dataset.analysisDrop); return; }
+    const an = e.target.closest("[data-saved-analysis]");
+    if (an) { e.stopPropagation(); window.SignalArticles.openRecent(an.dataset.savedAnalysis); return; }
     const art = e.target.closest("[data-saved-art]");
     if (art) { e.stopPropagation(); window.SignalArticles.open(art.dataset.savedArt); return; }
     const vid = e.target.closest("[data-saved-video]");
@@ -95,6 +118,7 @@
   }, true);
 
   window.SignalStore.subscribe(() => { if (screen.classList.contains("is-active")) render(); else renderKinds(); });
+  addEventListener("signal:adhoc", () => { if (screen.classList.contains("is-active")) render(); else renderKinds(); });
   // Entering Saved: if the current kind is empty but another has items, start on the first one that has some.
   let wasActive = false;
   new MutationObserver(() => {
