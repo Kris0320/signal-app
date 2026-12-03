@@ -1376,6 +1376,35 @@
       </div>`);
     mini = device.querySelector(".pmini");
     sheet = device.querySelector(".psheet");
+    // Minimised (owner, 2026-12-03): swipe the bar to the right and it shrinks to its round cover, half off the edge,
+    // with the progress ring around it, so it stops covering what you read; a tap brings the bar back. The choice
+    // holds for this visit.
+    let dragX = null, dragDX = 0, swallow = false;
+    mini.addEventListener("pointerdown", e => {
+      if (mini.classList.contains("is-min") || e.target.closest('[data-p="toggle"], [data-p="close"], [data-p="go"]')) return;
+      dragX = e.clientX; dragDX = 0;
+    });
+    mini.addEventListener("pointermove", e => {
+      if (dragX == null) return;
+      dragDX = e.clientX - dragX;
+      if (dragDX > 8) {
+        mini.style.transition = "none";
+        mini.style.transform = `translateX(${dragDX}px)`;
+        mini.style.opacity = String(Math.max(0.35, 1 - dragDX / 360));
+      }
+    });
+    const endDrag = () => {
+      if (dragX == null) return;
+      dragX = null;
+      mini.style.transition = mini.style.transform = mini.style.opacity = "";
+      if (dragDX > 70) { swallow = true; minimise(true); }
+    };
+    mini.addEventListener("pointerup", endDrag);
+    mini.addEventListener("pointercancel", endDrag);
+    mini.addEventListener("click", e => {   // runs before the bar's own buttons
+      if (swallow) { swallow = false; e.stopPropagation(); e.preventDefault(); return; }
+      if (mini.classList.contains("is-min")) { e.stopPropagation(); e.preventDefault(); minimise(false); }
+    }, true);
     [mini, sheet].forEach(el => el.addEventListener("click", onControl));
     // Text view, like a lyrics page: tap the cover or the line being read for all the passages, tap the text
     // area's empty space to go back; tap a passage to jump.
@@ -1499,7 +1528,20 @@
     hideMini();
   }
 
+  let minimised = false;
+  function minimise(on) {
+    minimised = on;
+    mini.classList.toggle("is-min", on);
+    mini.setAttribute("aria-label", on ? "正在收听，点一下展开" : "正在收听");
+    place();
+  }
   function showMini(a, sub) {
+    if (mini.classList.contains("hidden")) {   // first time on this device: the swipe is not visible, so say it
+      let seen = true;
+      try { seen = localStorage.getItem("signal.miniHint.v1") === "1"; localStorage.setItem("signal.miniHint.v1", "1"); } catch {}
+      if (!seen) setTimeout(() => toast("向右滑收听条，可以收成边上的小圆点"), 1200);
+    }
+    mini.classList.toggle("is-min", minimised);
     mini.classList.remove("hidden");
     device.classList.add("is-listening");
     if (shownArt !== a) {  // only when the article changes, so the picture does not reload on every tick
