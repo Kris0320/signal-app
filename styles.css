@@ -877,7 +877,7 @@ input { font-family: inherit; }
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .nav-btn__icon svg { width: 31px; height: 31px; transition: transform 0.2s ease; }   /* larger, like Spotify's tab bar (owner, 2026-12-03) */
-.nav-btn .ic-dot { fill: currentColor; }
+.nav-btn .ic-dot, .nav-btn .ic-src { fill: currentColor; }
 .nav-btn { color: #8A8A94; }
 .nav-btn.is-active { color: var(--on-surface); }  /* neutral: the accent is kept for actions and playing */
 .nav-btn.is-active .nav-btn__label { font-weight: 600; }

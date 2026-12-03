@@ -1094,7 +1094,7 @@
           <div class="psheet__foot">
             <button type="button" class="psheet__chip" data-p="rate">1x</button>
             <button type="button" class="psheet__chip psheet__offer hidden" data-p="go">接着听英文原文</button>
-            <button type="button" class="psheet__chip" data-p="where">看文字</button>
+            <button type="button" class="psheet__chip" data-p="where">回到文章</button>
           </div>
         </div>
       </div>`);
@@ -1198,7 +1198,7 @@
     if (r.top < s.top + 40 || r.bottom > s.bottom - 140) el.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 
-  // "看文字": go to the article, at the passage being read (the drawer for the original).
+  // "回到文章" (was 看文字; the player now shows the text itself): go to the article, at the passage being read (the drawer for the original).
   async function showText() {
     const m = E.meta;
     if (!m) return;
