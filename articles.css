@@ -266,7 +266,8 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .drawer.reader .speak-bar { bottom: calc(16px + var(--safe-bottom)); }
 .speak-bar__label { flex: 1; min-width: 0; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .speak-bar__btn { flex: none; min-width: 36px; height: 36px; padding: 0 10px; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 600; }
-.speak-bar__btn:first-child { background: rgba(255, 255, 255, 0.14); padding: 0; width: 36px; }
+.speak-bar__play { background: rgba(255, 255, 255, 0.16); padding: 0; width: 38px; height: 38px; }
+.speak-bar__skip { padding: 0; width: 34px; color: rgba(255, 255, 255, 0.85); }
 .speak-bar__go { background: var(--primary); padding: 0 14px; }
 .speak-bar__rate { font-variant-numeric: tabular-nums; }
 .reader__speak { width: 36px; height: 36px; color: var(--primary); }

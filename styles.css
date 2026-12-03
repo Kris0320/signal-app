@@ -1110,6 +1110,8 @@ input { font-family: inherit; }
    ============================================================ */
 html.on-videos, html.on-videos body { background: #0E0E12; }
 
+.art-expand { display: none; }
+
 /* ============================================================
    Wide screens (iPad, 768 px and up). Articles: list on the left, the open article on the right (articles.js sets
    .art-mode while either shows), the article set at a comfortable reading width. Other pages: a wider centred
@@ -1125,7 +1127,14 @@ html.on-videos, html.on-videos body { background: #0E0E12; }
   .device.art-mode .screen--articles { right: auto; width: 380px; border-right: 1px solid var(--surface-container-high); }
   .device.art-mode .screen--article { left: 380px; bottom: calc(var(--bottom-nav-h) + var(--safe-bottom)); }
   .device.art-mode #bottom-nav { display: flex !important; }
-  .device.art-mode .screen--article [data-art-back] { visibility: hidden; }  /* the list is right there */
+  .device.art-mode .screen--article [data-art-back] { display: none; }  /* the list is right there */
+  .device.art-mode .art-expand { display: inline-flex; }
+  /* Widen: the article slides over to the left edge and the list moves out of the way */
+  .device.art-mode .screen--articles { transition: transform 0.28s ease, opacity 0.28s ease; }
+  .device.art-mode .screen--article { transition: left 0.28s ease; }
+  .device.art-mode.art-focus .screen--articles { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+  .device.art-mode.art-focus .screen--article { left: 0; }
+  .device.art-focus .art-expand__arrow { transform: scaleX(-1); transform-origin: 14.25px 12px; }
   .device.art-mode .bottom-nav { padding-inline: 0; }
   .device.art-mode .bottom-nav .nav-btn:first-child { margin-left: 0; }
   #articles-list .is-current { outline: 2px solid var(--primary); outline-offset: -2px; }
@@ -1136,4 +1145,24 @@ html.on-videos, html.on-videos body { background: #0E0E12; }
   .screen--article .detail-title { font-size: 28px; }
   .screen--article .detail-desc { font-size: 17px; line-height: 1.65; }
   .screen--article .art-evidence { font-size: 16px; }
+}
+
+/* iPad landscape and wider (1024 px+): the tab bar becomes a rail on the left, always shown. */
+@media (min-width: 1024px) {
+  #bottom-nav {
+    display: flex !important; top: 0; bottom: 0; right: auto; width: 84px; height: auto;
+    flex-direction: column; justify-content: flex-start; gap: 6px;
+    padding: calc(var(--safe-top) + 24px) 0 0; border-top: 0; border-right: 1px solid var(--surface-container);
+  }
+  #bottom-nav .nav-btn { flex: 0 0 auto; height: 68px; }
+  .screen, .screen--detail { left: 84px; bottom: 0; }
+  .device.art-mode .screen--articles { left: 84px; }
+  .device.art-mode .screen--article { left: calc(84px + 380px); bottom: 0; }
+  .device.art-mode.art-focus .screen--article { left: 84px; }
+  .speak-bar--page { bottom: calc(84px + var(--safe-bottom)); }
+  html.on-videos #bottom-nav { background: #0E0E12; border-right-color: #2A2A32; }
+  html.on-videos #bottom-nav .nav-btn { color: #8A8A94; }
+  html.on-videos #bottom-nav .nav-btn.is-active { color: #fff; }
+  html.on-videos #bottom-nav .nav-btn.is-active .ic-line { stroke: #0E0E12; }
+  html.on-videos #bottom-nav .nav-btn.is-active .ic-dot { fill: #0E0E12; }
 }
