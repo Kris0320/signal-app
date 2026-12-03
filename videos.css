@@ -241,3 +241,22 @@
 }
 .vitem.is-full .vvideo { width: 100%; height: 100%; aspect-ratio: auto; }
 .vitem.is-full .vfull { left: calc(10px + var(--safe-top)); }
+
+/* One shared YouTube player (videos.js "Playback"): it sits in the feed over the current video's box and scrolls
+   with it. Under the item's shield and buttons (they come later in the stacking order), over the box itself. */
+.vfeed { position: relative; }
+.vhost { position: absolute; z-index: 0; background: #000; }
+.vhost.is-away { visibility: hidden; pointer-events: none; }
+.vhost iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vitem.uses-host .vshield, .vitem.uses-host .vsound, .vitem.uses-host .vfull, .vitem.uses-host .vflash { z-index: 5; }
+.vhost:fullscreen { width: 100% !important; height: 100% !important; }
+/* iPhone sideways fullscreen and a phone turned sideways: the shared player fills the screen under the controls */
+.vhost.is-full { position: fixed; z-index: 60; left: 50% !important; top: 50% !important; width: 100dvh !important; height: 100vw !important;
+  transform: translate(-50%, -50%) rotate(90deg); }
+.vitem.is-full.uses-host .vwrap { z-index: 61; background: transparent; }
+.vitem.is-full.uses-host .vvideo { visibility: hidden; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .screen--videos.is-active .vhost:not(.is-away) { position: fixed; z-index: 19; inset: 0 !important; width: auto !important; height: auto !important; }
+  .screen--videos.is-active .vitem.is-current.uses-host .vwrap { background: transparent; }
+  .screen--videos.is-active .vitem.is-current.uses-host .vvideo { visibility: hidden; }
+}
