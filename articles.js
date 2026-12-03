@@ -1701,6 +1701,8 @@
       openCard(c);
     },
     dropRecent: dropCard,
+    paste() { document.querySelector('.nav-btn[data-nav="articles"]')?.click(); setTimeout(openPaste, 250); },
+    hasKey: () => !!readKey(),
     async open(id) {
       const arts = await this.all();
       const i = arts.findIndex(a => idOf(a) === id);

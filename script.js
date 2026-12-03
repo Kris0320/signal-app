@@ -655,6 +655,12 @@
     showScreen("detail");
   }
 
+  // For the 我的 overview (saved.js): saved events, soonest first, and opening one (back returns to 我的).
+  window.SignalEvents = {
+    saved: () => EVENTS.filter(ev => state.saved.has(ev.id)).sort((a, b) => eventDate(a) - eventDate(b)),
+    open: id => { state.fromSaved = true; openDetail(id); },
+  };
+
   function openCurrentEventSource() {
     if (!state.currentEventId) return;
     const ev = EVENTS.find(e => e.id === state.currentEventId);
@@ -925,7 +931,9 @@
         if (action === "open-search") { showScreen("search"); return; }
         if (action === "close-search") { showScreen("feed"); return; }
         if (action === "close-detail") {
-          showScreen(state.saved.has(state.currentEventId) && state.screen === "saved" ? "saved" : "feed");
+          const back = state.fromSaved || (state.saved.has(state.currentEventId) && state.screen === "saved");
+          state.fromSaved = false;
+          showScreen(back ? "saved" : "feed");
           return;
         }
         if (action === "toggle-save") {
