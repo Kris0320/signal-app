@@ -35,7 +35,13 @@ async function passagesOf(url, full) {
 
 const PROMPT = `把下面编号的英文段落逐段翻译成简体中文，供读者对照原文阅读。
 要求：忠实、通顺，不增不减；人名、产品名、模型名、代码和网址保留原文；每段单独翻译，不合并、不拆分。
-只输出一个 JSON 对象，不要任何别的文字：{"t": ["第 1 段译文", "第 2 段译文", ...]}，数量和顺序与原文完全一致。`;
+只输出一个 JSON 对象，不要任何别的文字。对象只有一个键 "t"，它的值是一个字符串数组：数组的第 i 个元素是第 i 段英文的中文翻译全文。数组长度和段落数相同，顺序一致。
+
+示例：输入
+[1] Hello, world.
+[2] Agents use tools.
+输出
+{"t": ["你好，世界。", "智能体会使用工具。"]}`;
 
 const firstJson = t => {
   const s = String(t || "");
@@ -81,7 +87,9 @@ export default async function handler(req, res) {
     if (!r.ok) return send(res, 502, { error: `translator answered ${r.status}` });
     const json = await r.json().catch(() => ({}));
     const t = firstJson(json?.choices?.[0]?.message?.content)?.t;
-    if (Array.isArray(t) && t.length === chunk.length && t.every(x => typeof x === "string")) return send(res, 200, { k, t });
+    // A placeholder copied from the instructions is not a translation.
+    const real = Array.isArray(t) && t.length === chunk.length && t.every(x => typeof x === "string" && x.trim() && !/^第\s*\d+\s*段(译文)?$/.test(x.trim()));
+    if (real) return send(res, 200, { k, t });
   }
   return send(res, 502, { error: "translation did not fit" });
 }
