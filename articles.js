@@ -685,7 +685,7 @@
             background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 130px); }
     .more__tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #EFEAFF; color: #6A3DFF; font-size: 12px; font-weight: 600; }
     .more__title { margin: 12px 0 4px; font-size: 20px; font-weight: 700; color: #111114; }
-    .more__sub { margin: 0 0 18px; font-size: 14px; color: #6B6B73; }
+    .more__sub { max-width: 30em; margin: 0 auto 18px; font-size: 14px; line-height: 1.6; color: #6B6B73; }
     .more__btn { display: inline-block; padding: 12px 22px; border-radius: 24px; background: #6A3DFF; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }`;
 
   function renderDoc(a, body) {
@@ -701,7 +701,7 @@
     const EXT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M7 17L17 7M9 7h8v8"/></svg>';
     if (body.access !== "full") doc.insertAdjacentHTML("beforeend", `<div class="more"><span class="more__tag">开头部分</span>
       <p class="more__title">后面还有${a.length ? `（全文${esc(a.length.replace(/^约?\s*/, "约 "))}）` : ""}</p>
-      <p class="more__sub">Signal 只展示开头，完整内容在原网站阅读</p>
+      <p class="more__sub">Signal 是开发者自用的阅读工具，自己使用时可以读完全文。作为公开演示，访客只能看到开头这部分，完整内容请到原网站阅读。</p>
       <a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">继续在原网站阅读${EXT}</a></div>`);
     r.root.innerHTML = `<style>${READER_CSS}</style>`;
     r.root.append(doc);
