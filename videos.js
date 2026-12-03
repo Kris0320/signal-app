@@ -21,6 +21,7 @@
   // shield over the video: the viewer's one tap lands on the player's own play button (swipes work on the text).
   const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const LAND = matchMedia("(orientation: landscape) and (max-height: 520px)");
+  const SIDE_BY_SIDE = matchMedia("(min-width: 1024px)");   // evidence beside the video (videos.css)
 
   // ----------------------------------------------------------
   // Data: the git-ignored local export on a developer's machine, else the public sample.
@@ -93,38 +94,71 @@
     return out;
   }
 
+  // Chapters for the progress bar: the card's own segment guide when it has one, else every timestamp on the card
+  // starts a stretch (orange where it is promotion). A gap before the first one is drawn dimmer.
+  function chapters(v) {
+    const D = v.duration_s;
+    if (!D) return [];
+    let out;
+    const segs = (v.segments || []).filter(s => s.t != null).sort((a, b) => a.t - b.t);
+    if (segs.length) {
+      out = segs.map((s, k) => ({ t: s.t, end: k + 1 < segs.length ? segs[k + 1].t : D, cat: "seg", h: s.h, p: plain(s.text || ""), seg: v.segments.indexOf(s) }));
+    } else {
+      const cl = clusters(v);
+      out = cl.map((c, k) => ({ t: c.t, end: k + 1 < cl.length ? cl[k + 1].t : D, cat: c.cat, h: "", p: c.labels[0] }));
+    }
+    if (!out.length) return [{ t: 0, end: D, cat: "empty", h: "", p: "" }];
+    if (out[0].t > 0) out.unshift({ t: 0, end: out[0].t, cat: "empty", h: "", p: "" });
+    return out;
+  }
+  const CAT = { content: "内容", quote: "原话", promo: "推广", source: "出处" };
+
   // ----------------------------------------------------------
-  // Render one screen per video
+  // Render one screen per video. Two modes (design preview, 2026-12-03): watching (the video, its chapter bar, the
+  // title, the guide and the chapter now playing; any up/down swipe changes video) and reading (the evidence card
+  // pulled up from the bottom over the text, the video still in view; swipes only scroll the card).
   // ----------------------------------------------------------
   function item(v, i) {
-    const cl = (v._cl = v.duration_s ? clusters(v) : []);
+    const ch = (v._ch = chapters(v));
     const pct = x => Math.min(100, (x / v.duration_s) * 100).toFixed(2);
-    const segs = (cl.length && cl[0].t > 0 ? [`<span class="vseg vseg--empty" style="left:0;width:calc(${pct(cl[0].t)}% - 2px)"></span>`] : [])
-      .concat(cl.map((c, k) => {
-        const end = k + 1 < cl.length ? cl[k + 1].t : v.duration_s;
-        return `<button class="vseg${c.cat === "promo" ? " vseg--promo" : ""}" data-k="${k}" style="left:${pct(c.t)}%;width:calc(${pct(end - c.t)}% - 2px)" aria-label="${esc(mmss(c.t))} ${esc(c.labels.join(" / "))}"></button>`;
-      }));
+    const bar = ch.map((c, k) => `<span class="vbar__seg${c.cat === "promo" ? " is-promo" : c.cat === "empty" ? " is-empty" : ""}" style="left:${pct(c.t)}%;width:calc(${pct(c.end - c.t)}% - 2px)"><i></i></span>`).join("");
     const promo = (v.promotion || []).filter(p => p.kind === "promo").length;
     const noAds = (v.promotion || []).some(p => p.kind === "no_ads");
     const chip = promo ? `<button class="vchip" data-to-promo>推广 ${promo}</button>`
       : noAds ? `<button class="vchip vchip--quiet" data-to-promo>UP 主说无广</button>` : "";
     const months = v.published ? monthsAgo(v.published) : null;
     const video = hasVideo(v)
-      ? `<div class="vvideo" data-play><div class="vplay">▶</div><span>点击播放视频</span></div>${IOS ? "" : `<div class="vshield"></div>`}`
+      ? `<div class="vvideo" data-play><div class="vplay">▶</div><span>点击播放视频</span></div>${v.youtube || !IOS ? `<div class="vshield"></div>` : ""}
+         ${v.youtube ? `<button class="vsound hidden" data-sound><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>开声音</button>` : ""}
+         <div class="vflash hidden" aria-hidden="true"></div>`
       : `<div class="vvideo"><span>示例条目，没有视频</span></div>`;
-    const n = data.videos.length;  // the rail on the right edge: one dot per item, this one marked
+    const n = data.videos.length;
     const rail = `<div class="vrail" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<i${k === i ? ' class="is-on"' : ""}></i>`).join("")}</div>`;
-    // Video first, then title and meta under it (owner's call, 2026-12-01), so the evidence gets more room.
+    const segN = (v.segments || []).length, qN = (v.quotes || []).length;
+    const sub = [segN ? `分段导读 ${segN}` : `内容 ${(v.content || []).length}`, qN ? `原话 ${qN}` : "", promo ? `推广 ${promo}` : "", "出处"].filter(Boolean).join(" · ");
     return `<article class="vitem" data-i="${i}">
-      <div class="vwrap">${video}<div class="vtip hidden"></div></div>
-      <div class="vtl"><div class="vtl__in">${segs.join("")}</div></div>
-      <div class="vhead">
-        ${i === 0 && data.sample ? `<p class="vsample">示例数据，只用来展示界面</p>` : ""}
-        <h2 class="vtitle">${esc(v.title)}</h2>
-        <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· ${v.duration_s ? mmss(v.duration_s) : ""} · ${esc(viewsText(v.views))}${months != null ? ` · ${agoText(months)}` : ""}</span>${chip}${saveBtn(v)}</div>
-        ${months != null && months > 12 ? `<div class="vold">${OLD_NOTICE}</div>` : ""}
+      <div class="vstage">
+        <div class="vwrap">${video}</div>
+        <div class="vbar" data-bar role="slider" aria-label="进度" aria-valuemin="0" aria-valuemax="${v.duration_s || 0}" aria-valuenow="0">
+          <div class="vbar__track">${bar}</div><div class="vbar__knob"></div>
+        </div>
+        <div class="vbar__info"><span class="vbar__time">${v.duration_s ? mmss(v.duration_s) : ""}</span><span class="vbar__chap"></span></div>
+        <div class="vhead">
+          ${i === 0 && data.sample ? `<p class="vsample">示例数据，只用来展示界面</p>` : ""}
+          <h2 class="vtitle">${esc(v.title)}</h2>
+          <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· ${esc(viewsText(v.views))}${months != null ? ` · ${agoText(months)}` : ""}</span>${chip}${saveBtn(v)}</div>
+          ${months != null && months > 12 ? `<div class="vold">${OLD_NOTICE}</div>` : ""}
+        </div>
+        <p class="vlede">${(v.summary || []).map(s => esc(s.text)).join("")}</p>
+        <div class="vnow" data-now></div>
       </div>
-      <div class="vpanel">${evidenceHtml(v, i === data.videos.length - 1)}</div>
+      <section class="vsheet" aria-label="证据卡">
+        <button class="vsheet__grip" data-grip aria-expanded="false">
+          <span class="vsheet__title">证据卡<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
+          <span class="vsheet__sub">${esc(sub)}</span>
+        </button>
+        <div class="vpanel">${evidenceHtml(v, i === data.videos.length - 1)}</div>
+      </section>
       ${n > 1 ? rail : ""}
     </article>`;
   }
@@ -162,46 +196,118 @@
 
   // ----------------------------------------------------------
   // Playback. Bilibili's player cannot be told to seek, so a jump there loads a new player at that time.
-  // YouTube's embed takes commands by postMessage (enablejsapi=1), so a jump there seeks in place.
+  // YouTube's embed takes commands by postMessage (enablejsapi=1) and reports its time, state and mute back, which
+  // drives our own progress bar. YouTube videos start muted on their own (browsers allow only silent autoplay);
+  // "开声音" turns the sound on and the choice holds for the next videos where the browser allows it.
   // ----------------------------------------------------------
   const itemEl = i => feed.children[i];
   const videoOf = i => data.videos[i];
   const hasVideo = v => !!(v.bvid || v.youtube);
+  const YT = "https://www.youtube-nocookie.com";
+  const st = [];   // per video: { t, state, muted, k }
+  let soundOn = false;
   function stopAll(except = -1) {
     $$(".vitem").forEach((el, i) => {
       if (i === except) return;
       const box = el.querySelector("[data-play]");
-      if (box && box.querySelector("iframe")) box.innerHTML = `<div class="vplay">▶</div><span>点击播放视频</span>`;
+      if (box && box.querySelector("iframe")) {
+        box.innerHTML = `<div class="vplay">▶</div><span>点击播放视频</span>`;
+        el.querySelector("[data-sound]")?.classList.add("hidden");
+        el.querySelector(".vbar")?.classList.remove("has-time");
+      }
     });
   }
   const ytCommand = (frame, func, args = []) =>
-    frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "https://www.youtube-nocookie.com");
+    frame?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), YT);
+  const ytFrame = i => itemEl(i)?.querySelector("iframe[data-yt-ready]");
   function playAt(i, t = 0) {
     const v = videoOf(i);
     const box = itemEl(i).querySelector("[data-play]");
     if (!hasVideo(v) || !box) return;
     stopAll(i);
-    const live = box.querySelector("iframe[data-yt-ready]");
+    showTime(i, +t);
+    const live = ytFrame(i);
     if (v.youtube && live) {  // already loaded: seek without reloading
       ytCommand(live, "seekTo", [+t, true]);
       ytCommand(live, "playVideo");
       return;
     }
     if (v.youtube) {
-      const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?start=${+t}&autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+      const muted = !(soundOn && !IOS);
+      const src = `${YT}/embed/${encodeURIComponent(v.youtube)}?start=${Math.floor(+t)}&autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0&controls=0&modestbranding=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
       box.innerHTML = `<iframe allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen src="${src}"></iframe>`;
       const frame = box.querySelector("iframe");
-      frame.onload = () => { frame.dataset.ytReady = "1"; ytCommand(frame, "addEventListener", ["onReady"]); };
+      frame.onload = () => {
+        frame.dataset.ytReady = "1";
+        frame.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: i, channel: "widget" }), YT);
+        // autoplay=1 alone is not always honoured; ask again once the player can hear us (muted play is allowed).
+        [300, 1200].forEach(ms => setTimeout(() => { if (st[i]?.state !== 1 && st[i]?.state !== 2) ytCommand(frame, "playVideo"); }, ms));
+      };
+      st[i] = { t: +t, state: -1, muted, k: st[i]?.k };
+      itemEl(i).querySelector("[data-sound]")?.classList.toggle("hidden", !muted);
       return;
     }
-    box.innerHTML = `<iframe allow="autoplay; fullscreen" allowfullscreen src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(v.bvid)}&t=${t}&autoplay=1&danmaku=0"></iframe>`;
+    box.innerHTML = `<iframe allow="autoplay; fullscreen" allowfullscreen src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(v.bvid)}&t=${Math.floor(+t)}&autoplay=1&danmaku=0"></iframe>`;
     if (+t > 0) {  // cover the player's loading screen with where we are going
       const note = document.createElement("div");
       note.className = "vjump";
-      note.textContent = `正在跳到 ${mmss(+t)}…`;
+      note.textContent = `正在跳到 ${mmss(Math.floor(+t))}…`;
       box.appendChild(note);
       box.querySelector("iframe").onload = () => setTimeout(() => note.remove(), 900);
     }
+  }
+
+  // What the YouTube player reports: time (moves the bar and the chapter card), state and mute.
+  addEventListener("message", e => {
+    if (e.origin !== YT && e.origin !== "https://www.youtube.com") return;
+    let d;
+    try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
+    const frame = $$("iframe").find(f => f.contentWindow === e.source);
+    const el = frame?.closest(".vitem");
+    if (!el || !d?.info) return;
+    const i = +el.dataset.i, s = (st[i] ||= { t: 0, state: -1, muted: true });
+    if (d.info.playerState != null) s.state = d.info.playerState;
+    if (d.info.muted != null) {
+      s.muted = d.info.muted;
+      el.querySelector("[data-sound]")?.classList.toggle("hidden", !s.muted);
+    }
+    if (d.info.currentTime != null && !el.querySelector(".vbar.is-scrub")) {
+      el.querySelector(".vbar").classList.add("has-time");
+      showTime(i, d.info.currentTime);
+    }
+  });
+
+  // Move the bar to t, fill the chapters before it, and show the chapter that holds it.
+  function showTime(i, t) {
+    const v = videoOf(i), el = itemEl(i), ch = v._ch || [];
+    if (!el || !v.duration_s) return;
+    const s = (st[i] ||= { t: 0, state: -1, muted: true });
+    s.t = t;
+    const bar = el.querySelector(".vbar");
+    bar.style.setProperty("--p", Math.min(1, t / v.duration_s));
+    bar.setAttribute("aria-valuenow", String(Math.floor(t)));
+    bar.querySelectorAll(".vbar__seg > i").forEach((f, k) => {
+      const c = ch[k];
+      f.style.width = `${Math.max(0, Math.min(1, (t - c.t) / (c.end - c.t))) * 100}%`;
+    });
+    el.querySelector(".vbar__time").textContent = `${mmss(Math.floor(t))} / ${mmss(v.duration_s)}`;
+    let k = 0;
+    ch.forEach((c, j) => { if (c.t <= t + 0.5) k = j; });
+    if (ch[k]?.cat === "empty" && ch[k + 1]) k += 1;   // before the first chapter: show what comes first
+    if (s.k !== k) { s.k = k; showChapter(i, k); }
+  }
+  function showChapter(i, k) {
+    const v = videoOf(i), el = itemEl(i), ch = v._ch, c = ch[k];
+    const real = ch.filter(x => x.cat !== "empty");
+    const n = real.indexOf(c) + 1;
+    el.querySelectorAll(".vbar__seg").forEach((x, j) => x.classList.toggle("is-on", j === k));
+    el.querySelector(".vbar__chap").textContent = c?.cat === "seg" ? `${n}/${real.length} · ${c.h}` : n ? `第 ${n}/${real.length} 处` : "";
+    const now = el.querySelector("[data-now]");
+    if (!c || c.cat === "empty") { now.innerHTML = ""; return; }
+    now.innerHTML = c.cat === "seg"
+      ? `<div class="vnow__k">第 ${n} 段 · ${mmss(c.t)}<span>AI 概括</span></div><div class="vnow__h">${esc(c.h)}</div><p class="vnow__p">${esc(c.p)}</p>`
+      : `<div class="vnow__k">${mmss(c.t)} · ${CAT[c.cat] || "内容"}</div><p class="vnow__p">${esc(c.p)}</p>`;
+    el.querySelectorAll(".vp__segments > li").forEach((li, j) => li.classList.toggle("is-now", j === c.seg));
   }
 
   // ----------------------------------------------------------
@@ -214,7 +320,7 @@
     $("#videos-count").textContent = `${i + 1}/${data.videos.length}`;
     if (i === current) return;
     current = i;
-    $$(".vitem").forEach((el, k) => el.classList.toggle("is-current", k === i));
+    $$(".vitem").forEach((el, k) => { el.classList.toggle("is-current", k === i); if (k !== i) sheet(el, false); });
     $$(".vshield").forEach(s => s.classList.remove("hidden"));
     stopAll(i);
     if (!itemEl(i).querySelector("iframe")) playAt(i, 0);
@@ -224,19 +330,17 @@
     if (!LAND.matches && current >= 0) requestAnimationFrame(() => { feed.scrollTop = current * feed.clientHeight; });
   });
 
-  // Desktop: one wheel gesture or arrow key = one video (a trackpad flick sends a burst; page once per burst).
   const go = d => {
     const i = Math.max(0, Math.min(data.videos.length - 1, current + d));
+    if (itemEl(current)) sheet(itemEl(current), false);
     feed.scrollTo({ top: i * feed.clientHeight, behavior: "smooth" });
   };
+  // Desktop: one wheel gesture or arrow key = one video (a trackpad flick sends a burst; page once per burst).
+  // Over an open evidence card (or the evidence column on a wide screen) the wheel scrolls the card instead.
   let lastWheel = 0;
   feed.addEventListener("wheel", e => {
     if (!data?.videos?.length) return;
-    const panel = e.target.closest?.(".vpanel");
-    if (panel) {  // read the evidence first; page only once it cannot scroll further that way
-      const room = e.deltaY > 0 ? panel.scrollHeight - panel.clientHeight - panel.scrollTop : panel.scrollTop;
-      if (room > 1) { lastWheel = Date.now(); return; }
-    }
+    if (e.target.closest?.(SIDE_BY_SIDE.matches ? ".vsheet" : ".vsheet.is-open")) { lastWheel = Date.now(); return; }
     e.preventDefault();
     const t = Date.now(), fresh = t - lastWheel > 250;
     lastWheel = t;
@@ -246,6 +350,7 @@
     if (!screen.classList.contains("is-active") || !data?.videos?.length) return;
     if (e.key === "ArrowDown") { e.preventDefault(); go(1); }
     if (e.key === "ArrowUp") { e.preventDefault(); go(-1); }
+    if (e.key === "Escape") sheet(itemEl(current), false);
   });
 
   // ----------------------------------------------------------
@@ -347,64 +452,193 @@
   }
 
   // ----------------------------------------------------------
-  // Per-screen interactions
+  // Per-screen interactions (design preview, 2026-12-03)
+  // Watching: a vertical swipe anywhere (the video included) follows the finger and changes video; a short, quick
+  // flick is enough. Reading: pull the evidence card up by its handle (or tap it); it then scrolls on its own and is
+  // pulled down from its handle, or from its top when scrolled back up. On a wide landscape screen the card sits
+  // beside the video and always shows; there the video side changes videos (videos.css).
   // ----------------------------------------------------------
-  // Two zones, one job each (owner's decision, 2026-12-03): an up/down swipe that starts on the right 40% of the
-  // screen switches videos; anywhere else it only scrolls the content, even at its end. The boundary sits right of
-  // centre because the owner scrolls the text with a finger in the middle. The feed itself does not scroll by hand.
-  const SWITCH_FROM = 0.6;
-  // On a wide landscape screen the evidence sits beside the video (videos.css): there the video side switches and
-  // the evidence side only scrolls, the same one-job-per-side rule laid out differently.
-  const SIDE_BY_SIDE = matchMedia("(min-width: 1024px)");
-  const inSwitchZone = (x, target) => (SIDE_BY_SIDE.matches ? !target.closest(".vpanel") : x > window.innerWidth * SWITCH_FROM);
+  function sheet(el, open) {
+    const sh = el?.querySelector(".vsheet");
+    if (!sh) return;
+    sh.style.transform = "";
+    sh.classList.toggle("is-open", open);
+    el.classList.toggle("is-reading", open);
+    sh.querySelector("[data-grip]").setAttribute("aria-expanded", String(open));
+    if (!open) sh.querySelector(".vpanel").scrollTop = 0;
+  }
+  function placeSheet(el) {  // the open card starts right under the chapter bar, so the video stays in view
+    const info = el.querySelector(".vbar__info");
+    if (info) el.style.setProperty("--sheet-top", `${info.offsetTop + info.offsetHeight + 6}px`);
+  }
+  addEventListener("resize", () => $$(".vitem").forEach(placeSheet));
+
+  function flash(el, playing) {
+    const f = el.querySelector(".vflash");
+    if (!f) return;
+    f.innerHTML = playing ? "❚❚" : "▶";
+    f.classList.remove("hidden");
+    clearTimeout(f._t);
+    f._t = setTimeout(() => f.classList.add("hidden"), 600);
+  }
+
   function bind() {
     $$(".vitem").forEach((el, i) => {
       const v = videoOf(i);
+      placeSheet(el);
       el.querySelector("[data-play]")?.addEventListener("click", e => {
         if (!e.currentTarget.querySelector("iframe")) playAt(i, 0);
       });
-      el.querySelector(".vshield")?.addEventListener("click", e => e.currentTarget.classList.add("hidden"));
-      el.querySelector(".vtitle").addEventListener("click", e => e.currentTarget.classList.toggle("is-open"));
-      const panel = el.querySelector(".vpanel");
+      // Over the video: on YouTube a tap pauses or plays (our own controls); on Bilibili it hands over to its player.
+      el.querySelector(".vshield")?.addEventListener("click", e => {
+        const f = ytFrame(i);
+        if (v.youtube && f) {
+          const playing = st[i]?.state === 1;
+          ytCommand(f, playing ? "pauseVideo" : "playVideo");
+          flash(el, playing);
+          return;
+        }
+        if (v.youtube && !el.querySelector("iframe")) { playAt(i, 0); return; }
+        e.currentTarget.classList.add("hidden");
+      });
+      el.querySelector("[data-sound]")?.addEventListener("click", e => {
+        const f = ytFrame(i);
+        soundOn = true;
+        ytCommand(f, "unMute");
+        ytCommand(f, "setVolume", [100]);
+        ytCommand(f, "playVideo");
+        e.currentTarget.classList.add("hidden");
+        // iOS may refuse sound started from outside the player: then hand the tap to YouTube's own controls.
+        setTimeout(() => {
+          if (st[i]?.muted || st[i]?.state === 2) {
+            el.querySelector(".vshield")?.classList.add("hidden");
+            note("轻点视频里的播放键开声音");
+          }
+        }, 1500);
+      });
+      el.querySelector(".vtitle").addEventListener("click", e => { e.currentTarget.classList.toggle("is-open"); placeSheet(el); });
+      const sh = el.querySelector(".vsheet"), panel = el.querySelector(".vpanel");
       el.querySelector("[data-to-promo]")?.addEventListener("click", () => {
+        sheet(el, true);
         const h = panel.querySelector('[data-anchor="promo"]');
-        if (h) panel.scrollTo({ top: h.offsetTop - panel.offsetTop - 8, behavior: "smooth" });
+        if (h) setTimeout(() => panel.scrollTo({ top: h.offsetTop - 8, behavior: "smooth" }), 320);
       });
       panel.querySelector("[data-next]")?.addEventListener("click", () => go(1));
-      // Right zone: switch videos, wherever the content is scrolled. Taps (timestamps, links) still work there.
-      let edgeY = null;
-      el.addEventListener("touchstart", e => {
-        const t = e.touches[0];
-        edgeY = inSwitchZone(t.clientX, e.target) ? t.clientY : null;
-      }, { passive: true });
-      el.addEventListener("touchmove", e => { if (edgeY != null) e.preventDefault(); }, { passive: false });
-      el.addEventListener("touchend", e => {
-        if (edgeY == null) return;
-        const dy = edgeY - e.changedTouches[0].clientY;
-        edgeY = null;
-        if (dy > 30) go(1);
-        else if (dy < -30) go(-1);
-      }, { passive: true });
       panel.querySelectorAll(".vts").forEach(b => b.addEventListener("click", () => {
         panel.querySelectorAll(".vts.is-on").forEach(x => x.classList.remove("is-on"));
         b.classList.add("is-on");
         playAt(i, b.dataset.t);
       }));
-      const tip = el.querySelector(".vtip");
-      const show = seg => {
-        const k = +seg.dataset.k, c = v._cl[k];
-        const end = k + 1 < v._cl.length ? v._cl[k + 1].t : v.duration_s;
-        el.querySelectorAll(".vseg").forEach(x => x.classList.toggle("is-active", x === seg));
-        tip.innerHTML = `<button class="vtip__x" aria-label="关闭">✕</button><b>${mmss(c.t)}–${mmss(end)}</b><br>${c.labels.map(esc).join("<br>")}`;
-        tip.classList.remove("hidden");
-        tip.querySelector(".vtip__x").addEventListener("click", e => { e.stopPropagation(); tip.classList.add("hidden"); });
-        return c.t;
-      };
-      el.querySelectorAll(".vseg[data-k]").forEach(seg => {
-        seg.addEventListener("click", () => playAt(i, show(seg)));
-        if (matchMedia("(hover: hover)").matches) seg.addEventListener("mouseenter", () => show(seg));  // desktop preview
+      el.querySelector("[data-now]").addEventListener("click", () => {  // the chapter card opens the card at that chapter
+        const c = v._ch[st[i]?.k];
+        sheet(el, true);
+        const li = c?.seg != null ? panel.querySelectorAll(".vp__segments > li")[c.seg] : null;
+        if (li) setTimeout(() => panel.scrollTo({ top: li.offsetTop - 8, behavior: "smooth" }), 320);
       });
+
+      // ---------- Progress bar: tap a chapter to jump to its start; drag to scrub (YouTube) ----------
+      const bar = el.querySelector(".vbar");
+      const tAt = x => {
+        const r = bar.querySelector(".vbar__track").getBoundingClientRect();
+        return Math.max(0, Math.min(1, (x - r.left) / r.width)) * v.duration_s;
+      };
+      const chapterAt = t => { let k = 0; v._ch.forEach((c, j) => { if (c.t <= t) k = j; }); return k; };
+      let scrub = null;
+      bar.addEventListener("pointerdown", e => {
+        if (!v.duration_s) return;
+        scrub = { x: e.clientX, moved: false };
+        bar.setPointerCapture(e.pointerId);
+        bar.classList.add("is-scrub");
+        showTime(i, tAt(e.clientX));
+      });
+      bar.addEventListener("pointermove", e => {
+        if (!scrub) return;
+        if (Math.abs(e.clientX - scrub.x) > 6) scrub.moved = true;
+        showTime(i, tAt(e.clientX));
+      });
+      const endScrub = e => {
+        if (!scrub) return;
+        const t = tAt(e.clientX), moved = scrub.moved;
+        scrub = null;
+        bar.classList.remove("is-scrub");
+        const k = chapterAt(t);
+        playAt(i, moved && v.youtube ? t : v._ch[k].t);
+      };
+      bar.addEventListener("pointerup", endScrub);
+      bar.addEventListener("pointercancel", () => { scrub = null; bar.classList.remove("is-scrub"); });
+
+      // ---------- Touch: one gesture, one job ----------
+      let g = null;
+      el.addEventListener("touchstart", e => {
+        const t = e.touches[0], tg = e.target;
+        if (tg.closest(".vbar") || e.touches.length > 1) { g = null; return; }
+        const open = sh.classList.contains("is-open");
+        let kind;
+        if (SIDE_BY_SIDE.matches) kind = tg.closest(".vsheet") ? null : "feed";
+        else if (tg.closest("[data-grip]")) kind = "sheet";
+        else if (open && tg.closest(".vpanel")) kind = panel.scrollTop <= 0 ? "maybe-sheet" : null;
+        else if (open) kind = "close";
+        else kind = "feed";
+        g = kind && { kind, x: t.clientX, y: t.clientY, dy: 0, at: Date.now(), last: [t.clientY, Date.now()], prev: [t.clientY, Date.now()], on: false };
+      }, { passive: true });
+      el.addEventListener("touchmove", e => {
+        if (!g) return;
+        const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+        if (!g.on) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          if (Math.abs(dx) > Math.abs(dy) || (g.kind === "maybe-sheet" && dy < 0)) { g = null; return; }  // sideways, or reading on
+          g.on = true;
+          if (g.kind === "maybe-sheet") g.kind = "sheet";
+          if (g.kind === "sheet") { g.base = sh.classList.contains("is-open") ? 0 : sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight; sh.style.transition = "none"; }
+          if (g.kind === "feed") g.base = current * feed.clientHeight;
+        }
+        e.preventDefault();
+        g.dy = dy;
+        g.prev = g.last; g.last = [t.clientY, Date.now()];
+        if (g.kind === "sheet") {
+          const max = sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight;
+          sh.style.transform = `translateY(${Math.max(0, Math.min(max, g.base + dy))}px)`;
+        } else if (g.kind === "feed") {
+          const n = data.videos.length, h = feed.clientHeight;
+          let y = g.base - dy;
+          if (y < 0) y /= 3;
+          if (y > (n - 1) * h) y = (n - 1) * h + (y - (n - 1) * h) / 3;   // resist past either end
+          feed.scrollTop = y;
+        }
+      }, { passive: false });
+      el.addEventListener("touchend", () => {
+        if (!g) return;
+        const { kind, dy, on } = g;
+        const v1 = (g.last[0] - g.prev[0]) / Math.max(1, g.last[1] - g.prev[1]);   // px per ms at release
+        g = null;
+        if (kind === "close" && on && dy > 30) { sheet(el, false); return; }
+        if (!on) return;
+        if (kind === "sheet") {
+          sh.style.transition = "";
+          const wasOpen = sh.classList.contains("is-open");
+          const open = wasOpen ? !(dy > 80 || v1 > 0.5) : (dy < -40 || v1 < -0.4);
+          sheet(el, open);
+          return;
+        }
+        if (kind === "feed") {
+          const h = feed.clientHeight;
+          if (dy < -h * 0.18 || v1 < -0.45) go(1);
+          else if (dy > h * 0.18 || v1 > 0.45) go(-1);
+          else feed.scrollTo({ top: current * h, behavior: "smooth" });
+        }
+      }, { passive: true });
+      el.querySelector("[data-grip]").addEventListener("click", () => sheet(el, !sh.classList.contains("is-open")));
+
+      showChapter(i, (st[i] = { t: 0, state: -1, muted: true, k: v._ch[0]?.cat === "empty" && v._ch[1] ? 1 : 0 }).k);
+      panel.querySelector(".vp__summary")?.remove();   // the guide already shows above the card
     });
+  }
+  function note(text, ms = 2200) {
+    const t = $("#videos-toast");
+    t.textContent = text;
+    t.classList.remove("hidden");
+    clearTimeout(t._t);
+    t._t = setTimeout(() => t.classList.add("hidden"), ms);
   }
 
   // The article screens use the same evidence layout (light-themed there).
@@ -501,7 +735,7 @@
       try { seen = localStorage.getItem("signal.videoHint.v1") === "1"; localStorage.setItem("signal.videoHint.v1", "1"); } catch {}
       if (!seen) {
         const t = document.getElementById("videos-toast");
-        if (t) { t.textContent = "右侧上下滑切换视频 · 左侧滚动内容"; t.classList.remove("hidden"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.add("hidden"), 3500); }
+        if (t) { t.textContent = "上下滑切换视频 · 上拉证据卡看详情"; t.classList.remove("hidden"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.add("hidden"), 3500); }
       }
     }
     // A history entry for the feed, so the system back (Safari's edge swipe, Android's back) returns from it.
