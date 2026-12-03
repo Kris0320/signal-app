@@ -1,0 +1,99 @@
+// Listening with a natural voice (owner's choice, 2026-12-03): Google Cloud Text-to-Speech, Chirp 3 HD voices.
+//
+// The page never sends text to speak. It names a published article, what to read and which passage:
+//   GET /api/tts?url=<article url>&kind=zh&k=<n>    passage n of our Chinese guide (summary + section guide).
+//                                                    Our own text: anyone may listen, and the CDN keeps the audio.
+//   GET /api/tts?url=<article url>&kind=en&k=<n>    passage n of the English original. Needs a read key
+//                                                    (header X-Signal-Key); never cached or stored.
+//   GET /api/tts?probe=1                             { ready } — whether a voice key is set up.
+// The server rebuilds the passage itself (lib/article.js), so this cannot be used to voice arbitrary text, and the
+// cost is bounded by the published cards. Env: GOOGLE_TTS_KEY (an API key restricted to the Text-to-Speech API);
+// optional GOOGLE_TTS_VOICE_ZH / GOOGLE_TTS_VOICE_EN to change voices.
+
+import { published, access, extract, guidePassages, originalPassages } from "../lib/article.js";
+
+const VOICES = {
+  zh: { languageCode: "cmn-CN", name: process.env.GOOGLE_TTS_VOICE_ZH || "cmn-CN-Chirp3-HD-Aoede" },
+  en: { languageCode: "en-US", name: process.env.GOOGLE_TTS_VOICE_EN || "en-US-Chirp3-HD-Aoede" },
+};
+const MAX_BYTES = 4000;  // the API takes up to 5000 bytes of text per request
+
+const json = (res, status, body) => {
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "private, no-store");
+  res.end(JSON.stringify(body));
+};
+
+// The original's passages, kept briefly in this function's memory so one article is not fetched once per passage.
+const recent = new Map();  // url -> { at, passages }
+async function originalOf(url) {
+  const hit = recent.get(url);
+  if (hit && Date.now() - hit.at < 10 * 60e3) return hit.passages;
+  const article = await extract(url);
+  if (article.error) return article;
+  const passages = originalPassages(article.title, article.html);
+  recent.set(url, { at: Date.now(), passages });
+  if (recent.size > 20) recent.delete(recent.keys().next().value);
+  return passages;
+}
+
+// Long passages go to the API in sentence-sized parts; MP3 frames simply join.
+function parts(text) {
+  const out = [];
+  let buf = "";
+  for (const s of text.split(/(?<=[。！？；.!?;])\s*/)) {
+    if (buf && Buffer.byteLength(buf + s) > MAX_BYTES) { out.push(buf); buf = ""; }
+    buf += (buf ? " " : "") + s;
+  }
+  if (buf.trim()) out.push(buf);
+  return out;
+}
+
+async function synthesize(text, kind) {
+  const audio = [];
+  for (const part of parts(text)) {
+    const r = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(process.env.GOOGLE_TTS_KEY)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ input: { text: part }, voice: VOICES[kind], audioConfig: { audioEncoding: "MP3" } }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!r.ok) throw new Error(`voice service answered ${r.status}`);
+    const { audioContent } = await r.json();
+    audio.push(Buffer.from(audioContent, "base64"));
+  }
+  return Buffer.concat(audio);
+}
+
+export default async function handler(req, res) {
+  const q = new URL(req.url, "http://x").searchParams;
+  if (q.get("probe")) return json(res, 200, { ready: !!process.env.GOOGLE_TTS_KEY });
+  if (!process.env.GOOGLE_TTS_KEY) return json(res, 503, { error: "not configured" });
+  const url = q.get("url") || "", kind = q.get("kind"), k = Number(q.get("k"));
+  const card = published(url);
+  if (!card || !VOICES[kind] || !Number.isInteger(k) || k < 0) return json(res, 404, { error: "no such passage" });
+
+  let passages;
+  if (kind === "zh") passages = guidePassages(card);
+  else {
+    if (access(req.headers["x-signal-key"]) !== "full") return json(res, 401, { error: "needs a read key" });
+    passages = await originalOf(url);
+    if (passages.error) return json(res, passages.status || 502, { error: passages.error });
+  }
+  const text = passages[k];
+  if (!text) return json(res, 404, { error: "no such passage" });
+
+  try {
+    const audio = await synthesize(text, kind);
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "audio/mpeg");
+    res.setHeader("Content-Length", audio.length);
+    // The guide is our own text: let the CDN keep it (the page adds a hash of the text to the URL, so an edited
+    // guide gets new audio). The original is never kept.
+    res.setHeader("Cache-Control", kind === "zh" ? "public, max-age=86400, s-maxage=31536000, immutable" : "private, no-store");
+    res.end(audio);
+  } catch (e) {
+    json(res, 502, { error: String(e.message || e) });
+  }
+}

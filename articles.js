@@ -778,6 +778,116 @@
   };
   if (CAN_SPEAK) speechSynthesis.getVoices();  // some browsers load the list lazily
 
+  // Natural voice (Google Chirp 3 HD through api/tts.js), when it is set up: real audio, passage by passage, so it
+  // keeps playing with the screen locked and shows on the lock screen. Same interface as Speaker above.
+  let ttsReady = null;
+  const probeTts = () => (ttsReady ??= fetch("/api/tts?probe=1").then(r => r.json()).then(j => !!j.ready).catch(() => false));
+  const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 + t.charCodeAt(i)) >>> 0; return h.toString(36); };
+  const SILENT = (() => {  // a tenth of a second of silence, to unlock audio inside the tap that starts listening
+    const n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, s) => [...s].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+    w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true);
+    b.fill(128, 44);
+    return "data:audio/wav;base64," + btoa(String.fromCharCode(...b));
+  })();
+  const Cloud = {
+    el: new Audio(), q: [], before: [], total: 0, i: 0, lang: "zh", rate: 1, playing: false, token: 0, meta: null,
+    urls: new Map(), loaded: -1, pending: 0, spc: null, onStep: null, onDone: null,
+    unlock() { this.el.src = SILENT; this.el.play().catch(() => {}); },
+    load(passages, lang, meta) {
+      this.stop();
+      this.q = passages.map((p, k) => ({ text: p.text, k }));
+      this.before = []; let n = 0;
+      this.q.forEach(x => { this.before.push(n); n += x.text.length; });
+      Object.assign(this, { total: n, i: 0, lang, meta, loaded: -1, pending: 0, spc: null });
+    },
+    secs(chars) { return chars * (this.spc || 1 / CPS[this.lang]) / this.rate; },
+    pos() {
+      if (!this.q.length) return 0;
+      if (this.i >= this.q.length) return this.total;
+      const d = this.el.duration, frac = this.loaded === this.i && isFinite(d) && d > 0 ? this.el.currentTime / d : this.pending;
+      return this.before[this.i] + frac * this.q[this.i].text.length;
+    },
+    async src(i) {
+      if (this.urls.has(i)) return this.urls.get(i);
+      const m = this.meta, p = this.q[i];
+      const key = readKey();
+      const url = `/api/tts?url=${encodeURIComponent(m.article.url)}&kind=${this.lang}&k=${i}&v=${hash(p.text)}`;
+      const job = fetch(url, { headers: this.lang === "en" && key ? { "X-Signal-Key": key } : {} })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(b => URL.createObjectURL(b));
+      this.urls.set(i, job);
+      job.catch(() => this.urls.delete(i));
+      return job;
+    },
+    async speak() {
+      const my = ++this.token;
+      if (this.i >= this.q.length) { this.playing = false; this.onStep?.(null); this.onDone?.(); return; }
+      const i = this.i;
+      this.onStep?.(this.q[i].k);
+      let url;
+      try { url = await this.src(i); } catch { if (my === this.token) { this.playing = false; toast("这一段的语音没取到，可以稍后再试"); this.onStep?.(this.q[i].k); } return; }
+      if (my !== this.token) return;
+      this.el.src = url;
+      this.el.playbackRate = this.rate;
+      this.loaded = i;
+      this.el.onloadedmetadata = () => {
+        if (isFinite(this.el.duration)) this.spc = this.el.duration / this.q[i].text.length;
+        if (this.pending) { this.el.currentTime = this.pending * this.el.duration; this.pending = 0; }
+      };
+      this.el.onended = () => { if (my !== this.token) return; this.i++; this.speak(); };
+      this.el.play().catch(() => { if (my === this.token) { this.playing = false; this.onStep?.(this.q[i].k); } });
+      if (i + 1 < this.q.length) this.src(i + 1).catch(() => {});  // the next passage, ready before it is needed
+    },
+    play() { if (!this.q.length) return; if (this.i >= this.q.length) { this.i = 0; this.loaded = -1; } this.playing = true; if (this.loaded === this.i && this.el.src) { this.el.playbackRate = this.rate; this.el.play().catch(() => {}); } else this.speak(); },
+    pause() { this.playing = false; this.el.pause(); },
+    stop() { this.token++; this.playing = false; this.el.pause(); this.urls.forEach(j => j.then(u => URL.revokeObjectURL(u)).catch(() => {})); this.urls = new Map(); this.loaded = -1; this.onStep?.(null); },
+    seekTo(chars, keepPlaying = this.playing) {
+      if (!this.q.length) return;
+      chars = Math.max(0, Math.min(this.total - 1, chars));
+      let i = this.before.findIndex((b, j) => chars < b + this.q[j].text.length);
+      if (i < 0) i = this.q.length - 1;
+      const frac = (chars - this.before[i]) / this.q[i].text.length;
+      if (i === this.loaded && isFinite(this.el.duration)) { this.el.currentTime = frac * this.el.duration; this.i = i; if (keepPlaying && this.el.paused) this.play(); this.onStep?.(this.q[i].k); return; }
+      this.token++; this.el.pause();
+      Object.assign(this, { i, pending: frac, playing: keepPlaying, loaded: -1 });
+      if (keepPlaying) this.speak(); else this.onStep?.(this.q[i].k);
+    },
+    jump(seconds) {
+      if (this.loaded === this.i && isFinite(this.el.duration)) {
+        const t = this.el.currentTime + seconds;
+        if (t >= 0 && t < this.el.duration) { this.el.currentTime = t; return; }
+      }
+      this.seekTo(this.pos() + seconds / (this.spc || 1 / CPS[this.lang]));
+    },
+    skip(d) {
+      if (!this.q.length) return;
+      let t = d > 0 ? this.i + 1 : (this.loaded === this.i && this.el.currentTime > 3 ? this.i : this.i - 1);
+      if (t >= this.q.length) return;
+      t = Math.max(0, t);
+      this.seekTo(this.before[t]);
+    },
+    setRate(r) { this.rate = r; this.el.playbackRate = r; },
+  };
+  let E = Speaker;  // the engine in use
+
+  // Lock screen and headphone controls, for the natural voice.
+  function mediaSession() {
+    if (!("mediaSession" in navigator) || !E.meta) return;
+    const a = E.meta.article, ms = navigator.mediaSession;
+    ms.metadata = new MediaMetadata({
+      title: a.title, artist: a.publisher || "", album: E.meta.kind === "zh" ? "Signal · 中文导读" : "Signal · 英文原文",
+      artwork: art(a) ? [{ src: art(a), sizes: "512x512" }] : [],
+    });
+    const on = (n, f) => { try { ms.setActionHandler(n, f); } catch {} };
+    on("play", () => { E.play(); render(); });
+    on("pause", () => { E.pause(); render(); });
+    on("seekbackward", () => { E.jump(-15); render(); });
+    on("seekforward", () => { E.jump(15); render(); });
+    on("previoustrack", () => { E.skip(-1); render(); });
+    on("nexttrack", () => { E.skip(1); render(); });
+  }
+
   const clock = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
   const ICON = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>',
@@ -795,6 +905,12 @@
     : `<span class="${cls} ${cls}--tile">${esc(tile(a).short)}</span>`;
 
   let mini = null, sheet = null, lit = null, offer = false, tick = null, shownArt = null;
+  ["play", "pause", "ended"].forEach(ev => Cloud.el.addEventListener(ev, () => {
+    if (E !== Cloud || !Cloud.q.length || Cloud.el.src.startsWith("data:")) return;  // not the unlock clip
+    if (ev !== "ended") Cloud.playing = ev === "play";
+    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = Cloud.playing ? "playing" : "paused";
+    render();
+  }));
   function build() {
     device.insertAdjacentHTML("beforeend", `
       <div class="pmini hidden" role="region" aria-label="正在收听">
@@ -842,7 +958,7 @@
     sheet = device.querySelector(".psheet");
     [mini, sheet].forEach(el => el.addEventListener("click", onControl));
     sheet.querySelector('[data-p="seek"]').addEventListener("input", e => {
-      Speaker.seekTo(e.target.value / 1000 * Speaker.total);
+      E.seekTo(e.target.value / 1000 * E.total);
       render();
     });
   }
@@ -850,19 +966,19 @@
   function onControl(e) {
     const b = e.target.closest("[data-p]");
     if (!b || b.dataset.p === "seek") return;
-    const act = b.dataset.p, a = Speaker.meta?.article;
+    const act = b.dataset.p, a = E.meta?.article;
     if (act === "open") return openSheet(true);
     if (act === "collapse") return openSheet(false);
     if (act === "close") return stopListening();
-    if (act === "toggle") { Speaker.playing ? Speaker.pause() : (offer ? listen(a, "en") : Speaker.play()); offer = false; }
-    if (act === "prev") Speaker.skip(-1);
-    if (act === "next") Speaker.skip(1);
-    if (act === "back15") Speaker.jump(-15);
-    if (act === "fwd15") Speaker.jump(15);
-    if (act === "rate") Speaker.setRate(RATES[(RATES.indexOf(Speaker.rate) + 1) % RATES.length]);
+    if (act === "toggle") { E.playing ? E.pause() : (offer ? listen(a, "en") : E.play()); offer = false; }
+    if (act === "prev") E.skip(-1);
+    if (act === "next") E.skip(1);
+    if (act === "back15") E.jump(-15);
+    if (act === "fwd15") E.jump(15);
+    if (act === "rate") E.setRate(RATES[(RATES.indexOf(E.rate) + 1) % RATES.length]);
     if (act === "go") { offer = false; listen(a, "en"); }
-    if (act === "mode-zh" && Speaker.meta?.kind !== "zh") listen(a, "zh");
-    if (act === "mode-en" && Speaker.meta?.kind !== "en") listen(a, "en");
+    if (act === "mode-zh" && E.meta?.kind !== "zh") listen(a, "zh");
+    if (act === "mode-en" && E.meta?.kind !== "en") listen(a, "en");
     if (act === "where") { openSheet(false); showText(); }
     render();
   }
@@ -876,30 +992,38 @@
   // Start listening to an article: "zh" (guide) or "en" (original). The guide comes from the card data, the
   // original from the same text the drawer shows, so either can play from any page.
   async function listen(a, kind, fromK = 0) {
-    if (!a || !CAN_SPEAK) return;
+    if (!a) return;
     offer = false;
-    let passages, part = "";
+    E.stop();
+    Cloud.unlock();  // inside the tap, before anything waits
+    let passages, part = "", full = false;
     if (kind === "zh") passages = guidePassages(a);
     else {
       showMini(a, "正在获取原文…");
       const { body, error } = await getBody(a);
-      if (error) { toast(error); if (!Speaker.q.length) hideMini(); return; }
+      if (error) { toast(error); if (!E.q.length) hideMini(); return; }
       passages = originalPassages(a, body);
       part = body.access === "full" ? "全文" : "开头部分";
+      full = body.access === "full";
     }
-    Speaker.load(passages, kind, { article: a, kind, part, passages });
-    Speaker.onStep = k => { highlight(k); render(); };
-    Speaker.onDone = () => {
+    // The natural voice when it is set up (the original only with a read key); else the device's own voice.
+    const cloud = (kind === "zh" || full) && await probeTts();
+    if (!cloud && !CAN_SPEAK) { toast("这个浏览器不支持朗读"); return; }
+    E = cloud ? Cloud : Speaker;
+    E.load(passages, kind, { article: a, kind, part, passages, voice: cloud ? "natural" : "device" });
+    mediaSession();
+    E.onStep = k => { highlight(k); render(); };
+    E.onDone = () => {
       offer = kind === "zh" && canRead(a);
       render();
     };
-    Speaker.i = Math.max(0, Speaker.q.findIndex(x => x.k === fromK));
-    Speaker.play();
+    E.i = Math.max(0, E.q.findIndex(x => x.k === fromK));
+    E.play();
     render();
   }
 
   function highlight(k) {
-    const m = Speaker.meta;
+    const m = E.meta;
     lit?.classList.remove("is-reading");
     lit = null;
     if (k == null || !m) return;
@@ -914,9 +1038,9 @@
 
   // "看文字": go to the article, at the passage being read (the drawer for the original).
   async function showText() {
-    const m = Speaker.meta;
+    const m = E.meta;
     if (!m) return;
-    const k = Speaker.q[Math.min(Speaker.i, Speaker.q.length - 1)]?.k || 0;
+    const k = E.q[Math.min(E.i, E.q.length - 1)]?.k || 0;
     if (current !== m.article) {
       const idx = data.articles.indexOf(m.article);
       if (idx < 0) return;
@@ -930,8 +1054,8 @@
   }
 
   function stopListening() {
-    Speaker.stop();
-    Speaker.q = []; Speaker.meta = null; offer = false;
+    E.stop();
+    E.q = []; E.meta = null; offer = false;
     highlight(null);
     openSheet(false);
     hideMini();
@@ -969,14 +1093,14 @@
 
   function render() {
     if (!mini) return;
-    const m = Speaker.meta;
+    const m = E.meta;
     if (!m) return;
     const onVideos = document.querySelector(".screen--videos")?.classList.contains("is-active");
     if (!onVideos) showMini(m.article, ""); else hideMini();
-    const pos = Speaker.pos(), total = Speaker.total || 1;
-    const k = Speaker.q[Math.min(Speaker.i, Speaker.q.length - 1)]?.k ?? 0, n = m.passages.length;
+    const pos = E.pos(), total = E.total || 1;
+    const k = E.q[Math.min(E.i, E.q.length - 1)]?.k ?? 0, n = m.passages.length;
     const label = m.kind === "zh" ? `中文导读 · ${k + 1}/${n}` : `英文原文${m.part === "全文" ? "" : "（开头部分）"} · ${k + 1}/${n}`;
-    const playing = Speaker.playing;
+    const playing = E.playing;
     mini.querySelector(".pmini__sub").textContent = offer ? "导读读完了，接着读英文原文？" : label;
     mini.querySelector('[data-p="toggle"]').innerHTML = playing ? ICON.pause : ICON.play;
     mini.querySelector('[data-p="toggle"]').setAttribute("aria-label", playing ? "暂停" : "播放");
@@ -989,11 +1113,11 @@
     sheet.querySelector(".psheet__now").lang = m.kind === "zh" ? "zh-CN" : "en";
     const seek = sheet.querySelector('[data-p="seek"]');
     if (document.activeElement !== seek) seek.value = Math.round((pos / total) * 1000);
-    sheet.querySelector(".psheet__t0").textContent = clock(Speaker.secs(pos));
-    sheet.querySelector(".psheet__t1").textContent = `-${clock(Speaker.secs(total - pos))}`;
+    sheet.querySelector(".psheet__t0").textContent = clock(E.secs(pos));
+    sheet.querySelector(".psheet__t1").textContent = `-${clock(E.secs(total - pos))}`;
     sheet.querySelector('.psheet__play').innerHTML = playing ? ICON.pause : ICON.play;
     sheet.querySelector('.psheet__play').setAttribute("aria-label", playing ? "暂停" : "播放");
-    sheet.querySelector('[data-p="rate"]').textContent = `${Speaker.rate}x`;
+    sheet.querySelector('[data-p="rate"]').textContent = `${E.rate}x`;
     sheet.querySelector(".psheet__offer").classList.toggle("hidden", !offer);
     sheet.querySelector('[data-p="mode-zh"]').classList.toggle("is-on", m.kind === "zh");
     sheet.querySelector('[data-p="mode-en"]').classList.toggle("is-on", m.kind === "en");
@@ -1003,21 +1127,21 @@
     if (!playing && tick) { clearInterval(tick); tick = null; }
   }
 
-  if (CAN_SPEAK) {
+  {
     build();
     const speakBtn = `<button class="icon-btn icon-btn--surface" data-art-speak aria-label="收听导读"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`;
     detail.querySelector("[data-art-save-detail]").insertAdjacentHTML("afterend", speakBtn);
     // On the article page: listen to the guide (or pause it if it is this article's guide that is playing).
     detail.querySelector("[data-art-speak]").addEventListener("click", () => {
-      const m = Speaker.meta;
-      if (m?.article === current && m.kind === "zh" && Speaker.q.length) { Speaker.playing ? Speaker.pause() : Speaker.play(); render(); }
+      const m = E.meta;
+      if (m?.article === current && m.kind === "zh" && E.q.length) { E.playing ? E.pause() : E.play(); render(); }
       else listen(current, "zh");
     });
     // In the drawer: listen to the original, from the passage shown.
     detail.addEventListener("click", e => {
       if (!e.target.closest("[data-reader-speak]")) return;
-      const m = Speaker.meta;
-      if (m?.article === current && m.kind === "en" && Speaker.q.length) { Speaker.playing ? Speaker.pause() : Speaker.play(); render(); return; }
+      const m = E.meta;
+      if (m?.article === current && m.kind === "en" && E.q.length) { E.playing ? E.pause() : E.play(); render(); return; }
       const hit = reader.root.querySelector(".hit");
       const els = screenEls("en", current);
       const k = hit ? Math.max(0, els.findIndex(el => el === hit || el.contains(hit) || hit.contains(el))) : 0;
@@ -1025,20 +1149,20 @@
     });
     // The bar follows the page: re-place it, and pause while a video page is open (videos have their own sound).
     const reflow = () => {
-      if (!Speaker.meta) return;
-      if (document.querySelector(".screen--videos")?.classList.contains("is-active") && Speaker.playing) Speaker.pause();
+      if (!E.meta) return;
+      if (document.querySelector(".screen--videos")?.classList.contains("is-active") && E.playing) E.pause();
       render(); place();
     };
     document.querySelectorAll(".screen").forEach(el => new MutationObserver(reflow).observe(el, { attributes: true, attributeFilter: ["class"] }));
     addEventListener("resize", place);
     // iOS stops speaking when the app goes to the background; show it as paused when it comes back.
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && Speaker.playing && !speechSynthesis.speaking) { Speaker.pause(); render(); }
+      if (E === Speaker && document.visibilityState === "visible" && E.playing && !speechSynthesis.speaking) { E.pause(); render(); }
     });
   }
   // After the page or the drawer re-renders, the passage being read is highlighted again.
   window.SignalPlayer = {
-    rebind() { if (Speaker.meta && Speaker.q.length) { highlight(Speaker.q[Math.min(Speaker.i, Speaker.q.length - 1)]?.k); place(); } },
+    rebind() { if (E.meta && E.q.length) { highlight(E.q[Math.min(E.i, E.q.length - 1)]?.k); place(); } },
   };
 
   $("#article-open").addEventListener("click", e => {
