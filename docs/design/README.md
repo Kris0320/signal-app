@@ -31,3 +31,4 @@
 
 - [2026-12-03 品质感改版](2026-12-03-quality-pass.md)：配图、列表密度、配色、顶部区域、iPad 与收听条
 - [2026-12-03 一天的反馈](2026-12-03-owner-feedback.md)：38 个改动背后的原话，按判断力、经验、审美整理，以及我推翻 AI 方案的时刻
+- [服务蓝图](service-blueprint.html)（图形版，在浏览器里打开；文字版见 [../service-blueprint.md](../service-blueprint.md)）：读者的一周、前台、AI 后台和人的判断，以及缺口
