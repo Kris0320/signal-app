@@ -1617,6 +1617,19 @@
     mini.style.width = `${width}px`;
   }
 
+  // Where the passage being read sits in the text view. Alone, its top a third of the way down. With its Chinese line
+  // under it (译), the whole block, English and Chinese, is kept on screen together (owner, 2026-12-03: the current
+  // passage's translation fell below the screen while the previous one's showed above): centred when it fits, its
+  // top near the top when it is taller than the view.
+  function placeNow(box, now) {
+    if (!box.offsetParent || !now) return;
+    const y = now.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+    const h = now.offsetHeight, H = box.clientHeight;
+    const both = !!now.querySelector(".psheet__zh:not(:empty)");
+    const top = !both ? y - H * 0.3 : h < H * 0.76 ? y - (H - h) / 2 : y - H * 0.14;   // clear of the top fade
+    box.scrollTo({ top, behavior: "smooth" });
+  }
+
   // Bilingual reading (owner's decision, 2026-12-03): with 译 on, each passage of the English original gets a Chinese
   // line under it, translated by api/translate.js a few passages ahead of where the reader is. Kept for this visit
   // only; marked as AI translation in the player.
@@ -1639,6 +1652,8 @@
           const span = sheet.querySelector(`[data-zh="${i + d}"]`);
           if (span) span.textContent = zh;
         });
+        const box = sheet.querySelector(".psheet__text"), now = box.querySelector(".is-now");
+        if (now && +now.dataset.k >= i && +now.dataset.k < i + t.length) placeNow(box, now);
         if (E.meta?.article?.url === url && trOn) { lastK = -1; render(); ensureTr(E.meta, from); }
       })
       .catch(() => { trFailed = true; toast("翻译暂时不可用，稍后再试"); setTimeout(() => { trFailed = false; }, 60000); })
@@ -1703,10 +1718,7 @@
       const now = box.querySelector(`[data-k="${k}"]`);
       if (now) {
         now.classList.add("is-now");
-        if (box.offsetParent) {  // its top a third of the way down, measured from the box itself
-          const y = now.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
-          box.scrollTo({ top: y - box.clientHeight * 0.3, behavior: "smooth" });
-        }
+        placeNow(box, now);
       }
     }
     sheet.querySelector(".psheet__now").lang = m.kind === "zh" ? "zh-CN" : "en";
