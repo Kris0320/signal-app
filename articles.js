@@ -319,6 +319,110 @@
     </article>`;
   }
 
+  // ----------------------------------------------------------
+  // Paste a link (owner's decision, 2026-12-03): a key holder pastes any article's link and gets a guide and an
+  // evidence card made on the spot by api/analyze.js, shown in the usual article page and marked "AI 即时分析".
+  // The last 10 are kept on this device only.
+  // ----------------------------------------------------------
+  const ADHOC_STORE = "signal.adhoc.v1";
+  const recentCards = () => { try { return JSON.parse(localStorage.getItem(ADHOC_STORE) || "[]"); } catch { return []; } };
+  const keepCard = card => {
+    const l = recentCards().filter(c => c.url !== card.url);
+    l.unshift(card);
+    try { localStorage.setItem(ADHOC_STORE, JSON.stringify(l.slice(0, 10))); } catch {}
+  };
+  let paste = null, pasteBusy = false;
+  function pasteEl() {
+    if (paste) return paste;
+    list.insertAdjacentHTML("beforeend", `
+      <div class="drawer-backdrop hidden" data-paste-back></div>
+      <div class="drawer paste hidden" role="dialog" aria-label="分析一篇文章">
+        <div class="drawer__handle"></div>
+        <div class="paste__head"><b>分析一篇文章</b>
+          <button class="icon-btn" data-paste-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <p class="paste__hint">粘贴任意一篇文章的链接，按 Signal 的规则生成导读和证据卡。大约要 30 到 60 秒；卡片由 AI 即时生成，不经挑选和人工审核。</p>
+        <form class="paste__form" novalidate>
+          <input id="paste-url" type="url" inputmode="url" enterkeyhint="go" placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="paste__go" type="submit">生成导读</button>
+        </form>
+        <p class="paste__state" aria-live="polite"></p>
+        <div class="paste__recent"></div>
+      </div>`);
+    paste = {
+      box: list.querySelector(".drawer.paste"), back: list.querySelector("[data-paste-back]"),
+      input: list.querySelector("#paste-url"), state: list.querySelector(".paste__state"),
+      recent: list.querySelector(".paste__recent"), go: list.querySelector(".paste__go"),
+    };
+    const close = () => { if (!pasteBusy) { paste.box.classList.add("hidden"); paste.back.classList.add("hidden"); } };
+    paste.back.addEventListener("click", close);
+    list.querySelector("[data-paste-close]").addEventListener("click", close);
+    list.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
+    paste.recent.addEventListener("click", e => {
+      const b = e.target.closest("[data-recent-card]");
+      if (b) openCard(recentCards()[+b.dataset.recentCard]);
+    });
+    return paste;
+  }
+  function renderRecent() {
+    const l = recentCards();
+    paste.recent.innerHTML = l.length ? `<p class="paste__label">最近分析</p>${l.map((c, k) => `<button class="paste__item" data-recent-card="${k}">
+        <b${hasChinese(c.title) ? ' lang="zh"' : ""}>${esc(c.title)}</b><span>${esc(c.platform || "")}</span></button>`).join("")}` : "";
+  }
+  function openPaste() {
+    if (!readKey()) { toast("这个功能需要阅读钥匙"); return; }
+    const p = pasteEl();
+    renderRecent();
+    p.state.textContent = "";
+    p.back.classList.remove("hidden");
+    requestAnimationFrame(() => p.box.classList.remove("hidden"));
+    setTimeout(() => p.input.focus(), 250);
+  }
+  function openCard(card) {
+    if (!card) return;
+    let i = data.articles.findIndex(a => a.adhoc && a.url === card.url);
+    if (i < 0) { data.articles.push({ ...card }); i = data.articles.length - 1; }
+    else data.articles[i] = { ...card };
+    paste.box.classList.add("hidden");
+    paste.back.classList.add("hidden");
+    openArticle(i);
+  }
+  async function analyse(raw) {
+    const url = String(raw || "").trim();
+    if (pasteBusy) return;
+    if (!/^https?:\/\/\S+\.\S+/.test(url)) { paste.state.textContent = "请粘贴一个以 http 或 https 开头的完整链接。"; return; }
+    pasteBusy = true;
+    paste.go.disabled = true;
+    const t0 = Date.now();
+    const tick = () => {
+      const s = Math.round((Date.now() - t0) / 1000);
+      paste.state.textContent = s < 5 ? "正在读取原文…" : `正在写导读和证据卡，并逐字核对原话…（${s} 秒）`;
+    };
+    tick();
+    const timer = setInterval(tick, 1000);
+    try {
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Signal-Key": readKey() },
+        body: JSON.stringify({ url }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) { paste.state.textContent = json.error || `出错了（${res.status}）`; return; }
+      keepCard(json);
+      paste.input.value = "";
+      paste.state.textContent = "";
+      pasteBusy = false;
+      openCard(json);
+    } catch {
+      paste.state.textContent = "网络出错，没能连上服务器。";
+    } finally {
+      clearInterval(timer);
+      pasteBusy = false;
+      paste.go.disabled = false;
+    }
+  }
+  setTimeout(() => list.querySelector("[data-art-paste]")?.classList.toggle("hidden", !readKey()));   // after readKey is defined below
+
   // Search, in place (owner, 2026-12-03): the header turns into a field; the list below narrows as you type, over
   // title, publisher, guide and type. 取消 clears it. The events search looks the same (index.html .sbar).
   let query = "";
@@ -340,7 +444,7 @@
       .map(([id, label]) => chip(id, label, filter === id)).join("");
     const hiddenId = a => "article:" + idOf(a);
     const hidden = arts.filter(a => window.SignalStore.has("hidden", hiddenId(a)));
-    const shown = arts.map((a, i) => [a, i]).filter(([a]) => (filter === "all" || fmt(a) === filter) && !hidden.includes(a)
+    const shown = arts.map((a, i) => [a, i]).filter(([a]) => !a.adhoc && (filter === "all" || fmt(a) === filter) && !hidden.includes(a)
       && (!query || query.split(/\s+/).every(w => hay(a).includes(w))));
     // The newest item with a good picture leads; the rest follow in order. Search results are a plain list.
     const lead = filter === "all" && !query
@@ -406,6 +510,7 @@
     $("#article-tags").innerHTML = [
       a.format && a.format !== "article" ? `<span class="tag tag--source ${p.cls}">${esc(p.short)}</span>` : "",  // say what it is
       `<span class="tag${a.format && a.format !== "article" ? "" : ` tag--source ${p.cls}`}">${esc(a.platform || "文章")}</span>`,
+      a.adhoc ? `<span class="tag art-tag--adhoc">AI 即时分析</span>` : "",
       promo ? `<button class="tag art-tag--promo" data-art-promo aria-expanded="false">推广 ${promo}<svg class="tag__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : "",
     ].join("");
     // Promotion is a fact field (PRD §6) but rarely matters to a reader: it opens from the tag instead of a section.
@@ -436,6 +541,7 @@
       open.querySelector("span").textContent = "示例条目，没有原文";
     }
     updateDetailSave();
+    detail.querySelector("[data-art-save-detail]").classList.toggle("hidden", !!a.adhoc);   // kept under 最近分析 instead
     markCurrent();
     window.SignalPlayer?.rebind();
     $("#article-scroll").scrollTop = 0;
@@ -583,6 +689,7 @@
     if (c) { e.stopPropagation(); filter = c.dataset.artChip; renderList(); return; }
     const a = e.target.closest("[data-art]");
     if (a) { e.stopPropagation(); listTop = $("#articles-scroll").scrollTop; openArticle(+a.dataset.art); return; }
+    if (e.target.closest("[data-art-paste]")) { openPaste(); return; }
     if (e.target.closest("[data-art-search]")) { searchOpen(true); return; }
     if (e.target.closest("[data-art-search-cancel]")) { searchOpen(false); return; }
   }, true);
@@ -633,10 +740,11 @@
       if (k == null) return;
       try { k.trim() ? localStorage.setItem(KEY_STORE, k.trim()) : localStorage.removeItem(KEY_STORE); } catch {}
       toast(k.trim() ? "已开启全文阅读" : "已关闭全文阅读");
+      list.querySelector("[data-art-paste]")?.classList.toggle("hidden", !readKey());
     });
   }
   // Everyone reads in the drawer: visitors get the opening (about 500 words), a key gets the whole text.
-  function canRead(a) { return !!a.url && (a.format === "blog" || a.format === "article"); }
+  function canRead(a) { return !!a.url && !a.adhoc && (a.format === "blog" || a.format === "article"); }
 
   const fetched = new Map();  // url → body, for this visit only
   let reader = null;
@@ -1290,7 +1398,7 @@
     }
     // The natural voice when it is set up (for everyone: the guide, and the original's opening or, with a key, all of
     // it); else the device's own voice.
-    const cloud = await probeTts();
+    const cloud = !a.adhoc && await probeTts();   // the natural voice only knows published cards
     if (!cloud && !CAN_SPEAK) { toast("这个浏览器不支持朗读"); return; }
     E = cloud ? Cloud : Speaker;
     E.load(passages, kind, { article: a, kind, part, passages, voice: cloud ? "natural" : "device" });
