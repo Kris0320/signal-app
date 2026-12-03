@@ -203,6 +203,7 @@
       return;
     }
     feed.innerHTML = vids.map(item).join("");
+    host.el = null; host.frame = null; host.ready = false; host.i = -1;
     bind();
     current = -1;
     settle();
@@ -210,67 +211,119 @@
 
   // ----------------------------------------------------------
   // Playback. Bilibili's player cannot be told to seek, so a jump there loads a new player at that time.
-  // YouTube's embed takes commands by postMessage (enablejsapi=1) and reports its time, state and mute back, which
-  // drives our own progress bar. YouTube videos start with sound, like a short-video app (owner, 2026-12-03). Where
-  // the browser refuses sound without a tap inside the player (iOS, mostly), the video plays muted instead and
-  // "开声音" appears; from then on this visit starts muted, unmuting at once where the browser allows it.
+  // YouTube: one shared player for the whole feed (owner, 2026-12-03). It sits in the feed over the current video's
+  // box and scrolls with it; changing video only tells it what to play (loadVideoById), so it stays the same player.
+  // On iPhone that matters: Safari lets a player make sound only after a tap inside the page, and keeps allowing it
+  // for that same player, so one tap on "开声音" holds for every later video. The player takes commands by
+  // postMessage (enablejsapi=1) and reports time, state and mute back, which drives our own progress bar.
+  // Videos start with sound where the browser allows it; otherwise muted, with "开声音" shown.
   // ----------------------------------------------------------
   const itemEl = i => feed.children[i];
   const videoOf = i => data.videos[i];
   const hasVideo = v => !!(v.bvid || v.youtube);
-  const YT = "https://www.youtube-nocookie.com";
+  // localhost only: a stand-in player can be named for testing (localStorage "signal.ytmock"); never on the site.
+  const YT = (/^(localhost|127\.)/.test(location.hostname) && localStorage.getItem("signal.ytmock")) || "https://www.youtube-nocookie.com";
   const st = [];   // per video: { t, state, muted, k }
-  let soundOn = false, mustMute = false;
+  let mustMute = false;
+  const host = { el: null, frame: null, ready: false, i: -1, state: -1, muted: false, queue: null };
+
+  function makeHost() {
+    host.el = document.createElement("div");
+    host.el.className = "vhost";
+    feed.appendChild(host.el);
+    host.frame = null; host.ready = false; host.i = -1;
+  }
+  // Put the shared player exactly over item i's video box (feed coordinates, so it scrolls with the item).
+  function placeHost(i) {
+    const box = itemEl(i)?.querySelector(".vvideo");
+    if (!host.el || !box) return;
+    const fr = feed.getBoundingClientRect(), r = box.getBoundingClientRect();
+    Object.assign(host.el.style, { top: `${r.top - fr.top + feed.scrollTop}px`, left: `${r.left - fr.left}px`, width: `${r.width}px`, height: `${r.height}px` });
+  }
+  addEventListener("resize", () => { if (host.i >= 0) placeHost(host.i); });
+
   function stopAll(except = -1) {
     $$(".vitem").forEach((el, i) => {
       if (i === except) return;
       const box = el.querySelector("[data-play]");
-      if (box && box.querySelector("iframe")) {
-        box.innerHTML = `<div class="vplay">▶</div><span>点击播放视频</span>`;
-        el.querySelector("[data-sound]")?.classList.add("hidden");
-        el.querySelector(".vbar")?.classList.remove("has-time");
-      }
+      if (box && box.querySelector("iframe")) box.innerHTML = `<div class="vplay">▶</div><span>点击播放视频</span>`;
+      el.querySelector("[data-sound]")?.classList.add("hidden");
+      el.querySelector(".vbar")?.classList.remove("has-time");
     });
+    if (host.el && host.i !== except) {   // the shared player belongs to another video now: pause and hide it
+      if (host.ready) ytCommand(host.frame, "pauseVideo");
+      host.el.classList.add("is-away");
+    }
   }
   const ytCommand = (frame, func, args = []) =>
     frame?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), YT);
-  const ytFrame = i => itemEl(i)?.querySelector("iframe[data-yt-ready]");
+  const ytFrame = i => (host.ready && host.i === i ? host.frame : null);
+
+  // After a video is asked to play: if it has not started with sound within ~2 s, the browser wants a tap first.
+  let checkTimer = null;
+  function checkStarted(i) {
+    clearTimeout(checkTimer);
+    checkTimer = setTimeout(() => {
+      if (host.i !== i || host.state === 1 || host.state === 2) return;
+      mustMute = true;
+      ytCommand(host.frame, "mute");
+      ytCommand(host.frame, "playVideo");
+      itemEl(i)?.querySelector("[data-sound]")?.classList.remove("hidden");
+    }, 2200);
+  }
+
+  function playYouTube(i, t) {
+    const v = videoOf(i);
+    if (!host.el) makeHost();
+    placeHost(i);
+    host.el.classList.remove("is-away");
+    $$(".vitem").forEach((el, k) => el.classList.toggle("uses-host", k === i));
+    if (host.ready && host.i === i) {   // same video: seek in place
+      ytCommand(host.frame, "seekTo", [+t, true]);
+      ytCommand(host.frame, "playVideo");
+      return;
+    }
+    st[i] = { t: +t, state: -1, muted: host.muted, k: st[i]?.k };
+    host.i = i; host.state = -1;
+    itemEl(i).querySelector("[data-sound]")?.classList.toggle("hidden", !(mustMute && host.muted !== false));
+    if (host.ready) {                    // another video in the same player: keeps its sound permission
+      ytCommand(host.frame, "loadVideoById", [{ videoId: v.youtube, startSeconds: Math.floor(+t) }]);
+      checkStarted(i);
+      return;
+    }
+    if (host.frame) { host.queue = { i, t }; return; }   // still loading the first one: play this when ready
+    createPlayer(v, t, { muted: mustMute, controls: false, autoplay: true });
+  }
+  function createPlayer(v, t, { muted, controls, autoplay }) {
+    const src = `${YT}/embed/${encodeURIComponent(v.youtube)}?start=${Math.floor(+t)}&autoplay=${autoplay ? 1 : 0}&mute=${muted ? 1 : 0}&playsinline=1&rel=0&controls=${controls ? 1 : 0}&modestbranding=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    host.ready = false;
+    host.el.innerHTML = `<iframe allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen src="${src}"></iframe>`;
+    host.frame = host.el.querySelector("iframe");
+    host.frame.onload = () => {
+      host.ready = true;
+      host.frame.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), YT);
+      if (!autoplay) return;   // waiting for a tap on YouTube's own play button
+      // autoplay=1 alone is not always honoured; ask again once the player can hear us.
+      [300, 1200].forEach(ms => setTimeout(() => { if (host.state !== 1 && host.state !== 2) ytCommand(host.frame, "playVideo"); }, ms));
+      if (host.queue) {   // the reader moved on while the first video loaded: play the one they are on now
+        const q = host.queue; host.queue = null;
+        placeHost(q.i);
+        ytCommand(host.frame, "loadVideoById", [{ videoId: videoOf(q.i).youtube, startSeconds: Math.floor(+q.t) }]);
+        checkStarted(q.i);
+        return;
+      }
+      if (!muted) checkStarted(host.i);
+    };
+  }
+
   function playAt(i, t = 0) {
     const v = videoOf(i);
     const box = itemEl(i).querySelector("[data-play]");
     if (!hasVideo(v) || !box) return;
     stopAll(i);
     showTime(i, +t);
-    const live = ytFrame(i);
-    if (v.youtube && live) {  // already loaded: seek without reloading
-      ytCommand(live, "seekTo", [+t, true]);
-      ytCommand(live, "playVideo");
-      return;
-    }
-    if (v.youtube) {
-      const muted = mustMute;
-      const src = `${YT}/embed/${encodeURIComponent(v.youtube)}?start=${Math.floor(+t)}&autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0&controls=0&modestbranding=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-      box.innerHTML = `<iframe allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen src="${src}"></iframe>`;
-      const frame = box.querySelector("iframe");
-      frame.onload = () => {
-        frame.dataset.ytReady = "1";
-        frame.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: i, channel: "widget" }), YT);
-        // autoplay=1 alone is not always honoured; ask again once the player can hear us.
-        [300, 1200].forEach(ms => setTimeout(() => { if (st[i]?.state !== 1 && st[i]?.state !== 2) ytCommand(frame, "playVideo"); }, ms));
-        if (muted && soundOn && !IOS) setTimeout(() => { ytCommand(frame, "unMute"); ytCommand(frame, "setVolume", [100]); }, 400);
-        // Still not playing with sound: the browser wants a tap first. Play muted, offer "开声音".
-        if (!muted) setTimeout(() => {
-          if (!frame.isConnected || st[i]?.state === 1 || st[i]?.state === 2) return;
-          mustMute = true;
-          ytCommand(frame, "mute");
-          ytCommand(frame, "playVideo");
-          itemEl(i).querySelector("[data-sound]")?.classList.remove("hidden");
-        }, 2200);
-      };
-      st[i] = { t: +t, state: -1, muted, k: st[i]?.k };
-      itemEl(i).querySelector("[data-sound]")?.classList.toggle("hidden", !muted);
-      return;
-    }
+    if (v.youtube) return playYouTube(i, t);
+    $$(".vitem").forEach(el => el.classList.remove("uses-host"));
     box.innerHTML = `<iframe allow="autoplay; fullscreen" allowfullscreen src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(v.bvid)}&t=${Math.floor(+t)}&autoplay=1&danmaku=0"></iframe>`;
     if (+t > 0) {  // cover the player's loading screen with where we are going
       const note = document.createElement("div");
@@ -281,18 +334,18 @@
     }
   }
 
-  // What the YouTube player reports: time (moves the bar and the chapter card), state and mute.
+  // What the shared YouTube player reports: time (moves the bar and the chapter card), state and mute.
   addEventListener("message", e => {
     if (e.origin !== YT && e.origin !== "https://www.youtube.com") return;
+    if (!host.frame || e.source !== host.frame.contentWindow) return;
     let d;
     try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
-    const frame = $$("iframe").find(f => f.contentWindow === e.source);
-    const el = frame?.closest(".vitem");
-    if (!el || !d?.info) return;
-    const i = +el.dataset.i, s = (st[i] ||= { t: 0, state: -1, muted: true });
-    if (d.info.playerState != null) s.state = d.info.playerState;
+    if (!d?.info || host.i < 0) return;
+    const i = host.i, el = itemEl(i), s = (st[i] ||= { t: 0, state: -1, muted: true });
+    if (d.info.playerState != null) { s.state = host.state = d.info.playerState; }
     if (d.info.muted != null) {
-      s.muted = d.info.muted;
+      s.muted = host.muted = d.info.muted;
+      if (!host.muted) mustMute = false;
       el.querySelector("[data-sound]")?.classList.toggle("hidden", !s.muted);
     }
     if (d.info.currentTime != null && !el.querySelector(".vbar.is-scrub")) {
@@ -347,7 +400,7 @@
     $$(".vitem").forEach((el, k) => { el.classList.toggle("is-current", k === i); if (k !== i) sheet(el, false); });
     $$(".vshield").forEach(s => s.classList.remove("hidden"));
     stopAll(i);
-    if (!itemEl(i).querySelector("iframe")) playAt(i, 0);
+    if (videoOf(i).youtube ? host.i !== i || host.el?.classList.contains("is-away") : !itemEl(i).querySelector("iframe")) playAt(i, 0);
   }
   feed.addEventListener("scroll", () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); });
   LAND.addEventListener("change", () => {
@@ -514,15 +567,16 @@
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   function fullscreen(el, on) {
     if (!el) return;
-    const w = el.querySelector(".vwrap");
+    const w = el.classList.contains("uses-host") && host.el ? host.el : el.querySelector(".vwrap");
     if (!IPHONE && (w.requestFullscreen || w.webkitRequestFullscreen)) {
       if (on) (w.requestFullscreen || w.webkitRequestFullscreen).call(w)?.then?.(() => screen.orientation?.lock?.("landscape").catch(() => {}), () => {});
       else if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
       return;
     }
     el.classList.toggle("is-full", on);
+    if (el.classList.contains("uses-host")) host.el?.classList.toggle("is-full", on);
   }
-  const fsSync = () => $$(".vitem").forEach(el => el.classList.toggle("is-fs", fsEl() === el.querySelector(".vwrap")));
+  const fsSync = () => $$(".vitem").forEach(el => el.classList.toggle("is-fs", !!fsEl() && (fsEl() === el.querySelector(".vwrap") || (fsEl() === host.el && el.classList.contains("uses-host")))));
   document.addEventListener("fullscreenchange", fsSync);
   document.addEventListener("webkitfullscreenchange", fsSync);
   LAND.addEventListener("change", () => $$(".vitem.is-full").forEach(el => fullscreen(el, false)));
@@ -532,7 +586,7 @@
       const v = videoOf(i);
       placeSheet(el);
       el.querySelector("[data-play]")?.addEventListener("click", e => {
-        if (!e.currentTarget.querySelector("iframe")) playAt(i, 0);
+        if (v.youtube ? host.i !== i : !e.currentTarget.querySelector("iframe")) playAt(i, 0);
       });
       // Over the video: on YouTube a tap pauses or plays (our own controls); on Bilibili it hands over to its player.
       el.querySelector(".vshield")?.addEventListener("click", e => {
@@ -543,7 +597,7 @@
           flash(el, playing);
           return;
         }
-        if (v.youtube && !el.querySelector("iframe")) { playAt(i, 0); return; }
+        if (v.youtube && host.i !== i) { playAt(i, 0); return; }
         e.currentTarget.classList.add("hidden");
       });
       el.querySelector("[data-full]")?.addEventListener("click", e => {
@@ -552,17 +606,19 @@
       });
       el.querySelector("[data-sound]")?.addEventListener("click", e => {
         const f = ytFrame(i);
-        soundOn = true;
         ytCommand(f, "unMute");
         ytCommand(f, "setVolume", [100]);
         ytCommand(f, "playVideo");
         e.currentTarget.classList.add("hidden");
-        // iOS may refuse sound started from outside the player: then hand the tap to YouTube's own controls.
+        // iOS may refuse sound asked for from outside the player. Then the shared player reloads at the same spot
+        // with YouTube's own controls: one tap on its play button starts it with sound, and every later video in
+        // the same player keeps that sound.
         setTimeout(() => {
-          if (st[i]?.muted || st[i]?.state === 2) {
-            el.querySelector(".vshield")?.classList.add("hidden");
-            note("轻点视频里的播放键开声音");
-          }
+          if (host.i !== i || (!host.muted && host.state === 1)) return;
+          mustMute = false;
+          el.querySelector(".vshield")?.classList.add("hidden");
+          createPlayer(v, st[i]?.t || 0, { muted: false, controls: true, autoplay: false });
+          note("点一下视频中间的播放键，之后的视频都会带声音", 3200);
         }, 1500);
       });
       el.querySelector(".vtitle").addEventListener("click", e => { e.currentTarget.classList.toggle("is-open"); placeSheet(el); });
