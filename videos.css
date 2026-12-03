@@ -35,21 +35,18 @@
 .vfeed {
   flex: 1 1 auto;
   min-height: 0;
-  overflow-y: hidden;   /* videos change only through videos.js (right-zone swipe, wheel, keys), never by dragging */
-  scroll-snap-type: y mandatory;
+  overflow-y: hidden;   /* videos change only through videos.js (finger-following swipe, wheel, keys) */
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 .vitem {
   height: 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 14px;
   overflow: hidden;
-  position: relative;   /* for the rail */
+  position: relative;   /* for the rail and the evidence card */
+  --peek: calc(64px + var(--safe-bottom));
 }
+/* Watching: the video, its chapter bar, the title, the guide and the chapter now playing. */
+.vstage { height: 100%; display: flex; flex-direction: column; overflow: hidden; padding-bottom: calc(var(--peek) + 8px); }
 .vhead { padding: 10px 18px 2px; }   /* under the video and its timeline */
 .vsample { font-size: 12px; color: var(--v-muted); margin-bottom: 6px; }
 .vtitle { font-size: 17px; font-weight: 600; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
@@ -80,29 +77,13 @@
 .vplay { width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: center; }
 .vshield { position: absolute; inset: 0; z-index: 1; }   /* lets a swipe over the video turn the page; one tap removes it */
 .vjump { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; background: #000; color: var(--v-text); font-size: 14px; }
-.vtip {
-  position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 4;
-  background: rgba(27, 27, 33, 0.9); color: #fff; font-size: 12.5px; line-height: 1.5; border-radius: 8px; padding: 6px 10px;
-}
-.screen--videos .vtip__x { float: right; margin-left: 8px; opacity: 0.7; font-size: 12px; }
-
-/* Segmented timeline under the video, like a course video's chapter bar */
-.vtl { position: relative; height: 22px; background: #000; }
-.vtl__in { position: absolute; left: 12px; right: 12px; top: 0; bottom: 0; }
-.screen--videos .vseg { position: absolute; top: 9px; height: 4px; border-radius: 2px; background: var(--v-seg); }
-.screen--videos .vseg::after { content: ""; position: absolute; left: -4px; right: -4px; top: -9px; bottom: -9px; }
-.screen--videos .vseg--empty { background: var(--v-seg-empty); }
-.screen--videos .vseg--promo { background: var(--v-promo); }
-.screen--videos .vseg.is-active { background: #fff; top: 8px; height: 6px; }
-.screen--videos .vseg--promo.is-active { background: var(--v-promo-soft); }
-
 /* ---------- Evidence under the timeline, shown without a tap; scrolls on its own ---------- */
 .vpanel {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 8px 30px 24px 18px;   /* right side left free for the page rail */
+  padding: 4px 18px calc(24px + var(--safe-bottom));
   font-size: 14px;
   line-height: 1.65;
   color: var(--v-body);
@@ -136,17 +117,18 @@
   .screen--videos.is-active .vfeed { overflow: hidden; }
   .screen--videos.is-active .vitem { display: none; }
   .screen--videos.is-active .vitem.is-current { display: block; }
-  .screen--videos.is-active .vitem.is-current > :not(.vwrap) { display: none; }
+  .screen--videos.is-active .vitem.is-current > :not(.vstage),
+  .screen--videos.is-active .vitem.is-current .vstage > :not(.vwrap) { display: none; }
   .screen--videos.is-active .vitem.is-current .vwrap { position: fixed; inset: 0; z-index: 20; background: #000; }
   .screen--videos.is-active .vitem.is-current .vvideo { width: 100%; height: 100%; aspect-ratio: auto; }
   .screen--videos.is-active .vitem.is-current .vshield,
-  .screen--videos.is-active .vitem.is-current .vtip { display: none; }
+  .screen--videos.is-active .vitem.is-current .vsound { display: none; }
 }
 
 .vempty { font-size: 13px; color: var(--v-muted); padding: 24px 18px; }   /* "no videos this week" (restored: dropped by accident in #21) */
 
 /* Page rail on the right edge: one dot per item; a swipe that starts here changes the video (videos.js EDGE) */
-.vrail { position: absolute; right: 9px; top: 58%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.vrail { position: absolute; right: 6px; top: 58%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
 .vrail i { width: 4px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); }
 .vrail i.is-on { height: 14px; background: rgba(255, 255, 255, 0.75); }
 
@@ -162,16 +144,81 @@
 .vp__facts { margin: 6px 0 0; padding-left: 16px; font-size: 14px; color: var(--v-muted); }
 .vp__facts li { margin: 4px 0; list-style: disc; }
 
-/* iPad landscape and wider (1024 px+): the video and its title on the left, the evidence beside it, so neither
-   squeezes the other. The left side switches videos, the right side scrolls (videos.js inSwitchZone). */
+/* iPad landscape and wider (1024 px+): watching on the left, the evidence card always open beside it. The left side
+   changes videos, the right side scrolls (videos.js). */
 @media (min-width: 1024px) {
   .screen--videos { max-width: none; left: 84px; }  /* beside the side rail (styles.css) */
-  .screen--videos .vitem {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 40%); grid-template-rows: auto auto 1fr;
-  }
-  .screen--videos .vwrap { grid-column: 1; grid-row: 1; }
-  .screen--videos .vtl { grid-column: 1; grid-row: 2; }
-  .screen--videos .vhead { grid-column: 1; grid-row: 3; align-self: start; }
-  .screen--videos .vpanel { grid-column: 2; grid-row: 1 / 4; height: 100%; border-left: 1px solid var(--v-line); }
+  .screen--videos .vitem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 40%); }
+  .screen--videos .vstage { grid-column: 1; padding-bottom: 16px; overflow-y: auto; }
+  .screen--videos .vsheet { position: static; grid-column: 2; height: 100%; transform: none !important; border-radius: 0;
+                             background: none; box-shadow: none; border-left: 1px solid var(--v-line); }
   .screen--videos .vtitle { white-space: normal; font-size: 20px; }
+  .screen--videos .vnow { cursor: default; }
+}
+
+/* ---------- Video controls drawn by Signal (YouTube): sound, pause flash ---------- */
+.screen--videos .vsound {
+  position: absolute; right: 10px; bottom: 10px; z-index: 4; display: inline-flex; align-items: center; gap: 5px;
+  height: 30px; padding: 0 12px; border-radius: 15px; font-size: 13px; font-weight: 600; color: #fff;
+  background: rgba(20, 20, 24, 0.62); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.vflash { position: absolute; left: 50%; top: 50%; z-index: 3; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%;
+          display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; background: rgba(0, 0, 0, 0.45);
+          pointer-events: none; animation: vflash 0.6s ease forwards; }
+@keyframes vflash { from { opacity: 1; transform: scale(0.9); } to { opacity: 0; transform: scale(1.15); } }
+
+/* ---------- Chapter progress bar: one rounded piece per chapter, filled as it plays; grows while dragged ---------- */
+.vbar { position: relative; height: 26px; margin: 0 14px; touch-action: none; cursor: pointer; --p: 0; }
+.vbar__track { position: absolute; left: 0; right: 0; top: 11px; height: 4px; transition: top 0.15s ease, height 0.15s ease; }
+.vbar__seg { position: absolute; top: 0; height: 100%; border-radius: 2px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+.vbar__seg > i { display: block; height: 100%; width: 0; background: #fff; }
+.vbar__seg.is-empty { background: rgba(255, 255, 255, 0.1); }
+.vbar__seg.is-empty > i { background: rgba(255, 255, 255, 0.55); }
+.vbar__seg.is-promo { background: rgba(255, 138, 80, 0.38); }
+.vbar__seg.is-promo > i { background: var(--v-promo); }
+.vbar:not(.has-time) .vbar__seg.is-on { background: rgba(255, 255, 255, 0.6); }   /* Bilibili: no live time, mark the chapter */
+.vbar.is-scrub .vbar__track { top: 8px; height: 10px; }
+.vbar.is-scrub .vbar__seg { border-radius: 3px; }
+.vbar__knob { position: absolute; top: 13px; left: calc(var(--p) * 100%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+              background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); opacity: 0; transform: scale(0.6); transition: opacity 0.15s, transform 0.15s; }
+.vbar.has-time .vbar__knob { opacity: 1; transform: scale(1); }
+.vbar.is-scrub .vbar__knob { opacity: 1; transform: scale(1.5); }
+.vbar__info { display: flex; justify-content: space-between; gap: 12px; margin: -2px 14px 0; height: 18px; font-size: 12px; color: var(--v-muted);
+              font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vbar__chap { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Guide and the chapter now playing ---------- */
+.vlede { margin: 8px 18px 0; font-size: 15px; line-height: 1.7; color: var(--v-body);
+         display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.vnow { margin: 14px 18px 0; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); cursor: pointer; }
+.vnow:empty { display: none; }
+.vnow__k { font-size: 12px; color: var(--v-muted); font-variant-numeric: tabular-nums; }
+.vnow__k span { margin-left: 6px; font-size: 11px; color: #6E6E78; }
+.vnow__h { margin-top: 3px; font-size: 15px; font-weight: 600; color: var(--v-text); }
+.vnow__p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--v-body);
+           display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- Evidence card: peeks from the bottom, pulled up over the text; the video stays in view ---------- */
+.vsheet {
+  position: absolute; left: 0; right: 0; bottom: 0; top: var(--sheet-top, 40%); z-index: 6;
+  display: flex; flex-direction: column;
+  background: #18181E; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+  transform: translateY(calc(100% - var(--peek)));
+  transition: transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.vsheet.is-open { transform: translateY(0); }
+.screen--videos .vsheet__grip { flex: 0 0 auto; position: relative; display: flex; align-items: baseline; gap: 10px; width: 100%;
+                                height: 64px; padding: 20px 18px 0; text-align: left; touch-action: none; }
+.vsheet__grip::before { content: ""; position: absolute; left: 50%; top: 7px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(255, 255, 255, 0.28); }
+.vsheet__title { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 600; color: var(--v-text); }
+.vsheet__title svg { transition: transform 0.3s ease; }
+.vsheet.is-open .vsheet__title svg { transform: rotate(180deg); }
+.vsheet__sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--v-muted); }
+.vitem.is-reading .vrail { opacity: 0; }
+.vp__segments > li.is-now { margin-left: -10px; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+.vlede, .vnow { margin-right: 24px; } .vhead { padding-right: 24px; }   /* clear of the page rail */
+@media (min-width: 1024px) { .vlede, .vnow { margin-right: 18px; } .vhead { padding-right: 18px; } }
+@media (min-width: 1024px) {   /* the card is always open here: its handle becomes a plain column header */
+  .screen--videos .vsheet__grip { height: 52px; padding-top: 16px; pointer-events: none; }
+  .vsheet__grip::before, .vsheet__title svg { display: none; }
 }
