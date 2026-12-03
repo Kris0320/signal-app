@@ -262,22 +262,42 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .device.is-listening #article-scroll { padding-bottom: 84px; }
 .device.is-listening .reader__body { padding-bottom: 72px; }
 
+/* Mini player: a fully rounded bar of dark frosted glass (the page shows through, blurred), a round cover that
+   turns while playing, and the progress as a ring around the play button. */
 .pmini {
   position: absolute; left: 8px; right: 8px; bottom: 88px; z-index: 65;
-  display: flex; align-items: center; gap: 4px; height: 60px; padding: 0 6px 0 8px; border-radius: 12px; overflow: hidden;
-  background: #1F1A2E; color: #fff; box-shadow: 0 8px 28px rgba(20, 16, 40, 0.28);
+  display: flex; align-items: center; gap: 6px; height: 60px; padding: 0 8px; border-radius: 999px;
+  background: rgba(20, 16, 30, 0.76);
+  -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(10, 8, 20, 0.28), inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
+  color: #fff;
 }
 .pmini__open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 100%; text-align: left; color: inherit; }
-.pmini__img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: #3A3152; color: #EDE7FF; }
+.pmini__img {
+  width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+  background: #3A3152; color: #EDE7FF; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+  animation: pmini-spin 14s linear infinite; animation-play-state: paused;
+}
+.pmini.is-playing .pmini__img { animation-play-state: running; }
+@keyframes pmini-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pmini__img { animation: none; } }
 .pmini__text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .pmini__title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pmini__sub { font-size: 12px; color: rgba(255, 255, 255, 0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pmini__btn { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; color: #fff; }
-.pmini__btn svg { width: 24px; height: 24px; }
-.pmini__x svg { width: 18px; height: 18px; opacity: 0.75; }
-.pmini__go { flex: none; height: 32px; padding: 0 12px; border-radius: 16px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 600; }
-.pmini__bar { position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; background: rgba(255, 255, 255, 0.18); border-radius: 1px; }
-.pmini__bar i { display: block; height: 100%; width: 0; background: #fff; border-radius: 1px; transition: width 0.4s linear; }
+.pmini__sub { font-size: 12px; color: rgba(255, 255, 255, 0.68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pmini__btn { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; color: #fff; border-radius: 50%; position: relative; }
+.pmini__btn svg { width: 20px; height: 20px; position: relative; }
+/* progress ring: a conic fill masked to a thin circle (--p is set by articles.js) */
+.pmini__btn[data-p="toggle"]::before {
+  content: ""; position: absolute; inset: 2px; border-radius: 50%;
+  background: conic-gradient(#fff var(--p, 0%), rgba(255, 255, 255, 0.22) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+}
+.pmini__x svg { width: 16px; height: 16px; opacity: 0.7; }
+.pmini__go { flex: none; height: 34px; padding: 0 14px; border-radius: 17px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 600; }
+.pmini__bar { display: none; }
 
 .psheet {
   position: absolute; inset: 0; z-index: 80; display: flex; flex-direction: column;

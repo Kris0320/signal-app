@@ -1109,6 +1109,8 @@
     mini.querySelector('[data-p="toggle"]').classList.toggle("hidden", offer);
     mini.querySelector(".pmini__go").classList.toggle("hidden", !offer);
     mini.querySelector(".pmini__bar i").style.width = `${(pos / total) * 100}%`;
+    mini.style.setProperty("--p", `${Math.min(100, (pos / total) * 100).toFixed(1)}%`);
+    mini.classList.toggle("is-playing", playing);
     // full player
     sheet.querySelector(".psheet__sub").textContent = `${m.article.publisher || ""} · ${label}`;
     sheet.querySelector(".psheet__now").textContent = offer ? "导读读完了。" : (m.passages[k]?.text || "");
