@@ -582,7 +582,7 @@
       <div class="miss" hidden></div>
       <h1>${esc(body.title || a.title)}</h1>${body.byline ? `<p class="by">${esc(body.byline)}</p>` : ""}`;
     doc.append(cleanNode(src, a.url));
-    if (body.access !== "full") doc.insertAdjacentHTML("beforeend", `<div class="more"><p>以上是开头部分。</p><a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">继续在原网站阅读 →</a></div>`);
+    if (body.access !== "full") doc.insertAdjacentHTML("beforeend", `<div class="more"><p>以上是开头部分。</p><a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">继续在原网站阅读<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>`);
     r.root.innerHTML = `<style>${READER_CSS}</style>`;
     r.root.append(doc);
     r.shown = { a, access: body.access };
@@ -609,7 +609,7 @@
       return;
     }
     const link = `${r.shown.a.url}#:~:text=${encodeURIComponent(phrase).replace(/-/g, "%2D")}`;
-    miss.innerHTML = `${r.shown.access === "full" ? "没能在正文里找到这一句。" : "这一句在后面，开头部分里没有。"}<a href="${esc(link)}" target="_blank" rel="noopener">去原网站看这一句 →</a>`;
+    miss.innerHTML = `${r.shown.access === "full" ? "没能在正文里找到这一句。" : "这一句在后面，开头部分里没有。"}<a href="${esc(link)}" target="_blank" rel="noopener">去原网站看这一句<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`;
     miss.hidden = false;
     r.scroll.scrollTop = 0;
   }
@@ -706,13 +706,28 @@
     resume() { this.playing = true; this.next(); },
     stop() { this.token++; this.playing = false; this.queue = []; speechSynthesis.cancel(); this.onStep?.(null); this.onStep = this.onDone = null; },
     setRate(r) { this.rate = r; if (this.playing) { this.token++; speechSynthesis.cancel(); this.next(); } },
+    // Previous / next passage (a paragraph or a section's guide, not a sentence piece). Back from inside a passage
+    // returns to its start; at its start it goes to the one before.
+    skip(d) {
+      const q = this.queue;
+      if (!q.length) return;
+      let i = Math.min(this.i, q.length - 1);
+      const startOf = k => { while (k > 0 && q[k - 1].el === q[k].el) k--; return k; };
+      if (d > 0) { const el = q[i].el; while (i < q.length && q[i].el === el) i++; if (i >= q.length) return; }
+      else { const s = startOf(i); i = this.i - s > 0 || s === 0 ? s : startOf(s - 1); }
+      this.i = i;
+      this.token++; speechSynthesis.cancel();
+      if (this.playing) this.next(); else this.onStep?.(q[i].el, true);
+    },
   };
   if (CAN_SPEAK) speechSynthesis.getVoices();  // some browsers load the list lazily
 
   // A small player bar: play/pause, where we are, speed, stop. One for the page, one inside the drawer.
   function speakBar(host) {
     host.insertAdjacentHTML("beforeend", `<div class="speak-bar hidden" role="group" aria-label="朗读">
-      <button type="button" class="speak-bar__btn" data-sp="toggle" aria-label="暂停"></button>
+      <button type="button" class="speak-bar__btn speak-bar__skip" data-sp="prev" aria-label="上一段"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="2.2" height="14" rx="1"/><path d="M19 6.2v11.6a.8.8 0 0 1-1.2.7L9.4 12.7a.8.8 0 0 1 0-1.4l8.4-5.8a.8.8 0 0 1 1.2.7z"/></svg></button>
+      <button type="button" class="speak-bar__btn speak-bar__play" data-sp="toggle" aria-label="暂停"></button>
+      <button type="button" class="speak-bar__btn speak-bar__skip" data-sp="next" aria-label="下一段"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="16.8" y="5" width="2.2" height="14" rx="1"/><path d="M5 6.2v11.6a.8.8 0 0 0 1.2.7l8.4-5.8a.8.8 0 0 0 0-1.4L6.2 5.5A.8.8 0 0 0 5 6.2z"/></svg></button>
       <span class="speak-bar__label"></span>
       <button type="button" class="speak-bar__btn speak-bar__go hidden" data-sp="go">读原文</button>
       <button type="button" class="speak-bar__btn speak-bar__rate" data-sp="rate">1x</button>
@@ -732,6 +747,7 @@
     t.innerHTML = playing ? PAUSE : PLAY;
     t.setAttribute("aria-label", playing ? "暂停" : "继续");
     t.classList.toggle("hidden", offer);
+    bar.querySelectorAll(".speak-bar__skip").forEach(b => b.classList.toggle("hidden", offer));
     bar.querySelector('[data-sp="rate"]').classList.toggle("hidden", offer);
     bar.querySelector('[data-sp="rate"]').textContent = `${Speaker.rate}x`;
     bar.querySelector('[data-sp="go"]').classList.toggle("hidden", !offer);
@@ -772,10 +788,10 @@
     const total = chunks.length;
     Speaker.start(chunks, {
       lang: "zh",
-      onStep: el => {
+      onStep: (el, paused) => {
         light(el, $("#article-scroll"));
         const k = chunks.findIndex(c => c.el === el);
-        if (el) showBar(pageBar, { label: `朗读导读 · ${k + 1}/${total}`, playing: true });
+        if (el) showBar(pageBar, { label: `导读 ${k + 1}/${total}`, playing: !paused });
       },
       onDone: () => {
         if (current !== a) return;
@@ -802,10 +818,10 @@
     const part = reader.shown?.access === "full" ? "全文" : "开头部分";
     Speaker.start(chunks, {
       lang: "en", from,
-      onStep: el => {
+      onStep: (el, paused) => {
         light(el, reader.scroll);
         const k = chunks.findIndex(c => c.el === el);
-        if (el) showBar(drawerBar, { label: `朗读原文（${part}）· ${k + 1}/${total}`, playing: true });
+        if (el) showBar(drawerBar, { label: `原文${part === "全文" ? "" : "开头"} ${k + 1}/${total}`, playing: !paused });
       },
       onDone: () => showBar(drawerBar, { label: reader.shown?.access === "full" ? "读完了" : "开头部分读完了", playing: false }),
     });
@@ -817,6 +833,7 @@
       if (!b) return;
       const act = b.dataset.sp;
       if (act === "stop") return stopSpeaking();
+      if (act === "prev" || act === "next") return Speaker.skip(act === "next" ? 1 : -1);
       if (act === "rate") { Speaker.setRate(RATES[(RATES.indexOf(Speaker.rate) + 1) % RATES.length]); b.textContent = `${Speaker.rate}x`; return; }
       if (act === "toggle") {
         if (Speaker.playing) { Speaker.pause(); showBar(bar, { label: bar.querySelector(".speak-bar__label").textContent, playing: false }); }
@@ -952,6 +969,16 @@
     if (!on || (!detail.classList.contains("is-active") && !WIDE.matches)) stopSpeaking();  // left the article
   };
   [list, detail].forEach(el => new MutationObserver(syncSplit).observe(el, { attributes: true, attributeFilter: ["class"] }));
+  // Wide screens: the article can widen over the list (like a player page pushing a list aside) and back.
+  const expandBtn = detail.querySelector("[data-art-expand]");
+  const setFocus = on => {
+    device?.classList.toggle("art-focus", on);
+    expandBtn?.setAttribute("aria-pressed", String(on));
+    expandBtn?.setAttribute("aria-label", on ? "显示文章列表" : "放大阅读区");
+    try { localStorage.setItem("signal.artFocus.v1", on ? "1" : "0"); } catch {}
+  };
+  expandBtn?.addEventListener("click", () => setFocus(!device.classList.contains("art-focus")));
+  try { if (localStorage.getItem("signal.artFocus.v1") === "1") device?.classList.add("art-focus"); } catch {}
   syncSplit();
   enter();
 })();

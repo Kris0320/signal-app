@@ -353,7 +353,10 @@
   // screen switches videos; anywhere else it only scrolls the content, even at its end. The boundary sits right of
   // centre because the owner scrolls the text with a finger in the middle. The feed itself does not scroll by hand.
   const SWITCH_FROM = 0.6;
-  const inSwitchZone = x => x > window.innerWidth * SWITCH_FROM;
+  // On a wide landscape screen the evidence sits beside the video (videos.css): there the video side switches and
+  // the evidence side only scrolls, the same one-job-per-side rule laid out differently.
+  const SIDE_BY_SIDE = matchMedia("(min-width: 1024px)");
+  const inSwitchZone = (x, target) => (SIDE_BY_SIDE.matches ? !target.closest(".vpanel") : x > window.innerWidth * SWITCH_FROM);
   function bind() {
     $$(".vitem").forEach((el, i) => {
       const v = videoOf(i);
@@ -372,7 +375,7 @@
       let edgeY = null;
       el.addEventListener("touchstart", e => {
         const t = e.touches[0];
-        edgeY = inSwitchZone(t.clientX) ? t.clientY : null;
+        edgeY = inSwitchZone(t.clientX, e.target) ? t.clientY : null;
       }, { passive: true });
       el.addEventListener("touchmove", e => { if (edgeY != null) e.preventDefault(); }, { passive: false });
       el.addEventListener("touchend", e => {

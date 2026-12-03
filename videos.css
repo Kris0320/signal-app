@@ -161,3 +161,17 @@
 .vp__segments > li > p { margin: 4px 0 0; }
 .vp__facts { margin: 6px 0 0; padding-left: 16px; font-size: 14px; color: var(--v-muted); }
 .vp__facts li { margin: 4px 0; list-style: disc; }
+
+/* iPad landscape and wider (1024 px+): the video and its title on the left, the evidence beside it, so neither
+   squeezes the other. The left side switches videos, the right side scrolls (videos.js inSwitchZone). */
+@media (min-width: 1024px) {
+  .screen--videos { max-width: none; left: 84px; }  /* beside the side rail (styles.css) */
+  .screen--videos .vitem {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 40%); grid-template-rows: auto auto 1fr;
+  }
+  .screen--videos .vwrap { grid-column: 1; grid-row: 1; }
+  .screen--videos .vtl { grid-column: 1; grid-row: 2; }
+  .screen--videos .vhead { grid-column: 1; grid-row: 3; align-self: start; }
+  .screen--videos .vpanel { grid-column: 2; grid-row: 1 / 4; height: 100%; border-left: 1px solid var(--v-line); }
+  .screen--videos .vtitle { white-space: normal; font-size: 20px; }
+}
