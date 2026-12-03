@@ -111,7 +111,10 @@
   const isAbstract = a => !!a.cover && (a.cover_ok === false || ABSTRACT_COVERS.some(re => re.test(a.cover)));
   // Lead pictures that did not arrive on this network (owner, 2026-12-03: on some VPNs one image host is out of
   // reach while others load). The lead slot then goes to an article whose picture has already loaded.
-  const badCovers = new Set(), readyCovers = new Set(), warming = new Set();
+  // Before giving up on the lead picture, the page asks for it once more through our own relay (api/img.js, owner's
+  // decision 2026-12-03), which fetches it live from the site; only if that fails too does the lead move.
+  const badCovers = new Set(), readyCovers = new Set(), warming = new Set(), relayCovers = new Set();
+  const coverSrc = c => (relayCovers.has(c) ? `/api/img?u=${encodeURIComponent(c)}` : c);
   const goodCover = a => !!a.cover && !isAbstract(a) && !badCovers.has(a.cover);
   const BRAND_MARKS = {
     "OpenAI": "https://openai.com/apple-icon.png",
@@ -140,7 +143,7 @@
   const artHtml = (a, cls = "", thumb = false) => {
     const tileAttr = `data-tile="${esc(tileHtml(a, cls))}"`;
     if (goodCover(a))
-      return `<span class="art-art ${cls}" ${tileAttr}>${pic(a.cover, "art-art__bg", `crossorigin="anonymous" onerror="this.removeAttribute('crossorigin');this.onerror=null;this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'"`)}${pic(a.cover, "art-art__img", `crossorigin="anonymous" onload="SignalFit(this)" ${fallback(a, cls)}`)}</span>`;
+      return `<span class="art-art ${cls}" ${tileAttr}>${pic(coverSrc(a.cover), "art-art__bg", `crossorigin="anonymous" onerror="this.removeAttribute('crossorigin');this.onerror=null;this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'"`)}${pic(coverSrc(a.cover), "art-art__img", `crossorigin="anonymous" onload="SignalFit(this)" ${fallback(a, cls)}`)}</span>`;
     if (!thumb) return "";
     const mark = markOf(a);
     if (isAbstract(a))  // the brand's own abstract art, with its mark on it
@@ -356,14 +359,15 @@
     const img = $("#articles-list .art-feature .art-art__img");
     const fail = () => {
       if (badCovers.has(cover) || readyCovers.has(cover)) return;
+      if (!relayCovers.has(cover)) { relayCovers.add(cover); renderList(); return; }   // try once through the relay
       badCovers.add(cover);
-      if ([...readyCovers].length || shown.some(([a]) => goodCover(a))) renderList();
+      renderList();
     };
     if (!img || (img.complete && !img.naturalWidth)) return fail();
     if (img.complete) return;
     img.addEventListener("load", () => { readyCovers.add(cover); clearTimeout(leadTimer); });
     img.addEventListener("error", fail);
-    leadTimer = setTimeout(() => { if (!img.complete || !img.naturalWidth) fail(); }, 3500);
+    leadTimer = setTimeout(() => { if (!img.complete || !img.naturalWidth) fail(); }, relayCovers.has(cover) ? 9000 : 3500);
   }
   // Wide screens (iPad): the list and the open article side by side (styles.css "Wide screens").
   const WIDE = matchMedia("(min-width: 768px)");
@@ -1107,20 +1111,20 @@
     ? `<img class="${cls}" src="${esc(art(a))}" alt="" referrerpolicy="${refPolicy(art(a))}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'${cls} ${cls}--tile',textContent:'${esc(tile(a).short)}'}))">`
     : `<span class="${cls} ${cls}--tile">${esc(tile(a).short)}</span>`;
 
-  // The player's colour follows the cover: its average hue picks one of three tones (articles.css). Read from a
-  // separate copy loaded with CORS; when a site does not allow that, or the cover is our own tile, indigo stays.
+  // The player's colour follows the cover: its average hue picks one of four tones (articles.css). Read from a
+  // separate copy loaded with CORS; when a site does not allow that, or the cover is our own tile, purple stays.
   const tones = new Map();
   function toneFor(a) {
     const set = t => { document.documentElement.dataset.ptone = t; };
     const src = art(a);
-    if (!src) return set("indigo");
+    if (!src) return set("purple");
     if (tones.has(src)) return set(tones.get(src));
-    set("indigo");
+    set("purple");
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.referrerPolicy = refPolicy(src);
     img.onload = () => {
-      let t = "indigo";
+      let t = "purple";
       try {
         const c = document.createElement("canvas"), n = 24;
         c.width = c.height = n;
@@ -1138,18 +1142,18 @@
           x += Math.cos(h * Math.PI / 180) * sat; y += Math.sin(h * Math.PI / 180) * sat; w += sat;
         }
         // A light cover with little colour (paper, beige, white designs) gets the warm tone (owner, 2026-12-03).
-        if (light / (n * n) > 0.6 && w / (n * n) < 0.08) t = "ember";
+        if (light / (n * n) > 0.6 && w / (n * n) < 0.08) t = "brown";
         else if (w > 4) {
           const hue = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
-          t = hue >= 75 && hue < 195 ? "teal" : hue >= 195 && hue < 300 ? "indigo" : "ember";
+          t = hue >= 75 && hue < 190 ? "green" : hue >= 190 && hue < 250 ? "blue" : hue >= 250 && hue < 320 ? "purple" : "brown";
         }
       } catch { /* the site does not allow reading pixels */ }
       tones.set(src, t);
       if (E.meta?.article === a) set(t);
     };
-    img.onerror = () => tones.set(src, "indigo");
+    img.onerror = () => tones.set(src, "purple");
     // Its own address: a copy of the cover already cached without CORS (the page's <img>) would refuse to be read.
-    img.src = src + (src.includes("?") ? "&" : "?") + "tone=1";
+    img.src = relayCovers.has(src) ? coverSrc(src) : src + (src.includes("?") ? "&" : "?") + "tone=1";
   }
 
   let mini = null, sheet = null, lit = null, offer = false, tick = null, shownArt = null, textFor = null, lastK = -1;

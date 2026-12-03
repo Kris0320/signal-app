@@ -1,6 +1,14 @@
 {
   "functions": {
-    "api/fulltext.js": { "includeFiles": "data/videos.published.json" },
-    "api/tts.js": { "includeFiles": "data/videos.published.json", "maxDuration": 60 }
+    "api/fulltext.js": {
+      "includeFiles": "data/videos.published.json"
+    },
+    "api/tts.js": {
+      "includeFiles": "data/videos.published.json",
+      "maxDuration": 60
+    },
+    "api/img.js": {
+      "includeFiles": "data/videos.published.json"
+    }
   }
 }
