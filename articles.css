@@ -259,7 +259,8 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 
 /* Listening (articles.js "Listening"): the passage being read, a mini player that stays while you browse, and a
    full player. Dark surfaces, a large cover and big controls, in the manner of a music app. */
-.screen--article .is-reading { background: var(--primary-container); border-radius: 8px; box-shadow: 0 0 0 6px var(--primary-container); transition: background 0.3s ease; }
+/* The passage being read turns violet, like the current line of a lyrics page: no box, nothing moves. */
+.screen--article .is-reading, .screen--article .is-reading * { color: #4F2FE0 !important; transition: color 0.3s ease; }
 .reader__speak { width: 36px; height: 36px; color: var(--primary); }
 .device.is-listening #articles-scroll, .device.is-listening .saved-scroll, .device.is-listening .feed-scroll { padding-bottom: 76px; }
 .device.is-listening #article-scroll { padding-bottom: 84px; }
@@ -467,3 +468,14 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 #city-drawer .city-row.is-current { color: var(--on-surface); }
 #city-drawer .city-row.is-current .city-row__check { color: var(--primary); }
 .drawer.reader.is-lowered { box-shadow: 0 -8px 30px rgba(20, 20, 30, 0.18); }   /* lowered: the page above stays usable */
+
+/* One content edge (版心, owner's request 2026-12-03): on a phone, titles, chips, list pictures, article text and the
+   floating listening bar all start 20 px from the screen edge and end 20 px from the other. */
+:root { --gutter: 20px; }
+.topbar, .topbar--saved, .art-head { padding-left: var(--gutter); }
+.chip-row--static, .tag-row, .detail-title, .detail-desc, .detail-meta, .detail-cta { padding-left: var(--gutter); padding-right: var(--gutter); }
+#articles-scroll { padding-left: 0; padding-right: 0; }
+#articles-list { padding-left: var(--gutter); padding-right: var(--gutter); }
+.art-evidence, .art-old, .art-byline { margin-left: var(--gutter); margin-right: var(--gutter); }
+.saved-scroll { padding-left: 8px; padding-right: 8px; }   /* + the cards' own 12 px */
+.topbar--feed { padding-left: calc(var(--gutter) - 8px); }   /* the place button has 8 px of its own */
