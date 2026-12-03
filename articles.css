@@ -404,7 +404,7 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 
 /* Events, same quality pass: one header row (place + search), one row of small chips, neutral tags */
 .topbar--feed { min-height: 52px; padding: 6px 12px 2px 12px; }
-.screen--feed .location-switcher__label { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.screen--feed .location-switcher__label { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .feed-head__search { color: var(--on-surface); }
 .screen--feed #feed-chips { padding: 4px 20px 10px; gap: 8px; }
 .screen--feed #feed-chips .chip { height: 32px; padding: 0 14px; font-size: 13.5px; border-radius: 16px; background: var(--surface-container); border-color: transparent; color: var(--on-surface); }
@@ -420,3 +420,38 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .art-item__title[lang="zh"] { font-size: 15px; line-height: 1.45; letter-spacing: 0.01em; }
 .art-feature__title[lang="zh"] { font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 0.01em; }
 .screen--article .detail-title[lang="zh"] { font-size: 23px; font-weight: 600; line-height: 1.4; letter-spacing: 0.01em; }
+
+/* Long press must never start a text selection on the lists */
+#articles-list, #feed-list, #articles-scroll, .screen--feed .feed-scroll { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* iPad: reading sizes for the guide and its facts (the phone sizes looked small at reading width) */
+@media (min-width: 768px) {
+  .screen--article .vp__sections > li > b { font-size: 16px; }
+  .screen--article .vp__sections > li > p { font-size: 16.5px; line-height: 1.7; }
+  .screen--article .vp__facts { font-size: 15px; line-height: 1.65; }
+  .screen--article .art-evidence h3 { font-size: 14px; }
+}
+
+/* Full player text view (read along): passages in reading layout, the current one bright, the rest faded back,
+   soft fades at the top and bottom. Phone: tap the cover to switch. iPad landscape: always beside the controls. */
+.psheet__text { display: none; overflow-y: auto; overscroll-behavior: contain; padding: 30% 0 40%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 78%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 78%, transparent 100%); }
+.psheet__text p { margin: 0 0 18px; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.38); cursor: pointer;
+  transition: color 0.35s ease, font-size 0.35s ease; }
+.psheet__text p small { display: block; margin-bottom: 2px; font-size: 12px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.45); }
+.psheet__text p.is-now { color: #fff; font-size: 19px; font-weight: 600; }
+.psheet__text p.is-now small { color: #C9B8FF; }
+.psheet.show-text .psheet__art, .psheet.show-text .psheet__now { display: none; }
+.psheet.show-text .psheet__text { display: block; flex: 1; min-height: 0; }
+.psheet__art { cursor: pointer; }
+@media (min-width: 900px) and (orientation: landscape) {
+  .psheet__body { width: min(100%, 1100px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: minmax(0, 1fr) auto auto auto auto; column-gap: 64px; row-gap: 16px; padding: 8px 48px 0; }
+  .psheet__body > :not(.psheet__text) { grid-column: 1; }
+  .psheet__now { display: none; }
+  .psheet__text, .psheet.show-text .psheet__text { display: block; grid-column: 2; grid-row: 1 / -1; min-height: 0; }
+  .psheet.show-text .psheet__art { display: flex; }
+  .psheet__text p { font-size: 18px; }
+  .psheet__text p.is-now { font-size: 22px; }
+}

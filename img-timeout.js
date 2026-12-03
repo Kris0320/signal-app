@@ -8,6 +8,7 @@
 (() => {
   "use strict";
   const TIMEOUT = 5000;
+  const PATIENT = 15000;  // large cover images (data-patient): slow over a VPN, but they do arrive
   const seen = new WeakMap();  // img -> { src, t } when we started waiting for that src
 
   setInterval(() => {
@@ -20,7 +21,7 @@
       if (!visible) { seen.delete(img); continue; }
       const s = seen.get(img);
       if (!s || s.src !== img.currentSrc + img.src) { seen.set(img, { src: img.currentSrc + img.src, t: now }); continue; }
-      if (now - s.t < TIMEOUT) continue;
+      if (now - s.t < (img.dataset.patient ? PATIENT : TIMEOUT)) continue;
       seen.delete(img);
       const stuck = img.src;
       img.dispatchEvent(new Event("error"));         // run the element's own fallback
