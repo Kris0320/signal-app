@@ -272,7 +272,32 @@
     }, 2200);
   }
 
+  // When YouTube cannot be reached (mainland China without a VPN, owner's friend, 2026-12-03), the player never
+  // answers. After a few seconds of silence the video box says so, so nobody blames their network or Signal; the
+  // guide and evidence below still work. Once the player answers, the notice goes.
+  let ytBlocked = false, watch = null, lastHeard = 0;
+  function blocked(i, on) {
+    const wrap = itemEl(i)?.querySelector(".vwrap");
+    if (!wrap) return;
+    wrap.querySelector(".vblocked")?.remove();
+    if (!on) return;
+    const v = videoOf(i);
+    wrap.insertAdjacentHTML("beforeend", `<div class="vblocked" role="status">
+      <b>当前网络打不开 YouTube</b>
+      <span>连上能访问 YouTube 的网络后再试。下面的导读和证据卡照常可读。</span>
+      <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">在 YouTube 打开 ↗</a></div>`);
+  }
+  function heard() {
+    lastHeard = Date.now();
+    clearTimeout(watch);
+    if (ytBlocked) { ytBlocked = false; $$(".vblocked").forEach(n => n.remove()); }
+  }
+
   function playYouTube(i, t) {
+    if (ytBlocked) blocked(i, true);
+    clearTimeout(watch);
+    const asked = Date.now();
+    watch = setTimeout(() => { if (host.i === i && lastHeard < asked) { ytBlocked = true; blocked(i, true); } }, 9000);
     const v = videoOf(i);
     if (!host.el) makeHost();
     placeHost(i);
@@ -338,6 +363,7 @@
   addEventListener("message", e => {
     if (e.origin !== YT && e.origin !== "https://www.youtube.com") return;
     if (!host.frame || e.source !== host.frame.contentWindow) return;
+    heard();
     let d;
     try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
     if (!d?.info || host.i < 0) return;
