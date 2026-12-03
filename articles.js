@@ -1046,6 +1046,47 @@
     ? `<img class="${cls}" src="${esc(art(a))}" alt="" referrerpolicy="${refPolicy(art(a))}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'${cls} ${cls}--tile',textContent:'${esc(tile(a).short)}'}))">`
     : `<span class="${cls} ${cls}--tile">${esc(tile(a).short)}</span>`;
 
+  // The player's colour follows the cover: its average hue picks one of three tones (articles.css). Read from a
+  // separate copy loaded with CORS; when a site does not allow that, or the cover is our own tile, indigo stays.
+  const tones = new Map();
+  function toneFor(a) {
+    const set = t => { document.documentElement.dataset.ptone = t; };
+    const src = art(a);
+    if (!src) return set("indigo");
+    if (tones.has(src)) return set(tones.get(src));
+    set("indigo");
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.referrerPolicy = refPolicy(src);
+    img.onload = () => {
+      let t = "indigo";
+      try {
+        const c = document.createElement("canvas"), n = 24;
+        c.width = c.height = n;
+        const g = c.getContext("2d", { willReadFrequently: true });
+        g.drawImage(img, 0, 0, n, n);
+        const d = g.getImageData(0, 0, n, n).data;
+        let x = 0, y = 0, w = 0;   // saturation-weighted mean hue, so a white page with a red logo reads as red
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i] / 255, gg = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
+          const sat = mx - mn;
+          if (sat < 0.12 || mx < 0.12) continue;
+          let h = mx === r ? ((gg - b) / sat) % 6 : mx === gg ? (b - r) / sat + 2 : (r - gg) / sat + 4;
+          h *= 60;
+          x += Math.cos(h * Math.PI / 180) * sat; y += Math.sin(h * Math.PI / 180) * sat; w += sat;
+        }
+        if (w > 4) {
+          const hue = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+          t = hue >= 75 && hue < 195 ? "teal" : hue >= 195 && hue < 300 ? "indigo" : "ember";
+        }
+      } catch { /* the site does not allow reading pixels */ }
+      tones.set(src, t);
+      if (E.meta?.article === a) set(t);
+    };
+    img.onerror = () => tones.set(src, "indigo");
+    img.src = src;
+  }
+
   let mini = null, sheet = null, lit = null, offer = false, tick = null, shownArt = null, textFor = null, lastK = -1;
   const resume = new Map();  // "url|zh" or "url|en" -> characters already read, for this visit
   ["play", "pause", "ended"].forEach(ev => Cloud.el.addEventListener(ev, () => {
@@ -1231,6 +1272,7 @@
       mini.querySelector(".pmini__art").innerHTML = coverHtml(a, "pmini__img");
       mini.querySelector(".pmini__title").textContent = a.title;
       sheet.querySelector(".psheet__art").innerHTML = coverHtml(a, "psheet__img");
+      toneFor(a);
       sheet.querySelector(".psheet__title").textContent = a.title;
     }
     if (sub) mini.querySelector(".pmini__sub").textContent = sub;
