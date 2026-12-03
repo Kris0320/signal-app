@@ -1177,4 +1177,4 @@ html.on-videos, html.on-videos body { background: #0E0E12; }
 html.standalone .screen { padding-top: calc(var(--safe-top) + 10px); }
 html.standalone .psheet { padding-top: calc(var(--safe-top) + 18px); }
 /* While the full player is open, the page base takes its top colour (iOS tints the status bar area from it) */
-html.on-player, html.on-player body { background: var(--ps-top, #3B3670); }
+html.on-player, html.on-player body { background: var(--ps-top, #463C6E); }
