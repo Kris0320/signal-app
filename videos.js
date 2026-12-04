@@ -292,6 +292,11 @@
   // reads our Chinese guide aloud, segment by segment, the chapter bar following along (owner's decision,
   // 2026-12-04: never the video's own sound or frames). Once YouTube answers, the slideshow goes. A network found
   // blocked is remembered for this visit, so the next videos go straight to their slideshow.
+  // 图文 or 视频 (owner, 2026-12-04: guessing the network was still unreliable from mainland China): a switch in the
+  // top bar, kept on this device, 图文 by default. In 图文 a YouTube video is its slideshow and the player is never
+  // started, so nothing waits on the network; 视频 plays it, with the reachability check below as a safety net.
+  // Bilibili videos always play (they work everywhere).
+  let vmode = (() => { try { return localStorage.getItem("signal.vmode.v1") === "video" ? "video" : "slides"; } catch { return "slides"; } })();
   let ytBlocked = (() => { try { return sessionStorage.getItem("signal.ytBlocked") === "1"; } catch { return false; } })();
   let watch = null, lastHeard = 0;
   const setBlocked = on => { ytBlocked = on; try { on ? sessionStorage.setItem("signal.ytBlocked", "1") : sessionStorage.removeItem("signal.ytBlocked"); } catch {} };
@@ -302,10 +307,11 @@
     if (wrap.querySelector(".vslides")) return;
     const v = videoOf(i);
     wrap.insertAdjacentHTML("beforeend", `<div class="vslides" role="region" aria-label="图文模式">
-      ${stills(v).map((src, k) => `<img class="vslide${k ? "" : " is-on"}" src="${esc(src)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}
-      <div class="vslides__top"><span>当前网络打不开 YouTube · 图文模式</span>
+      ${stills(v).map((src, k) => `<img class="vslide${k ? "" : " is-on"}" src="${esc(src)}" alt="" draggable="false" referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}
+      <div class="vslides__top"><span>${vmode === "slides" ? "图文模式 · 右上角可切换到视频" : "当前网络打不开 YouTube · 图文模式"}</span>
         <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">在 YouTube 打开 ↗</a></div>
       <div class="vslides__btns"><button class="vslides__listen" data-narrate="zh"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="vslides__play" d="M8 5.5v13l11-6.5z"/><path class="vslides__pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span>听导读</span></button>${guideOf(v, "en").length ? `<button class="vslides__listen vslides__listen--en" data-narrate="en"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="vslides__play" d="M8 5.5v13l11-6.5z"/><path class="vslides__pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span>听原话</span></button>` : ""}</div>
+      <div class="vslides__dots" aria-hidden="true">${stills(v).map((_, k) => `<i${k ? "" : ` class="is-on"`}></i>`).join("")}</div>
     </div>`);
     slideTimer(i);
   }
@@ -314,7 +320,7 @@
   function slideTimer(i) {
     clearInterval(slideTick);
     slideTick = setInterval(() => {
-      if (narr.on && narr.i === i) return;
+      if ((narr.on && narr.i === i) || Date.now() < manualUntil) return;
       const box = itemEl(i)?.querySelector(".vslides");
       if (!box) return clearInterval(slideTick);
       const all = [...box.querySelectorAll(".vslide")], k = all.findIndex(x => x.classList.contains("is-on"));
@@ -324,8 +330,33 @@
   function showSlide(i, k) {
     const all = [...(itemEl(i)?.querySelectorAll(".vslide") || [])];
     if (!all.length) return;
-    all.forEach((x, j) => x.classList.toggle("is-on", j === Math.min(k, all.length - 1)));
+    const on = Math.max(0, Math.min(k, all.length - 1));
+    all.forEach((x, j) => x.classList.toggle("is-on", j === on));
+    itemEl(i).querySelectorAll(".vslides__dots i").forEach((d, j) => d.classList.toggle("is-on", j === on));
   }
+  // Swipe left or right on the pictures (or tap a dot) to look at them yourself, like an image post; the automatic
+  // turning waits 12 s after a swipe, and the reading moves the picture again at its next segment.
+  let manualUntil = 0;
+  function stepSlide(i, d) {
+    const all = [...(itemEl(i)?.querySelectorAll(".vslide") || [])];
+    if (all.length < 2) return;
+    const k = all.findIndex(x => x.classList.contains("is-on"));
+    showSlide(i, (k + d + all.length) % all.length);
+    manualUntil = Date.now() + 12000;
+  }
+  let swipe = null;
+  feed.addEventListener("pointerdown", e => {
+    const box = e.target.closest(".vslides");
+    if (!box || e.target.closest("button, a")) return;
+    swipe = { x: e.clientX, y: e.clientY, i: +box.closest(".vitem").dataset.i };
+  });
+  feed.addEventListener("pointerup", e => {
+    if (!swipe) return;
+    const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y, i = swipe.i;
+    swipe = null;
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) stepSlide(i, dx < 0 ? 1 : -1);
+  });
+  feed.addEventListener("pointercancel", () => { swipe = null; });
 
   // 听导读 for a video: the same passages api/tts.js rebuilds (lib/article.js videoGuidePassages): the summary, then
   // one per segment. The natural voice when the server has one, else the device's own voice.
@@ -406,7 +437,7 @@
   function heard() {
     lastHeard = Date.now();
     clearTimeout(watch);
-    if (ytBlocked) { setBlocked(false); $$(".vitem").forEach((el, k) => blocked(k, false)); }
+    if (ytBlocked) { setBlocked(false); if (vmode === "video") $$(".vitem").forEach((el, k) => blocked(k, false)); }
   }
 
   // Is YouTube reachable from here? A tiny request to the embed site's connectivity address (an empty 204 answer)
@@ -429,13 +460,14 @@
     heard();
     if (current >= 0 && videoOf(current)?.youtube && screen.classList.contains("is-active")) playYouTube(current, st[current]?.t || 0);
   }
-  reachable().then(ok => {
+  if (vmode === "video") reachable().then(ok => {
     if (ok || ytBlocked) return;
     setBlocked(true);
     if (current >= 0 && videoOf(current)?.youtube && screen.classList.contains("is-active")) { stopAll(); blocked(current, true); }
   });
 
   function playYouTube(i, t) {
+    if (vmode === "slides") { blocked(i, true); return; }
     if (ytBlocked) {   // known blocked: the slideshow now, and a quiet check whether YouTube is back
       blocked(i, true);
       reachable().then(ok => { if (ok && current === i && ytBlocked) back(); });
@@ -940,6 +972,24 @@
     document.querySelector(`.nav-btn[data-nav="${to}"]`)?.click();  // script.js handles the switch
   }
   const goBack = () => (history.state?.signal === "videos" ? history.back() : leave());
+  // The 图文 / 视频 switch (top right).
+  const modeBtn = $("[data-vmode]");
+  function showMode() {
+    if (!modeBtn) return;
+    modeBtn.classList.toggle("is-video", vmode === "video");
+    modeBtn.setAttribute("aria-label", vmode === "video" ? "现在播放视频，点一下切换到图文" : "现在是图文，点一下切换到视频");
+  }
+  showMode();
+  modeBtn?.addEventListener("click", () => {
+    vmode = vmode === "video" ? "slides" : "video";
+    try { localStorage.setItem("signal.vmode.v1", vmode); } catch {}
+    showMode();
+    note(vmode === "video" ? "已切换到视频：YouTube 视频直接播放" : "已切换到图文：看图片，听导读和原话");
+    if (current < 0 || !data) return;
+    $$(".vitem").forEach((el, k) => blocked(k, false));
+    stopAll();
+    playAt(current, st[current]?.t || 0);
+  });
   addEventListener("popstate", () => { if (screen.classList.contains("is-active")) leave(); });
   $("[data-videos-back]").addEventListener("click", goBack);
 

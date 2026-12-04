@@ -292,3 +292,14 @@
 .vslides__listen.is-on .vslides__play { display: none; }
 .vslides__listen--en { background: rgba(20, 20, 24, 0.62); color: #fff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+
+/* 图文 / 视频 switch (index.html data-vmode): the icon shows the mode you are in. */
+.vmode .vmode__video { display: none; }
+.vmode.is-video .vmode__video { display: block; }
+.vmode.is-video .vmode__pics { display: none; }
+/* Swipeable pictures: vertical swipes still change video; dots show which picture. */
+.vslides { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.vslide { -webkit-user-drag: none; }   /* a swipe is a swipe, not dragging the picture away */
+.vslides__dots { position: absolute; z-index: 1; right: 12px; bottom: 24px; display: flex; gap: 5px; }
+.vslides__dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.45); transition: width 0.25s ease, background 0.25s ease; }
+.vslides__dots i.is-on { width: 16px; background: #fff; }
