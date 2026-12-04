@@ -267,3 +267,25 @@
 .vblocked b { font-size: 15px; font-weight: 600; }
 .vblocked span { font-size: 13px; line-height: 1.55; color: var(--v-muted); max-width: 26em; }
 .vblocked a { margin-top: 4px; font-size: 13px; color: var(--v-accent); text-decoration: none; }
+
+/* The cover behind the video box while the player loads (YouTube's own picture, a stored copy). */
+.vvideo[style*="--poster"] { background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), var(--poster) center / cover no-repeat #0E0E12; }
+
+/* Slideshow when YouTube cannot be reached (videos.js "When YouTube cannot be reached"): YouTube's own preview
+   pictures crossfading with a slow drift, a one-line note at the top, and 听导读. */
+.vslides { position: absolute; inset: 0; z-index: 7; overflow: hidden; background: #0E0E12; color: #fff; }
+.vslide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06);
+  transition: opacity 1.2s ease; }
+.vslide.is-on { opacity: 1; animation: vslide-drift 14s ease-in-out infinite alternate; }
+@keyframes vslide-drift { from { transform: scale(1.06) translate(-1.5%, 0); } to { transform: scale(1.12) translate(1.5%, -1%); } }
+@media (prefers-reduced-motion: reduce) { .vslide.is-on { animation: none; } }
+.vslides::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 32%, transparent 62%, rgba(0, 0, 0, 0.6) 100%); }
+.vslides__top { position: absolute; z-index: 1; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; font-size: 12px; color: rgba(255, 255, 255, 0.86); }
+.vslides__top a { flex: none; color: #fff; text-decoration: none; opacity: 0.86; }
+.vslides__listen { position: absolute; z-index: 1; left: 12px; bottom: 12px; height: 36px; padding: 0 14px 0 11px; border: 0; border-radius: 18px;
+  display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.94); color: #111; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.vslides__listen .vslides__pause { display: none; }
+.vslides__listen.is-on .vslides__pause { display: inline; }
+.vslides__listen.is-on .vslides__play { display: none; }

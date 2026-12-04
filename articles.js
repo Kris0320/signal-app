@@ -94,6 +94,7 @@
     }
   }
   const origOf = src => thumbOrig.get(src) || src;
+  window.SignalThumb = u => (thumbs && thumbs[u]) || "";   // a stored copy's address, or "" (saved.js)
 
   // ----------------------------------------------------------
   // List

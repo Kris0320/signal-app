@@ -7,6 +7,8 @@
 //                                                    words) for everyone, the whole text with a read key (header
 //                                                    X-Signal-Key) — the same text the reading drawer shows.
 //                                                    Never cached or stored.
+//   GET /api/tts?url=<video address>&kind=zh&k=<n> passage n of a published video's Chinese guide (summary + 分段导读),
+//                                                    for when its video cannot play (owner, 2026-12-04). Cached as above.
 //   GET /api/tts?probe=1                             { ready } — whether a voice key is set up.
 //   GET /api/tts?voices=cmn-CN                       the Chirp 3 HD voice names for a language.
 // The server rebuilds the passage itself (lib/article.js), so this cannot be used to voice arbitrary text, and the
@@ -14,7 +16,7 @@
 // each passage (POST { text, sig }), the original rebuilt from its address; a daily limit per address. Env: GOOGLE_TTS_KEY (an API key restricted to the Text-to-Speech API);
 // optional GOOGLE_TTS_VOICE_ZH / GOOGLE_TTS_VOICE_EN to change voices.
 
-import { published, access, extract, excerpt, guidePassages, originalPassages, publicUrl, dailyLimit, voiceSigOk } from "../lib/article.js";
+import { published, publishedVideo, videoGuidePassages, access, extract, excerpt, guidePassages, originalPassages, publicUrl, dailyLimit, voiceSigOk } from "../lib/article.js";
 
 const VOICES = {
   zh: { languageCode: "cmn-CN", name: process.env.GOOGLE_TTS_VOICE_ZH || "cmn-CN-Chirp3-HD-Aoede" },
@@ -108,10 +110,13 @@ export default async function handler(req, res) {
   }
   if (!process.env.GOOGLE_TTS_KEY) return json(res, 503, { error: "not configured" });
   const url = q.get("url") || "", kind = q.get("kind"), k = Number(q.get("k"));
-  const card = published(url);
+  const card = published(url), video = card ? null : publishedVideo(url);
   if (!VOICES[kind] || !Number.isInteger(k) || k < 0) return json(res, 404, { error: "no such passage" });
   let passages, text;
-  if (card) {
+  if (video) {   // a published video: its Chinese guide only
+    if (kind !== "zh") return json(res, 404, { error: "no such passage" });
+    text = videoGuidePassages(video)[k];
+  } else if (card) {
     if (kind === "zh") passages = guidePassages(card);
     else {
       passages = await originalOf(url, access(req.headers["x-signal-key"]) === "full");
@@ -145,7 +150,7 @@ export default async function handler(req, res) {
     res.setHeader("Content-Length", audio.length);
     // The guide is our own text: let the CDN keep it (the page adds a hash of the text to the URL, so an edited
     // guide gets new audio). The original is never kept.
-    res.setHeader("Cache-Control", kind === "zh" && card ? "public, max-age=86400, s-maxage=31536000, immutable" : "private, no-store");
+    res.setHeader("Cache-Control", kind === "zh" && (card || video) ? "public, max-age=86400, s-maxage=31536000, immutable" : "private, no-store");
     res.end(audio);
   } catch (e) {
     json(res, 502, { error: String(e.message || e) });

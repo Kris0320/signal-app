@@ -4,7 +4,7 @@
 //
 // What is kept: only pictures a published card already shows — its share image (cover, the page's og:image), the
 // account's picture (avatar) and brand mark, and the platform logos named in articles.js. Never pictures from inside an
-// article. Covers are scaled to 960 px wide, icons to 192 px, as WebP. A picture no published card uses any more is
+// article. YouTube videos: the cover and the three preview stills YouTube itself publishes. Covers are scaled to 960 px wide, icons to 192 px, as WebP. A picture no published card uses any more is
 // deleted on the next run.
 //
 //   node scripts/thumbs/build.mjs        (after scripts/videos/export-m0-cards.mjs; needs `npm install` for sharp)
@@ -25,16 +25,26 @@ mkdirSync(outDir, { recursive: true });
 
 // Every picture a published card uses, and how big its copy should be.
 const wanted = new Map();   // url -> width
-const add = (url, width) => {
+const alts = new Map();     // url -> other addresses to try for the same picture (smaller YouTube stills)
+const add = (url, width, others = []) => {
   if (typeof url !== "string" || !/^https?:\/\//.test(url)) return;
   wanted.set(url, Math.max(width, wanted.get(url) || 0));
+  if (others.length) alts.set(url, others);
 };
 const published = JSON.parse(readFileSync(path.join(root, "data/videos.published.json"), "utf8"));
 for (const v of published.videos || []) {
-  if (v.kind !== "article") continue;
-  add(v.cover, 960);
-  add(v.avatar, 192);
-  add(v.brand_mark, 192);
+  if (v.kind === "article") {
+    add(v.cover, 960);
+    add(v.avatar, 192);
+    add(v.brand_mark, 192);
+  } else if (v.youtube) {
+    // A YouTube video's own preview pictures, which YouTube publishes for every video: the cover and three stills
+    // from about a quarter, half and three quarters in. Shown as a slideshow when the video cannot play there
+    // (owner's decision, 2026-12-04), and as the cover in lists. Never frames taken from the video itself.
+    const y = n => `https://i.ytimg.com/vi/${v.youtube}/${n}.jpg`;
+    add(y("maxresdefault"), 960, [y("sddefault"), y("hqdefault")]);
+    for (const k of [1, 2, 3]) add(y(`maxres${k}`), 960, [y(`sd${k}`), y(`hq${k}`)]);
+  }
 }
 // The brand marks and platform logos written into articles.js (BRAND_MARKS, LOGOS).
 const js = readFileSync(path.join(root, "articles.js"), "utf8");
@@ -81,7 +91,11 @@ for (const [url, width] of wanted) {
   const file = fileFor(url);
   if (old[url] === file && existsSync(path.join(root, file))) { manifest[url] = file; kept++; continue; }
   try {
-    const input = await fetchPicture(url);
+    let input = null, why = null;
+    for (const u of [url, ...(alts.get(url) || [])]) {
+      try { input = await fetchPicture(u); break; } catch (e) { why = e; }
+    }
+    if (!input) throw why;
     await sharp(input, { animated: false })
       .rotate()
       .resize({ width, height: width === 192 ? 192 : undefined, fit: width === 192 ? "inside" : "cover", withoutEnlargement: true })
