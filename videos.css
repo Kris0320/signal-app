@@ -144,9 +144,11 @@
    changes videos, the right side scrolls (videos.js). */
 @media (min-width: 1024px) {
   .screen--videos { max-width: none; left: 84px; }  /* beside the side rail (styles.css) */
-  .screen--videos .vitem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 40%); }
-  .screen--videos .vstage { grid-column: 1; padding-bottom: 16px; overflow-y: auto; }
-  .screen--videos .vsheet { position: static; grid-column: 2; height: 100%; transform: none !important; border-radius: 0;
+  /* One row exactly as tall as the screen (owner, 2026-12-04: on iPad the evidence column grew to its full length and
+     was cut off instead of scrolling), so each column scrolls inside itself. */
+  .screen--videos .vitem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 40%); grid-template-rows: minmax(0, 1fr); }
+  .screen--videos .vstage { grid-column: 1; min-height: 0; padding-bottom: 16px; overflow-y: auto; }
+  .screen--videos .vsheet { position: static; grid-column: 2; height: auto; min-height: 0; overflow: hidden; transform: none !important; border-radius: 0;
                              background: none; box-shadow: none; border-left: 1px solid var(--v-line); }
   .screen--videos .vtitle { white-space: normal; font-size: 20px; }
   .screen--videos .vnow { cursor: default; }
