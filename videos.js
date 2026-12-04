@@ -402,8 +402,38 @@
     if (ytBlocked) { setBlocked(false); $$(".vitem").forEach((el, k) => blocked(k, false)); }
   }
 
+  // Is YouTube reachable from here? A tiny request to the embed site's connectivity address (an empty 204 answer)
+  // is asked once as the page opens, long before the player would have shown its spinner (owner, 2026-12-04:
+  // detection took almost half a minute). A request that fails outright means blocked at once; one with no answer
+  // after 4 s counts as blocked too, but it keeps going, and if YouTube answers late (a slow VPN's first
+  // connection) the slideshow goes and the video plays. Each video on a blocked network asks again, so a VPN
+  // switched on later is noticed.
+  let probing = null;
+  function reachable() {
+    probing ||= new Promise(done => {
+      const t = setTimeout(() => done(false), 4000);
+      fetch(`${YT}/generate_204`, { mode: "no-cors", cache: "no-store" }).then(
+        () => { clearTimeout(t); done(true); if (ytBlocked) back(); },
+        () => { clearTimeout(t); done(false); });
+    }).then(ok => { probing = null; return ok; });
+    return probing;
+  }
+  function back() {   // YouTube answered after all: leave the slideshow and play where we are
+    heard();
+    if (current >= 0 && videoOf(current)?.youtube && screen.classList.contains("is-active")) playYouTube(current, st[current]?.t || 0);
+  }
+  reachable().then(ok => {
+    if (ok || ytBlocked) return;
+    setBlocked(true);
+    if (current >= 0 && videoOf(current)?.youtube && screen.classList.contains("is-active")) { stopAll(); blocked(current, true); }
+  });
+
   function playYouTube(i, t) {
-    if (ytBlocked) blocked(i, true);
+    if (ytBlocked) {   // known blocked: the slideshow now, and a quiet check whether YouTube is back
+      blocked(i, true);
+      reachable().then(ok => { if (ok && current === i && ytBlocked) back(); });
+      return;
+    }
     clearTimeout(watch);
     const asked = Date.now();
     watch = setTimeout(() => { if (host.i === i && lastHeard < asked) { setBlocked(true); blocked(i, true); } }, 6000);
