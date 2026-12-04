@@ -36,6 +36,8 @@
       ${label}<span class="saved-tab__n">${count(id)}</span></button>`).join("");
   }
 
+  // A YouTube cover: the stored copy (articles.js, scripts/thumbs/build.mjs) when there is one, so it shows on any network.
+  const ytCover = v => window.SignalThumb?.(`https://i.ytimg.com/vi/${v.youtube}/maxresdefault.jpg`) || `https://i.ytimg.com/vi/${v.youtube}/mqdefault.jpg`;
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   const BOOKMARK = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>`;
   // Video rows follow the same image order: the video's own thumbnail (YouTube publishes one per video), then the
@@ -44,11 +46,11 @@
   function videoCard(v, id) {
     const logo = v.bvid ? `<span class="art-row__thumb art-row__thumb--logo"><img src="${VIDEO_LOGO.bili}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></span>` : "";
     const thumb = v.youtube
-      ? `<img class="art-row__thumb art-row__thumb--video" src="https://i.ytimg.com/vi/${esc(v.youtube)}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+      ? `<img class="art-row__thumb art-row__thumb--video" src="${esc(ytCover(v))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
       : logo;
     const meta = [v.youtube ? "YouTube" : v.bvid ? "B 站" : "", v.publisher, v.duration_s ? mmss(v.duration_s) : ""].filter(Boolean).map(esc).join(" · ");
     // Same row layout as before; only the picture is real now.
-    const pic = v.youtube ? `https://i.ytimg.com/vi/${esc(v.youtube)}/mqdefault.jpg` : v.bvid ? VIDEO_LOGO.bili : "";
+    const pic = v.youtube ? `${esc(ytCover(v))}` : v.bvid ? VIDEO_LOGO.bili : "";
     const label = v.youtube ? "YouTube" : v.bvid ? "B 站" : "视频";
     const thumbHtml = pic
       ? `<span class="event-card__thumb event-card__thumb--img${v.bvid ? " art-thumb--logo" : ""}"><img src="${pic}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="const t=this.parentElement;t.className='event-card__thumb src-art-other';t.textContent='${label}'"></span>`
@@ -129,7 +131,7 @@
         <span class="mh-card__pic">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mh-card__tile',textContent:${JSON.stringify((a.publisher || "Signal").slice(0, 14)).replace(/"/g, "&quot;")}}))">` : COVER_TILE(a)}</span>
         <b>${esc(a.title)}</b><small>${esc(a.publisher || "")}</small></button>`).join("");
     const vidCards = savedVids.slice(0, 8).map(v => `<button class="mh-card mh-card--video" data-saved-video="${esc(window.SignalIds.video(v))}">
-        <span class="mh-card__pic">${v.youtube ? `<img src="https://i.ytimg.com/vi/${esc(v.youtube)}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="mh-card__tile">B 站</span>`}</span>
+        <span class="mh-card__pic">${v.youtube ? `<img src="${esc(ytCover(v))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="mh-card__tile">B 站</span>`}</span>
         <b>${esc(v.title)}</b><small>${esc(v.publisher || "")}</small></button>`).join("");
     const anRows = ans.slice(0, 3).map(c => `<button class="mh-an" data-saved-analysis="${esc(c.url)}"><span class="mh-an__mark">AI</span><span><b>${esc(c.title)}</b><small>${esc(c.platform || "")}</small></span></button>`).join("");
     const nothing = !savedArts.length && !savedVids.length && !evs.length;

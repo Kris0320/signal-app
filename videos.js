@@ -39,6 +39,14 @@
     return { sample: true, videos: [] };
   }
 
+  // Stored copies of YouTube's own preview pictures (scripts/thumbs/build.mjs; owner's decision, 2026-12-04): the
+  // cover and three stills, shown from Signal's own site so they appear on any network.
+  let thumbs = {};
+  fetch("data/thumbs.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).then(t => { thumbs = t || {}; }).catch(() => {});
+  const ytPic = (v, name) => `https://i.ytimg.com/vi/${v.youtube}/${name}.jpg`;
+  const stored = u => thumbs[u] || "";
+  const stills = v => (v.youtube ? ["maxresdefault", "maxres1", "maxres2", "maxres3"].map(n => stored(ytPic(v, n)) || ytPic(v, n)) : []);
+
   // ----------------------------------------------------------
   // Formatting
   // ----------------------------------------------------------
@@ -143,7 +151,7 @@
       : noAds ? `<button class="vchip vchip--quiet" data-to-promo>UP 主说无广</button>` : "";
     const months = v.published ? monthsAgo(v.published) : null;
     const video = hasVideo(v)
-      ? `<div class="vvideo" data-play><div class="vplay">▶</div><span>点击播放视频</span></div>${v.youtube || !IOS ? `<div class="vshield"></div>` : ""}
+      ? `<div class="vvideo" data-play${v.youtube ? ` style="--poster:url('${esc(stills(v)[0])}')"` : ""}><div class="vplay">▶</div><span>点击播放视频</span></div>${v.youtube || !IOS ? `<div class="vshield"></div>` : ""}
          ${v.youtube ? `<button class="vsound hidden" data-sound><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>开声音</button>` : ""}
          <div class="vflash hidden" aria-hidden="true"></div>
          <button class="vfull" data-full aria-label="全屏"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vfull__in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="vfull__out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>`
@@ -182,6 +190,12 @@
     const on = !!window.SignalStore?.has("videos", vid(v));
     return `<button class="vsave${on ? " is-saved" : ""}" data-vsave="${esc(vid(v))}" aria-label="${on ? "取消收藏" : "收藏"}" aria-pressed="${on}"><svg viewBox="0 0 24 24" width="20" height="20" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg></button>`;
   };
+  feed.addEventListener("click", e => {   // 听导读 in the slideshow (before any other handler sees the tap)
+    const n = e.target.closest("[data-narrate]");
+    if (!n) return;
+    e.stopPropagation(); e.preventDefault();
+    narrToggle(+n.closest(".vitem").dataset.i);
+  }, true);
   feed.addEventListener("click", e => {
     const b = e.target.closest("[data-vsave]");
     if (b) window.SignalStore.toggle("videos", b.dataset.vsave);
@@ -243,6 +257,7 @@
   addEventListener("resize", () => { if (host.i >= 0) placeHost(host.i); });
 
   function stopAll(except = -1) {
+    if (narr.i !== except) narrStop();
     $$(".vitem").forEach((el, i) => {
       if (i === except) return;
       const box = el.querySelector("[data-play]");
@@ -273,31 +288,125 @@
   }
 
   // When YouTube cannot be reached (mainland China without a VPN, owner's friend, 2026-12-03), the player never
-  // answers. After a few seconds of silence the video box says so, so nobody blames their network or Signal; the
-  // guide and evidence below still work. Once the player answers, the notice goes.
-  let ytBlocked = false, watch = null, lastHeard = 0;
+  // answers. The video box then becomes a slideshow of YouTube's own preview pictures (stored copies), and 听导读
+  // reads our Chinese guide aloud, segment by segment, the chapter bar following along (owner's decision,
+  // 2026-12-04: never the video's own sound or frames). Once YouTube answers, the slideshow goes. A network found
+  // blocked is remembered for this visit, so the next videos go straight to their slideshow.
+  let ytBlocked = (() => { try { return sessionStorage.getItem("signal.ytBlocked") === "1"; } catch { return false; } })();
+  let watch = null, lastHeard = 0;
+  const setBlocked = on => { ytBlocked = on; try { on ? sessionStorage.setItem("signal.ytBlocked", "1") : sessionStorage.removeItem("signal.ytBlocked"); } catch {} };
   function blocked(i, on) {
     const wrap = itemEl(i)?.querySelector(".vwrap");
     if (!wrap) return;
-    wrap.querySelector(".vblocked")?.remove();
-    if (!on) return;
+    if (!on) { wrap.querySelector(".vslides")?.remove(); if (narr.i === i) narrStop(); return; }
+    if (wrap.querySelector(".vslides")) return;
     const v = videoOf(i);
-    wrap.insertAdjacentHTML("beforeend", `<div class="vblocked" role="status">
-      <b>当前网络打不开 YouTube</b>
-      <span>连上能访问 YouTube 的网络后再试。下面的导读和证据卡照常可读。</span>
-      <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">在 YouTube 打开 ↗</a></div>`);
+    wrap.insertAdjacentHTML("beforeend", `<div class="vslides" role="region" aria-label="图文模式">
+      ${stills(v).map((src, k) => `<img class="vslide${k ? "" : " is-on"}" src="${esc(src)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}
+      <div class="vslides__top"><span>当前网络打不开 YouTube · 图文模式</span>
+        <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">在 YouTube 打开 ↗</a></div>
+      <button class="vslides__listen" data-narrate><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="vslides__play" d="M8 5.5v13l11-6.5z"/><path class="vslides__pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span>听导读</span></button>
+    </div>`);
+    slideTimer(i);
+  }
+  // Slides turn on their own every 7 s; while the guide is read, the slide follows the segment being read.
+  let slideTick = null;
+  function slideTimer(i) {
+    clearInterval(slideTick);
+    slideTick = setInterval(() => {
+      if (narr.on && narr.i === i) return;
+      const box = itemEl(i)?.querySelector(".vslides");
+      if (!box) return clearInterval(slideTick);
+      const all = [...box.querySelectorAll(".vslide")], k = all.findIndex(x => x.classList.contains("is-on"));
+      showSlide(i, (k + 1) % Math.max(1, all.length));
+    }, 7000);
+  }
+  function showSlide(i, k) {
+    const all = [...(itemEl(i)?.querySelectorAll(".vslide") || [])];
+    if (!all.length) return;
+    all.forEach((x, j) => x.classList.toggle("is-on", j === Math.min(k, all.length - 1)));
+  }
+
+  // 听导读 for a video: the same passages api/tts.js rebuilds (lib/article.js videoGuidePassages): the summary, then
+  // one per segment. The natural voice when the server has one, else the device's own voice.
+  const vstrip = t => String(t || "").replace(/\{[at]:[^}]*\}/g, "").replace(/（§?[^）]*）\s*$/, "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
+  function guideOf(v) {
+    const out = [];
+    const sum = vstrip((v.summary || []).map(x => x.text).join(""));
+    if (sum) out.push({ text: sum, t: null });
+    if (v.segments?.length) v.segments.forEach(sg => out.push({ text: `${vstrip(sg.h)}：${vstrip(sg.text)}`, t: sg.t }));
+    else (v.content || []).filter(e => typeof e === "string").forEach(e => out.push({ text: vstrip(e), t: null }));
+    return out.filter(x => x.text);
+  }
+  const narr = { i: -1, k: 0, on: false, paused: false, list: [], audio: null, device: false };
+  function narrButton() {
+    $$(".vslides__listen").forEach(b => {
+      const mine = narr.i === +b.closest(".vitem").dataset.i;
+      b.classList.toggle("is-on", mine && narr.on);
+      b.querySelector("span").textContent = mine && narr.on ? "暂停" : mine && narr.paused ? "继续听" : "听导读";
+    });
+  }
+  function narrSay(i, k) {
+    const v = videoOf(i), p = narr.list[k];
+    if (!p) { narrStop(true); return; }
+    narr.k = k;
+    // The picture and the chapter bar follow what is being read: the summary on the cover, a segment on the still
+    // nearest to where it starts.
+    const D = v.duration_s || 1;
+    showSlide(i, p.t == null ? 0 : p.t / D < 0.375 ? 1 : p.t / D < 0.625 ? 2 : 3);
+    if (p.t != null) showTime(i, p.t);
+    narrButton();
+    if (!narr.device) {
+      narr.audio ||= new Audio();
+      narr.audio.src = `/api/tts?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.youtube}`)}&kind=zh&k=${k}`;
+      narr.audio.onended = () => { if (narr.on && narr.i === i) narrSay(i, k + 1); };
+      narr.audio.onerror = () => { narr.device = true; if (narr.on && narr.i === i) narrSay(i, k); };
+      narr.audio.play().catch(() => {});
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(p.text);
+    u.lang = "zh-CN";
+    u.onend = () => { if (narr.on && narr.i === i) narrSay(i, k + 1); };
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
+  function narrToggle(i) {
+    if (narr.on && narr.i === i) {   // pause
+      narr.on = false; narr.paused = true;
+      narr.audio?.pause();
+      if (narr.device) speechSynthesis.pause();
+      narrButton();
+      return;
+    }
+    if (narr.i === i && narr.paused) {   // resume
+      narr.on = true; narr.paused = false;
+      if (narr.device) { speechSynthesis.resume(); if (!speechSynthesis.speaking) narrSay(i, narr.k); }
+      else narr.audio.play().catch(() => narrSay(i, narr.k));
+      narrButton();
+      return;
+    }
+    narrStop();
+    Object.assign(narr, { i, k: 0, on: true, list: guideOf(videoOf(i)) });
+    narrSay(i, 0);
+  }
+  function narrStop(done = false) {
+    narr.on = false; narr.paused = false;
+    narr.audio?.pause();
+    try { speechSynthesis.cancel(); } catch {}
+    if (done) narr.k = 0;
+    narrButton();
   }
   function heard() {
     lastHeard = Date.now();
     clearTimeout(watch);
-    if (ytBlocked) { ytBlocked = false; $$(".vblocked").forEach(n => n.remove()); }
+    if (ytBlocked) { setBlocked(false); $$(".vitem").forEach((el, k) => blocked(k, false)); }
   }
 
   function playYouTube(i, t) {
     if (ytBlocked) blocked(i, true);
     clearTimeout(watch);
     const asked = Date.now();
-    watch = setTimeout(() => { if (host.i === i && lastHeard < asked) { ytBlocked = true; blocked(i, true); } }, 9000);
+    watch = setTimeout(() => { if (host.i === i && lastHeard < asked) { setBlocked(true); blocked(i, true); } }, 6000);
     const v = videoOf(i);
     if (!host.el) makeHost();
     placeHost(i);
