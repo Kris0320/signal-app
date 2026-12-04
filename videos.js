@@ -384,7 +384,12 @@
   }
   function narrSay(i, k) {
     const v = videoOf(i), p = narr.list[k];
-    if (!p) { narrStop(true); return; }
+    if (!p) {
+      narrStop(true);
+      // The quotes are only the few short lines the card shows, never the whole talk; say so when they end.
+      note(narr.lang === "en" ? `原话读完了：这张卡片收录的 ${narr.list.length} 句` : "导读读完了");
+      return;
+    }
     narr.k = k;
     // The picture and the chapter bar follow what is being read: the summary on the cover, a segment on the still
     // nearest to where it starts.
@@ -394,7 +399,7 @@
     narrButton();
     if (!narr.device) {
       narr.audio ||= new Audio();
-      narr.audio.src = `/api/tts?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.youtube}`)}&kind=${narr.lang}&k=${k}`;
+      narr.audio.src = `/api/tts?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.youtube}`)}&kind=${narr.lang}&k=${k}${narr.lang === "en" ? "&voice=m" : ""}`;
       narr.audio.onended = () => { if (narr.on && narr.i === i) narrSay(i, k + 1); };
       narr.audio.onerror = () => { narr.device = true; if (narr.on && narr.i === i) narrSay(i, k); };
       narr.audio.play().catch(() => {});
