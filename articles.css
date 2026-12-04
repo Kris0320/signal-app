@@ -332,10 +332,10 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
   background: linear-gradient(to right, #fff var(--v), rgba(255, 255, 255, 0.22) var(--v)); }
 .psheet__seek input::-moz-range-track { height: 4px; border: 0; border-radius: 2px;
   background: linear-gradient(to right, #fff var(--v), rgba(255, 255, 255, 0.22) var(--v)); }
-/* The knob is a small upright capsule, not a dot (owner, 2026-12-04: a dot is what every player has). */
-.psheet__seek input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 6px; height: 18px; margin-top: -7px;
-  border: 0; border-radius: 3px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
-.psheet__seek input::-moz-range-thumb { width: 6px; height: 18px; border: 0; border-radius: 3px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
+/* The knob is a small lying capsule, not a dot (owner, 2026-12-04: a dot is what every player has; lying, not upright). */
+.psheet__seek input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 8px; margin-top: -2px;
+  border: 0; border-radius: 4px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
+.psheet__seek input::-moz-range-thumb { width: 18px; height: 8px; border: 0; border-radius: 4px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
 .psheet__seek input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3); }
 .psheet__times { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255, 255, 255, 0.65); font-variant-numeric: tabular-nums; margin-top: 2px; }
 .psheet__ctrls { display: flex; align-items: center; justify-content: space-between; }
