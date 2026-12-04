@@ -620,6 +620,9 @@
     window.SignalPlayer?.rebind();
     $("#article-scroll").scrollTop = 0;
     showScreen("article");
+    // A hidden page ignores scrollTop, so coming from another tab the last article's position came back (found in
+    // the README screenshots, 2026-12-04): reset again once it is showing.
+    requestAnimationFrame(() => { $("#article-scroll").scrollTop = 0; });
   }
 
   // ----------------------------------------------------------
