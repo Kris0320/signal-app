@@ -285,12 +285,13 @@
   padding: 10px 12px; font-size: 12px; color: rgba(255, 255, 255, 0.86); }
 .vslides__top a { flex: none; color: #fff; text-decoration: none; opacity: 0.86; }
 .vslides__btns { position: absolute; z-index: 1; left: 12px; bottom: 12px; display: flex; gap: 8px; }
-.vslides__listen { position: relative; height: 36px; padding: 0 18px 0 15px; border: 0; border-radius: 18px;
+/* .vslides .vslides__listen: more specific than ".screen--videos button" (which resets padding and background). */
+.vslides .vslides__listen { position: relative; height: 36px; padding: 0 18px 0 15px; border: 0; border-radius: 18px;
   display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
   background: rgba(20, 20, 24, 0.62); color: #fff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
 /* Both buttons look the same; the one playing turns white (owner, 2026-12-04: one framed and one not looked odd). */
-.vslides__listen.is-on { background: rgba(255, 255, 255, 0.94); color: #111; box-shadow: none; }
+.vslides .vslides__listen.is-on { background: rgba(255, 255, 255, 0.94); color: #111; box-shadow: none; }
 .vslides__listen .vslides__pause { display: none; }
 .vslides__listen.is-on .vslides__pause { display: inline; }
 .vslides__listen.is-on .vslides__play { display: none; }
