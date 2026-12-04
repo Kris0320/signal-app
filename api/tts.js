@@ -9,6 +9,7 @@
 //                                                    Never cached or stored.
 //   GET /api/tts?url=<video address>&kind=zh&k=<n> passage n of a published video's Chinese guide (summary + 分段导读),
 //                                                    for when its video cannot play (owner, 2026-12-04). Cached as above.
+//   GET /api/tts?url=<video address>&kind=en&k=<n> quote n of the short English quotes the video's card shows (听原话).
 //   GET /api/tts?probe=1                             { ready } — whether a voice key is set up.
 //   GET /api/tts?voices=cmn-CN                       the Chirp 3 HD voice names for a language.
 // The server rebuilds the passage itself (lib/article.js), so this cannot be used to voice arbitrary text, and the
@@ -16,7 +17,7 @@
 // each passage (POST { text, sig }), the original rebuilt from its address; a daily limit per address. Env: GOOGLE_TTS_KEY (an API key restricted to the Text-to-Speech API);
 // optional GOOGLE_TTS_VOICE_ZH / GOOGLE_TTS_VOICE_EN to change voices.
 
-import { published, publishedVideo, videoGuidePassages, access, extract, excerpt, guidePassages, originalPassages, publicUrl, dailyLimit, voiceSigOk } from "../lib/article.js";
+import { published, publishedVideo, videoGuidePassages, videoQuotePassages, access, extract, excerpt, guidePassages, originalPassages, publicUrl, dailyLimit, voiceSigOk } from "../lib/article.js";
 
 const VOICES = {
   zh: { languageCode: "cmn-CN", name: process.env.GOOGLE_TTS_VOICE_ZH || "cmn-CN-Chirp3-HD-Aoede" },
@@ -113,9 +114,8 @@ export default async function handler(req, res) {
   const card = published(url), video = card ? null : publishedVideo(url);
   if (!VOICES[kind] || !Number.isInteger(k) || k < 0) return json(res, 404, { error: "no such passage" });
   let passages, text;
-  if (video) {   // a published video: its Chinese guide only
-    if (kind !== "zh") return json(res, 404, { error: "no such passage" });
-    text = videoGuidePassages(video)[k];
+  if (video) {   // a published video: its Chinese guide, or (en) the short quotes its card shows
+    text = kind === "zh" ? videoGuidePassages(video)[k] : videoQuotePassages(video)[k]?.text;
   } else if (card) {
     if (kind === "zh") passages = guidePassages(card);
     else {
@@ -150,7 +150,7 @@ export default async function handler(req, res) {
     res.setHeader("Content-Length", audio.length);
     // The guide is our own text: let the CDN keep it (the page adds a hash of the text to the URL, so an edited
     // guide gets new audio). The original is never kept.
-    res.setHeader("Cache-Control", kind === "zh" && (card || video) ? "public, max-age=86400, s-maxage=31536000, immutable" : "private, no-store");
+    res.setHeader("Cache-Control", (kind === "zh" && card) || video ? "public, max-age=86400, s-maxage=31536000, immutable" : "private, no-store");
     res.end(audio);
   } catch (e) {
     json(res, 502, { error: String(e.message || e) });

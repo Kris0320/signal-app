@@ -194,7 +194,7 @@
     const n = e.target.closest("[data-narrate]");
     if (!n) return;
     e.stopPropagation(); e.preventDefault();
-    narrToggle(+n.closest(".vitem").dataset.i);
+    narrToggle(+n.closest(".vitem").dataset.i, n.dataset.narrate);
   }, true);
   feed.addEventListener("click", e => {
     const b = e.target.closest("[data-vsave]");
@@ -305,7 +305,7 @@
       ${stills(v).map((src, k) => `<img class="vslide${k ? "" : " is-on"}" src="${esc(src)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}
       <div class="vslides__top"><span>当前网络打不开 YouTube · 图文模式</span>
         <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">在 YouTube 打开 ↗</a></div>
-      <button class="vslides__listen" data-narrate><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="vslides__play" d="M8 5.5v13l11-6.5z"/><path class="vslides__pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span>听导读</span></button>
+      <div class="vslides__btns"><button class="vslides__listen" data-narrate="zh"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="vslides__play" d="M8 5.5v13l11-6.5z"/><path class="vslides__pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span>听导读</span></button>${guideOf(v, "en").length ? `<button class="vslides__listen vslides__listen--en" data-narrate="en"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="vslides__play" d="M8 5.5v13l11-6.5z"/><path class="vslides__pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span>听原话</span></button>` : ""}</div>
     </div>`);
     slideTimer(i);
   }
@@ -330,7 +330,12 @@
   // 听导读 for a video: the same passages api/tts.js rebuilds (lib/article.js videoGuidePassages): the summary, then
   // one per segment. The natural voice when the server has one, else the device's own voice.
   const vstrip = t => String(t || "").replace(/\{[at]:[^}]*\}/g, "").replace(/（§?[^）]*）\s*$/, "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
-  function guideOf(v) {
+  // 听原话: the short English quotes the card shows, in the order they are said (lib/article.js videoQuotePassages).
+  function guideOf(v, lang = "zh") {
+    if (lang === "en") return (v.quotes || []).map(q => {
+      const m = String(q).match(/「([^」]+)」/), t = String(q).match(/\{t:(\d+)\}/);
+      return m ? { text: m[1].trim(), t: t ? Number(t[1]) : null } : null;
+    }).filter(Boolean).sort((a, b) => (a.t ?? 1e9) - (b.t ?? 1e9));
     const out = [];
     const sum = vstrip((v.summary || []).map(x => x.text).join(""));
     if (sum) out.push({ text: sum, t: null });
@@ -338,12 +343,12 @@
     else (v.content || []).filter(e => typeof e === "string").forEach(e => out.push({ text: vstrip(e), t: null }));
     return out.filter(x => x.text);
   }
-  const narr = { i: -1, k: 0, on: false, paused: false, list: [], audio: null, device: false };
+  const narr = { i: -1, lang: "zh", k: 0, on: false, paused: false, list: [], audio: null, device: false };
   function narrButton() {
     $$(".vslides__listen").forEach(b => {
-      const mine = narr.i === +b.closest(".vitem").dataset.i;
+      const mine = narr.i === +b.closest(".vitem").dataset.i && narr.lang === b.dataset.narrate;
       b.classList.toggle("is-on", mine && narr.on);
-      b.querySelector("span").textContent = mine && narr.on ? "暂停" : mine && narr.paused ? "继续听" : "听导读";
+      b.querySelector("span").textContent = mine && narr.on ? "暂停" : mine && narr.paused ? "继续听" : b.dataset.narrate === "en" ? "听原话" : "听导读";
     });
   }
   function narrSay(i, k) {
@@ -358,19 +363,21 @@
     narrButton();
     if (!narr.device) {
       narr.audio ||= new Audio();
-      narr.audio.src = `/api/tts?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.youtube}`)}&kind=zh&k=${k}`;
+      narr.audio.src = `/api/tts?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.youtube}`)}&kind=${narr.lang}&k=${k}`;
       narr.audio.onended = () => { if (narr.on && narr.i === i) narrSay(i, k + 1); };
       narr.audio.onerror = () => { narr.device = true; if (narr.on && narr.i === i) narrSay(i, k); };
       narr.audio.play().catch(() => {});
       return;
     }
     const u = new SpeechSynthesisUtterance(p.text);
-    u.lang = "zh-CN";
+    u.lang = narr.lang === "en" ? "en-US" : "zh-CN";
     u.onend = () => { if (narr.on && narr.i === i) narrSay(i, k + 1); };
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
-  function narrToggle(i) {
+  function narrToggle(i, lang = "zh") {
+    if (narr.lang !== lang && narr.i === i) narrStop();   // the other button: start that one instead
+    narr.lang = lang;
     if (narr.on && narr.i === i) {   // pause
       narr.on = false; narr.paused = true;
       narr.audio?.pause();
@@ -386,7 +393,7 @@
       return;
     }
     narrStop();
-    Object.assign(narr, { i, k: 0, on: true, list: guideOf(videoOf(i)) });
+    Object.assign(narr, { i, k: 0, on: true, list: guideOf(videoOf(i), lang) });
     narrSay(i, 0);
   }
   function narrStop(done = false) {
