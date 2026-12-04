@@ -132,7 +132,7 @@
 .event-card__thumb.date-tile { flex-direction: column; gap: 2px; background: var(--surface-container-high); color: var(--on-surface); }
 .date-tile__day { font-size: 22px; font-weight: 700; line-height: 1; }
 .date-tile__sub { font-size: 11px; font-weight: 500; color: var(--on-surface-variant); letter-spacing: 0; }
-.art-fcard__avatar { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; object-fit: cover; margin-right: -2px; }
+.art-fcard__avatar { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; object-fit: cover; margin-right: -2px; background: var(--surface-container-high); }
 
 /* Compact row for items without a cover (WeChat-style: text left, square thumbnail right) */
 .art-row { display: flex; gap: 12px; padding: 12px 14px; background: var(--surface-container-lowest, #fff); border: 1px solid var(--surface-container-high); border-radius: var(--radius-lg); cursor: pointer; }
@@ -146,7 +146,7 @@
 .art-row__src { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .art-row__meta .art-promo { flex: 0 0 auto; }
 .art-row__side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; }
-.art-row__thumb { width: 76px; height: 76px; border-radius: 10px; object-fit: cover; }
+.art-row__thumb { width: 76px; height: 76px; border-radius: 10px; object-fit: cover; background: var(--surface-container); }   /* a soft block, not a hole, while it loads */
 .art-row__thumb--tile { display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
 .art-row__side .art-fcard__save { margin: 0; }
 

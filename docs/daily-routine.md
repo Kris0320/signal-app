@@ -94,12 +94,14 @@ Fix what it reports (at most two attempts per card); drop any card that still fa
 
 ```bash
 SIGNAL_CLOUD=1 node scripts/videos/export-m0-cards.mjs
-git add content/daily data/videos.published.json
+npm install --no-audit --no-fund   # once per run, for the thumbnail step (sharp)
+node scripts/thumbs/build.mjs      # small stored copies of the cards' pictures (owner, 2026-12-04)
+git add content/daily data/videos.published.json data/thumbs.json assets/thumbs
 git commit -m "Daily: YYYY-MM-DD (N items)"
 git push origin main
 ```
 
-The site deploys from `main` within a few minutes. Do not open a PR (the owner chose automatic publishing). Do not commit anything else.
+The site deploys from `main` within a few minutes. Do not open a PR (the owner chose automatic publishing). Do not commit anything else. If the thumbnail step fails, publish anyway: the page falls back to the pictures' own addresses.
 
 ## 7. Tidy events (small)
 
