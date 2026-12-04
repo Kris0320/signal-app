@@ -296,13 +296,16 @@
 .vslides__listen.is-on .vslides__pause { display: inline; }
 .vslides__listen.is-on .vslides__play { display: none; }
 
-/* 图文 / 视频 switch (index.html .vmode): a small two-way pill at the top right. The top bar is a three-column
+/* 图文 / 视频 switch (index.html .vmode), at the top right. The top bar is a three-column
    grid so the 本周 / 往期 tabs stay centred whatever the two sides hold. */
 .vtop { display: grid; grid-template-columns: 1fr auto 1fr; }
 .vtop > :first-child { justify-self: start; }
-.vmode { justify-self: end; display: inline-flex; padding: 2px; border-radius: 15px; background: rgba(255, 255, 255, 0.12); margin-right: 4px; }
-.screen--videos .vmode__opt { height: 26px; padding: 0 10px; border-radius: 13px; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.7); }
-.screen--videos .vmode__opt.is-on { background: #fff; color: #111; }
+/* Like a language switch (中 / EN, owner, 2026-12-04: a pill was too loud): plain words, the mode you are in in
+   white, the other dimmed, a thin slash between. */
+.vmode { justify-self: end; display: inline-flex; align-items: center; margin-right: 6px; }
+.screen--videos .vmode__opt { height: 44px; padding: 0 4px; font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.42); transition: color 0.2s ease; }
+.screen--videos .vmode__opt.is-on { color: #fff; font-weight: 600; }
+.vmode__opt + .vmode__opt::before { content: "/"; margin-right: 8px; font-weight: 400; color: rgba(255, 255, 255, 0.28); }
 /* Swipeable pictures: vertical swipes still change video; dots show which picture. */
 .vslides { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .vslide { -webkit-user-drag: none; }   /* a swipe is a swipe, not dragging the picture away */
