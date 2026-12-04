@@ -144,7 +144,7 @@
       <section class="mh-about">
         <h2>关于 Signal</h2>
         <p>Signal 每天挑几篇前沿 AI 内容。每一条都配中文导读和证据卡：事实和原话都标出在原文里的位置，你可以自己点过去核对。Signal 不打分，结论留给你。</p>
-        <p class="mh-about__credit">播放器背景图来自 Wikimedia Commons（CC0 和公共领域），作者见 assets/bg/CREDITS.md。</p>
+        <p class="mh-about__credit">播放器背景图来自 Unsplash 和 Wikimedia Commons（Unsplash License、CC0 和公共领域），来源见 assets/bg/CREDITS.md。</p>
         <p class="mh-about__key">全文阅读：${window.SignalArticles?.hasKey?.() ? "已开启" : "未开启（可以读每篇文章的开头部分）"}</p>
       </section>`;
   }

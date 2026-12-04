@@ -1389,7 +1389,7 @@
             <button type="button" class="psheet__chip" data-p="where">回到文章</button>
           </div>
           <div class="psheet__bgpick hidden" role="group" aria-label="背景">
-            <div class="psheet__bgrow"><button type="button" class="psheet__bgtile" data-p="scene" data-scene="plain"><span class="psheet__bgthumb"></span><small>纯色</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="aurora"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-aurora.jpg)"></span><small>极光</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="pillars"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-pillars.jpg)"></span><small>星云</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="milkyway"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-milkyway.jpg)"></span><small>银河</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="meteor"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-meteor.jpg)"></span><small>流星</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="tree"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-tree.jpg)"></span><small>孤树</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="moon"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-moon.jpg)"></span><small>雪月</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="mine"><span class="psheet__bgthumb"></span><small>我的图</small></button></div>
+            <div class="psheet__bgrow"><button type="button" class="psheet__bgtile" data-p="scene" data-scene="plain"><span class="psheet__bgthumb"></span><small>纯色</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="aurora"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-aurora.jpg)"></span><small>极光</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="milkyway"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-milkyway.jpg)"></span><small>银河</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="meteor"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-meteor.jpg)"></span><small>流星</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="tree"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-tree.jpg)"></span><small>孤树</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="moon"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-moon.jpg)"></span><small>雪月</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="trees"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-trees.jpg)"></span><small>林梢</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="peak"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-peak.jpg)"></span><small>星峰</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="deepblue"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-deepblue.jpg)"></span><small>深蓝</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="ink"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-ink.jpg)"></span><small>墨蓝</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="marble"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-marble.jpg)"></span><small>青石</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="sandstone"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-sandstone.jpg)"></span><small>砂岩</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="leaf"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-leaf.jpg)"></span><small>红叶</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="mine"><span class="psheet__bgthumb"></span><small>我的图</small></button></div>
           </div>
         </div>
       </div>`);
@@ -1829,13 +1829,19 @@
   // The photos are free to use (assets/bg/CREDITS.md; credited under 我的 · 关于 Signal, owner 2026-12-04: no credit
   // line in the picker, the same for every choice). 我的图 is a picture from
   // the reader's own device, kept only on that device (never uploaded). The choice is kept on the device, like 译.
-  const PHOTOS = {   // tall originals (owner's picks, 2026-12-04), all CC0 or public domain
+  const PHOTOS = {   // tall photos the owner picked (2026-12-04): CC0, public domain or the Unsplash License
     aurora: { name: "极光" },
-    pillars: { name: "星云" },
     milkyway: { name: "银河" },
     meteor: { name: "流星" },
     tree: { name: "孤树" },
     moon: { name: "雪月" },
+    trees: { name: "林梢" },
+    peak: { name: "星峰" },
+    deepblue: { name: "深蓝" },
+    ink: { name: "墨蓝" },
+    marble: { name: "青石" },
+    sandstone: { name: "砂岩" },
+    leaf: { name: "红叶" },
   };
   const SCENES = ["plain", ...Object.keys(PHOTOS), "mine"];
   const sceneName = v => (v === "plain" ? "纯色" : v === "mine" ? "我的图" : PHOTOS[v].name);
