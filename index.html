@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css?v=20261203-14" />
-  <link rel="stylesheet" href="videos.css?v=20261204-2" />
+  <link rel="stylesheet" href="videos.css?v=20261204-4" />
   <link rel="stylesheet" href="articles.css?v=20261204-9" />
 </head>
 <body>
@@ -148,7 +148,11 @@
           <button class="vtab is-on" aria-current="page">本周 <small id="videos-count"></small></button>
           <button class="vtab" data-soon="往期精选">往期</button>
         </nav>
-        <span class="vtop__ic" aria-hidden="true"></span>   <!-- keeps the tabs centred; no search for a weekly list of ~15 -->
+        <!-- 图文 / 视频 (owner, 2026-12-04): 图文 by default, so nothing waits on whether YouTube can be reached -->
+        <button class="vtop__ic vmode" data-vmode aria-label="现在是图文，点一下切换到视频">
+          <svg class="vmode__pics" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-4.5-4.5-8 8"/></svg>
+          <svg class="vmode__video" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>
+        </button>
       </header>
       <div class="vfeed" id="videos-feed"></div>
       <div class="vtoast hidden" id="videos-toast" role="status" aria-live="polite"></div>
@@ -357,7 +361,7 @@
   <script src="press-menu.js?v=20261203-4"></script>
   <script src="edge-back.js?v=20261203-1"></script>
   <script src="script.js?v=20261203-6"></script>
-  <script src="videos.js?v=20261204-5"></script>
+  <script src="videos.js?v=20261204-7"></script>
   <script src="articles.js?v=20261204-8"></script>
   <script src="saved.js?v=20261204-4"></script>
 </body>
