@@ -93,7 +93,7 @@ Signal started as a London event finder. That part remains as the events tab, no
 
 ## Status
 
-A working prototype. The cards on the live site are published without the planned human review (the owner's choice, recorded in the PRD); fields marked "AI 建议" or "AI 判断" are AI judgements. The next step is watching 3 to 5 target readers use it (PRD §4).
+A working prototype. On cards generated automatically by AI, a program checks each quote word for word against the source; the cards have not yet had human review. Fields marked "AI 建议" or "AI 判断" are AI judgements. The next step is watching 3 to 5 target readers use it (PRD §4).
 
 ## Copyright
 
