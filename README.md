@@ -27,82 +27,53 @@ AI 内容多到看不完，其中不少很单薄：转述新闻、从不真正�
 
 ## 能做什么
 
-<table>
-<tr>
-<td width="230"><img src="assets/screenshots/evidence.jpg" width="220" alt="证据卡：关键原话、适合谁、出处"></td>
-<td valign="top">
+### 文章、导读与证据卡
 
-**文章、导读与证据卡**
+帖子（X）、长文和播客，每天早上 8 点自动新增 2 到 3 篇。打开一篇，先看两三句中文导读，再看证据卡：分节导读、关键原话、适合谁、观点出处、有没有推广。每个事实和原话后面都有"原文↗"。点"听导读"，正在读的句子会变色，悬浮的收听条跟着你。
 
-帖子（X）、长文和播客，每天早上 8 点自动新增 2 到 3 篇。打开一篇，先看两三句中文导读，再看证据卡：分节导读、关键原话、适合谁、观点出处、有没有推广。每个事实和原话后面都有"原文↗"，点一下就跳到原文里的那一句。
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/article-guide.jpg" width="240" alt="导读与分节导读"><br><sub>导读与分节导读</sub></td><td align="center" valign="top"><img src="assets/screenshots/article-readalong.jpg" width="240" alt="听导读：正在读的句子变色"><br><sub>听导读：正在读的句子变色</sub></td><td align="center" valign="top"><img src="assets/screenshots/article-evidence.jpg" width="240" alt="证据卡：原话、适合谁、出处"><br><sub>证据卡：原话、适合谁、出处</sub></td></tr></table>
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/reader.jpg" width="220" alt="读原文抽屉"></td>
-<td valign="top">
+### 读原文，对照着读
 
-**读原文，对照着读**
+点任何一处"原文↗"，原文在底部抽屉里打开，直接定位并高亮那一段，不用离开 Signal。抽屉可以停在任意高度，上面看中文导读，下面看英文原文。访客能读开头约 500 词，后面给出原网站的链接。
 
-"读原文"在底部抽屉里打开原文，并定位到引用的句子，不用离开 Signal。抽屉可以停在任意高度，上面看中文导读，下面看英文原文。
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/reader-passage.jpg" width="240" alt="定位并高亮引用的那一段"><br><sub>定位并高亮引用的那一段</sub></td><td align="center" valign="top"><img src="assets/screenshots/reader-half.jpg" width="240" alt="停在一半：导读和原文对照"><br><sub>停在一半：导读和原文对照</sub></td><td align="center" valign="top"><img src="assets/screenshots/reader-end.jpg" width="240" alt="节选结尾：去原网站继续读"><br><sub>节选结尾：去原网站继续读</sub></td></tr></table>
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/listen.jpg" width="220" alt="播放器：极光背景下的中文导读"></td>
-<td valign="top">
+### 收听：自然人声、中英对照、换背景
 
-**收听：自然人声、中英对照、换背景**
+中文导读或英文原文，用自然人声朗读（Google Chirp 3 HD）。迷你播放条跟着你切换页签，也能收成边上的小圆点；全屏播放器打开就是逐段高亮的全文，打开"译"，每段英文下面多一行中文（AI 翻译）。背景可以选纯色、免费授权的照片，或者你自己手机里的图。
 
-中文导读或英文原文，用自然人声朗读（Google Chirp 3 HD）。全屏播放器打开就是逐段高亮的全文；打开"译"，每段英文下面多一行中文（AI 翻译，见顶部第三张图）。迷你播放条跟着你切换页签，也能收成边上的小圆点。背景可以选纯色、免费授权的照片，或者你自己手机里的图。
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/listen-minibar.jpg" width="240" alt="迷你播放条跟着你"><br><sub>迷你播放条跟着你</sub></td><td align="center" valign="top"><img src="assets/screenshots/listen-bilingual.jpg" width="240" alt="英文原文，下面一行中文"><br><sub>英文原文，下面一行中文</sub></td><td align="center" valign="top"><img src="assets/screenshots/listen-background.jpg" width="240" alt="换背景：照片或你自己的图"><br><sub>换背景：照片或你自己的图</sub></td></tr></table>
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/paste.jpg" width="220" alt="粘贴链接分析的结果"></td>
-<td valign="top">
+### 粘贴链接分析
 
-**粘贴链接分析**
+在文章页右上角点链接图标，粘贴任意一篇文章的链接，大约一分钟就得到同样规则的导读和证据卡，标着"AI 即时分析"。生成时可以关掉面板去看别的，好了会提醒你。模型写出的每句原话都逐字核对原文，对不上就删掉；全文可以在本站直接读，结果保存在"我的 · 分析"里。
 
-自己读到的文章，粘贴链接，大约一分钟就得到同样规则的导读和证据卡，标着"AI 即时分析"。模型写出的每句原话都逐字核对原文，对不上就删掉；全文可以在本站直接读，结果保存在"我的 · 分析"里。
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/paste-panel.jpg" width="240" alt="粘贴链接"><br><sub>粘贴链接</sub></td><td align="center" valign="top"><img src="assets/screenshots/paste-working.jpg" width="240" alt="正在读取原文、生成导读"><br><sub>正在读取原文、生成导读</sub></td><td align="center" valign="top"><img src="assets/screenshots/paste-card.jpg" width="240" alt="结果：AI 即时分析的导读和证据卡"><br><sub>结果：AI 即时分析的导读和证据卡</sub></td></tr></table>
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/04-video.jpg" width="220" alt="视频图文模式"></td>
-<td valign="top">
+### 视频：图文 / 视频
 
-**视频：图文 / 视频**
+一屏一条视频（YouTube 和 B 站），上下滑切换。右上角可以切换"图文"和"视频"：**视频**直接播放；**图文**用 YouTube 官方预览图做成可以左右滑的图片，自动用人声读中文导读，也可以听卡片上的英文原话，像刷短视频一样，打不开 YouTube 也能用（中国大陆时区默认图文）。进度条按章节分段，证据卡从底部拉起，视频始终留在视线里。
 
-一屏一条视频（YouTube 和 B 站），上下滑切换。右上角可以切换"图文"和"视频"：**视频**直接播放；**图文**用 YouTube 官方预览图做成可以左右滑的图片，自动用人声读中文导读，也可以听卡片上的英文原话，像刷短视频一样，打不开 YouTube 也能用（中国大陆时区默认图文）。按章节分段的进度条，证据卡从底部拉起。
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/video-reading.jpg" width="240" alt="图文模式：边看图边听导读"><br><sub>图文模式：边看图边听导读</sub></td><td align="center" valign="top"><img src="assets/screenshots/video-evidence.jpg" width="240" alt="拉起证据卡，视频还在上面"><br><sub>拉起证据卡，视频还在上面</sub></td></tr></table>
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/events.jpg" width="220" alt="活动列表"></td>
-<td valign="top">
-
-**活动**
+### 活动
 
 AI 相关的线下活动，先选国家（中国、英国、美国）再选城市。伦敦的活动自动抓取，北京、上海、深圳、杭州、纽约、硅谷是人工整理的。
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/mine.jpg" width="220" alt="我的页面"></td>
-<td valign="top">
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/events-list.jpg" width="240" alt="活动列表"><br><sub>活动列表</sub></td><td align="center" valign="top"><img src="assets/screenshots/events-place.jpg" width="240" alt="两级地点选择"><br><sub>两级地点选择</sub></td><td align="center" valign="top"><img src="assets/screenshots/events-detail.jpg" width="240" alt="活动详情"><br><sub>活动详情</sub></td></tr></table>
 
-**我的**
+### 我的
 
 收藏的文章、视频和活动的概览，以及你让 Signal 分析过的文章，数据只存在你的浏览器里。在任何列表上长按卡片，可以收藏、取消收藏或标为不感兴趣；从列表页左边缘右滑可以返回。
 
-</td>
-</tr>
-</table>
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/mine-overview.jpg" width="240" alt="收藏概览"><br><sub>收藏概览</sub></td><td align="center" valign="top"><img src="assets/screenshots/mine-press.jpg" width="240" alt="长按：取消收藏"><br><sub>长按：取消收藏</sub></td></tr></table>
 
-**图片**：每张图先判断形状和边缘颜色，再决定怎么放（用它自己的底色填充、完整显示，或者只在图小的时候裁切）。卡片用到的图片（分享图、头像、YouTube 预览图）在本站存一份小图，任何网络下都能秒开，原图地址作为备用。
+### 图片和 iPad
 
-**iPad**：文章列表和正文左右分栏，正文可以一键展开到全宽；横屏时底部导航变成左侧导航栏，视频页的证据卡放在视频旁边。
+每张图先判断形状和边缘颜色，再决定怎么放（用它自己的底色填充、完整显示，或者只在图小的时候裁切）。卡片用到的图片（分享图、头像、YouTube 预览图）在本站存一份小图，任何网络下都能秒开，原图地址作为备用。
+
+iPad 上文章列表和正文左右分栏，正文可以一键展开到全宽；横屏时底部导航变成左侧导航栏，视频页的证据卡放在视频旁边。
 
 ![iPad 横屏：左侧导航栏、文章列表和正文左右分栏](assets/screenshots/ipad.jpg)
 
