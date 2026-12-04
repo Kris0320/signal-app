@@ -2,13 +2,24 @@
 
 [中文](README.md) | **English**
 
-A selection of frontier AI content for Chinese-first readers, updated every morning. Each article and video comes with a short Chinese guide and an evidence card: every fact and quote points to the exact place in the source, one tap away. Signal gives no score; the reader decides whether it is worth their time.
+A selection of frontier AI content for Chinese-first readers, updated every morning. Each article and video comes with a short Chinese guide and an evidence card: every fact and quote points to the exact place in the source, one tap away. For an article you found yourself, paste its link and get the same guide and evidence card on the spot. The reader decides whether it is worth their time.
 
 **[Live demo](https://signal-app-blush.vercel.app)** · Built for phone and iPad (add it to the home screen to use it like an app). The interface is in Chinese.
 
 | Articles | Guide and evidence card | Listening, bilingual | Videos, picture mode |
 |---|---|---|---|
 | ![The articles list: today's lead item and the daily additions](assets/screenshots/01-articles.jpg) | ![An article: the Chinese guide, section guide and the button to read the original](assets/screenshots/02-article.jpg) | ![The player reading the English original, with an AI translation under each passage](assets/screenshots/03-player.jpg) | ![A video in picture mode: YouTube's preview pictures, the guide read aloud, the quotes](assets/screenshots/04-video.jpg) |
+
+## What it solves
+
+| Pain point | What Signal does |
+|---|---|
+| Too much AI content; no way to tell before opening whether it is worth the time | A two- or three-sentence Chinese guide first, then an evidence card: the facts, the actual quotes, any promotion, where claims come from, who it suits |
+| AI summaries can make things up | Every fact and quote links to its exact place in the source (a timestamp in a video, a sentence in an article); quotes a model writes are checked word for word against the source and dropped if they do not match |
+| The best material is in English and slow to read | The Chinese guide comes first; the English original can show a Chinese line under each passage (AI translation) or be read aloud in a natural voice |
+| YouTube and overseas sites are out of reach (mainland China) | Card pictures are stored as small copies on the site; videos have a picture mode that shows YouTube's own preview pictures and reads the guide and quotes aloud, playing on its own like a short-video feed; it is the default in mainland China time zones |
+| An article you found yourself needs a quick judgement too | Paste any article link: a guide and evidence card by the same rules, on the spot, and the full text readable in place |
+| Only spare minutes | Built for phone and iPad; listen without looking, with a mini player that follows you between tabs |
 
 ## Why I built it
 
