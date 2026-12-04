@@ -27,82 +27,53 @@ There is more AI content than anyone can watch or read, and much of it is thin: 
 
 ## What it does
 
-<table>
-<tr>
-<td width="230"><img src="assets/screenshots/evidence.jpg" width="220" alt="Evidence card: quotes, audience, sources"></td>
-<td valign="top">
+### Articles, guides and evidence cards
 
-**Articles, guides and evidence cards**
+Posts (X), long-form articles and podcasts; two or three new cards every morning at 08:00 Beijing time. An article opens to a short Chinese guide, then its evidence card: a section guide, the key quotes, who it suits, where its claims come from, and any promotion. Every fact and quote has a "原文↗" link. Tap 听导读 and the sentence being read changes colour, with a floating player following you.
 
-Posts (X), long-form articles and podcasts; two or three new cards every morning at 08:00 Beijing time. An article opens to a short Chinese guide, then its evidence card: a section guide, the key quotes, who it suits, where its claims come from, and any promotion. Every fact and quote has a "原文↗" link that jumps to that sentence in the source.
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/article-guide.jpg" width="240" alt="The guide and section guide"><br><sub>The guide and section guide</sub></td><td align="center" valign="top"><img src="assets/screenshots/article-readalong.jpg" width="240" alt="Listening: the sentence being read is highlighted"><br><sub>Listening: the sentence being read is highlighted</sub></td><td align="center" valign="top"><img src="assets/screenshots/article-evidence.jpg" width="240" alt="Evidence card: quotes, audience, sources"><br><sub>Evidence card: quotes, audience, sources</sub></td></tr></table>
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/reader.jpg" width="220" alt="Reading drawer"></td>
-<td valign="top">
+### Read the original side by side
 
-**Read the original side by side**
+Tap any "原文↗" and the original opens in a drawer at the bottom, scrolled to that passage and highlighted, without leaving Signal. The drawer stays at any height: the Chinese guide above, the English original below. Visitors can read the opening (about 500 words), then follow a link to the original site.
 
-"Read the original" opens the source in a drawer at the bottom, at the quoted sentence, without leaving Signal. The drawer stays at any height: the Chinese guide above, the English original below.
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/reader-passage.jpg" width="240" alt="At the quoted passage, highlighted"><br><sub>At the quoted passage, highlighted</sub></td><td align="center" valign="top"><img src="assets/screenshots/reader-half.jpg" width="240" alt="Half height: guide and original side by side"><br><sub>Half height: guide and original side by side</sub></td><td align="center" valign="top"><img src="assets/screenshots/reader-end.jpg" width="240" alt="End of the excerpt: continue on the original site"><br><sub>End of the excerpt: continue on the original site</sub></td></tr></table>
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/listen.jpg" width="220" alt="Player: Chinese guide over an aurora background"></td>
-<td valign="top">
+### Listening: natural voice, bilingual, backgrounds
 
-**Listening: natural voice, bilingual, backgrounds**
+The Chinese guide or the English original, read aloud in a natural voice (Google Chirp 3 HD). A mini player follows you between tabs and tucks into a disc at the edge; the full player opens on the read-along text, and with 译 on each English passage gets a Chinese line under it (AI translation). The background can be a plain colour, an openly licensed photo, or your own picture.
 
-The Chinese guide or the English original, read aloud in a natural voice (Google Chirp 3 HD). The full player opens on the read-along text; with 译 on, each English passage gets a Chinese line under it (AI translation; third picture at the top). A mini player follows you between tabs and tucks into a disc at the edge. The background can be a plain colour, an openly licensed photo, or your own picture.
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/listen-minibar.jpg" width="240" alt="The mini player follows you"><br><sub>The mini player follows you</sub></td><td align="center" valign="top"><img src="assets/screenshots/listen-bilingual.jpg" width="240" alt="English original, Chinese line under it"><br><sub>English original, Chinese line under it</sub></td><td align="center" valign="top"><img src="assets/screenshots/listen-background.jpg" width="240" alt="Backgrounds: photos or your own picture"><br><sub>Backgrounds: photos or your own picture</sub></td></tr></table>
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/paste.jpg" width="220" alt="A pasted article, analysed"></td>
-<td valign="top">
+### Paste a link
 
-**Paste a link**
+Tap the link icon at the top of Articles and paste any article's link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". You can close the panel and read something else meanwhile; a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match; the full text reads in place, and the result is kept under 我的 · 分析.
 
-For an article you found yourself, paste its link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". Every quote the model writes is checked word for word against the article and dropped if it does not match; the full text reads in place, and the result is kept under 我的 · 分析.
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/paste-panel.jpg" width="240" alt="Paste a link"><br><sub>Paste a link</sub></td><td align="center" valign="top"><img src="assets/screenshots/paste-working.jpg" width="240" alt="Reading the article, writing the guide"><br><sub>Reading the article, writing the guide</sub></td><td align="center" valign="top"><img src="assets/screenshots/paste-card.jpg" width="240" alt="The result: an on-the-spot guide and evidence card"><br><sub>The result: an on-the-spot guide and evidence card</sub></td></tr></table>
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/04-video.jpg" width="220" alt="Video in picture mode"></td>
-<td valign="top">
+### Videos: picture mode or video
 
-**Videos: picture mode or video**
+One video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up with the video still in view.
 
-One video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up from the bottom.
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/video-reading.jpg" width="240" alt="Picture mode: pictures while the guide is read"><br><sub>Picture mode: pictures while the guide is read</sub></td><td align="center" valign="top"><img src="assets/screenshots/video-evidence.jpg" width="240" alt="The evidence card pulled up, video above"><br><sub>The evidence card pulled up, video above</sub></td></tr></table>
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/events.jpg" width="220" alt="Events list"></td>
-<td valign="top">
-
-**Events**
+### Events
 
 AI events by country (China, UK, US), then city. London is fetched automatically; Beijing, Shanghai, Shenzhen, Hangzhou, New York and Silicon Valley are curated by hand.
 
-</td>
-</tr>
-<tr>
-<td width="230"><img src="assets/screenshots/mine.jpg" width="220" alt="The Me page"></td>
-<td valign="top">
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/events-list.jpg" width="240" alt="Events"><br><sub>Events</sub></td><td align="center" valign="top"><img src="assets/screenshots/events-place.jpg" width="240" alt="Two-step place picker"><br><sub>Two-step place picker</sub></td><td align="center" valign="top"><img src="assets/screenshots/events-detail.jpg" width="240" alt="An event"><br><sub>An event</sub></td></tr></table>
 
-**Me (我的)**
+### Me (我的)
 
 An overview of saved articles, videos and events, and the articles you had Signal analyse, kept in the browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
 
-</td>
-</tr>
-</table>
+<table><tr><td align="center" valign="top"><img src="assets/screenshots/mine-overview.jpg" width="240" alt="Saved overview"><br><sub>Saved overview</sub></td><td align="center" valign="top"><img src="assets/screenshots/mine-press.jpg" width="240" alt="Long press: unsave"><br><sub>Long press: unsave</sub></td></tr></table>
 
-**Pictures**: each picture is placed by its shape and edge colour (filled with its own background, shown whole, or cropped only when small). Small copies of the pictures cards show (share images, account pictures, YouTube preview pictures) are kept on the site, so they appear quickly on any network, with the original address as a fallback.
+### Pictures and iPad
 
-**iPad**: the list and the open article sit side by side, and the article can widen to full width; in landscape the tab bar becomes a rail on the left and the video's evidence card sits beside the video.
+Each picture is placed by its shape and edge colour (filled with its own background, shown whole, or cropped only when small). Small copies of the pictures cards show (share images, account pictures, YouTube preview pictures) are kept on the site, so they appear quickly on any network, with the original address as a fallback.
+
+On iPad the list and the open article sit side by side, and the article can widen to full width; in landscape the tab bar becomes a rail on the left and the video's evidence card sits beside the video.
 
 ![iPad landscape: the rail on the left, the list and the article side by side](assets/screenshots/ipad.jpg)
 
