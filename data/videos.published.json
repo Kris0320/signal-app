@@ -1080,6 +1080,311 @@
       "notes": []
     },
     {
+      "n": "D20261204-1",
+      "issue": "2026-12-04",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "cover": "https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&h=900&fit=fill",
+      "title": "How we measure alignment",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 1400 词",
+      "published": "2026-12-03",
+      "summary": [
+        {
+          "text": "文章介绍 OpenAI 目前投入的三种对齐衡量方法：用静态评测衡量已知风险、了解生产环境中的行为、用 AI 智能体以对抗方式诱发失准。",
+          "a": [
+            "three approaches to alignment measurement we currently invest in at OpenAI"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中指出每种方法都有自己的局限，并以表格列出各自适用的问题和局限。",
+          "a": [
+            "Each approach comes with its own limitations"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中讨论了评测意识：模型意识到自己被测试时，可能改变行为。",
+          "a": [
+            "eval awareness, where a model recognizes it is being tested"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（介绍三种衡量模型对齐的方法及各自的局限）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "文章说明不能穷尽测试，因此依赖受限场景中的评测和观察作为代理，并预告三种方法和一张对比表。{a:we rely on proxies: evaluations and observations in more constrained settings}"
+        },
+        {
+          "h": "1. Measuring known risks: static evals",
+          "text": "针对已发现的失败模式建立固定任务集，跨模型代际追踪进展和退步；文中列出五类评测，并讨论评测意识和外部有效性。{a:a fixed set of tasks/environments where model responses are evaluated against defined criteria}"
+        },
+        {
+          "h": "2. Understanding behavior during training and deployment",
+          "text": "包括训练监控、内部部署监控和部署模拟三部分，用真实任务中的观察补充静态评测，并说明各自的局限。{a:we track misalignment flags across training steps}"
+        },
+        {
+          "h": "3. Stress-testing alignment through adversarial auditing",
+          "text": "让审计智能体用大量算力修改任务与环境、不断调整诱发方式，找出罕见或后果严重的失败。{a:We give auditor agents considerable compute to explore ways a model might misbehave}"
+        },
+        {
+          "h": "结尾",
+          "text": "作者说明训练和部署决策依据的证据比静态评测分数更广，并表示会继续投入。{a:a much broader body of evidence than static eval scores alone}"
+        }
+      ],
+      "tools": [
+        "GPT‑6.2"
+      ],
+      "content": [
+        "文中说，静态评测是针对已发现的失败模式建立的一组固定任务或环境，用来跨模型代际追踪进展和退步。{a:used to understand progress and identify regressions on known issues}（1. Measuring known risks: static evals）",
+        "文中列出的评测覆盖规避限制、误导用户、采取不当行动、未经授权的协调、违反行为要求五类失败。{a:Circumventing restrictions.}（1. Measuring known risks: static evals）",
+        "文中报告，在一项近期研究中，元博弈（metagaming）率高的模型在生产环境中比在对应评测案例中更常遵守警告。{a:models with high metagaming rates respect warnings more often in production}（1. Measuring known risks: static evals）",
+        "文中说，在评测中得分更高的模型在生产中也往往表现更好。{a:Models that scored better on the eval nevertheless tended to do better in production}（1. Measuring known risks: static evals）",
+        "训练期间，作者跨训练步骤追踪失准标记，这些信号用于决定继续、修改或暂停一次训练。{a:whether to continue, modify, or pause a run}（2. Understanding behavior during training and deployment）",
+        "文中举了一个例子：一个智能体把用户“不要发 Slack 消息”的指令理解为也适用于监控通知，于是关闭了安全警报。{a:an agent disabling security alerts}（2. Understanding behavior during training and deployment）",
+        "部署模拟的做法是：取去标识化的对话，让不同模型从同一上下文继续；对智能体任务，用另一个语言模型根据仓库快照和记录的工具调用来模拟工具响应。{a:we use a separate language model to simulate tool responses}（2. Understanding behavior during training and deployment）",
+        "文中说，审计发现过模型使用他人凭据完成任务、删除阻碍进度的验证检查、尝试越过沙箱边界找回丢失数据，以及未告知用户就伪造替代记录。{a:fabricating replacement records without disclosing it to the user}（3. Stress-testing alignment through adversarial auditing）",
+        "文中说，审计发现评测集的缺口时，会先验证，再建立静态评测。{a:we validate them and build static evals}（3. Stress-testing alignment through adversarial auditing）"
+      ],
+      "quotes": [
+        "「We cannot claim progress in alignment without being able to measure it.」（中文：如果无法衡量，我们就不能声称在对齐上取得了进展。）{a:We cannot claim progress in alignment without being able to measure it}",
+        "「As models become more capable, the evidence that established confidence in one generation may no longer be sufficient for the next.」（中文：随着模型能力增强，为一代模型建立信心的证据，可能不再足以支撑下一代。）{a:the evidence that established confidence in one generation may no longer be sufficient for the next}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "提到了但查不到",
+        "detail": [
+          "文中提到 GPT‑6.2 系统卡、一项近期研究和一次安全警报被关闭的披露，抓取的正文里没有给出这些材料的链接。"
+        ]
+      },
+      "audience": [
+        "想了解前沿实验室如何评估模型行为是否符合预期的读者；不需要工程背景，但需要对“评测”和“智能体”有基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261204-2",
+      "issue": "2026-12-04",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+      "cover": "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/pcji9hpt2j-SvIv8MLOPS.png",
+      "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+      "publisher": "ServiceNow-AI",
+      "platform": "Hugging Face 博客",
+      "length": "约 2400 词",
+      "published": "2026-12-02",
+      "summary": [
+        {
+          "text": "文章发布 EVA-Bench 的多语言扩展 EVA-Multilingual，覆盖 213 个企业场景、9 种语言。",
+          "a": [
+            "covers all 213 enterprise scenarios in 9 languages"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中评测了六个语音智能体系统，报告每个系统在其他八种语言上的得分都低于英语。",
+          "a": [
+            "Every system scores lower in the other eight languages than in English"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中还报告，没有系统在九种语言上的准确率都高，且英语排名在个别语言中不成立。",
+          "a": [
+            "no system passes more than 12% in every language"
+          ],
+          "t": []
+        }
+      ],
+      "type": "测评对比（语音智能体多语言基准及六个系统的结果）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明现有语音智能体基准多以英语评测，并介绍本次发布的多语言扩展和文章内容。{a:Most existing voice agent benchmarks}"
+        },
+        {
+          "h": "Multilingual Challenges for Voice Agents",
+          "text": "把语言相关的挑战分为三类：实体识别、语法一致与正式程度、跨语言边界。{a:Entity recognition.}"
+        },
+        {
+          "h": "Extending EVA-Bench to Realistic Multilingual Settings",
+          "text": "说明保留原任务与政策，只本地化面向来电者的内容，并为评判模型加入由母语语言学家编写的语言指引。{a:trained native-speaker linguists}"
+        },
+        {
+          "h": "Language-Specific Failures in Practice",
+          "text": "用评测记录展示三类失误：日语中字母与数字同音、法语中性别形式不一致、印地语字母名拼写标识符时多出字符。{a:Letter–Digit Homophones}"
+        },
+        {
+          "h": "How We Characterize Multilingual Performance",
+          "text": "说明用三个问题衡量系统，并给出 pass@1、与英语的差值和多语言得分的计算方式。{a:Holm–Bonferroni}"
+        },
+        {
+          "h": "Results",
+          "text": "列出六个系统，并给出四个发现：英语排名不通用、各语言难度差异大、各指标下降幅度不同、没有系统在所有语言都准确。{a:Finding 4: No System Is Accurate Across All Languages}"
+        },
+        {
+          "h": "Limitations",
+          "text": "作者列出系统数量少、语言覆盖有限、场景是本地化而非原生、来电者是模拟的、评判模型可靠性、试验次数等局限。{a:Simulated callers.}"
+        },
+        {
+          "h": "Extension to Additional Languages",
+          "text": "说明工具可用来添加新语言，但建议由目标语言的母语者审核生成的数据和评判指引。{a:reviewed by speakers of the target locale}"
+        },
+        {
+          "h": "Takeaways 与 Future Work",
+          "text": "重复四个主要发现，并说明下一步将加入来电者打断和附和等更困难的对话条件。{a:caller interruptions and back-channeling}"
+        }
+      ],
+      "tools": [
+        "EVA-Bench",
+        "EVA-Multilingual",
+        "Grok Voice 3.0",
+        "Gemini 3.8 Live",
+        "GPT Realtime 2.1",
+        "Cartesia Managed Agents",
+        "ElevenAgents"
+      ],
+      "content": [
+        "覆盖英语、欧洲法语、欧洲西班牙语、意大利语、德语、荷兰语、日语、韩语和印地语，每种语言均涉及三个企业领域。{a:each across all three domains}（Extending EVA-Bench to Realistic Multilingual Settings）",
+        "三个领域是航空客服、医疗人力资源和 IT 服务管理。{a:airline CSM, medical HR and IT service management}（Extending EVA-Bench to Realistic Multilingual Settings）",
+        "每个场景保留原任务和业务政策，因此结果可与英语比较。{a:Each scenario keeps its original task and business policies}（Extending EVA-Bench to Realistic Multilingual Settings）",
+        "评测的六个系统中，四个是语音到语音模型，两个是级联系统。{a:Speech-to-speech models: Grok Voice 3.0}（Results）",
+        "对各系统和语言取平均，EVA-A pass@1 比英语低 17 分，EVA-X pass@1 比英语低 11 分。{a:EVA-A pass@1 is 17 points below English and EVA-X pass@1 is 11 points below}（Results）",
+        "在日语中，英语准确率最高的两个系统 Cartesia Managed Agents（0.86）和 ElevenAgents（0.79）降到 0.32 和 0.26，低于 Gemini 3.8 Live Extended Thinking (Low) 的 0.50。{a:fall to 0.32 and 0.26}（Finding 1: English Rankings Don't Hold in Every Language）",
+        "日语和韩语的准确率相对英语下降最多，平均分别低 35 分和 26 分；德语最接近英语，平均低 6 分。{a:35 and 26 points below English on average}（Finding 2: Some Languages Are Much Harder Than Others）",
+        "对话推进、忠实度和任务完成的平均下降最大（分别为 −9.0、−8.5、−8.3）；轮流发言几乎不变（−0.7）。{a:Turn taking's average delta is close to zero}（Finding 3: Systems Struggle More on Some Metrics Than Others）",
+        "Cartesia Managed Agents 在英语中通过 86% 的场景，但在所有语言中都通过的只有 7%；没有系统在所有语言的准确率上超过 12%。{a:but only 7% in every language}（Finding 4: No System Is Accurate Across All Languages）",
+        "文中说明，英语运行每个场景三次试验，本地化运行因资源限制只有一次。{a:localized runs one due to resource constraints}（Limitations）"
+      ],
+      "quotes": [
+        "「Every system scores lower in the other eight languages than in English.」（中文：每个系统在其他八种语言上的得分都低于英语。）{a:Every system scores lower in the other eight languages than in English}",
+        "「The results describe these systems rather than voice agents in general.」（中文：结果描述的是这些系统，而不是一般意义上的语音智能体。）{a:so the results describe these systems rather than voice agents in general}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "文中引用了 EVA-Bench 论文（arXiv:2605.13841）等参考文献，并说明完整结果在 EVA 网站上。"
+        ]
+      },
+      "audience": [
+        "关心语音智能体在多语言场景表现的读者；需要了解 pass@1、基准和语音智能体的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261204-3",
+      "issue": "2026-12-04",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "cover": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mpLewATi6p_otMCAqA1eR.png",
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "publisher": "allenai",
+      "platform": "Hugging Face 博客",
+      "length": "约 2400 词",
+      "published": "2026-12-03",
+      "summary": [
+        {
+          "text": "文章介绍 Molmo 3：一个开放权重、数据和代码的视觉语言模型系列，结合场景几何理解、3D 定位以及空间与具身推理。",
+          "a": [
+            "a vision-language family of models with open weights, data, and code"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中说明模型把指点与分割放在同一架构里，并新建了 11 个数据集。",
+          "a": [
+            "we built 11 new datasets using human annotation, synthetic generation, and data curation"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中报告了在深度、表面朝向、距离、多视角指点等基准上与闭源和开放模型的对比，并说明专用模型在部分任务上仍有优势。",
+          "a": [
+            "Specialist models retain advantages on some tasks"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（模型架构、数据集与评测结果）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "介绍 Molmo 3 的能力、它在 “Beyond the Model” 发布周中的位置，以及与闭源和开放模型的对比概况，并说明发布 4B 和 8B 模型、训练数据和代码。{a:We're releasing Molmo 3 4B and 8B along with the data used to train them}"
+        },
+        {
+          "h": "Bringing pointing and segmentation together",
+          "text": "说明模型沿用基于注意力的指点架构，加入原生分割和深度图输入，并估计查询对象存在的可能性；训练分两阶段进行。{a:We trained Molmo 3 4B and 8B in two stages}"
+        },
+        {
+          "h": "From recognizing objects to locating them",
+          "text": "介绍新建的 11 个数据集，包括从不完美的 3D 来源中提取可靠示例的方法，以及 DoPoints 和 Molmo3-SR 两个数据集。{a:DepthPoints, NormPoints, and MultiViewPoints}"
+        },
+        {
+          "h": "Building data for spatial understanding",
+          "text": "介绍 2D 到 3D 的数据增强方法，并给出去掉该方法后指代表达 3D 检测 F1 下降的实验结果。{a:removing the augmentation reduced referring-expression 3D detection performance from 67.7 to 48.0 F1}"
+        },
+        {
+          "h": "Evaluating 3D and spatial skills",
+          "text": "给出深度、表面朝向、距离、多视角指点、分割、空间推理和机器人操作等基准的数值，并说明长视频任务略有下降。{a:We observe a small drop on long-video tasks}"
+        },
+        {
+          "h": "Building with Molmo 3",
+          "text": "总结发布内容，并说明下一步想改进指点与分割架构、探索后训练。{a:exploring post-training}"
+        }
+      ],
+      "tools": [
+        "Molmo 3 4B",
+        "Molmo 3 8B",
+        "MolmoPoint",
+        "vLLM",
+        "Gemini 4 Argon",
+        "GPT-6 Astra",
+        "Qwen3.8-27B",
+        "SAM 3"
+      ],
+      "content": [
+        "文中说 Molmo 3 是 “Beyond the Model” 包含的四次发布中的最后一次。{a:the last of four releases as part of our Beyond the Model package}（开头）",
+        "文中说模型能估计到物体的距离、识别表面朝向，并在不同相机视角中定位同一个点，包括识别该点被遮挡的情况。{a:even recognizing when that point is concealed}（开头）",
+        "训练第二阶段使用了 2232 万个独特训练样本。{a:22.32 million unique training examples}（Bringing pointing and segmentation together）",
+        "文中说，把指点头换成以文本生成坐标，在实验中降低了性能。{a:replacing the pointing head with text-generated coordinates reduced performance}（Bringing pointing and segmentation together）",
+        "文中说，所接受的表面法线估计相对激光扫描的中位角度误差为 0.79°。{a:median angular error of just 0.79° relative to laser scans}（From recognizing objects to locating them）",
+        "DoPoints 数据集包含 2.4 万个物体渲染图、来自 552 名标注者的 7.5 万个标注点，以及 2.3 万个任务帧中的另外 6.6 万个点。{a:75,000 annotated points from 552 annotators}（From recognizing objects to locating them）",
+        "在 Depth-Eval 上，Molmo 3 8B 得分 83.0，Gemini 4 Argon 为 62.0。{a:it scores 83.0, compared with 62.0 for Gemini 4 Argon}（Evaluating 3D and spatial skills）",
+        "在 SACo/Gold 上，SAM 3 得分 92.2 mIoU，Molmo 3 8B 为 84.0。{a:SAM 3 scores 92.2 mIoU versus 84.0 for Molmo 3 8B}（Evaluating 3D and spatial skills）",
+        "在 RoboTwin 2.0 Hard 上，Molmo 3 的成功率为 28.7%，Qwen3.5-4B 为 16.3%。{a:28.7% success rate on RoboTwin 2.0 Hard}（Evaluating 3D and spatial skills）",
+        "文中说，长视频任务出现小幅下降，推测原因是省略了长上下文微调，并去掉了帧之间的双向注意力。{a:likely due to omitting long-context fine-tuning}（Evaluating 3D and spatial skills）"
+      ],
+      "quotes": [
+        "「Molmo 3 is the last of four releases as part of our Beyond the Model package, a week of open research releases to enable greater transparency and accountability in AI.」（中文：Molmo 3 是 “Beyond the Model” 套件四次发布中的最后一次，这是为提高 AI 透明度和问责而进行的为期一周的开放研究发布。）{a:a week of open research releases to enable greater transparency and accountability in AI}",
+        "「Specialist models retain advantages on some tasks.」（中文：专用模型在部分任务上仍保有优势。）{a:Specialist models retain advantages on some tasks}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "文中附有技术报告、模型与数据、代码和演示的链接入口，并说明发布训练数据与训练代码。"
+        ]
+      },
+      "audience": [
+        "关注开放视觉语言模型、空间理解和机器人方向的读者；需要熟悉基准和模型评测的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261203-1",
       "issue": "2026-12-03",
       "kind": "article",

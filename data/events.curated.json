@@ -153,25 +153,6 @@
       "format": "In person"
     },
     {
-      "id": "hdx:8887832519200",
-      "city": "Beijing",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/8887832519200",
-      "title": "AI 重塑创意生产力——OPC 模式与智能体应用交流会",
-      "desc": "活动行上的 AI 活动。主办方在活动行上的名称：北京数字创意产业协会。",
-      "date": "2026-12-02T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "海淀 中关村AI北纬社区D2-1三层路演厅",
-      "area": "北京",
-      "price": null,
-      "tags": [
-        "交流会"
-      ],
-      "format": "In person",
-      "image": "https://wimg.huodongxing.com/logo/202611/8887832519200/746170638351381_v2.jpg@!wmlogo"
-    },
-    {
       "id": "hdx:6888139615711",
       "city": "Shanghai",
       "source": "HDX",
