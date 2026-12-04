@@ -65,12 +65,35 @@
         const res = await fetch(url, { cache: "no-cache" });
         if (res.ok) {
           const json = await res.json();
-          return { sample: json.sample, articles: (json.videos || []).filter(v => v.kind === "article") };
+          const articles = (json.videos || []).filter(v => v.kind === "article");
+          await useStoredThumbs(articles);
+          return { sample: json.sample, articles };
         }
       } catch { /* try the next one */ }
     }
     return { sample: true, articles: [] };
   }
+
+  // Stored thumbnails (owner's decision, 2026-12-04; scripts/thumbs/build.mjs): small copies, on Signal's own site, of
+  // the pictures published cards show, because some networks (mainland China) wait 10+ seconds for the sites' own
+  // image hosts. The card keeps the original address (cover_src, avatar_src) for the relay and the abstract-cover
+  // rule; the picture shown is the stored copy when there is one.
+  const thumbOrig = new Map();   // stored copy -> original address
+  let thumbs = null;
+  async function useStoredThumbs(articles) {
+    if (!thumbs) {
+      try { thumbs = await fetch("data/thumbs.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})); } catch { thumbs = {}; }
+      for (const [u, f] of Object.entries(thumbs)) thumbOrig.set(f, u);
+      for (const k of Object.keys(LOGOS)) LOGOS[k] = thumbs[LOGOS[k]] || LOGOS[k];
+      for (const k of Object.keys(BRAND_MARKS)) BRAND_MARKS[k] = thumbs[BRAND_MARKS[k]] || BRAND_MARKS[k];
+    }
+    for (const a of articles) for (const f of ["cover", "avatar", "brand_mark"]) {
+      if (!a[f] || a[`${f}_src`]) continue;
+      a[`${f}_src`] = a[f];
+      if (thumbs[a[f]]) a[f] = thumbs[a[f]];
+    }
+  }
+  const origOf = src => thumbOrig.get(src) || src;
 
   // ----------------------------------------------------------
   // List
@@ -122,13 +145,13 @@
   //   Brand marks are the sources' own icons, linked like the share images, never copied.
   // ----------------------------------------------------------
   const ABSTRACT_COVERS = [/the-demand-for-frontier-intelligence-cover/];  // brand art without content (OpenAI)
-  const isAbstract = a => !!a.cover && (a.cover_ok === false || ABSTRACT_COVERS.some(re => re.test(a.cover)));
+  const isAbstract = a => !!a.cover && (a.cover_ok === false || ABSTRACT_COVERS.some(re => re.test(a.cover_src || a.cover)));
   // Lead pictures that did not arrive on this network (owner, 2026-12-03: on some VPNs one image host is out of
   // reach while others load). The lead slot then goes to an article whose picture has already loaded.
   // Before giving up on the lead picture, the page asks for it once more through our own relay (api/img.js, owner's
   // decision 2026-12-03), which fetches it live from the site; only if that fails too does the lead move.
   const badCovers = new Set(), readyCovers = new Set(), warming = new Set(), relayCovers = new Set();
-  const coverSrc = c => (relayCovers.has(c) ? `/api/img?u=${encodeURIComponent(c)}` : c);
+  const coverSrc = c => (relayCovers.has(c) ? `/api/img?u=${encodeURIComponent(origOf(c))}` : c);
   const goodCover = a => !!a.cover && !isAbstract(a) && !badCovers.has(a.cover);
   const BRAND_MARKS = {
     "OpenAI": "https://openai.com/apple-icon.png",
@@ -155,7 +178,7 @@
   // With an original address (orig), a picture its host will not deliver on this network is asked for once through
   // Signal's own relay (api/img.js, published pictures only) before the tile; one that hangs (img-timeout.js marks it)
   // goes to the relay at once, since retrying the same host would only hang again (owner, 2026-12-03: mainland China).
-  const fallback = (a, cls, orig = "") => `${orig ? `data-orig="${esc(orig)}" ` : ""}onerror="const o=this.dataset.orig;if(o&&!this.dataset.relay&&(this.dataset.timedout||!this.crossOrigin)){this.dataset.relay=1;this.removeAttribute('crossorigin');this.src='/api/img?u='+encodeURIComponent(o)}else if(this.crossOrigin){this.removeAttribute('crossorigin');this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'}else{const f=this.closest('.art-art');f.outerHTML=f.dataset.tile}"`;
+  const fallback = (a, cls, orig = "") => `${orig ? `data-orig="${esc(origOf(orig))}" ` : ""}onerror="const o=this.dataset.orig;if(o&&!this.dataset.relay&&(this.dataset.timedout||!this.crossOrigin)){this.dataset.relay=1;this.removeAttribute('crossorigin');this.src='/api/img?u='+encodeURIComponent(o)}else if(this.crossOrigin){this.removeAttribute('crossorigin');this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'}else{const f=this.closest('.art-art');f.outerHTML=f.dataset.tile}"`;
   // The picture for an item. Big frames (featured, detail) only ever get a content image.
   const artHtml = (a, cls = "", thumb = false) => {
     const tileAttr = `data-tile="${esc(tileHtml(a, cls))}"`;
