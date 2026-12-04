@@ -1,0 +1,96 @@
+# Signal
+
+[中文](README.md) | **English**
+
+A selection of frontier AI content for Chinese-first readers, updated every morning. Each article and video comes with a short Chinese guide and an evidence card: every fact and quote points to the exact place in the source, one tap away. Signal gives no score; the reader decides whether it is worth their time.
+
+**[Live demo](https://signal-app-blush.vercel.app)** · Built for phone and iPad (add it to the home screen to use it like an app). The interface is in Chinese.
+
+| Articles | Guide and evidence card | Listening, bilingual | Videos, picture mode |
+|---|---|---|---|
+| ![The articles list: today's lead item and the daily additions](assets/screenshots/01-articles.jpg) | ![An article: the Chinese guide, section guide and the button to read the original](assets/screenshots/02-article.jpg) | ![The player reading the English original, with an AI translation under each passage](assets/screenshots/03-player.jpg) | ![A video in picture mode: YouTube's preview pictures, the guide read aloud, the quotes](assets/screenshots/04-video.jpg) |
+
+## Why I built it
+
+There is more AI content than anyone can watch or read, and much of it is thin: repackaged news, tutorials that never run anything, product names read wrong. The best first-hand material (lab blogs, researchers' posts, long interviews) is mostly in English. Signal picks a few items each day and shows what the source actually contains before you spend time on it: a two- or three-sentence guide; the facts and short quotes, each linked to the timestamp or sentence it comes from; any promotion in it; where its claims come from; and who it suits. No score, no ranking; the conclusion is the reader's.
+
+## What it does
+
+- **Articles**: posts (X), long-form articles and podcasts. Two or three new cards arrive every morning at 08:00 Beijing time. The day's lead item gets a large picture, the rest are compact rows, each saying when the source was published. An article opens to its guide and evidence card; "read the original" opens the source at the quoted sentence in a drawer that can stay at any height, so the Chinese guide and the English original can be read side by side.
+- **Listening**: the Chinese guide or the English original, read in a natural voice (Google Chirp 3 HD). A mini player follows you between tabs and tucks into a disc at the edge; the full player opens on the read-along text. With 译 on, each English passage gets a Chinese line under it (AI translation, made on request). The background can be a plain colour, one of a few openly licensed photos, or your own picture.
+- **Paste a link**: paste any article's link and Signal writes a guide and evidence card on the spot, by the same rules, with every quote checked word for word against the article.
+- **Videos**: one video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses how YouTube videos appear:
+  - **video** plays them;
+  - **picture mode** shows YouTube's own preview pictures as a swipeable slideshow, reads the Chinese guide aloud on its own, and can read the card's English quotes, for networks where YouTube cannot be reached (it is the default in mainland China time zones).
+  - Both have a chapter progress bar, and the evidence card pulls up from the bottom with the video still in view.
+- **Events**: AI events by country (China, UK, US), then city. London is fetched automatically; Beijing, Shanghai, Shenzhen, Hangzhou, New York and Silicon Valley are curated by hand.
+- **Me**: an overview of saved articles, videos and events, and the articles you had Signal analyse, kept in the browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
+- **Pictures**: each picture is placed by its shape and edge colour (filled with its own background, shown whole, or cropped only when small). So they appear quickly on any network, small copies of the pictures cards show (share images, account pictures, YouTube preview pictures) are kept on the site, with the original address as a fallback.
+- **iPad**: the list and the open article sit side by side, and the article can widen to full width; in landscape the tab bar becomes a rail on the left and the video's evidence card sits beside the video.
+
+## How I built it
+
+I built Signal with Claude Code, in small reviewed steps: I set the direction, judge the result on my phone, and decide when something is not right yet; the AI writes the code and investigates causes. [docs/design/](docs/design/) keeps the record of that work, including a day of feedback quoted in full ([2026-12-03](docs/design/2026-12-03-owner-feedback.md)) and a before-and-after redesign ([quality pass](docs/design/2026-12-03-quality-pass.md)). These documents are in Chinese.
+
+The product rules live in [docs/prd.md](docs/prd.md) and `CLAUDE.md`. Each technical question was tested before building on it, with the findings in [docs/spikes/](docs/spikes/): whether Bilibili subtitles are reachable, whether "jump to the sentence" works in WeChat, how to read YouTube transcripts, how to handle podcasts. The daily article cards are drafted by a scheduled cloud run ([docs/daily-routine.md](docs/daily-routine.md)) and checked by a script that matches every quote and anchor against the source; video cards are still made by hand.
+
+Signal started as a London event finder. That part remains as the events tab, now limited to AI events.
+
+## Status
+
+A working prototype. The cards on the live site are published without the planned human review (the owner's choice, recorded in the PRD); fields marked "AI 建议" or "AI 判断" are AI judgements. The next step is watching 3 to 5 target readers use it (PRD §4).
+
+---
+
+## Developer notes
+
+### Running locally
+The page fetches JSON files, so it must be served over HTTP; opening `index.html` via `file://` fails.
+
+```bash
+npm run serve         # python3 -m http.server 8000, then open http://localhost:8000
+```
+
+To try it on a phone on the same Wi-Fi, bind to the computer's LAN address, e.g. `python3 -m http.server 8767 --bind 192.168.1.101`. `image-check.html` lists which image hosts load on the current network.
+
+`npm run dev` serves the app and refreshes the London event sources every 30 minutes (`FETCH_INTERVAL_MS` changes the interval, `AUTO_FETCH=0` serves only).
+
+### Cards and the daily update
+- Hand-made cards are written in the git-ignored `research/` folder and exported with `node scripts/videos/export-m0-cards.mjs` to `data/videos.published.json` (the live data), which also checks missing fields, provenance values, timestamps and anchors. The data format is in [docs/plan-videos-tab.md](docs/plan-videos-tab.md) §5.
+- Every day at 08:00 Beijing time a cloud run publishes 2 to 3 article cards following [docs/daily-routine.md](docs/daily-routine.md), in `content/daily/YYYY-MM-DD.md`, checked by `node scripts/daily/check-card.mjs <file>`.
+- `node scripts/thumbs/build.mjs` makes the small copies of the pictures published cards show (`assets/thumbs/`, listed in `data/thumbs.json`); the daily run calls it too. Run `npm install` first (it uses sharp).
+
+### Server (Vercel functions, `api/`)
+| File | What it does | Environment |
+|---|---|---|
+| `fulltext.js` | Reading drawer: fetches the body live when opened, stores nothing. Visitors get the opening (about 500 words); the whole text needs a key | `SIGNAL_READ_KEY`; `SIGNAL_GUEST_KEYS` (`key:YYYY-MM-DD,…`, back to the excerpt after that day) |
+| `tts.js` | Natural voice (Google Chirp 3 HD): article guides and originals, video guides and quotes | `GOOGLE_TTS_KEY`; optional `GOOGLE_TTS_VOICE_ZH` / `_EN` / `_QUOTES` |
+| `translate.js` | 译: translates the passages a reader is reading, stores nothing, daily limit per address | uses `ZHIPU_API_KEY` |
+| `analyze.js` | Paste a link | `ZHIPU_API_KEY` (Zhipu's free GLM model), or `ANTHROPIC_API_KEY` (key holders only) |
+| `img.js` | Picture relay: only pictures named on published cards, stores nothing | none |
+
+Open the site once with `#readkey=<key>` on a device to save a key (`#readkey=off` removes it). A home-screen app has its own storage: there, tap the 精选文章 title five times to enter the key. Redeploy after changing the variables.
+
+### Events data
+- `data/events.curated.json`: hand-picked AI events for cities without a connector. Only what the listing shows is recorded; unknown times and prices are left out.
+- `scripts/connectors/`: London sources (Imperial, KCL, LSE, UCL, Royal Society, Turing, Wellcome, Meetup); `npm run fetch` refreshes `data/events.json`. Each connector namespaces its IDs (`kcl:…`, `lse:…`) and replaces only its own entries.
+- Meetup is optional. Without credentials it is skipped. To enable it: generate an RSA keypair (`openssl genpkey -algorithm RSA -out meetup-private.pem -pkeyopt rsa_keygen_bits:2048`, then `openssl rsa -in meetup-private.pem -pubout -out meetup-public.pem`; the private key is git-ignored), create an OAuth consumer at https://secure.meetup.com/meetup_api/ with the public key, copy `.env.example` to `.env` and fill in the values, list group urlnames in `data/sources/meetup-groups.json`, and run `npm run fetch`.
+
+### File structure
+```text
+signal-app/
+├── CLAUDE.md, AGENTS.md       # rules for the AI (kept identical)
+├── index.html                 # all screens; tab bar: 文章 · 视频 · 活动 · 我的
+├── articles.js, .css          # articles tab, article page, reading drawer, player
+├── videos.js, .css            # videos feed, shared player, picture mode, evidence layout
+├── styles.css, script.js      # events, search, shared layout
+├── saved.js, saved-store.js   # 我的 (Me)
+├── press-menu.js, edge-back.js, img-timeout.js, frame.js
+├── api/                       # Vercel functions (table above)
+├── lib/article.js             # shared server code: extraction, passages, signatures, limits
+├── content/daily/             # daily article cards (Markdown)
+├── data/                      # published cards, events, thumbnail list
+├── assets/                    # screenshots, backgrounds (bg/, sources in CREDITS.md), thumbnails (thumbs/)
+├── docs/                      # PRD, plans, spikes, design records (Chinese)
+└── scripts/                   # export, daily check, thumbnails, event connectors
+```
