@@ -461,10 +461,10 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 /* Phone: the text is the player (owner, 2026-12-03); the cover is a small picture beside the title. */
 .psheet__art, .psheet__now { display: none; }
 .psheet__text { display: block; flex: 1; min-height: 0; }
-.psheet__meta { flex-direction: row; align-items: center; gap: 12px; }
+.psheet__meta { flex-direction: row; align-items: flex-start; gap: 12px; }   /* top-aligned: the bold title is the heavier block (owner, 2026-12-04) */
 .psheet__mt { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .psheet__meta .psheet__title { font-size: 18px; }
-.psheet__thumb { flex: none; display: inline-flex; }
+.psheet__thumb { flex: none; display: inline-flex; margin-top: 7px; }   /* level with the top of the title's letters, not its line box */
 .psheet__thumbimg { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; display: inline-flex; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 700; background: #3A3152; color: #EDE7FF; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
 @media (min-width: 900px) and (orientation: landscape) {
