@@ -1390,7 +1390,6 @@
           </div>
           <div class="psheet__bgpick hidden" role="group" aria-label="背景">
             <div class="psheet__bgrow"><button type="button" class="psheet__bgtile" data-p="scene" data-scene="plain"><span class="psheet__bgthumb"></span><small>纯色</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="nebula"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-nebula.jpg)"></span><small>星云</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="milkyway"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-milkyway.jpg)"></span><small>银河</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="water"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-water.jpg)"></span><small>水面</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="forest"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-forest.jpg)"></span><small>雾林</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="mine"><span class="psheet__bgthumb"></span><small>我的图</small></button></div>
-            <p class="psheet__bgcredit"></p>
           </div>
         </div>
       </div>`);
@@ -1827,7 +1826,8 @@
   });
 
   // Player background (owner, 2026-12-04): the plain tone gradient (the default), a photo, or the reader's own picture.
-  // The photos are free to use (assets/bg/CREDITS.md; their credits show under the picker). 我的图 is a picture from
+  // The photos are free to use (assets/bg/CREDITS.md; credited under 我的 · 关于 Signal, owner 2026-12-04: no credit
+  // line in the picker, the same for every choice). 我的图 is a picture from
   // the reader's own device, kept only on that device (never uploaded). The choice is kept on the device, like 译.
   const PHOTOS = {
     nebula: { name: "星云", credit: "NASA, ESA, CSA, STScI · 公共领域" },
@@ -1856,7 +1856,6 @@
     const m = mine();
     pick.querySelector('[data-scene="mine"] .psheet__bgthumb').style.backgroundImage = m ? `url("${m}")` : "";
     pick.querySelector('[data-scene="mine"]').classList.toggle("is-empty", !m);
-    pick.querySelector(".psheet__bgcredit").textContent = PHOTOS[v] ? `图：${PHOTOS[v].credit}` : v === "mine" ? "你自己的图，只存在这台设备上，不会上传。再点一次「我的图」可以换一张。" : "";
   }
   function bgPicker(open) {
     const pick = sheet.querySelector(".psheet__bgpick");

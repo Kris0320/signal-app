@@ -633,6 +633,8 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
 .mh-about { margin-top: 28px; padding: 16px; border-radius: 16px; background: var(--surface-container); }
 .mh-about p { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--on-surface-variant); }
 .mh-about .mh-about__key { font-size: 13px; }
+.mh-about .mh-about__credit { font-size: 12px; line-height: 1.55; }
+.mh-about__credit a { color: inherit; }
 
 /* Listening bar, minimised (articles.js "Minimised"): its round cover, half off the right edge, with the ring */
 .pmini { touch-action: pan-y; }
@@ -685,7 +687,7 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.5) 40%, rgba(0, 0, 0, 0.62) 75%, rgba(0, 0, 0, 0.78) 100%); }
 /* The picker: a row of small pictures above the buttons, credits under it */
 .psheet__bgpick { margin-top: -6px; padding: 12px; border-radius: 16px; background: rgba(0, 0, 0, 0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-.psheet__bgrow { display: flex; justify-content: space-between; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.psheet__bgrow { display: flex; justify-content: space-between; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; }   /* room for the selected ring */
 .psheet__bgrow::-webkit-scrollbar { display: none; }
 .psheet__bgtile { flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; color: rgba(255, 255, 255, 0.8); }
 .psheet__bgtile small { font-size: 11.5px; }
@@ -695,6 +697,4 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
 .psheet__bgtile[data-scene="mine"].is-empty .psheet__bgthumb::before { content: "+"; font-size: 22px; font-weight: 300; color: #fff; }
 .psheet__bgtile.is-on { color: #fff; }
 .psheet__bgtile.is-on .psheet__bgthumb { box-shadow: 0 0 0 2px #fff; }
-.psheet__bgcredit { margin: 8px 2px 0; font-size: 11px; line-height: 1.4; color: rgba(255, 255, 255, 0.6); }
-.psheet__bgcredit:empty { display: none; }
 .psheet__chip.psheet__bgbtn { min-width: 52px; }
