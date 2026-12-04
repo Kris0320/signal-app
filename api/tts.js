@@ -23,6 +23,10 @@ const VOICES = {
   zh: { languageCode: "cmn-CN", name: process.env.GOOGLE_TTS_VOICE_ZH || "cmn-CN-Chirp3-HD-Aoede" },
   en: { languageCode: "en-US", name: process.env.GOOGLE_TTS_VOICE_EN || "en-US-Chirp3-HD-Aoede" },
 };
+// A video's quotes (听原话) are read by a male voice, distinct from the narrator who reads guides (owner, 2026-12-04:
+// the speakers in the videos so far are men, and the quotes read like someone else speaking). It is a reading voice,
+// not an imitation of the person quoted.
+const QUOTE_VOICE = { languageCode: "en-US", name: process.env.GOOGLE_TTS_VOICE_QUOTES || "en-US-Chirp3-HD-Charon" };
 const MAX_BYTES = 4000;  // the API takes up to 5000 bytes of text per request
 
 const json = (res, status, body) => {
@@ -78,13 +82,13 @@ function parts(text) {
   return out;
 }
 
-async function synthesize(text, kind) {
+async function synthesize(text, kind, voice = VOICES[kind]) {
   const audio = [];
   for (const part of parts(speakable(text, kind))) {
     const r = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(process.env.GOOGLE_TTS_KEY)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ input: { text: part }, voice: VOICES[kind], audioConfig: { audioEncoding: "MP3" } }),
+      body: JSON.stringify({ input: { text: part }, voice, audioConfig: { audioEncoding: "MP3" } }),
       signal: AbortSignal.timeout(20000),
     });
     if (!r.ok) {
@@ -144,7 +148,7 @@ export default async function handler(req, res) {
   if (!text) return json(res, 404, { error: "no such passage" });
 
   try {
-    const audio = await synthesize(text, kind);
+    const audio = await synthesize(text, kind, video && kind === "en" ? QUOTE_VOICE : VOICES[kind]);
     res.statusCode = 200;
     res.setHeader("Content-Type", "audio/mpeg");
     res.setHeader("Content-Length", audio.length);
