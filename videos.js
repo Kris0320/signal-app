@@ -403,24 +403,44 @@
     showSlide(i, p.t == null ? 0 : p.t / D < 0.375 ? 1 : p.t / D < 0.625 ? 2 : 3);
     if (p.t != null) showTime(i, p.t);
     narrButton();
-    if (!narr.device) {
-      narr.audio ||= new Audio();
-      narr.audio.src = `/api/tts?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.youtube}`)}&kind=${narr.lang}&k=${k}${narr.lang === "en" ? "&voice=m" : ""}`;
-      narr.audio.onended = () => { if (narr.on && narr.i === i) narrSay(i, k + 1); };
-      narr.audio.onerror = () => { narr.device = true; if (narr.on && narr.i === i) narrSay(i, k); };
+    // The natural voice, unless the server has none (probe). A failed passage is asked for once more and only then
+    // read by the device's own voice, for that passage alone (owner, 2026-12-04: one error used to leave the slow,
+    // mechanical device voice on for the rest of the visit). A load cut short by moving on is not a failure.
+    if (narr.device) return deviceSay(i, k, p);
+    narr.audio ||= new Audio();
+    const url = ttsUrl(v, k, narr.lang);
+    let retried = false;
+    const start = src => {
+      narr.audio.src = src;
+      narr.audio.defaultPlaybackRate = narr.audio.playbackRate = RATE;
       narr.audio.play().catch(e => {   // the browser wants a tap first: back to a plain 听导读 button
         if (e?.name !== "NotAllowedError" || narr.i !== i) return;
         narr.on = narr.paused = false; narr.k = 0;
         narrButton();
       });
-      return;
-    }
+    };
+    narr.audio.onended = () => { if (narr.on && narr.i === i && narr.k === k) narrSay(i, k + 1); };
+    narr.audio.onerror = () => {
+      if (!narr.on || narr.i !== i || narr.k !== k || narr.audio.error?.code === 1) return;   // moved on, or aborted
+      if (!retried) { retried = true; return start(`${url}&r=1`); }
+      deviceSay(i, k, p);
+    };
+    start(url);
+    // Ask for the next passage now, so it is ready (the server makes each one once; the CDN keeps it).
+    if (narr.list[k + 1]) fetch(ttsUrl(v, k + 1, narr.lang)).catch(() => {});
+  }
+  const RATE = 1.12;   // a little brisker than the voice's own pace (owner, 2026-12-04: "有点慢")
+  const ttsUrl = (v, k, lang) => `/api/tts?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.youtube}`)}&kind=${lang}&k=${k}${lang === "en" ? "&voice=m" : ""}`;
+  function deviceSay(i, k, p) {
     const u = new SpeechSynthesisUtterance(p.text);
     u.lang = narr.lang === "en" ? "en-US" : "zh-CN";
-    u.onend = () => { if (narr.on && narr.i === i) narrSay(i, k + 1); };
+    u.rate = 1.1;
+    u.onend = () => { if (narr.on && narr.i === i && narr.k === k) narrSay(i, k + 1); };
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
+  // Whether the server has a natural voice at all; without one, the device's voice reads everything.
+  fetch("/api/tts?probe=1").then(r => (r.ok ? r.json() : { ready: false })).then(j => { narr.device = !j?.ready; }, () => { narr.device = true; });
   // 图文 plays like a short-video feed (owner, 2026-12-04): arriving at a video starts 听导读 with sound by itself.
   // Phones allow sound only after a tap, so the first tap anywhere in Videos (the tab itself included) quietly
   // unlocks the player's audio; from then on each video speaks as it comes up.
@@ -455,13 +475,13 @@
     if (narr.on && narr.i === i) {   // pause
       narr.on = false; narr.paused = true;
       narr.audio?.pause();
-      if (narr.device) speechSynthesis.pause();
+      if (speechSynthesis.speaking) speechSynthesis.pause();
       narrButton();
       return;
     }
     if (narr.i === i && narr.paused) {   // resume
       narr.on = true; narr.paused = false;
-      if (narr.device) { speechSynthesis.resume(); if (!speechSynthesis.speaking) narrSay(i, narr.k); }
+      if (speechSynthesis.paused || speechSynthesis.speaking) speechSynthesis.resume();
       else narr.audio.play().catch(() => narrSay(i, narr.k));
       narrButton();
       return;
@@ -1015,24 +1035,27 @@
     document.querySelector(`.nav-btn[data-nav="${to}"]`)?.click();  // script.js handles the switch
   }
   const goBack = () => (history.state?.signal === "videos" ? history.back() : leave());
-  // The 图文 / 视频 switch (top right).
-  const modeBtn = $("[data-vmode]");
+  // The 图文 / 视频 switch (top right): two labelled choices.
+  const modeOpts = $$("[data-vmode]");
   function showMode() {
-    if (!modeBtn) return;
-    modeBtn.classList.toggle("is-video", vmode === "video");
-    modeBtn.setAttribute("aria-label", vmode === "video" ? "现在播放视频，点一下切换到图文" : "现在是图文，点一下切换到视频");
+    modeOpts.forEach(b => {
+      const on = b.dataset.vmode === vmode;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-checked", String(on));
+    });
   }
   showMode();
-  modeBtn?.addEventListener("click", () => {
-    vmode = vmode === "video" ? "slides" : "video";
+  modeOpts.forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.vmode === vmode) return;
+    vmode = b.dataset.vmode;
     try { localStorage.setItem("signal.vmode.v1", vmode); } catch {}
     showMode();
-    note(vmode === "video" ? "已切换到视频：YouTube 视频直接播放" : "已切换到图文：看图片，听导读和原话");
+    note(vmode === "video" ? "视频：YouTube 视频直接播放" : "图文：看图片，自动听导读");
     if (current < 0 || !data) return;
     $$(".vitem").forEach((el, k) => blocked(k, false));
     stopAll();
     playAt(current, st[current]?.t || 0);
-  });
+  }));
   addEventListener("popstate", () => { if (screen.classList.contains("is-active")) leave(); });
   $("[data-videos-back]").addEventListener("click", goBack);
 
