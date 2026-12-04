@@ -296,7 +296,13 @@
   // top bar, kept on this device, 图文 by default. In 图文 a YouTube video is its slideshow and the player is never
   // started, so nothing waits on the network; 视频 plays it, with the reachability check below as a safety net.
   // Bilibili videos always play (they work everywhere).
-  let vmode = (() => { try { return localStorage.getItem("signal.vmode.v1") === "video" ? "video" : "slides"; } catch { return "slides"; } })();
+  // Until the reader chooses, the default follows the device's time zone (owner, 2026-12-04): mainland China's
+  // zones start in 图文, everywhere else in 视频. Nothing is asked of the network.
+  const CN_TZ = /^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar)|PRC)$/;
+  let vmode = (() => {
+    try { const v = localStorage.getItem("signal.vmode.v1"); if (v === "video" || v === "slides") return v; } catch {}
+    try { return CN_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "slides" : "video"; } catch { return "slides"; }
+  })();
   let ytBlocked = (() => { try { return sessionStorage.getItem("signal.ytBlocked") === "1"; } catch { return false; } })();
   let watch = null, lastHeard = 0;
   const setBlocked = on => { ytBlocked = on; try { on ? sessionStorage.setItem("signal.ytBlocked", "1") : sessionStorage.removeItem("signal.ytBlocked"); } catch {} };
@@ -402,7 +408,11 @@
       narr.audio.src = `/api/tts?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.youtube}`)}&kind=${narr.lang}&k=${k}${narr.lang === "en" ? "&voice=m" : ""}`;
       narr.audio.onended = () => { if (narr.on && narr.i === i) narrSay(i, k + 1); };
       narr.audio.onerror = () => { narr.device = true; if (narr.on && narr.i === i) narrSay(i, k); };
-      narr.audio.play().catch(() => {});
+      narr.audio.play().catch(e => {   // the browser wants a tap first: back to a plain 听导读 button
+        if (e?.name !== "NotAllowedError" || narr.i !== i) return;
+        narr.on = narr.paused = false; narr.k = 0;
+        narrButton();
+      });
       return;
     }
     const u = new SpeechSynthesisUtterance(p.text);
@@ -410,6 +420,34 @@
     u.onend = () => { if (narr.on && narr.i === i) narrSay(i, k + 1); };
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
+  }
+  // 图文 plays like a short-video feed (owner, 2026-12-04): arriving at a video starts 听导读 with sound by itself.
+  // Phones allow sound only after a tap, so the first tap anywhere in Videos (the tab itself included) quietly
+  // unlocks the player's audio; from then on each video speaks as it comes up.
+  let unlocked = false;
+  function unlockAudio() {
+    if (unlocked) return;
+    unlocked = true;
+    narr.audio ||= new Audio();
+    // A twentieth of a second of silence, made here, played inside the tap.
+    const n = 1102, buf = new ArrayBuffer(44 + n * 2), d = new DataView(buf);
+    const w = (o, str) => [...str].forEach((c, j) => d.setUint8(o + j, c.charCodeAt(0)));
+    w(0, "RIFF"); d.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true);
+    d.setUint16(22, 1, true); d.setUint32(24, 22050, true); d.setUint32(28, 44100, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true);
+    w(36, "data"); d.setUint32(40, n * 2, true);
+    const silent = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+    narr.audio.src = silent;
+    narr.audio.play().then(   // pause only the silence, never a reading that started in the same tap
+      () => { if (narr.audio.src === silent) narr.audio.pause(); },
+      e => { if (e?.name === "NotAllowedError") unlocked = false; });
+    try { speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(" "), { volume: 0 })); } catch {}
+  }
+  document.addEventListener("pointerup", e => {
+    if (e.target.closest?.('.nav-btn[data-nav="videos"]') || screen.contains(e.target)) unlockAudio();
+  }, true);
+  function autoListen(i) {
+    if (narr.i === i && (narr.on || narr.paused)) return;   // already reading this one, or paused by the reader
+    narrToggle(i, "zh");
   }
   function narrToggle(i, lang = "zh") {
     if (narr.lang !== lang && narr.i === i) narrStop();   // the other button: start that one instead
@@ -472,7 +510,7 @@
   });
 
   function playYouTube(i, t) {
-    if (vmode === "slides") { blocked(i, true); return; }
+    if (vmode === "slides") { blocked(i, true); autoListen(i); return; }
     if (ytBlocked) {   // known blocked: the slideshow now, and a quiet check whether YouTube is back
       blocked(i, true);
       reachable().then(ok => { if (ok && current === i && ytBlocked) back(); });
