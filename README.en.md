@@ -4,7 +4,7 @@
 
 A selection of frontier AI content for Chinese-first readers, updated every morning. Each article and video comes with a short Chinese guide and an evidence card: every fact and quote points to the exact place in the source, one tap away. For an article you found yourself, paste its link and get the same guide and evidence card on the spot. The reader decides whether it is worth their time.
 
-**[Live demo](https://signal-app-blush.vercel.app)** · Built for phone and iPad (add it to the home screen to use it like an app). The interface is in Chinese.
+**[Live demo](https://signal.wuqihang.com)** · Built for phone and iPad (add it to the home screen to use it like an app). The interface is in Chinese.
 
 <img src="assets/screenshots/board-hero.jpg" width="100%" alt="The articles list: today's lead item and the daily additions; An article: the Chinese guide, section guide and the button to read the original; The player reading the English original, with an AI translation under each passage; A video in picture mode: YouTube's preview pictures, the guide read aloud, the quotes">
 <p align="center"><sub>Articles · Guide and evidence card · Listening, bilingual · Videos, picture mode</sub></p>
