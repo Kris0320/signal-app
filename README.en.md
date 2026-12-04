@@ -6,9 +6,8 @@ A selection of frontier AI content for Chinese-first readers, updated every morn
 
 **[Live demo](https://signal-app-blush.vercel.app)** · Built for phone and iPad (add it to the home screen to use it like an app). The interface is in Chinese.
 
-| Articles | Guide and evidence card | Listening, bilingual | Videos, picture mode |
-|---|---|---|---|
-| ![The articles list: today's lead item and the daily additions](assets/screenshots/01-articles.jpg) | ![An article: the Chinese guide, section guide and the button to read the original](assets/screenshots/02-article.jpg) | ![The player reading the English original, with an AI translation under each passage](assets/screenshots/03-player.jpg) | ![A video in picture mode: YouTube's preview pictures, the guide read aloud, the quotes](assets/screenshots/04-video.jpg) |
+<img src="assets/screenshots/board-hero.jpg" width="100%" alt="The articles list: today's lead item and the daily additions; An article: the Chinese guide, section guide and the button to read the original; The player reading the English original, with an AI translation under each passage; A video in picture mode: YouTube's preview pictures, the guide read aloud, the quotes">
+<p align="center"><sub>Articles · Guide and evidence card · Listening, bilingual · Videos, picture mode</sub></p>
 
 ## What it solves
 
@@ -31,43 +30,50 @@ There is more AI content than anyone can watch or read, and much of it is thin: 
 
 Posts (X), long-form articles and podcasts; two or three new cards every morning at 08:00 Beijing time. An article opens to a short Chinese guide, then its evidence card: a section guide, the key quotes, who it suits, where its claims come from, and any promotion. Every fact and quote has a "原文↗" link. Tap 听导读 and the sentence being read changes colour, with a floating player following you.
 
-<table><tr><td align="center" valign="top"><img src="assets/screenshots/article-guide.jpg" width="240" alt="The guide and section guide"><br><sub>The guide and section guide</sub></td><td align="center" valign="top"><img src="assets/screenshots/article-readalong.jpg" width="240" alt="Listening: the sentence being read is highlighted"><br><sub>Listening: the sentence being read is highlighted</sub></td><td align="center" valign="top"><img src="assets/screenshots/article-evidence.jpg" width="240" alt="Evidence card: quotes, audience, sources"><br><sub>Evidence card: quotes, audience, sources</sub></td></tr></table>
+<img src="assets/screenshots/board-article.jpg" width="100%" alt="The guide and section guide; Listening: the sentence being read is highlighted; Evidence card: quotes, audience, sources">
+<p align="center"><sub>① The guide and section guide　② Listening: the sentence being read is highlighted　③ Evidence card: quotes, audience, sources</sub></p>
 
 ### Read the original side by side
 
 Tap any "原文↗" and the original opens in a drawer at the bottom, scrolled to that passage and highlighted, without leaving Signal. The drawer stays at any height: the Chinese guide above, the English original below. Visitors can read the opening (about 500 words), then follow a link to the original site.
 
-<table><tr><td align="center" valign="top"><img src="assets/screenshots/reader-passage.jpg" width="240" alt="At the quoted passage, highlighted"><br><sub>At the quoted passage, highlighted</sub></td><td align="center" valign="top"><img src="assets/screenshots/reader-half.jpg" width="240" alt="Half height: guide and original side by side"><br><sub>Half height: guide and original side by side</sub></td><td align="center" valign="top"><img src="assets/screenshots/reader-end.jpg" width="240" alt="End of the excerpt: continue on the original site"><br><sub>End of the excerpt: continue on the original site</sub></td></tr></table>
+<img src="assets/screenshots/board-reader.jpg" width="100%" alt="At the quoted passage, highlighted; Half height: guide and original side by side; End of the excerpt: continue on the original site">
+<p align="center"><sub>① At the quoted passage, highlighted　② Half height: guide and original side by side　③ End of the excerpt: continue on the original site</sub></p>
 
 ### Listening: natural voice, bilingual, backgrounds
 
 The Chinese guide or the English original, read aloud in a natural voice (Google Chirp 3 HD). A mini player follows you between tabs and tucks into a disc at the edge; the full player opens on the read-along text, and with 译 on each English passage gets a Chinese line under it (AI translation). The background can be a plain colour, an openly licensed photo, or your own picture.
 
-<table><tr><td align="center" valign="top"><img src="assets/screenshots/listen-minibar.jpg" width="240" alt="The mini player follows you"><br><sub>The mini player follows you</sub></td><td align="center" valign="top"><img src="assets/screenshots/listen-bilingual.jpg" width="240" alt="English original, Chinese line under it"><br><sub>English original, Chinese line under it</sub></td><td align="center" valign="top"><img src="assets/screenshots/listen-background.jpg" width="240" alt="Backgrounds: photos or your own picture"><br><sub>Backgrounds: photos or your own picture</sub></td></tr></table>
+<img src="assets/screenshots/board-listen.jpg" width="100%" alt="The mini player follows you; English original, Chinese line under it; Backgrounds: photos or your own picture">
+<p align="center"><sub>① The mini player follows you　② English original, Chinese line under it　③ Backgrounds: photos or your own picture</sub></p>
 
 ### Paste a link
 
 Tap the link icon at the top of Articles and paste any article's link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". You can close the panel and read something else meanwhile; a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match; the full text reads in place, and the result is kept under 我的 · 分析.
 
-<table><tr><td align="center" valign="top"><img src="assets/screenshots/paste-panel.jpg" width="240" alt="Paste a link"><br><sub>Paste a link</sub></td><td align="center" valign="top"><img src="assets/screenshots/paste-working.jpg" width="240" alt="Reading the article, writing the guide"><br><sub>Reading the article, writing the guide</sub></td><td align="center" valign="top"><img src="assets/screenshots/paste-card.jpg" width="240" alt="The result: an on-the-spot guide and evidence card"><br><sub>The result: an on-the-spot guide and evidence card</sub></td></tr></table>
+<img src="assets/screenshots/board-paste.jpg" width="100%" alt="Paste a link; Reading the article, writing the guide; The result: an on-the-spot guide and evidence card">
+<p align="center"><sub>① Paste a link　② Reading the article, writing the guide　③ The result: an on-the-spot guide and evidence card</sub></p>
 
 ### Videos: picture mode or video
 
 One video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up with the video still in view.
 
-<table><tr><td align="center" valign="top"><img src="assets/screenshots/video-reading.jpg" width="240" alt="Picture mode: pictures while the guide is read"><br><sub>Picture mode: pictures while the guide is read</sub></td><td align="center" valign="top"><img src="assets/screenshots/video-evidence.jpg" width="240" alt="The evidence card pulled up, video above"><br><sub>The evidence card pulled up, video above</sub></td></tr></table>
+<img src="assets/screenshots/board-video.jpg" width="100%" alt="Picture mode: pictures while the guide is read; The evidence card pulled up, video above">
+<p align="center"><sub>① Picture mode: pictures while the guide is read　② The evidence card pulled up, video above</sub></p>
 
 ### Events
 
 AI events by country (China, UK, US), then city. London is fetched automatically; Beijing, Shanghai, Shenzhen, Hangzhou, New York and Silicon Valley are curated by hand.
 
-<table><tr><td align="center" valign="top"><img src="assets/screenshots/events-list.jpg" width="240" alt="Events"><br><sub>Events</sub></td><td align="center" valign="top"><img src="assets/screenshots/events-place.jpg" width="240" alt="Two-step place picker"><br><sub>Two-step place picker</sub></td><td align="center" valign="top"><img src="assets/screenshots/events-detail.jpg" width="240" alt="An event"><br><sub>An event</sub></td></tr></table>
+<img src="assets/screenshots/board-events.jpg" width="100%" alt="Events; Two-step place picker; An event">
+<p align="center"><sub>① Events　② Two-step place picker　③ An event</sub></p>
 
 ### Me (我的)
 
 An overview of saved articles, videos and events, and the articles you had Signal analyse, kept in the browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
 
-<table><tr><td align="center" valign="top"><img src="assets/screenshots/mine-overview.jpg" width="240" alt="Saved overview"><br><sub>Saved overview</sub></td><td align="center" valign="top"><img src="assets/screenshots/mine-press.jpg" width="240" alt="Long press: unsave"><br><sub>Long press: unsave</sub></td></tr></table>
+<img src="assets/screenshots/board-mine.jpg" width="100%" alt="Saved overview; Long press: unsave">
+<p align="center"><sub>① Saved overview　② Long press: unsave</sub></p>
 
 ### Pictures and iPad
 
@@ -75,7 +81,7 @@ Each picture is placed by its shape and edge colour (filled with its own backgro
 
 On iPad the list and the open article sit side by side, and the article can widen to full width; in landscape the tab bar becomes a rail on the left and the video's evidence card sits beside the video.
 
-![iPad landscape: the rail on the left, the list and the article side by side](assets/screenshots/ipad.jpg)
+![iPad landscape: the rail on the left, the list and the article side by side](assets/screenshots/board-ipad.jpg)
 
 ## How I built it
 
