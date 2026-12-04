@@ -95,6 +95,10 @@ Signal started as a London event finder. That part remains as the events tab, no
 
 A working prototype. The cards on the live site are published without the planned human review (the owner's choice, recorded in the PRD); fields marked "AI 建议" or "AI 判断" are AI judgements. The next step is watching 3 to 5 target readers use it (PRD §4).
 
+## Copyright
+
+© 2026 Qihang Wu. All rights reserved. This repository is public as a portfolio piece; please do not copy, modify or reuse it in other projects without permission. Quotes, linked articles and pictures shown on the cards belong to their authors; the player backgrounds' sources and licences are in [assets/bg/CREDITS.md](assets/bg/CREDITS.md).
+
 ---
 
 ## Developer notes
