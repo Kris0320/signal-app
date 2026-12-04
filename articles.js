@@ -1383,10 +1383,14 @@
           </div>
           <div class="psheet__foot">
             <button type="button" class="psheet__chip" data-p="rate">1x</button>
-            <button type="button" class="psheet__chip psheet__bgbtn" data-p="bg" title="换背景">纯色</button>
+            <button type="button" class="psheet__chip psheet__bgbtn" data-p="bg" title="换背景" aria-expanded="false">纯色</button>
             <button type="button" class="psheet__chip psheet__tr hidden" data-p="tr" aria-pressed="false" title="中英对照（AI 翻译）">译</button>
             <button type="button" class="psheet__chip psheet__offer hidden" data-p="go">接着听英文原文</button>
             <button type="button" class="psheet__chip" data-p="where">回到文章</button>
+          </div>
+          <div class="psheet__bgpick hidden" role="group" aria-label="背景">
+            <div class="psheet__bgrow"><button type="button" class="psheet__bgtile" data-p="scene" data-scene="plain"><span class="psheet__bgthumb"></span><small>纯色</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="nebula"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-nebula.jpg)"></span><small>星云</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="milkyway"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-milkyway.jpg)"></span><small>银河</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="water"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-water.jpg)"></span><small>水面</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="forest"><span class="psheet__bgthumb" style="background-image:url(assets/bg/thumb-forest.jpg)"></span><small>雾林</small></button><button type="button" class="psheet__bgtile" data-p="scene" data-scene="mine"><span class="psheet__bgthumb"></span><small>我的图</small></button></div>
+            <p class="psheet__bgcredit"></p>
           </div>
         </div>
       </div>`);
@@ -1469,7 +1473,12 @@
       try { localStorage.setItem("signal.tr.v1", trOn ? "1" : "0"); } catch {}
       textFor = null;   // rebuild the text view with or without the Chinese lines
     }
-    if (act === "bg") setScene(SCENES[(SCENES.indexOf(scene) + 1) % SCENES.length]);
+    if (act === "bg") bgPicker(sheet.querySelector(".psheet__bgpick").classList.contains("hidden"));
+    if (act === "scene") {
+      const v = b.dataset.scene;
+      if (v === "mine" && (!mine() || scene === "mine")) return chooseMine();
+      setScene(v);
+    }
     if (act === "go") { offer = false; listen(a, "en"); }
     if (act === "mode-zh" && E.meta?.kind !== "zh") listen(a, "zh");
     if (act === "mode-en" && E.meta?.kind !== "en") listen(a, "en");
@@ -1817,32 +1826,64 @@
     requestAnimationFrame(() => { $("#articles-scroll").scrollTop = listTop; });
   });
 
-  // Player background (owner, 2026-12-04): the plain tone gradient, or one of two scenes drawn here in code, tinted
-  // with the cover's tone: 星空 (stars and a soft nebula) and 水光 (light on water). No pictures from anywhere else.
-  // The reader's choice is kept on this device, like 译.
-  const SCENES = ["plain", "stars", "water"], SCENE_NAMES = { plain: "纯色", stars: "星空", water: "水光" };
-  let scene = (() => { try { const v = localStorage.getItem("signal.pbg.v1"); return SCENES.includes(v) ? v : "plain"; } catch { return "plain"; } })();
-  let starsDrawn = false;
+  // Player background (owner, 2026-12-04): the plain tone gradient (the default), a photo, or the reader's own picture.
+  // The photos are free to use (assets/bg/CREDITS.md; their credits show under the picker). 我的图 is a picture from
+  // the reader's own device, kept only on that device (never uploaded). The choice is kept on the device, like 译.
+  const PHOTOS = {
+    nebula: { name: "星云", credit: "NASA, ESA, CSA, STScI · 公共领域" },
+    milkyway: { name: "银河", credit: "Steve Jurvetson · CC BY 2.0 · 已裁剪" },
+    water: { name: "水面", credit: "W.carter · CC0" },
+    forest: { name: "雾林", credit: "Mar Mkrtchyan · CC0" },
+  };
+  const SCENES = ["plain", ...Object.keys(PHOTOS), "mine"];
+  const sceneName = v => (v === "plain" ? "纯色" : v === "mine" ? "我的图" : PHOTOS[v].name);
+  const MINE_KEY = "signal.pbg.mine";
+  const mine = () => { try { return localStorage.getItem(MINE_KEY) || ""; } catch { return ""; } };
+  let scene = (() => { try { const v = localStorage.getItem("signal.pbg.v1"); return SCENES.includes(v) && (v !== "mine" || mine()) ? v : "plain"; } catch { return "plain"; } })();
   function setScene(v) {
+    if (v === "mine" && !mine()) v = "plain";
     scene = v;
     try { localStorage.setItem("signal.pbg.v1", v); } catch {}
     if (!sheet) return;
     sheet.dataset.bg = v;
+    const url = PHOTOS[v] ? `assets/bg/${v}.jpg` : v === "mine" ? mine() : "";
+    sheet.querySelector(".psheet__bg").style.backgroundImage = url ? `url("${url}")` : "";
     const b = sheet.querySelector('[data-p="bg"]');
-    b.textContent = SCENE_NAMES[v];
-    b.setAttribute("aria-label", `背景：${SCENE_NAMES[v]}，点一下换`);
-    if (v === "stars" && !starsDrawn) {   // a fixed scatter of stars, drawn once
-      starsDrawn = true;
-      let seed = 7;
-      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      const dots = Array.from({ length: 170 }, () => {
-        const r = rnd() < 0.08 ? 1.3 + rnd() : 0.35 + rnd() * 0.75;
-        return `<circle cx="${(rnd() * 400).toFixed(1)}" cy="${(rnd() * 860).toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(0.25 + rnd() * 0.65).toFixed(2)}"/>`;
-      }).join("");
-      const glow = Array.from({ length: 6 }, () => `<circle cx="${(rnd() * 400).toFixed(1)}" cy="${(rnd() * 860).toFixed(1)}" r="5" fill="url(#g)"/>`).join("");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>${dots}${glow}</svg>`;
-      sheet.querySelector(".psheet__bg").style.setProperty("--stars", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
-    }
+    b.textContent = sceneName(v);
+    b.setAttribute("aria-label", `背景：${sceneName(v)}，点一下换`);
+    const pick = sheet.querySelector(".psheet__bgpick");
+    pick.querySelectorAll("[data-scene]").forEach(t => t.classList.toggle("is-on", t.dataset.scene === v));
+    const m = mine();
+    pick.querySelector('[data-scene="mine"] .psheet__bgthumb').style.backgroundImage = m ? `url("${m}")` : "";
+    pick.querySelector('[data-scene="mine"]').classList.toggle("is-empty", !m);
+    pick.querySelector(".psheet__bgcredit").textContent = PHOTOS[v] ? `图：${PHOTOS[v].credit}` : v === "mine" ? "你自己的图，只存在这台设备上，不会上传。再点一次「我的图」可以换一张。" : "";
+  }
+  function bgPicker(open) {
+    const pick = sheet.querySelector(".psheet__bgpick");
+    pick.classList.toggle("hidden", !open);
+    sheet.querySelector('[data-p="bg"]').setAttribute("aria-expanded", String(open));
+  }
+  // 我的图: read the picture here, scale it to the player's size and keep it on this device only.
+  function chooseMine() {
+    const input = Object.assign(document.createElement("input"), { type: "file", accept: "image/*" });
+    input.addEventListener("change", () => {
+      const f = input.files?.[0];
+      if (!f) return;
+      const img = new Image(), src = URL.createObjectURL(f);
+      img.onload = () => {
+        const H = Math.min(1800, img.naturalHeight), W = Math.round(img.naturalWidth * H / img.naturalHeight);
+        const c = Object.assign(document.createElement("canvas"), { width: W, height: H });
+        c.getContext("2d").drawImage(img, 0, 0, W, H);
+        URL.revokeObjectURL(src);
+        let data = c.toDataURL("image/jpeg", 0.72);
+        if (data.length > 1.6e6) data = c.toDataURL("image/jpeg", 0.5);
+        try { localStorage.setItem(MINE_KEY, data); } catch { toast("这张图太大，存不下，换一张试试"); return; }
+        setScene("mine");
+      };
+      img.onerror = () => { URL.revokeObjectURL(src); toast("这张图打不开，换一张试试"); };
+      img.src = src;
+    });
+    input.click();
   }
 
   function toast(text) {  // same behaviour as script.js's showToast

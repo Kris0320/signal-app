@@ -675,28 +675,26 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
 .psheet__foot { justify-content: flex-start; }
 .psheet__foot [data-p="where"] { margin-left: auto; }
 
-/* Player backgrounds (articles.js "Player background"): drawn in code, tinted by the cover's tone; the text stays
-   on a calm, darker middle so it reads as well as on the plain gradient. */
+/* Player backgrounds (articles.js "Player background"): a photo or the reader's own picture, under a dark veil so the
+   text reads as well as on the plain gradient. */
 .psheet > :not(.psheet__bg) { position: relative; z-index: 1; }
-.psheet__bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; }
-.psheet[data-bg="stars"] .psheet__bg, .psheet[data-bg="water"] .psheet__bg { opacity: 1; }
-.psheet__bg::before, .psheet__bg::after { content: ""; position: absolute; inset: 0; }
-/* 星空: a scatter of stars over two soft clouds of the tone's own lighter colour (one hue, as the plain gradient) */
-.psheet[data-bg="stars"] .psheet__bg {
-  background:
-    radial-gradient(60% 34% at 20% 16%, color-mix(in oklch, var(--ps-top), #fff 12%) 0%, transparent 72%),
-    radial-gradient(50% 30% at 85% 58%, var(--ps-top) 0%, transparent 70%),
-    linear-gradient(180deg, color-mix(in srgb, var(--ps-bot) 75%, #000) 0%, color-mix(in srgb, var(--ps-bot) 85%, #000) 100%);
-}
-.psheet[data-bg="stars"] .psheet__bg::before { background: var(--stars) center / cover no-repeat; animation: ps-twinkle 6s ease-in-out infinite alternate; }
-.psheet[data-bg="stars"] .psheet__bg::after { background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.28) 62%, rgba(0, 0, 0, 0.45) 100%); }
-@keyframes ps-twinkle { from { opacity: 0.75; } to { opacity: 1; } }
-/* 水光: light rippling on water, drifting slowly */
-.psheet[data-bg="water"] .psheet__bg { background: linear-gradient(180deg, color-mix(in srgb, var(--ps-top) 80%, #7FE0D0 20%) 0%, var(--ps-mid) 45%, var(--ps-bot) 100%); }
-.psheet[data-bg="water"] .psheet__bg::before { inset: -300px 0 0 -600px; opacity: 0.17; mix-blend-mode: screen;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%3E%3Cfilter%20id%3D%22c%22%20x%3D%220%22%20y%3D%220%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.009%200.016%22%20numOctaves%3D%222%22%20seed%3D%229%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%201%200%200%200%200%22/%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22table%22%20tableValues%3D%220%200%200%200%200%200%200%200.1%200.85%200.1%200.85%200.1%200.85%200.1%200%200%200%200%200%200%200%22/%3E%3C/feComponentTransfer%3E%3CfeGaussianBlur%20stdDeviation%3D%220.7%22/%3E%3C/filter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23c%29%22/%3E%3C/svg%3E") 0 0 / 600px 600px repeat;
-  animation: ps-drift 40s linear infinite; }
-.psheet[data-bg="water"] .psheet__bg::after { background: linear-gradient(180deg, transparent 25%, rgba(0, 0, 0, 0.22) 60%, rgba(0, 0, 0, 0.42) 100%); }
-@keyframes ps-drift { to { transform: translate(600px, 300px); } }   /* one tile; the layer reaches a tile beyond the top left */
-@media (prefers-reduced-motion: reduce) { .psheet__bg::before { animation: none !important; } }
+.psheet__bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.5s ease;
+  background: #111 center / cover no-repeat; }
+.psheet:not([data-bg="plain"]) .psheet__bg { opacity: 1; }
+.psheet__bg::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.5) 40%, rgba(0, 0, 0, 0.62) 75%, rgba(0, 0, 0, 0.78) 100%); }
+/* The picker: a row of small pictures above the buttons, credits under it */
+.psheet__bgpick { margin-top: -6px; padding: 12px; border-radius: 16px; background: rgba(0, 0, 0, 0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.psheet__bgrow { display: flex; justify-content: space-between; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.psheet__bgrow::-webkit-scrollbar { display: none; }
+.psheet__bgtile { flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; color: rgba(255, 255, 255, 0.8); }
+.psheet__bgtile small { font-size: 11.5px; }
+.psheet__bgthumb { width: 40px; height: 68px; border-radius: 8px; background: center / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.psheet__bgtile[data-scene="plain"] .psheet__bgthumb { background-image: linear-gradient(180deg, var(--ps-top), var(--ps-bot)); }
+.psheet__bgtile[data-scene="mine"].is-empty .psheet__bgthumb { display: grid; place-items: center; background: rgba(255, 255, 255, 0.1); }
+.psheet__bgtile[data-scene="mine"].is-empty .psheet__bgthumb::before { content: "+"; font-size: 22px; font-weight: 300; color: #fff; }
+.psheet__bgtile.is-on { color: #fff; }
+.psheet__bgtile.is-on .psheet__bgthumb { box-shadow: 0 0 0 2px #fff; }
+.psheet__bgcredit { margin: 8px 2px 0; font-size: 11px; line-height: 1.4; color: rgba(255, 255, 255, 0.6); }
+.psheet__bgcredit:empty { display: none; }
 .psheet__chip.psheet__bgbtn { min-width: 52px; }
