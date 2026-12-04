@@ -1356,6 +1356,7 @@
         <span class="pmini__bar"><i></i></span>
       </div>
       <div class="psheet" aria-hidden="true" role="dialog" aria-label="播放器">
+        <div class="psheet__bg" aria-hidden="true"></div>
         <div class="psheet__head">
           <button type="button" class="psheet__icon" data-p="collapse" aria-label="收起">${ICON.down}</button>
           <div class="psheet__modes" role="tablist">
@@ -1382,6 +1383,7 @@
           </div>
           <div class="psheet__foot">
             <button type="button" class="psheet__chip" data-p="rate">1x</button>
+            <button type="button" class="psheet__chip psheet__bgbtn" data-p="bg" title="换背景">纯色</button>
             <button type="button" class="psheet__chip psheet__tr hidden" data-p="tr" aria-pressed="false" title="中英对照（AI 翻译）">译</button>
             <button type="button" class="psheet__chip psheet__offer hidden" data-p="go">接着听英文原文</button>
             <button type="button" class="psheet__chip" data-p="where">回到文章</button>
@@ -1467,6 +1469,7 @@
       try { localStorage.setItem("signal.tr.v1", trOn ? "1" : "0"); } catch {}
       textFor = null;   // rebuild the text view with or without the Chinese lines
     }
+    if (act === "bg") setScene(SCENES[(SCENES.indexOf(scene) + 1) % SCENES.length]);
     if (act === "go") { offer = false; listen(a, "en"); }
     if (act === "mode-zh" && E.meta?.kind !== "zh") listen(a, "zh");
     if (act === "mode-en" && E.meta?.kind !== "en") listen(a, "en");
@@ -1730,6 +1733,7 @@
     sheet.querySelector('.psheet__play').innerHTML = playing ? ICON.pause : ICON.play;
     sheet.querySelector('.psheet__play').setAttribute("aria-label", playing ? "暂停" : "播放");
     sheet.querySelector('[data-p="rate"]').textContent = `${E.rate}x`;
+    if (sheet.dataset.bg !== scene) setScene(scene);
     sheet.querySelector(".psheet__offer").classList.toggle("hidden", !offer);
     sheet.querySelector('[data-p="mode-zh"]').classList.toggle("is-on", m.kind === "zh");
     sheet.querySelector('[data-p="mode-en"]').classList.toggle("is-on", m.kind === "en");
@@ -1812,6 +1816,34 @@
     showScreen("articles");
     requestAnimationFrame(() => { $("#articles-scroll").scrollTop = listTop; });
   });
+
+  // Player background (owner, 2026-12-04): the plain tone gradient, or one of two scenes drawn here in code, tinted
+  // with the cover's tone: 星空 (stars and a soft nebula) and 水光 (light on water). No pictures from anywhere else.
+  // The reader's choice is kept on this device, like 译.
+  const SCENES = ["plain", "stars", "water"], SCENE_NAMES = { plain: "纯色", stars: "星空", water: "水光" };
+  let scene = (() => { try { const v = localStorage.getItem("signal.pbg.v1"); return SCENES.includes(v) ? v : "plain"; } catch { return "plain"; } })();
+  let starsDrawn = false;
+  function setScene(v) {
+    scene = v;
+    try { localStorage.setItem("signal.pbg.v1", v); } catch {}
+    if (!sheet) return;
+    sheet.dataset.bg = v;
+    const b = sheet.querySelector('[data-p="bg"]');
+    b.textContent = SCENE_NAMES[v];
+    b.setAttribute("aria-label", `背景：${SCENE_NAMES[v]}，点一下换`);
+    if (v === "stars" && !starsDrawn) {   // a fixed scatter of stars, drawn once
+      starsDrawn = true;
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const dots = Array.from({ length: 170 }, () => {
+        const r = rnd() < 0.08 ? 1.3 + rnd() : 0.35 + rnd() * 0.75;
+        return `<circle cx="${(rnd() * 400).toFixed(1)}" cy="${(rnd() * 860).toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(0.25 + rnd() * 0.65).toFixed(2)}"/>`;
+      }).join("");
+      const glow = Array.from({ length: 6 }, () => `<circle cx="${(rnd() * 400).toFixed(1)}" cy="${(rnd() * 860).toFixed(1)}" r="5" fill="url(#g)"/>`).join("");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>${dots}${glow}</svg>`;
+      sheet.querySelector(".psheet__bg").style.setProperty("--stars", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+    }
+  }
 
   function toast(text) {  // same behaviour as script.js's showToast
     const t = document.getElementById("toast");
