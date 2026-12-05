@@ -737,7 +737,7 @@ input { font-family: inherit; }
 
 .detail-media {
   margin: 4px 16px 16px;
-  aspect-ratio: 2.1 / 1;
+  aspect-ratio: 16 / 9;   /* owner, 2026-12-05: event posters are 1.69 to 1.90 wide, so at 2.1 every one got side fills; at 16:9 they fill it (frame.js) */
   background: var(--surface-container-high);
   border-radius: var(--radius-lg);
   display: flex;
