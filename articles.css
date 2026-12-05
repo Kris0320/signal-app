@@ -700,3 +700,17 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
 .psheet__bgtile.is-on { color: #fff; }
 .psheet__bgtile.is-on .psheet__bgthumb { box-shadow: 0 0 0 2px #fff; }
 .psheet__chip.psheet__bgbtn { min-width: 52px; }
+
+/* Paste a link: the wait made visible (articles.js "Progress") */
+.paste__progress { margin: 14px 2px 0; }
+.paste__steps { display: flex; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 12.5px; color: var(--on-surface-variant); }
+.paste__steps li { flex: 1; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.paste__steps li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--outline-variant, #CAC4D0); }
+.paste__steps li.is-on { color: var(--on-surface); font-weight: 600; }
+.paste__steps li.is-on::before { background: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
+.paste__steps li.is-done::before { background: var(--primary); }
+.paste__bar { height: 6px; border-radius: 3px; background: var(--surface-container-high); overflow: hidden; }
+.paste__bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--primary); transition: width 0.9s ease; }
+/* Where an analysed article is kept */
+.art-adhoc-note { margin: -10px var(--gutter) 14px; font-size: 13px; line-height: 1.55; color: var(--on-surface-variant); }   /* under the tags, on the page edge */
+.art-adhoc-note button { padding: 0; border: 0; background: none; font: inherit; color: var(--primary); font-weight: 600; cursor: pointer; }

@@ -382,12 +382,16 @@
           <input id="paste-url" type="url" inputmode="url" enterkeyhint="go" placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false">
           <button class="paste__go" type="submit">生成导读</button>
         </form>
+        <div class="paste__progress hidden" aria-hidden="true">
+          <ol class="paste__steps"><li>读取原文</li><li>写导读和证据卡</li><li>逐字核对原话</li></ol>
+          <div class="paste__bar"><i></i></div>
+        </div>
         <p class="paste__state" aria-live="polite"></p>
         <div class="paste__recent"></div>
       </div>`);
     paste = {
       box: host.querySelector(".drawer.paste"), back: host.querySelector("[data-paste-back]"),
-      input: host.querySelector("#paste-url"), state: host.querySelector(".paste__state"),
+      input: host.querySelector("#paste-url"), state: host.querySelector(".paste__state"), progress: host.querySelector(".paste__progress"),
       recent: host.querySelector(".paste__recent"), go: host.querySelector(".paste__go"),
     };
     const close = () => { paste.box.classList.add("hidden"); paste.back.classList.add("hidden"); };   // generating goes on
@@ -449,9 +453,16 @@
     btn?.classList.add("is-busy");
     const panelOpen = () => !paste.box.classList.contains("hidden");
     const t0 = Date.now();
+    // Progress (owner, 2026-12-05: make the wait visible). The model answers in one go, so the bar is an estimate:
+    // quick at first, slowing as it nears 90 %, and full only when the card arrives. The steps say what is happening.
+    const prog = paste.progress, bar = prog.querySelector(".paste__bar i"), steps = [...prog.querySelectorAll("li")];
+    const step = n => steps.forEach((li, k) => { li.classList.toggle("is-done", k < n); li.classList.toggle("is-on", k === n); });
+    prog.classList.remove("hidden");
     const tick = () => {
       const s = Math.round((Date.now() - t0) / 1000);
-      paste.state.textContent = s < 5 ? "正在读取原文…" : `正在写导读和证据卡，并逐字核对原话…（${s} 秒）`;
+      bar.style.width = `${(Math.min(0.92, 0.92 * (1 - Math.exp(-s / 28))) * 100).toFixed(1)}%`;
+      step(s < 4 ? 0 : 1);
+      paste.state.textContent = `预计约 1 分钟 · 已用 ${s} 秒`;
     };
     tick();
     const timer = setInterval(tick, 1000);
@@ -463,19 +474,25 @@
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
+        prog.classList.add("hidden");
         const msg = json.error || `出错了（${res.status}）`;
         paste.state.textContent = msg;
         if (!panelOpen()) notice(msg, "重试", () => { openPaste(); paste.input.value = url; });
         return;
       }
       keepCard(json);
+      step(3); bar.style.width = "100%";
+      paste.state.textContent = "完成，已保存到「我的 · 分析」。";
+      await new Promise(r => setTimeout(r, 600));   // let the full bar be seen
+      prog.classList.add("hidden");
       paste.input.value = "";
       paste.state.textContent = "";
       pasteBusy = false;
       // Still watching the panel: open it. Gone elsewhere: say it is ready, and open it only when asked.
       if (panelOpen()) openCard(json);
-      else notice("导读已生成", "查看", () => openCard(json));
+      else notice("导读已生成，已保存到「我的 · 分析」", "查看", () => openCard(json));
     } catch {
+      prog.classList.add("hidden");
       paste.state.textContent = "网络出错，没能连上服务器。";
       if (!panelOpen()) notice("网络出错，导读没有生成", "重试", () => { openPaste(); paste.input.value = url; });
     } finally {
@@ -486,6 +503,12 @@
     }
   }
   list.querySelector("[data-art-paste]")?.classList.remove("hidden");   // open to everyone (owner, 2026-12-03)
+  // The note's link opens 我的 · 分析.
+  document.addEventListener("click", e => {
+    if (!e.target.closest("[data-open-analyses]")) return;
+    document.querySelector('.nav-btn[data-nav="saved"]')?.click();
+    setTimeout(() => document.querySelector('[data-saved-kind="analyses"]')?.click(), 300);
+  });
 
   // Typing (owner, 2026-12-03): on a phone the keyboard pushed the tab bar up into the middle of the page. While a
   // text field has focus, the tab bar steps aside and the page reaches the bottom.
@@ -591,6 +614,11 @@
     promoBox.classList.add("hidden");
     promoBox.innerHTML = promo ? `<p class="art-promo-list__title">原文里的推广信息</p><ul>${(a.promotion || []).filter(p => p.kind === "promo")
       .map(p => `<li>${window.SignalEvidence ? window.SignalEvidence.rich(p.text, a) : esc(p.text)}</li>`).join("")}</ul>` : "";
+    // Where an analysed article is kept (owner, 2026-12-05: leaving it should not feel like losing it).
+    let keepNote = $("#article-adhoc-note");
+    if (!keepNote) { $("#article-tags").insertAdjacentHTML("afterend", `<p class="art-adhoc-note" id="article-adhoc-note"></p>`); keepNote = $("#article-adhoc-note"); }
+    keepNote.classList.toggle("hidden", !a.adhoc);
+    keepNote.innerHTML = a.adhoc ? `已保存在<button type="button" data-open-analyses>「我的 · 分析」</button>，随时可以回来看。只存在这台设备上。` : "";
     $("#article-who").textContent = a.publisher || "";
     $("#article-platform").textContent = a.platform || "";
     const months = a.published ? monthsAgo(a.published) : null;
