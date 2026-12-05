@@ -6,8 +6,7 @@ A selection of frontier AI content for Chinese-first readers, updated every morn
 
 **[Live demo](https://signal.wuqihang.com)** · Built for phone and iPad (add it to the home screen to use it like an app). The interface is in Chinese.
 
-<img src="assets/screenshots/board-hero.jpg" width="100%" alt="The articles list: today's lead item and the daily additions; An article: the Chinese guide, section guide and the button to read the original; The player reading the English original, with an AI translation under each passage; A video in picture mode: YouTube's preview pictures, the guide read aloud, the quotes">
-<p align="center"><sub>Articles · Guide and evidence card · Listening, bilingual · Videos, picture mode</sub></p>
+<img src="assets/screenshots/board-hero.en.jpg" width="100%" alt="The articles list: today's lead item and the daily additions; An article: the Chinese guide, section guide and the button to read the original; The player reading the English original, with an AI translation under each passage; A video in picture mode: YouTube's preview pictures, the guide read aloud, the quotes">
 
 ## What it solves
 
@@ -34,8 +33,7 @@ There is more AI content than anyone can watch or read, and much of it is thin: 
 
 Posts (X), long-form articles and podcasts; two or three new cards every morning at 08:00 Beijing time. An article opens to a short Chinese guide, then its evidence card: a section guide, the key quotes, who it suits, where its claims come from, and any promotion. Every fact and quote has a "原文↗" link. Tap 听导读 and the sentence being read changes colour, with a floating player following you.
 
-<img src="assets/screenshots/board-article.jpg" width="100%" alt="The guide and section guide; Listening: the sentence being read is highlighted; Evidence card: quotes, audience, sources">
-<p align="center"><sub>① The guide and section guide　② Listening: the sentence being read is highlighted　③ Evidence card: quotes, audience, sources</sub></p>
+<img src="assets/screenshots/board-article.en.jpg" width="100%" alt="The guide and section guide; Listening: the sentence being read is highlighted; Evidence card: quotes, audience, sources">
 
 <a id="f2"></a>
 
@@ -43,8 +41,7 @@ Posts (X), long-form articles and podcasts; two or three new cards every morning
 
 Tap any "原文↗" and the original opens in a drawer at the bottom, scrolled to that passage and highlighted, without leaving Signal. The drawer stays at any height: the Chinese guide above, the English original below. Visitors can read the opening (about 500 words), then follow a link to the original site.
 
-<img src="assets/screenshots/board-reader.jpg" width="100%" alt="At the quoted passage, highlighted; Half height: guide and original side by side; End of the excerpt: continue on the original site">
-<p align="center"><sub>① At the quoted passage, highlighted　② Half height: guide and original side by side　③ End of the excerpt: continue on the original site</sub></p>
+<img src="assets/screenshots/board-reader.en.jpg" width="100%" alt="At the quoted passage, highlighted; Half height: guide and original side by side; End of the excerpt: continue on the original site">
 
 <a id="f3"></a>
 
@@ -52,8 +49,7 @@ Tap any "原文↗" and the original opens in a drawer at the bottom, scrolled t
 
 The Chinese guide or the English original, read aloud in a natural voice (Google Chirp 3 HD). A mini player follows you between tabs and tucks into a disc at the edge; the full player opens on the read-along text, and with 译 on each English passage gets a Chinese line under it (AI translation). The background can be a plain colour, an openly licensed photo, or your own picture.
 
-<img src="assets/screenshots/board-listen.jpg" width="100%" alt="The mini player follows you; English original, Chinese line under it; Backgrounds: photos or your own picture">
-<p align="center"><sub>① The mini player follows you　② English original, Chinese line under it　③ Backgrounds: photos or your own picture</sub></p>
+<img src="assets/screenshots/board-listen.en.jpg" width="100%" alt="The mini player follows you; English original, Chinese line under it; Backgrounds: photos or your own picture">
 
 <a id="f4"></a>
 
@@ -61,8 +57,7 @@ The Chinese guide or the English original, read aloud in a natural voice (Google
 
 One video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up with the video still in view.
 
-<img src="assets/screenshots/board-video.jpg" width="100%" alt="Video mode: plays in place, the bar split by chapter; Picture mode: pictures with the guide read aloud; The evidence card pulled up, the video still above">
-<p align="center"><sub>① Video mode: plays in place, the bar split by chapter　② Picture mode: pictures with the guide read aloud　③ The evidence card pulled up, the video still above</sub></p>
+<img src="assets/screenshots/board-video.en.jpg" width="100%" alt="Video mode: plays in place, the bar split by chapter; Picture mode: pictures with the guide read aloud; The evidence card pulled up, the video still above">
 
 <a id="f5"></a>
 
@@ -70,8 +65,7 @@ One video per screen (YouTube and Bilibili); swipe to change. A switch at the to
 
 Tap the link icon at the top of Articles and paste any article's link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". A three-step progress bar shows the wait; you can close the panel and read something else meanwhile; a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match; the full text reads in place, and the result is kept under 我的 · 分析.
 
-<img src="assets/screenshots/board-paste.jpg" width="100%" alt="Paste a link; Progress in three steps: read, write guide and card, check quotes; The result, with a note that it is kept under 我的 · 分析">
-<p align="center"><sub>① Paste a link　② Progress in three steps: read, write guide and card, check quotes　③ The result, with a note that it is kept under 我的 · 分析</sub></p>
+<img src="assets/screenshots/board-paste.en.jpg" width="100%" alt="Paste a link; Progress in three steps: read, write guide and card, check quotes; The result, with a note that it is kept under 我的 · 分析">
 
 <a id="f6"></a>
 
@@ -79,8 +73,7 @@ Tap the link icon at the top of Articles and paste any article's link: in about 
 
 AI events by country (China, UK, US), then city. London is fetched automatically; Beijing, Shanghai, Shenzhen, Hangzhou, New York and Silicon Valley are curated by hand.
 
-<img src="assets/screenshots/board-events.jpg" width="100%" alt="Events; Two-step place picker; An event">
-<p align="center"><sub>① Events　② Two-step place picker　③ An event</sub></p>
+<img src="assets/screenshots/board-events.en.jpg" width="100%" alt="Events; Two-step place picker; An event">
 
 <a id="f7"></a>
 
@@ -88,8 +81,7 @@ AI events by country (China, UK, US), then city. London is fetched automatically
 
 An overview of saved articles, videos and events, and the articles you had Signal analyse, kept in the browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
 
-<img src="assets/screenshots/board-mine.jpg" width="100%" alt="Saved overview; Long press: unsave">
-<p align="center"><sub>① Saved overview　② Long press: unsave</sub></p>
+<img src="assets/screenshots/board-mine.en.jpg" width="100%" alt="Saved overview; Long press: unsave">
 
 <a id="f8"></a>
 
