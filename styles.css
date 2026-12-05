@@ -1167,11 +1167,14 @@ html.on-videos, html.on-videos body { background: #0E0E12; }
   html.on-videos #bottom-nav .nav-btn.is-active .ic-dot { fill: #0E0E12; }
 }
 
-/* Event pictures shown whole (frame.js): the poster contained, a dim blur of it behind */
-.is-framed { position: relative; isolation: isolate; background: #1B1B1F; }
+/* Event pictures shown whole (frame.js): the poster contained, its own edges stretched out behind it and softened.
+   (Owner, 2026-12-05: a blur of the whole poster, zoomed to cover, showed its bright middle beside its darker edges,
+   so the fill looked lighter than the picture and the two did not join.) frame.js stretches the poster's outermost strip across
+   each gap, so every edge sits next to its own colour; the blur only smooths it, with no change of brightness or colour. */
+.is-framed { position: relative; isolation: isolate; overflow: hidden; background: #1B1B1F; }
 .is-framed > img:not(.frame-bg) { position: relative; object-fit: contain !important; transform: none !important; }
-.frame-bg { position: absolute; inset: -16%; width: 132% !important; height: 132% !important; object-fit: cover !important; transform: none !important;
-  filter: blur(14px) saturate(1.15) brightness(0.8); }
+.frame-bg { position: absolute; top: -12px; left: -12px; width: calc(100% + 24px) !important; height: calc(100% + 24px) !important; transform: none !important;
+  filter: blur(8px); }
 
 /* iOS draws a soft blur under the status bar; in the home-screen app, headers start a little lower so they stay sharp */
 html.standalone .screen { padding-top: calc(var(--safe-top) + 10px); }
