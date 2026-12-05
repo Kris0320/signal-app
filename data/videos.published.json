@@ -1080,6 +1080,248 @@
       "notes": []
     },
     {
+      "n": "D20261205-1",
+      "issue": "2026-12-05",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/qwen4",
+      "cover": "https://huggingface.co/blog/assets/qwen4/thumbnail.png",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "publisher": "Hugging Face",
+      "platform": "Hugging Face 博客",
+      "length": "约 2700 词",
+      "published": "2026-12-04",
+      "summary": [
+        {
+          "text": "文章介绍 Qwen4-35B-A3B：一个原生多模态的混合专家模型，主参数约 35B，每个 token 激活约 3.8B，支持文本、图像和视频输入，上下文窗口 1M token，采用 Apache-2.0 许可。",
+          "a": [
+            "It supports native text, image, and video inputs, a 1M token context window, and is licensed under Apache-2.0"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中说明了模型结构的特点，并给出在 transformers、llama.cpp、MLX、vLLM、SGLang 上运行的方法。",
+          "a": [
+            "Day-0 Ecosystem support"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章还给出一个用 TRL 做强化学习的网络安全告警分类示例，以及在多家云平台上部署的步骤。",
+          "a": [
+            "Reinforcement Learning of Qwen 4 for cyber defense with TRL"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（介绍模型结构，并附运行、微调和云端部署的示例）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明 Qwen4-35B-A3B 由阿里 Qwen 团队发布，Hugging Face 与其合作提供首日支持；TL;DR 列出架构、模态、检查点和推理特性。{a:We collaborated with the Qwen Team to ship day-0 support}"
+        },
+        {
+          "h": "What is new with Qwen4?",
+          "text": "介绍解码器的四层重复结构、残差流的混合方式、第二层的逐层嵌入表，以及图像和视频的编码方式。{a:The text decoder repeats the same four-layer pattern ten times}"
+        },
+        {
+          "h": "Benchmark Results",
+          "text": "文中说评测结果已发布在模型卡中，并从中挑选了社区关注的任务，称该模型与更大的 Qwen 3.8 Flash Next 相当，部分任务更好。{a:Qwen team has published the model benchmarks in the model card}"
+        },
+        {
+          "h": "Inference Support",
+          "text": "列出 transformers、llama.cpp、MLX、SGLang 和 vLLM 的运行方式，包括推理强度设置、量化版本和推测解码，并给出吞吐数字。{a:you can control reasoning effort directly}"
+        },
+        {
+          "h": "Reinforcement Learning of Qwen 4 for cyber defense with TRL",
+          "text": "用 TRL 的异步 GRPO 训练器训练模型给安全告警打标签并引用证据，并在 12 个留出任务上比较基础模型和适配器。{a:We will use AsyncGRPOTrainer in TRL to train Qwen4-35B-A3B}"
+        },
+        {
+          "h": "Demos",
+          "text": "作者把模型接入 Pi 编码代理并配上技能，零样本生成动画视频、幻灯片和场景。{a:We used Qwen4-35B-A3B with the Pi coding agent}"
+        },
+        {
+          "h": "Cloud Deployments",
+          "text": "给出在 AWS SageMaker AI、Google Cloud、Inference Endpoints 和 Dell Enterprise Hub 上部署的步骤。{a:this is an on-premises deployment rather than a managed cloud offering}"
+        },
+        {
+          "h": "Wrapping Up",
+          "text": "作者表示很高兴与 Qwen 团队合作发布这个适合本地环境的中等规模模型。{a:a high-quality mid-sized model for local setups}"
+        }
+      ],
+      "tools": [
+        "transformers",
+        "llama.cpp",
+        "MLX",
+        "vLLM",
+        "SGLang",
+        "TRL",
+        "Hugging Face Jobs",
+        "Inference Endpoints",
+        "AWS SageMaker AI",
+        "Dell Enterprise Hub"
+      ],
+      "content": [
+        "文中说该模型有 256 个路由专家，主参数约 35B、激活约 3.8B，另有约 20.5B 的逐层 n-gram 嵌入参数。{a:Multimodal MoE with 256 routed experts}（开头）",
+        "文中说文本解码器把同一个四层模式重复十次：前三层使用 Gated DeltaNet，第四层使用 Qwen Sparse Attention（QSA）。{a:The first three layers use Gated DeltaNet}（What is new with Qwen4?）",
+        "文中说索引器把 token 四个一组并对其键取平均，每个查询最多选 512 组。{a:For each query, it picks up to 512 groups}（What is new with Qwen4?）",
+        "文中说视觉部分把图像读成 16 × 16 的图块，并把每 2 × 2 个图块合并为一个视觉 token；视频每秒采样 2 帧。{a:the processor samples 2 frames per second}（What is new with Qwen4?）",
+        "文中说推理强度有 \"xhigh\"、\"high\"、\"low\"、\"off\" 四个取值，未指定时默认为 high。{a:defaults to high if no value is provided}（Inference Support）",
+        "文中说 GGUF 版本提供 Q4_K_M 4 位、Q6_K 6 位和 Q8_0 8 位三种量化。{a:Q4_K_M 4-bit, Q6_K 6-bit and Q8_0 8-bit}（Inference Support）",
+        "文中说在 Apple Silicon M5 上用 Q4 量化并取 3 个草稿 token 时，生成速度提高了 22%。{a:generation speed increased 22% on an Apple Silicon M5 with the Q4 quant}（Inference Support）",
+        "文中说在 vLLM 的设置下，单个请求约每秒生成 330 个 token，64 个并发请求时服务器约每秒输出 2,660 个 token。{a:~2,660 output tokens per second across 64 concurrent requests}（Inference Support）",
+        "文中说在 SGLang 的设置下，单个请求约每秒生成 260 个 token，64 个并发请求时约每秒输出 2,180 个 token。{a:~2,180 output tokens per second across 64 concurrent requests}（Inference Support）",
+        "文中说在同样 12 个留出的 CyberDefense Bench 任务上，基础模型通过 4/12，update-50 适配器通过 6/12，update-100 适配器通过 3/12。{a:the update-50 adapter passed 6/12}（Reinforcement Learning of Qwen 4 for cyber defense with TRL）",
+        "文中说训练奖励整体上升，但较早的检查点在这个样本上表现最好。{a:The earlier checkpoint performed best on this sample}（Reinforcement Learning of Qwen 4 for cyber defense with TRL）",
+        "文中说在 SageMaker 示例里，FP8 检查点部署在 ml.p5.4xlarge 实例（1 块 NVIDIA H100 80GB）上，并关闭了 LMCache，因为它不支持该模型的混合注意力层。{a:aren't supported by it}（Cloud Deployments）"
+      ],
+      "quotes": [
+        "「Qwen4-35B-A3B punches way above its size and class across various benchmarks.」（中文：Qwen4-35B-A3B 在各种基准上的表现远超它的体量和级别。）{a:punches way above its size and class across various benchmarks}",
+        "「The earlier checkpoint performed best on this sample, even as the overall training reward trended upward.」（中文：尽管整体训练奖励呈上升趋势，较早的检查点在这个样本上表现最好。）{a:even as the overall training reward trended upward}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "文章是模型发布介绍和作者自己的运行、训练演示；基准结果文中指向模型卡，没有在正文中列出具体数字。"
+        ]
+      },
+      "audience": [
+        "想了解这个新模型结构和部署方式的开发者；需要熟悉 Python、命令行和模型推理的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261205-2",
+      "issue": "2026-12-05",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "cover": "https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/qlHcLMa3T031GlcmUkMbY.png",
+      "title": "Ash: a leading Physical AI model built for the edge",
+      "publisher": "MultiverseComputingCAI",
+      "platform": "Hugging Face 博客",
+      "length": "约 2700 词",
+      "published": "2026-12-04",
+      "summary": [
+        {
+          "text": "文章介绍 Ash：作者把自家的 CompactifAI 技术用于开源机器人模型 π0.5，得到 Ash-Droid 和 Ash-Libero 两个版本，参数比原模型少约 60%。",
+          "a": [
+            "both about 60% smaller than the original"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中给出在 MolmoSpaces、RoboLab 和 LIBERO-PRO 三个仿真基准上与原模型的对比，以及在 H200、RTX 5080、Jetson Orin Nano Super 和 Raspberry Pi 5 上的延迟和内存。",
+          "a": [
+            "Latency, Raspberry Pi 5, 8 GB, INT8"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章在“结果范围”一节说明所有成功率都来自仿真基准，真机对比是下一步。",
+          "a": [
+            "A controlled comparison of success rates on a physical robot is the next step"
+          ],
+          "t": []
+        }
+      ],
+      "type": "测评对比（对压缩后的机器人模型与原模型做基准和速度对比）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明机器人本体的模型常常无法在板上运行，云端又带来延迟，作者的方案是压缩 π0.5；随后给出一张对比表。{a:Our solution? Ash, a compact VLA built by applying our CompactifAI technology to π0.5}"
+        },
+        {
+          "h": "A robot carries its model with it",
+          "text": "说明机器人模型需要在本机每秒回答多次，并提出三个问题：缩小一半后能否保持行为、能否继续训练变好、在真实硬件上能得到什么。{a:Can the model lose more than half its size and keep its behaviour?}"
+        },
+        {
+          "h": "What we did",
+          "text": "分析、压缩、恢复（用全尺寸模型当老师）、微调四步，分别从 DROID 和 LIBERO 两个版本的 π0.5 出发。{a:The compressed model is retrained with the full-size model as its teacher}"
+        },
+        {
+          "h": "Ash-Droid: the generalist that outperforms much larger competitors on MolmoSpaces",
+          "text": "报告 Ash-Droid 在 MolmoSpaces 和 RoboLab 上高于原模型，并与排行榜上的其他模型比较。{a:Ash-Droid never saw MolmoSpaces data}"
+        },
+        {
+          "h": "Ash-Libero: the specialist holds up better when the scene changes",
+          "text": "在 LIBERO-PRO 上跑了各 10,000 个回合，Ash-Libero 高于原模型，提升主要来自物体移动和环境变化两类。{a:when objects are moved, success goes from 26.9% to 39.0%}"
+        },
+        {
+          "h": "Half the time, half the memory, and it fits on the edge",
+          "text": "在四种硬件上测延迟和内存；原模型在 Jetson 上放不下，两个 Ash 模型可以运行。{a:the original π0.5 ran out of memory in both PyTorch and TensorRT}"
+        },
+        {
+          "h": "How we measured",
+          "text": "说明对比用同一套代码和设置，差异报告 95% 区间，LIBERO-PRO 结果由公司内另一个团队复现。{a:Same harness for both sides.}"
+        },
+        {
+          "h": "Scope of these results",
+          "text": "说明结果来自仿真基准、由作者自己运行，检查点是用基准评测选出的，而不是单独的留出基准。{a:rather than a separate held-out benchmark}"
+        },
+        {
+          "h": "What can you do with it? 与 Where to find the models",
+          "text": "模型可在 Hugging Face 获取，并说明许可条件；末尾留有联系邮箱。{a:Both models are on Hugging Face}"
+        }
+      ],
+      "tools": [
+        "CompactifAI",
+        "π0.5",
+        "Ash-Droid",
+        "Ash-Libero",
+        "MolmoSpaces",
+        "RoboLab",
+        "LIBERO-PRO",
+        "TensorRT",
+        "PyTorch"
+      ],
+      "content": [
+        "文中说 π0.5 已发布的检查点有 36.2 亿参数；Ash-Droid 为 15.1 亿，Ash-Libero 为 14.6 亿。{a:3.62 billion parameters in its released checkpoint}（A robot carries its model with it）",
+        "文中说 Ash 是把 CompactifAI 首次公开地用于机器人模型。{a:applied it to a robot model for the first time in public}（What we did）",
+        "文中说在 MolmoSpaces 九项任务的平均成功率上，Ash-Droid 为 30.8%，原 π0.5 DROID 为 20.5%，九项任务全部领先。{a:30.8% for Ash-Droid (1.51B parameters), 20.5% for the original π0.5 DROID}（Ash-Droid: the generalist that outperforms much larger competitors on MolmoSpaces）",
+        "文中说多数提升来自训练数据而不是压缩。{a:Most of the gain over the original comes from training data rather than from compression}（Ash-Droid: the generalist that outperforms much larger competitors on MolmoSpaces）",
+        "文中说在 RoboLab 的 120 项任务上，Ash-Droid 成功率为 41.8%，原模型为 30.6%。{a:41.8% success rate for Ash-Droid}（Ash-Droid: the generalist that outperforms much larger competitors on MolmoSpaces）",
+        "文中说在 LIBERO-PRO 的 20 个套件平均中，Ash-Libero 为 58.1%，原模型为 53.7%；仅压缩和恢复为 53.9%，微调后升至 58.1%。{a:Compression and healing alone matched the original (53.9% against 53.7%)}（Ash-Libero: the specialist holds up better when the scene changes）",
+        "文中说在 Jetson Orin Nano Super（8 GB）上，原模型在全精度下内存不足，Ash-Droid 每个决策 230 ms，Ash-Libero 221 ms，约占 2.9 GB 内存。{a:Ash-Droid takes 230 ms per decision and Ash-Libero 221 ms with TensorRT}（Half the time, half the memory, and it fits on the edge）",
+        "文中说在 Raspberry Pi 5 上，两者都用 INT8 + SmoothQuant 量化，Ash-Droid 每个决策 7.1 秒，原模型 16.9 秒。{a:Ash-Droid takes 7.1 s per decision against 16.9 s for the original}（Half the time, half the memory, and it fits on the edge）",
+        "文中说在 H200 和 RTX 5080 上，TensorRT 下 Ash 耗时分别约少 40% 和约一半，峰值内存减半。{a:Peak memory is halved on both}（Half the time, half the memory, and it fits on the edge）",
+        "文中说原模型分数用的是作者自己的运行结果；其他模型的分数取自公开排行榜。{a:Scores of other models are taken from the public leaderboards}（Scope of these results）"
+      ],
+      "quotes": [
+        "「All task-success results come from public simulated benchmarks.」（中文：所有任务成功率的结果都来自公开的仿真基准。）{a:All task-success results come from public simulated benchmarks}",
+        "「Final post-training checkpoints and training settings were selected using benchmark evaluations rather than a separate held-out benchmark.」（中文：最终的训练后检查点和训练设置是用基准评测选出的，而不是用单独的留出基准。）{a:rather than a separate held-out benchmark}"
+      ],
+      "promotion": [
+        {
+          "text": "文中给出商业使用的许可条件：年收入低于 2000 万美元的组织可免费商用，更高则可免费非商用，商业许可另行提供。{a:a commercial license is available}",
+          "kind": "promo"
+        },
+        {
+          "text": "文末邀请读者联系作者的商务邮箱。{a:Want to know more? Write to business@multiversecomputing.com.}",
+          "kind": "promo"
+        },
+        {
+          "text": "文中用 “Our solution?” 介绍自己的技术产品。{a:Our solution? Ash, a compact VLA}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "文章报告作者自己的实验和测量，并在参考文献中列出 π0.5、LIBERO-PRO、MolmoSpaces、RoboLab 等论文的 arXiv 编号；其中的基准结果由作者自己运行。"
+        ]
+      },
+      "audience": [
+        "关注机器人基础模型和端侧部署的读者；需要了解视觉-语言-动作模型和基准成功率的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261204-1",
       "issue": "2026-12-04",
       "kind": "article",

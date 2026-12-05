@@ -189,24 +189,6 @@
       "format": "In person"
     },
     {
-      "id": "hdx:1886988596300",
-      "city": "Shanghai",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/1886988596300",
-      "title": "2026 国际数据中心展：AI 大模型及能源发展论坛",
-      "desc": "活动行上的 AI 活动。地址在报名成功后告知。主办方在活动行上的名称：智九人工智能梦想社区。",
-      "date": "2026-12-03T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "浦东（报名后告知具体地址）",
-      "area": "上海",
-      "price": null,
-      "tags": [
-        "论坛"
-      ],
-      "format": "In person"
-    },
-    {
       "id": "luma:xnwkdjz5",
       "city": "NewYork",
       "source": "LUMA",
