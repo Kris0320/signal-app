@@ -306,6 +306,11 @@
   let ytBlocked = (() => { try { return sessionStorage.getItem("signal.ytBlocked") === "1"; } catch { return false; } })();
   let watch = null, lastHeard = 0;
   const setBlocked = on => { ytBlocked = on; try { on ? sessionStorage.setItem("signal.ytBlocked", "1") : sessionStorage.removeItem("signal.ytBlocked"); } catch {} };
+  // A video with chapters (owner, 2026-12-05): in 图文 the pictures change with the chapter, a swipe on them changes
+  // chapter like a swipe on the chapter card, and the progress bar shows which one; no dots of their own and no turning
+  // on a timer. A video without chapters keeps its four pictures, its dots and the timer.
+  const hasChapters = v => (v._ch || []).filter(c => c.cat !== "empty").length > 1;
+  const stillAt = (v, t) => { const D = v.duration_s || 1; return t == null ? 0 : t / D < 0.375 ? 1 : t / D < 0.625 ? 2 : 3; };
   function blocked(i, on) {
     const wrap = itemEl(i)?.querySelector(".vwrap");
     if (!wrap) return;
@@ -317,9 +322,10 @@
       <div class="vslides__top"><span>${vmode === "slides" ? "图文模式 · 右上角可切换到视频" : "当前网络打不开 YouTube · 图文模式"}</span>
         <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">在 YouTube 打开 ↗</a></div>
       <div class="vslides__btns"><button class="vslides__listen" data-narrate="zh"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="vslides__play" d="M8 5.5v13l11-6.5z"/><path class="vslides__pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span>听导读</span></button>${guideOf(v, "en").length ? `<button class="vslides__listen vslides__listen--en" data-narrate="en"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="vslides__play" d="M8 5.5v13l11-6.5z"/><path class="vslides__pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span>听原话</span></button>` : ""}</div>
-      <div class="vslides__dots" aria-hidden="true">${stills(v).map((_, k) => `<i${k ? "" : ` class="is-on"`}></i>`).join("")}</div>
+      ${hasChapters(v) ? "" : `<div class="vslides__dots" aria-hidden="true">${stills(v).map((_, k) => `<i${k ? "" : ` class="is-on"`}></i>`).join("")}</div>`}
     </div>`);
-    slideTimer(i);
+    if (hasChapters(v)) { const k = st[i]?.k; if (k != null && v._ch[k]) showSlide(i, stillAt(v, v._ch[k].t)); }
+    else slideTimer(i);
   }
   // Slides turn on their own every 7 s; while the guide is read, the slide follows the segment being read.
   let slideTick = null;
@@ -360,7 +366,7 @@
     if (!swipe) return;
     const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y, i = swipe.i;
     swipe = null;
-    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) stepSlide(i, dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) (hasChapters(videoOf(i)) ? stepChapter : stepSlide)(i, dx < 0 ? 1 : -1);
   });
   feed.addEventListener("pointercancel", () => { swipe = null; });
 
@@ -400,7 +406,7 @@
     // The picture and the chapter bar follow what is being read: the summary on the cover, a segment on the still
     // nearest to where it starts.
     const D = v.duration_s || 1;
-    showSlide(i, p.t == null ? 0 : p.t / D < 0.375 ? 1 : p.t / D < 0.625 ? 2 : 3);
+    showSlide(i, stillAt(v, p.t));
     if (p.t != null) showTime(i, p.t);
     narrButton();
     // The natural voice, unless the server has none (probe). A failed passage is asked for once more and only then
@@ -689,6 +695,7 @@
       delete now.dataset.dir;
     }
     el.querySelectorAll(".vp__segments > li").forEach((li, j) => li.classList.toggle("is-now", j === c.seg));
+    if (el.querySelector(".vslides") && hasChapters(v)) showSlide(i, stillAt(v, c.t));   // 图文: the picture follows the chapter
   }
 
   // ----------------------------------------------------------
@@ -1220,6 +1227,13 @@
         const t = document.getElementById("videos-toast");
         if (t) { t.textContent = "上下滑切换视频 · 上拉证据卡看详情"; t.classList.remove("hidden"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.add("hidden"), 3500); }
       }
+      // Once too, for chapters (owner, 2026-12-05): the dots on the chapter card hint at it; this says it once.
+      let seenCh = true;
+      try { seenCh = localStorage.getItem("signal.chapterHint.v1") === "1"; localStorage.setItem("signal.chapterHint.v1", "1"); } catch {}
+      if (!seenCh) setTimeout(() => {
+        const t = document.getElementById("videos-toast");
+        if (t && screen.classList.contains("is-active")) { t.textContent = "左右滑动图片或章节卡片，切换章节"; t.classList.remove("hidden"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.add("hidden"), 3500); }
+      }, seen ? 800 : 4000);
     }
     // A history entry for the feed, so the system back (Safari's edge swipe, Android's back) returns from it.
     if (screen.classList.contains("is-active") && history.state?.signal !== "videos") history.pushState({ signal: "videos" }, "");
