@@ -212,7 +212,7 @@
 .vsheet__title svg { transition: transform 0.3s ease; }
 .vsheet.is-open .vsheet__title svg { transform: rotate(180deg); }
 .vsheet__sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--v-muted); }
-.vp__segments > li.is-now { margin-left: -10px; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.09); box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.75); transition: background 0.3s ease; }
+.vp__segments > li.is-now { margin-left: -10px; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.09); transition: background 0.3s ease; }
 @media (min-width: 1024px) {   /* the card is always open here: its handle becomes a plain column header */
   .screen--videos .vsheet__grip { height: 52px; padding-top: 16px; pointer-events: none; }
   .vsheet__grip::before, .vsheet__title svg { display: none; }
