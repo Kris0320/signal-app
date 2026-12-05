@@ -109,7 +109,7 @@ In `data/events.curated.json`, remove events whose date is more than one day in 
 
 ## 8. Video candidates for the owner's review
 
-The owner picks videos in the app (我的 · 审核, owner's key only; `review.js`, `api/review.js`), not in a chat. This step only lists candidates; it never makes or publishes a video card.
+The owner picks videos in the app (我的 · 审核, owner's key only; `web/review.js`, `api/review.js`), not in a chat. This step only lists candidates; it never makes or publishes a video card.
 
 - Channels: the `youtube` list in `scripts/daily/sources.json` (`{ "name", "channel_id" }`). **If it is missing or empty, skip this step.** Channels are added only with the owner's approval (`docs/plan-video-updates.md` §2).
 - Read each channel's public feed: `curl -sL "https://www.youtube.com/feeds/videos.xml?channel_id=<id>"`. Keep videos published in the last 7 days.

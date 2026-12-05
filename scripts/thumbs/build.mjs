@@ -47,7 +47,7 @@ for (const v of published.videos || []) {
   }
 }
 // The brand marks and platform logos written into articles.js (BRAND_MARKS, LOGOS).
-const js = readFileSync(path.join(root, "articles.js"), "utf8");
+const js = readFileSync(path.join(root, "web/articles.js"), "utf8");
 for (const name of ["BRAND_MARKS", "LOGOS"]) {
   const start = js.indexOf(`const ${name} = {`);
   if (start < 0) continue;
