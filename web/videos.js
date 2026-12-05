@@ -808,6 +808,7 @@
   function sheet(el, open) {
     const sh = el?.querySelector(".vsheet");
     if (!sh) return;
+    if (open) placeSheet(el);   // measured now: a height taken while the page was hidden or still loading is wrong
     sh.style.transform = "";
     sh.classList.toggle("is-open", open);
     el.classList.toggle("is-reading", open);
@@ -816,7 +817,9 @@
   }
   function placeSheet(el) {  // the open card starts right under the chapter bar, so the video stays in view
     const info = el.querySelector(".vbar__info");
-    if (info) el.style.setProperty("--sheet-top", `${info.offsetTop + info.offsetHeight + 6}px`);
+    // Not while hidden (owner, 2026-12-05: on iPhone the card opened over the video): nothing has a size then, and
+    // the card would start at the top.
+    if (info && info.offsetHeight) el.style.setProperty("--sheet-top", `${info.offsetTop + info.offsetHeight + 6}px`);
   }
   addEventListener("resize", () => $$(".vitem").forEach(placeSheet));
 
@@ -961,7 +964,7 @@
           if (Math.abs(dx) > Math.abs(dy) || (g.kind === "maybe-sheet" && dy < 0)) { g = null; return; }  // sideways, or reading on
           g.on = true;
           if (g.kind === "maybe-sheet") g.kind = "sheet";
-          if (g.kind === "sheet") { g.base = sh.classList.contains("is-open") ? 0 : sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight; sh.style.transition = "none"; }
+          if (g.kind === "sheet") { placeSheet(el); g.base = sh.classList.contains("is-open") ? 0 : sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight; sh.style.transition = "none"; }
           if (g.kind === "feed") g.base = current * feed.clientHeight;
         }
         e.preventDefault();
