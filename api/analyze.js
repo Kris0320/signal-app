@@ -140,7 +140,11 @@ async function fromZhipu(prompt) {
         signal: AbortSignal.timeout(200000),
       });
     } catch { return { error: "模型服务没有及时回应" }; }
-    if (r.status === 429) return { status: 429, error: "免费模型的调用次数到上限了，请稍后再试" };
+    if (r.status === 429) {   // Zhipu says which limit: its code (1302 at once, 1303 per minute, 1304/1305 today, 1113 billing)
+      const e = await r.json().then(j => j?.error || {}).catch(() => ({}));
+      console.log("zhipu 429", e.code, e.message);
+      return { status: 429, error: "免费模型的调用次数到上限了，请稍后再试", detail: [e.code, e.message].filter(Boolean).join(" ").slice(0, 120) };
+    }
     if (!r.ok) {
       const why = await r.json().then(j => j?.error?.message || j?.msg || "").catch(() => "");
       refused.push(`${Object.keys(sets[k]).join("+") || "plain"}: ${String(why).slice(0, 60)}`);
@@ -191,7 +195,7 @@ export default async function handler(req, res) {
 
   const prompt = `为下面这篇文章写证据卡。\n\n标题：${page.title || ""}\n网址：${u.href}\n\n<article>\n${text}\n</article>`;
   const made = process.env.ZHIPU_API_KEY ? await fromZhipu(prompt) : await fromClaude(prompt);
-  if (made.error) return send(res, made.status || 502, { error: made.error });
+  if (made.error) return send(res, made.status || 502, { error: made.error, ...(made.detail ? { detail: made.detail } : {}) });
   const card = made.card;
 
   // Word-for-word check against the article: keep only what can be found.

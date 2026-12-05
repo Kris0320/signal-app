@@ -87,7 +87,11 @@ export default async function handler(req, res) {
         signal: AbortSignal.timeout(60000),
       });
     } catch { return send(res, 504, { error: "translator unreachable" }); }
-    if (r.status === 429) return send(res, 429, { error: "translator busy" });
+    if (r.status === 429) {   // keep Zhipu's own code: which limit it is (see api/analyze.js)
+      const e = await r.json().then(j => j?.error || {}).catch(() => ({}));
+      console.log("zhipu 429", e.code, e.message);
+      return send(res, 429, { error: "translator busy", detail: [e.code, e.message].filter(Boolean).join(" ").slice(0, 120) });
+    }
     if (!r.ok) return send(res, 502, { error: `translator answered ${r.status}` });
     const json = await r.json().catch(() => ({}));
     // A number the model put in front ("第0段：") is not part of the translation.
