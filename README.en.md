@@ -49,10 +49,10 @@ The Chinese guide or the English original, read aloud in a natural voice (Google
 
 ### Paste a link
 
-Tap the link icon at the top of Articles and paste any article's link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". You can close the panel and read something else meanwhile; a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match; the full text reads in place, and the result is kept under 我的 · 分析.
+Tap the link icon at the top of Articles and paste any article's link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". A three-step progress bar shows the wait; you can close the panel and read something else meanwhile; a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match; the full text reads in place, and the result is kept under 我的 · 分析.
 
-<img src="assets/screenshots/board-paste.jpg" width="100%" alt="Paste a link; Reading the article, writing the guide; The result: an on-the-spot guide and evidence card">
-<p align="center"><sub>① Paste a link　② Reading the article, writing the guide　③ The result: an on-the-spot guide and evidence card</sub></p>
+<img src="assets/screenshots/board-paste.jpg" width="100%" alt="Paste a link; Progress in three steps: read, write guide and card, check quotes; The result, with a note that it is kept under 我的 · 分析">
+<p align="center"><sub>① Paste a link　② Progress in three steps: read, write guide and card, check quotes　③ The result, with a note that it is kept under 我的 · 分析</sub></p>
 
 ### Videos: picture mode or video
 
