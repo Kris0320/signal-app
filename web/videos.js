@@ -673,6 +673,9 @@
     if (hasVideo(v)) playAt(i, c.t); else showTime(i, c.t);
   }
 
+  // Where to scroll a panel so that x sits `gap` px below its top (measured on screen: offsetTop counts from the
+  // nearest positioned box, which is not the panel).
+  const topIn = (panel, x, gap) => Math.max(0, panel.scrollTop + x.getBoundingClientRect().top - panel.getBoundingClientRect().top - gap);
   function showChapter(i, k) {
     const v = videoOf(i), el = itemEl(i), ch = v._ch, c = ch[k];
     const real = ch.filter(x => x.cat !== "empty");
@@ -695,6 +698,11 @@
       delete now.dataset.dir;
     }
     el.querySelectorAll(".vp__segments > li").forEach((li, j) => li.classList.toggle("is-now", j === c.seg));
+    // The open evidence card follows too (owner, 2026-12-05): it scrolls to the segment now playing or being read,
+    // unless the reader has scrolled it themselves in the last few seconds.
+    const li = c.seg != null ? el.querySelectorAll(".vp__segments > li")[c.seg] : null, panel = el.querySelector(".vpanel");
+    if (li && panel && (el.querySelector(".vsheet.is-open") || SIDE_BY_SIDE.matches) && Date.now() - (panel._userAt || 0) > 4000)
+      panel.scrollTo({ top: topIn(panel, li, 12), behavior: "smooth" });
     if (el.querySelector(".vslides") && hasChapters(v)) showSlide(i, stillAt(v, c.t));   // 图文: the picture follows the chapter
   }
 
@@ -938,10 +946,11 @@
       });
       el.querySelector(".vtitle").addEventListener("click", e => { e.currentTarget.classList.toggle("is-open"); placeSheet(el); });
       const sh = el.querySelector(".vsheet"), panel = el.querySelector(".vpanel");
+      ["touchstart", "wheel"].forEach(t => panel.addEventListener(t, () => { panel._userAt = Date.now(); }, { passive: true }));   // the reader's own scrolling
       el.querySelector("[data-to-promo]")?.addEventListener("click", () => {
         sheet(el, true);
         const h = panel.querySelector('[data-anchor="promo"]');
-        if (h) setTimeout(() => panel.scrollTo({ top: h.offsetTop - 8, behavior: "smooth" }), 320);
+        if (h) setTimeout(() => panel.scrollTo({ top: topIn(panel, h, 8), behavior: "smooth" }), 320);
       });
       panel.querySelector("[data-next]")?.addEventListener("click", () => go(1));
       panel.querySelectorAll(".vts").forEach(b => b.addEventListener("click", () => {
@@ -1001,7 +1010,7 @@
         const c = v._ch[st[i]?.k];
         sheet(el, true);
         const li = c?.seg != null ? panel.querySelectorAll(".vp__segments > li")[c.seg] : null;
-        if (li) setTimeout(() => panel.scrollTo({ top: li.offsetTop - 8, behavior: "smooth" }), 320);
+        if (li) setTimeout(() => panel.scrollTo({ top: topIn(panel, li, 8), behavior: "smooth" }), 320);
       });
 
       // ---------- Progress bar: tap a chapter to jump to its start; drag to scrub (YouTube) ----------
