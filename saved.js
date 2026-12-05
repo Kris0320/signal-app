@@ -138,6 +138,7 @@
     home.innerHTML = `
       <div class="mh-tiles">${tiles}</div>
       ${nothing ? `<p class="mh-hint">在文章、视频或活动上点书签，或者长按列表里的卡片收藏，收藏的内容会出现在这里。</p>` : ""}
+      ${window.SignalReview?.section?.() || ""}
       ${upcoming.length ? sec("events", "接下来的活动", evs.length, `<div class="mh-evs">${evRows}</div>`) : ""}
       ${savedArts.length ? sec("articles", "收藏的文章", savedArts.length, `<div class="mh-row">${artCards}</div>`) : ""}
       ${savedVids.length ? sec("videos", "收藏的视频", savedVids.length, `<div class="mh-row">${vidCards}</div>`) : ""}
@@ -208,12 +209,15 @@
   });
 
   window.SignalStore.subscribe(() => { if (screen.classList.contains("is-active")) render(); else renderKinds(); });
+  // The owner's review entry (review.js) appears once the server has recognised the owner's key.
+  addEventListener("signal:review", () => { if (screen.classList.contains("is-active") && kind === "home") renderHome(); });
   addEventListener("signal:adhoc", () => { if (screen.classList.contains("is-active")) render(); else renderKinds(); });
   // Entering Saved: if the current kind is empty but another has items, start on the first one that has some.
   let wasActive = false;
   new MutationObserver(() => {
     const active = screen.classList.contains("is-active");
     if (active && !wasActive && kind !== "home" && count(kind) === 0) kind = "home";
+    if (active && !wasActive) window.SignalReview?.reload?.();   // a key set since the page loaded, or new candidates
     wasActive = active;
     if (active) render();
   })

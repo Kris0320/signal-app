@@ -714,3 +714,37 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
 /* Where an analysed article is kept */
 .art-adhoc-note { margin: -10px var(--gutter) 14px; font-size: 13px; line-height: 1.55; color: var(--on-surface-variant); }   /* under the tags, on the page edge */
 .art-adhoc-note button { padding: 0; border: 0; background: none; font: inherit; color: var(--primary); font-weight: 600; cursor: pointer; }
+
+/* Owner review (review.js): the entry on 我的 and the full-page list. Only the owner ever sees these. */
+.mh-review__only { font-size: 12px; color: var(--on-surface-variant); }
+.mh-review__open { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 0; border-radius: 14px;
+  background: var(--primary-container); color: var(--on-surface); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.mh-review__open b { color: var(--primary); font-size: 17px; margin-right: 2px; }
+.mh-review__open small { flex: none; font-size: 13px; color: var(--on-surface-variant); }
+.rv { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--surface); }
+.rv.hidden { display: none; }
+.rv__head { display: flex; align-items: center; gap: 4px; padding: calc(10px + var(--safe-top)) calc(var(--gutter) - 8px) 4px; }
+.rv__head .page-title { margin: 0; font-size: 22px; }
+.rv__tabs { padding: 0 var(--gutter); }
+.rv__scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 4px var(--gutter) calc(32px + var(--safe-bottom)); }
+.rv__hint, .rv__warn { margin: 10px 0; font-size: 13px; line-height: 1.55; color: var(--on-surface-variant); }
+.rv__warn { color: #B3261E; }
+.rv-item { display: flex; gap: 12px; padding: 16px 0; border-bottom: 0.5px solid var(--outline-variant); }
+.rv-item:last-child { border-bottom: 0; }
+.rv-item__pic { flex: none; align-self: flex-start; width: 112px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--surface-container); }
+.rv-item__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rv-item__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.rv-item__title { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--on-surface); text-decoration: none; }
+.rv-item__meta { font-size: 12px; color: var(--on-surface-variant); }
+.rv-item__why { margin: 2px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--on-surface); }
+.rv-item__note { margin-top: 6px; width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--outline-variant); border-radius: 10px;
+  background: var(--surface-container-low); font: inherit; font-size: 13.5px; color: var(--on-surface); }
+.rv-item__acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.rv-item__acts button { padding: 7px 16px; border: 1px solid var(--outline-variant); border-radius: 999px; background: var(--surface); font: inherit; font-size: 14px; color: var(--on-surface); cursor: pointer; }
+.rv-item__acts button.is-primary { border-color: var(--primary); background: var(--primary); color: #fff; font-weight: 600; }
+.rv-item__acts button:disabled { opacity: 0.6; }
+.rv-item__state { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 13px; color: var(--on-surface-variant); }
+.rv-item__state.is-make { color: var(--primary); font-weight: 600; }
+.rv-item__state span { font-weight: 400; color: var(--on-surface-variant); }
+.rv-item__state button { padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 400; color: var(--primary); text-decoration: underline; cursor: pointer; }
+.rv-item__err { margin: 4px 0 0; font-size: 12.5px; color: #B3261E; }

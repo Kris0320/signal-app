@@ -106,3 +106,17 @@ The site deploys from `main` within a few minutes. Do not open a PR (the owner c
 ## 7. Tidy events (small)
 
 In `data/events.curated.json`, remove events whose date is more than one day in the past, and commit that with the same push if anything changed. Do not add new events (that stays manual).
+
+## 8. Video candidates for the owner's review
+
+The owner picks videos in the app (我的 · 审核, owner's key only; `review.js`, `api/review.js`), not in a chat. This step only lists candidates; it never makes or publishes a video card.
+
+- Channels: the `youtube` list in `scripts/daily/sources.json` (`{ "name", "channel_id" }`). **If it is missing or empty, skip this step.** Channels are added only with the owner's approval (`docs/plan-video-updates.md` §2).
+- Read each channel's public feed: `curl -sL "https://www.youtube.com/feeds/videos.xml?channel_id=<id>"`. Keep videos published in the last 7 days.
+- Skip any video already in `data/review/queue.json` (any status), in `data/videos.published.json` or in `content/daily/`.
+- Keep only first-hand ones by the rules in §2 above plus `docs/plan-video-updates.md` §2 (5 to 60 minutes when the length is known; no recaps or explainer channels). At most 5 new candidates a day.
+- Append each to `items` in `data/review/queue.json`:
+  `{ "id": "yt:<videoId>", "kind": "video", "url": "https://www.youtube.com/watch?v=<videoId>", "title": "<as published>", "channel": "<account name only>", "published": "YYYY-MM-DD", "duration": "MM:SS" or null, "captions": "unknown", "added": "<today>", "why": "<one Chinese sentence: what it shows, no judgement words>", "decision": null }`
+- Never change an item's `decision`, `note` or `decided` (the owner's), and never remove items. Titles, links and the one-line reason only: no transcripts, descriptions or pictures.
+- Commit with `git pull --rebase origin main` first (the app writes to the same file), message `Review: N candidates`, and push. A commit that only touches `data/review/` does not redeploy the site (`vercel.json` `ignoreCommand`).
+- Items marked `"decision": "make"` are made into cards by the video workflow the owner chooses in `docs/plan-video-updates.md`; set `"done": "<card id>"` on the item when its card is published.
