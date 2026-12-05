@@ -29,14 +29,14 @@
     const urls = new Map();  // url -> label
     const add = (u, label) => { if (u && /^https?:/.test(u) && !urls.has(u)) urls.set(u, label); };
     const get = async p => { try { const r = await fetch(p, { cache: "no-cache" }); return r.ok ? r.json() : null; } catch { return null; } };
-    const local = await get("data/videos.local.json") || await get("data/videos.published.json") || await get("data/videos.sample.json") || { videos: [] };
+    const local = await get("/data/videos.local.json") || await get("/data/videos.published.json") || await get("/data/videos.sample.json") || { videos: [] };
     for (const v of local.videos || []) {
       if (v.kind === "article") { add(v.cover, "文章封面 · " + v.title); add(v.avatar, "作者头像 · " + v.publisher); }
       else if (v.youtube) add(`https://i.ytimg.com/vi/${v.youtube}/mqdefault.jpg`, "YouTube 缩略图 · " + v.title);
     }
-    const cur = await get("data/events.curated.json");
+    const cur = await get("/data/events.curated.json");
     for (const e of (cur && cur.events) || []) add(e.image, "活动海报 · " + e.title);
-    const evs = await get("data/events.json");
+    const evs = await get("/data/events.json");
     for (const e of (evs || []).slice(0, 15)) add(e.image, "伦敦活动海报 · " + e.title);
     [["https://res.wx.qq.com/a/wx_fed/assets/res/NTI4MWU5.ico", "公众号图标"],
      ["https://lf-web-assets.juejin.cn/obj/juejin-web/xitu_juejin_web/static/favicons/apple-touch-icon.png", "掘金图标"],

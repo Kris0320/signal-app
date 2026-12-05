@@ -120,7 +120,7 @@ Signal 最初是一个伦敦活动查找工具，那部分保留下来，成了�
 npm run serve         # python3 -m http.server 8000，然后打开 http://localhost:8000
 ```
 
-想在同一 Wi-Fi 下的手机上试，把服务绑定到电脑的局域网地址，例如 `python3 -m http.server 8767 --bind 192.168.1.101`。`image-check.html` 会列出当前网络能打开哪些图片服务器。
+想在同一 Wi-Fi 下的手机上试，把服务绑定到电脑的局域网地址，例如 `python3 -m http.server 8767 --bind 192.168.1.101`。`scripts/image-check.html` 会列出当前网络能打开哪些图片服务器。
 
 `npm run dev` 会启动预览服务，并每 30 分钟刷新一次伦敦活动的数据源（`FETCH_INTERVAL_MS` 调整间隔，`AUTO_FETCH=0` 只启动服务）。
 
@@ -150,11 +150,12 @@ npm run serve         # python3 -m http.server 8000，然后打开 http://localh
 signal-app/
 ├── CLAUDE.md, AGENTS.md       # 给 AI 的规则（两份保持一致）
 ├── index.html                 # 所有页面；底部导航：文章 · 视频 · 活动 · 我的
-├── articles.js, .css          # 文章页签、文章页、读原文抽屉、播放器
-├── videos.js, .css            # 视频页、共用播放器、图文模式、证据卡布局
-├── styles.css, script.js      # 活动、搜索、通用布局
-├── saved.js, saved-store.js   # 我的
-├── press-menu.js, edge-back.js, img-timeout.js, frame.js
+├── web/                       # 页面的脚本和样式
+│   ├── articles.js, .css      # 文章页签、文章页、读原文抽屉、播放器
+│   ├── videos.js, .css        # 视频页、共用播放器、图文模式、证据卡布局
+│   ├── styles.css, script.js  # 活动、搜索、通用布局
+│   ├── saved.js, saved-store.js, review.js   # 我的、负责人审核
+│   └── press-menu.js, edge-back.js, img-timeout.js, frame.js
 ├── api/                       # Vercel 函数（见上表）
 ├── lib/article.js             # 服务端共用：正文抽取、段落、签名、限额
 ├── content/daily/             # 每日文章卡片（Markdown）

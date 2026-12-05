@@ -120,7 +120,7 @@ The page fetches JSON files, so it must be served over HTTP; opening `index.html
 npm run serve         # python3 -m http.server 8000, then open http://localhost:8000
 ```
 
-To try it on a phone on the same Wi-Fi, bind to the computer's LAN address, e.g. `python3 -m http.server 8767 --bind 192.168.1.101`. `image-check.html` lists which image hosts load on the current network.
+To try it on a phone on the same Wi-Fi, bind to the computer's LAN address, e.g. `python3 -m http.server 8767 --bind 192.168.1.101`. `scripts/image-check.html` lists which image hosts load on the current network.
 
 `npm run dev` serves the app and refreshes the London event sources every 30 minutes (`FETCH_INTERVAL_MS` changes the interval, `AUTO_FETCH=0` serves only).
 
@@ -151,11 +151,12 @@ Open the site once with `#readkey=<key>` on a device to save a key (`#readkey=of
 signal-app/
 ├── CLAUDE.md, AGENTS.md       # rules for the AI (kept identical)
 ├── index.html                 # all screens; tab bar: 文章 · 视频 · 活动 · 我的
-├── articles.js, .css          # articles tab, article page, reading drawer, player
-├── videos.js, .css            # videos feed, shared player, picture mode, evidence layout
-├── styles.css, script.js      # events, search, shared layout
-├── saved.js, saved-store.js   # 我的 (Me)
-├── press-menu.js, edge-back.js, img-timeout.js, frame.js
+├── web/                       # the page's scripts and styles
+│   ├── articles.js, .css      # articles tab, article page, reading drawer, player
+│   ├── videos.js, .css        # videos feed, shared player, picture mode, evidence layout
+│   ├── styles.css, script.js  # events, search, shared layout
+│   ├── saved.js, saved-store.js, review.js   # 我的 (Me), owner review
+│   └── press-menu.js, edge-back.js, img-timeout.js, frame.js
 ├── api/                       # Vercel functions (table above)
 ├── lib/article.js             # shared server code: extraction, passages, signatures, limits
 ├── content/daily/             # daily article cards (Markdown)
