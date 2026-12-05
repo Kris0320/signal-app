@@ -18,7 +18,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { parseHTML } from "linkedom";
-import { access, extract, publicUrl, dailyLimit, guidePassages, voiceSig } from "../lib/article.js";
+import { access, extract, publicUrl, dailyLimit, guidePassages, voiceSig, ZHIPU_MODELS, zhipuThinks } from "../lib/article.js";
 
 const MAX_CHARS = 200_000;   // about 35,000 words; longer pieces are refused rather than cut
 
@@ -114,14 +114,23 @@ const firstJson = t => {
 const Loose = Card.extend({ provenance: z.object({ value: z.string(), detail: z.string() }) })
   .partial({ promotion: true, tools: true, quotes: true, published: true, type: true, audience: true });
 async function fromZhipu(prompt) {
-  const model = process.env.ZHIPU_MODEL || "glm-4-flash-250414";
+  let last = null;
+  for (const model of ZHIPU_MODELS) {
+    const got = await fromZhipuModel(prompt, model);
+    if (!got.error) return got;
+    last = got;
+    if (!got.tryNext) break;   // a real answer that did not fit, or the site itself: another model would not help
+  }
+  return last;
+}
+async function fromZhipuModel(prompt, model) {
   // Newer GLM models (5.3 and later, per Zhipu's API reference) can be held to JSON output, and their "thinking" can
   // be switched off (a card needs no long reasoning, and the reader is waiting). If the model refuses an option, try
   // the next set; the reasons are reported if every set is refused.
   const newer = /^glm-(5\.([3-9]|\d\d)|[6-9])/i.test(model);
   const sets = newer
     ? [{ response_format: { type: "json_object" }, thinking: { type: "disabled" } }, { thinking: { type: "disabled" } }, { response_format: { type: "json_object" } }, {}]
-    : [{}];
+    : zhipuThinks(model) ? [{ thinking: { type: "disabled" } }, {}] : [{}];
   const refused = [];
   let badShape = 0, lastSeen = model;
   for (let k = 0; k < sets.length && badShape < 2; ) {
@@ -143,13 +152,13 @@ async function fromZhipu(prompt) {
     if (r.status === 429) {   // Zhipu says which limit: its code (1302 at once, 1303 per minute, 1304/1305 today, 1113 billing)
       const e = await r.json().then(j => j?.error || {}).catch(() => ({}));
       console.log("zhipu 429", e.code, e.message);
-      return { status: 429, error: "免费模型的调用次数到上限了，请稍后再试", detail: [e.code, e.message].filter(Boolean).join(" ").slice(0, 120) };
+      return { status: 429, tryNext: true, error: "免费模型现在太忙，请稍后再试", detail: [model, e.code, e.message].filter(Boolean).join(" ").slice(0, 120) };
     }
     if (!r.ok) {
       const why = await r.json().then(j => j?.error?.message || j?.msg || "").catch(() => "");
       refused.push(`${Object.keys(sets[k]).join("+") || "plain"}: ${String(why).slice(0, 60)}`);
       if (r.status === 400 && k < sets.length - 1) { k++; continue; }
-      return { error: `模型服务出错（${r.status}：${refused.join(" / ")}）` };
+      return { tryNext: r.status === 400 || r.status >= 500, error: `模型服务出错（${model} ${r.status}：${refused.join(" / ")}）` };
     }
     const json = await r.json().catch(() => ({}));
     const reply = json?.choices?.[0]?.message?.content || "";
@@ -157,7 +166,7 @@ async function fromZhipu(prompt) {
     const parsed = Loose.safeParse(firstJson(reply));
     if (parsed.success) {
       const c = parsed.data;
-      return { model: "智谱 GLM", card: { promotion: [], tools: [], quotes: [], published: "", type: "", audience: "", ...c } };
+      return { model: `智谱 ${model}`, card: { promotion: [], tools: [], quotes: [], published: "", type: "", audience: "", ...c } };
     }
     badShape++;   // an answer, but not a card: ask once more with the same options
   }
