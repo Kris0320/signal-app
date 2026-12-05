@@ -412,7 +412,7 @@
     let retried = false;
     const start = src => {
       narr.audio.src = src;
-      narr.audio.defaultPlaybackRate = narr.audio.playbackRate = RATE;
+      narr.audio.defaultPlaybackRate = narr.audio.playbackRate = narr.fast ? 2 : RATE;
       narr.audio.play().catch(e => {   // the browser wants a tap first: back to a plain 听导读 button
         if (e?.name !== "NotAllowedError" || narr.i !== i) return;
         narr.on = narr.paused = false; narr.k = 0;
@@ -640,6 +640,33 @@
     if (ch[k]?.cat === "empty" && ch[k + 1]) k += 1;   // before the first chapter: show what comes first
     if (s.k !== k) { s.k = k; showChapter(i, k); }
   }
+  // Swipe the chapter card (owner, 2026-12-05): left for the next chapter, right for the previous one. The video jumps
+  // to that chapter's start; in 图文 the reading moves there (the guide's passage for that segment, or the first quote
+  // from there on); with nothing playing, the bar and the card move.
+  function stepChapter(i, d) {
+    const v = videoOf(i), ch = v._ch || [], el = itemEl(i), now = el?.querySelector("[data-now]");
+    if (!now) return;
+    let j = (st[i]?.k ?? 0) + d;
+    while (ch[j] && ch[j].cat === "empty") j += d;
+    if (!ch[j]) {   // already the first or last: a small nudge instead
+      now.classList.remove("is-bump"); void now.offsetWidth; now.classList.add("is-bump");
+      return;
+    }
+    const c = ch[j];
+    now.dataset.dir = d > 0 ? "next" : "prev";
+    if (el.querySelector(".vslides")) {
+      if (narr.i === i && (narr.on || narr.paused)) {
+        const k = narr.list.findIndex(p => p.t != null && p.t >= c.t - 1);
+        if (k >= 0) { narr.on = true; narr.paused = false; narrSay(i, k); }
+        else showTime(i, c.t);
+        return;
+      }
+      showTime(i, c.t);
+      return;
+    }
+    if (hasVideo(v)) playAt(i, c.t); else showTime(i, c.t);
+  }
+
   function showChapter(i, k) {
     const v = videoOf(i), el = itemEl(i), ch = v._ch, c = ch[k];
     const real = ch.filter(x => x.cat !== "empty");
@@ -648,9 +675,19 @@
     el.querySelector(".vbar__chap").textContent = c?.cat === "seg" ? `${n}/${real.length} · ${c.h}` : n ? `第 ${n}/${real.length} 处` : "";
     const now = el.querySelector("[data-now]");
     if (!c || c.cat === "empty") { now.innerHTML = ""; return; }
-    now.innerHTML = c.cat === "seg"
+    // Where this chapter is among them (owner, 2026-12-05: the card can be swiped left and right to change chapter).
+    const where = real.length < 2 ? "" : real.length <= 8
+      ? `<span class="vnow__dots" aria-hidden="true">${real.map(x => `<i${x === c ? ' class="is-on"' : ""}></i>`).join("")}</span>`
+      : `<span class="vnow__dots vnow__dots--n" aria-hidden="true">${n}/${real.length}</span>`;
+    now.innerHTML = (c.cat === "seg"
       ? `<div class="vnow__k">第 ${n} 段 · ${mmss(c.t)}<span>AI 概括</span></div><div class="vnow__h">${esc(c.h)}</div><p class="vnow__p">${esc(c.p)}</p>`
-      : `<div class="vnow__k">${mmss(c.t)} · ${CAT[c.cat] || "内容"}</div><p class="vnow__p">${esc(c.p)}</p>`;
+      : `<div class="vnow__k">${mmss(c.t)} · ${CAT[c.cat] || "内容"}</div><p class="vnow__p">${esc(c.p)}</p>`) + where;
+    if (now.dataset.dir) {   // a swipe: the new chapter slides in from the side it was swiped towards
+      now.classList.remove("is-in-next", "is-in-prev");
+      void now.offsetWidth;
+      now.classList.add(`is-in-${now.dataset.dir}`);
+      delete now.dataset.dir;
+    }
     el.querySelectorAll(".vp__segments > li").forEach((li, j) => li.classList.toggle("is-now", j === c.seg));
   }
 
@@ -860,6 +897,7 @@
       });
       // Over the video: on YouTube a tap pauses or plays (our own controls); on Bilibili it hands over to its player.
       el.querySelector(".vshield")?.addEventListener("click", e => {
+        if (el._held) return;   // the end of a long press, not a tap
         const f = ytFrame(i);
         if (v.youtube && f) {
           const playing = st[i]?.state === 1;
@@ -904,7 +942,55 @@
         b.classList.add("is-on");
         playAt(i, b.dataset.t);
       }));
-      el.querySelector("[data-now]").addEventListener("click", () => {  // the chapter card opens the card at that chapter
+      {
+        const now = el.querySelector("[data-now]");
+        let cs = null;
+        now.addEventListener("pointerdown", e => { cs = e.clientX < 24 ? null : { x: e.clientX, y: e.clientY }; });   // the left edge is the phone's back gesture
+        now.addEventListener("pointerup", e => {
+          if (!cs) return;
+          const dx = e.clientX - cs.x, dy = e.clientY - cs.y;
+          cs = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { now._swiped = Date.now(); stepChapter(i, dx < 0 ? 1 : -1); }
+        });
+        now.addEventListener("pointercancel", () => { cs = null; });
+      }
+      // Hold for 2× (owner, 2026-12-05), like the short-video apps: on the video (YouTube; Bilibili's player does not
+      // take a speed from the page), or on the pictures in 图文, where the reading speeds up. Letting go goes back.
+      {
+        let hold = null;
+        const fastOn = () => {
+          const f = ytFrame(i);
+          if (el.querySelector(".vslides")) {
+            if (!(narr.on && narr.i === i) || narr.device || !narr.audio) return false;
+            narr.fast = true; narr.audio.playbackRate = 2;
+          } else if (v.youtube && f && host.i === i) {
+            ytCommand(f, "setPlaybackRate", [2]);
+            if (st[i]?.state !== 1) ytCommand(f, "playVideo");
+          } else return false;
+          el.classList.add("is-fast");
+          return true;
+        };
+        const fastOff = () => {
+          if (narr.fast) { narr.fast = false; if (narr.audio) narr.audio.playbackRate = RATE; }
+          else { const f = ytFrame(i); if (f) ytCommand(f, "setPlaybackRate", [1]); }
+          el.classList.remove("is-fast");
+          el._held = true;   // swallow the click that may follow
+          setTimeout(() => { el._held = false; }, 400);
+        };
+        el.addEventListener("pointerdown", e => {
+          if (!e.target.closest(".vshield, .vslides") || e.target.closest("button, a")) return;
+          hold = { x: e.clientX, y: e.clientY, on: false };
+          hold.t = setTimeout(() => { if (hold) hold.on = fastOn(); }, 420);
+        });
+        el.addEventListener("pointermove", e => {
+          if (hold && !hold.on && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 10) { clearTimeout(hold.t); hold = null; }   // a swipe
+        });
+        const release = () => { if (!hold) return; clearTimeout(hold.t); if (hold.on) fastOff(); hold = null; };
+        ["pointerup", "pointercancel", "pointerleave"].forEach(t => el.addEventListener(t, release));
+        el.querySelectorAll(".vshield").forEach(x => x.addEventListener("contextmenu", e => e.preventDefault()));
+      }
+      el.querySelector("[data-now]").addEventListener("click", e => {  // the chapter card opens the card at that chapter
+        if (Date.now() - (e.currentTarget._swiped || 0) < 500) return;   // that was a swipe
         const c = v._ch[st[i]?.k];
         sheet(el, true);
         const li = c?.seg != null ? panel.querySelectorAll(".vp__segments > li")[c.seg] : null;
@@ -958,6 +1044,7 @@
       }, { passive: true });
       el.addEventListener("touchmove", e => {
         if (!g) return;
+        if (el.classList.contains("is-fast")) { e.preventDefault(); return; }   // holding for 2×: no paging
         const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
         if (!g.on) {
           if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
