@@ -9,7 +9,7 @@
 // GET /api/translate?url=<article>&k=<first passage>&n=<how many, up to 4>[&own=1]   optional header X-Signal-Key
 // -> { k, t: [Chinese, ...] }
 
-import { published, access, extract, excerpt, originalPassages, publicUrl, dailyLimit } from "../lib/article.js";
+import { published, access, extract, excerpt, originalPassages, publicUrl, dailyLimit, ZHIPU_MODELS, zhipuThinks } from "../lib/article.js";
 
 const send = (res, status, body) => {
   res.statusCode = status;
@@ -72,34 +72,40 @@ export default async function handler(req, res) {
   if (!chunk.length) return send(res, 404, { error: "no such passage" });
 
   const body = chunk.map((p, i) => `[${i + 1}] ${p}`).join("\n\n");
-  for (let attempt = 0; attempt < 2; attempt++) {
-    let r;
-    try {
-      r = await fetch("https://open.bigmodel.cn/api/paas/v4/chat/completions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.ZHIPU_API_KEY}` },
-        body: JSON.stringify({
-          model: process.env.ZHIPU_TRANSLATE_MODEL || "glm-4-flash-250414",
-          temperature: 0.2,
-          max_tokens: 4000,
-          messages: [{ role: "system", content: PROMPT }, { role: "user", content: body }],
-        }),
-        signal: AbortSignal.timeout(60000),
-      });
-    } catch { return send(res, 504, { error: "translator unreachable" }); }
-    if (r.status === 429) {   // keep Zhipu's own code: which limit it is (see api/analyze.js)
-      const e = await r.json().then(j => j?.error || {}).catch(() => ({}));
-      console.log("zhipu 429", e.code, e.message);
-      return send(res, 429, { error: "translator busy", detail: [e.code, e.message].filter(Boolean).join(" ").slice(0, 120) });
+  let busy = "";
+  for (const model of ZHIPU_MODELS) {   // the next free model when one is overloaded or not open (lib/article.js)
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let r;
+      try {
+        r = await fetch("https://open.bigmodel.cn/api/paas/v4/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.ZHIPU_API_KEY}` },
+          body: JSON.stringify({
+            model,
+            temperature: 0.2,
+            max_tokens: 4000,
+            ...(zhipuThinks(model) ? { thinking: { type: "disabled" } } : {}),
+            messages: [{ role: "system", content: PROMPT }, { role: "user", content: body }],
+          }),
+          signal: AbortSignal.timeout(60000),
+        });
+      } catch { busy = `${model} unreachable`; break; }
+      if (r.status === 429 || r.status === 400 || r.status >= 500) {
+        const e = await r.json().then(j => j?.error || {}).catch(() => ({}));
+        console.log("zhipu", model, r.status, e.code, e.message);
+        busy = [model, r.status, e.code, e.message].filter(Boolean).join(" ").slice(0, 120);
+        break;   // try the next model
+      }
+      if (!r.ok) return send(res, 502, { error: `translator answered ${r.status}` });
+      const json = await r.json().catch(() => ({}));
+      // A number the model put in front ("第0段：") is not part of the translation.
+      const t = firstJson(json?.choices?.[0]?.message?.content)?.t?.map?.(x => typeof x === "string" ? x.trim().replace(/^(第\s*\d+\s*段|\[\d+\])\s*[:：.、]?\s*/, "") : x);
+      // A placeholder copied from the instructions is not a translation, nor is one that drops every name its passage
+      // has (owner, 2026-12-03: a title came back as an unrelated sentence); names are kept in English.
+      const real = Array.isArray(t) && t.length === chunk.length && t.every((x, i) => typeof x === "string" && x && !/^第\s*\d+\s*段(译文)?$/.test(x) && keepsNames(chunk[i], x));
+      if (real) return send(res, 200, { k, t, model });
     }
-    if (!r.ok) return send(res, 502, { error: `translator answered ${r.status}` });
-    const json = await r.json().catch(() => ({}));
-    // A number the model put in front ("第0段：") is not part of the translation.
-    const t = firstJson(json?.choices?.[0]?.message?.content)?.t?.map?.(x => typeof x === "string" ? x.trim().replace(/^(第\s*\d+\s*段|\[\d+\])\s*[:：.、]?\s*/, "") : x);
-    // A placeholder copied from the instructions is not a translation, nor is one that drops every name its passage
-    // has (owner, 2026-12-03: a title came back as an unrelated sentence); names are kept in English.
-    const real = Array.isArray(t) && t.length === chunk.length && t.every((x, i) => typeof x === "string" && x && !/^第\s*\d+\s*段(译文)?$/.test(x) && keepsNames(chunk[i], x));
-    if (real) return send(res, 200, { k, t });
   }
+  if (busy) return send(res, 429, { error: "translator busy", detail: busy });
   return send(res, 502, { error: "translation did not fit" });
 }
