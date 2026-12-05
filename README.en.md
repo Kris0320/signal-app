@@ -11,14 +11,16 @@ A selection of frontier AI content for Chinese-first readers, updated every morn
 
 ## What it solves
 
-| Pain point | What Signal does |
-|---|---|
-| Too much AI content; no way to tell before opening whether it is worth the time | A two- or three-sentence Chinese guide first, then an evidence card: the facts, the actual quotes, any promotion, where claims come from, who it suits |
-| AI summaries can make things up | Every fact and quote links to its exact place in the source (a timestamp in a video, a sentence in an article); quotes a model writes are checked word for word against the source and dropped if they do not match |
-| The best material is in English and slow to read | The Chinese guide comes first; the English original can show a Chinese line under each passage (AI translation) or be read aloud in a natural voice |
-| YouTube and overseas sites are out of reach (mainland China) | Card pictures are stored as small copies on the site; videos have a picture mode that shows YouTube's own preview pictures and reads the guide and quotes aloud, playing on its own like a short-video feed; it is the default in mainland China time zones |
-| An article you found yourself needs a quick judgement too | Paste any article link: a guide and evidence card by the same rules, on the spot, and the full text readable in place |
-| Only spare minutes | Built for phone and iPad; listen without looking, with a mini player that follows you between tabs |
+| Pain point | What Signal does | See |
+|---|---|---|
+| Too much AI content; no way to tell before opening whether it is worth the time | A two- or three-sentence Chinese guide first, then an evidence card: the facts, the actual quotes, any promotion, where claims come from, who it suits | [1 Articles](#f1) |
+| AI summaries can make things up | Every fact and quote links to its exact place in the source (a timestamp in a video, a sentence in an article); quotes a model writes are checked word for word against the source and dropped if they do not match | [2 Original](#f2) |
+| The best material is in English and slow to read | The Chinese guide comes first; the English original can show a Chinese line under each passage (AI translation) or be read aloud in a natural voice | [3 Listening](#f3) |
+| YouTube and overseas sites are out of reach (mainland China) | Card pictures are stored as small copies on the site; videos have a picture mode that shows YouTube's own preview pictures and reads the guide and quotes aloud, playing on its own like a short-video feed; it is the default in mainland China time zones | [4 Videos](#f4) · [8 Pictures and iPad](#f8) |
+| An article you found yourself needs a quick judgement too | Paste any article link: a guide and evidence card by the same rules, on the spot, and the full text readable in place | [5 Paste a link](#f5) |
+| Only spare minutes | Built for phone and iPad; listen without looking, with a mini player that follows you between tabs | [3 Listening](#f3) · [8 Pictures and iPad](#f8) |
+
+The numbers match the sections under "What it does" below, each with screenshots.
 
 ## Why I built it
 
@@ -26,56 +28,72 @@ There is more AI content than anyone can watch or read, and much of it is thin: 
 
 ## What it does
 
-### Articles, guides and evidence cards
+<a id="f1"></a>
+
+### 1. Articles, guides and evidence cards
 
 Posts (X), long-form articles and podcasts; two or three new cards every morning at 08:00 Beijing time. An article opens to a short Chinese guide, then its evidence card: a section guide, the key quotes, who it suits, where its claims come from, and any promotion. Every fact and quote has a "原文↗" link. Tap 听导读 and the sentence being read changes colour, with a floating player following you.
 
 <img src="assets/screenshots/board-article.jpg" width="100%" alt="The guide and section guide; Listening: the sentence being read is highlighted; Evidence card: quotes, audience, sources">
 <p align="center"><sub>① The guide and section guide　② Listening: the sentence being read is highlighted　③ Evidence card: quotes, audience, sources</sub></p>
 
-### Read the original side by side
+<a id="f2"></a>
+
+### 2. Read the original side by side
 
 Tap any "原文↗" and the original opens in a drawer at the bottom, scrolled to that passage and highlighted, without leaving Signal. The drawer stays at any height: the Chinese guide above, the English original below. Visitors can read the opening (about 500 words), then follow a link to the original site.
 
 <img src="assets/screenshots/board-reader.jpg" width="100%" alt="At the quoted passage, highlighted; Half height: guide and original side by side; End of the excerpt: continue on the original site">
 <p align="center"><sub>① At the quoted passage, highlighted　② Half height: guide and original side by side　③ End of the excerpt: continue on the original site</sub></p>
 
-### Listening: natural voice, bilingual, backgrounds
+<a id="f3"></a>
+
+### 3. Listening: natural voice, bilingual, backgrounds
 
 The Chinese guide or the English original, read aloud in a natural voice (Google Chirp 3 HD). A mini player follows you between tabs and tucks into a disc at the edge; the full player opens on the read-along text, and with 译 on each English passage gets a Chinese line under it (AI translation). The background can be a plain colour, an openly licensed photo, or your own picture.
 
 <img src="assets/screenshots/board-listen.jpg" width="100%" alt="The mini player follows you; English original, Chinese line under it; Backgrounds: photos or your own picture">
 <p align="center"><sub>① The mini player follows you　② English original, Chinese line under it　③ Backgrounds: photos or your own picture</sub></p>
 
-### Paste a link
+<a id="f4"></a>
+
+### 4. Videos: picture mode or video
+
+One video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up with the video still in view.
+
+<img src="assets/screenshots/board-video.jpg" width="100%" alt="Video mode: plays in place, the bar split by chapter; Picture mode: pictures with the guide read aloud; The evidence card pulled up, the video still above">
+<p align="center"><sub>① Video mode: plays in place, the bar split by chapter　② Picture mode: pictures with the guide read aloud　③ The evidence card pulled up, the video still above</sub></p>
+
+<a id="f5"></a>
+
+### 5. Paste a link
 
 Tap the link icon at the top of Articles and paste any article's link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". A three-step progress bar shows the wait; you can close the panel and read something else meanwhile; a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match; the full text reads in place, and the result is kept under 我的 · 分析.
 
 <img src="assets/screenshots/board-paste.jpg" width="100%" alt="Paste a link; Progress in three steps: read, write guide and card, check quotes; The result, with a note that it is kept under 我的 · 分析">
 <p align="center"><sub>① Paste a link　② Progress in three steps: read, write guide and card, check quotes　③ The result, with a note that it is kept under 我的 · 分析</sub></p>
 
-### Videos: picture mode or video
+<a id="f6"></a>
 
-One video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up with the video still in view.
-
-<img src="assets/screenshots/board-video.jpg" width="100%" alt="Picture mode: pictures while the guide is read; The evidence card pulled up, video above">
-<p align="center"><sub>① Picture mode: pictures while the guide is read　② The evidence card pulled up, video above</sub></p>
-
-### Events
+### 6. Events
 
 AI events by country (China, UK, US), then city. London is fetched automatically; Beijing, Shanghai, Shenzhen, Hangzhou, New York and Silicon Valley are curated by hand.
 
 <img src="assets/screenshots/board-events.jpg" width="100%" alt="Events; Two-step place picker; An event">
 <p align="center"><sub>① Events　② Two-step place picker　③ An event</sub></p>
 
-### Me (我的)
+<a id="f7"></a>
+
+### 7. Me (我的)
 
 An overview of saved articles, videos and events, and the articles you had Signal analyse, kept in the browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
 
 <img src="assets/screenshots/board-mine.jpg" width="100%" alt="Saved overview; Long press: unsave">
 <p align="center"><sub>① Saved overview　② Long press: unsave</sub></p>
 
-### Pictures and iPad
+<a id="f8"></a>
+
+### 8. Pictures and iPad
 
 Each picture is placed by its shape and edge colour (filled with its own background, shown whole, or cropped only when small). Small copies of the pictures cards show (share images, account pictures, YouTube preview pictures) are kept on the site, so they appear quickly on any network, with the original address as a fallback.
 
@@ -127,6 +145,7 @@ To try it on a phone on the same Wi-Fi, bind to the computer's LAN address, e.g.
 | `translate.js` | 译: translates the passages a reader is reading, stores nothing, daily limit per address | uses `ZHIPU_API_KEY` |
 | `analyze.js` | Paste a link | `ZHIPU_API_KEY` (Zhipu's free GLM model), or `ANTHROPIC_API_KEY` (key holders only) |
 | `img.js` | Picture relay: only pictures named on published cards, stores nothing | none |
+| `review.js` | Owner review: video candidates from the daily run, picked under 我的 · 审核; owner key only, visitors never see it | `SIGNAL_READ_KEY`; `GITHUB_TOKEN` (Contents read/write on this repo only) |
 
 Open the site once with `#readkey=<key>` on a device to save a key (`#readkey=off` removes it). A home-screen app has its own storage: there, tap the 精选文章 title five times to enter the key. Redeploy after changing the variables.
 
