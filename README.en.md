@@ -81,7 +81,7 @@ AI events by country (China, UK, US), then city. London is fetched automatically
 
 An overview of saved articles, videos and events, and the articles you had Signal analyse, kept in the browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
 
-<img src="assets/screenshots/board-mine.en.jpg" width="100%" alt="Saved overview; Long press: unsave">
+<img src="assets/screenshots/board-mine-full.en.jpg" width="100%" alt="Overview: counts of all four, upcoming events; Further down: saved videos and your analyses; Long press: unsave">
 
 <a id="f8"></a>
 
