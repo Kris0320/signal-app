@@ -81,7 +81,7 @@ AI 相关的线下活动，先选国家（中国、英国、美国）再选城�
 
 收藏的文章、视频和活动的概览，以及你让 Signal 分析过的文章，数据只存在你的浏览器里。在任何列表上长按卡片，可以收藏、取消收藏或标为不感兴趣；从列表页左边缘右滑可以返回。
 
-<img src="assets/screenshots/board-mine.zh.jpg" width="100%" alt="收藏概览；长按：取消收藏">
+<img src="assets/screenshots/board-mine-full.zh.jpg" width="100%" alt="概览：四类收藏的数量和接下来的活动；往下：收藏的视频和我的分析；长按：取消收藏">
 
 <a id="f8"></a>
 
