@@ -1,18 +1,71 @@
 {
-  "note": "Sources for the daily run (docs/daily-routine.md). Text sources only: the cloud run cannot use a browser, so YouTube and X stay manual. Edit freely.",
+  "note": "Sources for the daily run (docs/daily-routine.md). Text sources only: the cloud run cannot use a browser, so X stays manual; YouTube channels only list candidates for the owner's review (docs/daily-routine.md §8). Edit freely.",
   "feeds": [
-    { "name": "OpenAI", "url": "https://openai.com/news/rss.xml" },
-    { "name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml" },
-    { "name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/" },
-    { "name": "One Useful Thing (Ethan Mollick)", "url": "https://www.oneusefulthing.org/feed" },
-    { "name": "Latent Space", "url": "https://www.latent.space/feed" },
-    { "name": "Interconnects (Nathan Lambert)", "url": "https://www.interconnects.ai/feed" },
-    { "name": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml" },
-    { "name": "Lil'Log (Lilian Weng)", "url": "https://lilianweng.github.io/index.xml" },
-    { "name": "Lenny's Newsletter", "url": "https://www.lennysnewsletter.com/feed" }
+    {
+      "name": "OpenAI",
+      "url": "https://openai.com/news/rss.xml"
+    },
+    {
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml"
+    },
+    {
+      "name": "Simon Willison",
+      "url": "https://simonwillison.net/atom/everything/"
+    },
+    {
+      "name": "One Useful Thing (Ethan Mollick)",
+      "url": "https://www.oneusefulthing.org/feed"
+    },
+    {
+      "name": "Latent Space",
+      "url": "https://www.latent.space/feed"
+    },
+    {
+      "name": "Interconnects (Nathan Lambert)",
+      "url": "https://www.interconnects.ai/feed"
+    },
+    {
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "name": "Lil'Log (Lilian Weng)",
+      "url": "https://lilianweng.github.io/index.xml"
+    },
+    {
+      "name": "Lenny's Newsletter",
+      "url": "https://www.lennysnewsletter.com/feed"
+    }
   ],
   "pages": [
-    { "name": "Anthropic news", "url": "https://www.anthropic.com/news" },
-    { "name": "Anthropic engineering", "url": "https://www.anthropic.com/engineering" }
+    {
+      "name": "Anthropic news",
+      "url": "https://www.anthropic.com/news"
+    },
+    {
+      "name": "Anthropic engineering",
+      "url": "https://www.anthropic.com/engineering"
+    }
+  ],
+  "youtube": [
+    {
+      "name": "Anthropic",
+      "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA"
+    },
+    {
+      "name": "Google DeepMind",
+      "channel_id": "UCP7jMXSY2xbc3KCAE0MHQ-A"
+    },
+    {
+      "name": "AI Engineer",
+      "channel_id": "UCLKPca3kwwd-B59HNr-_lvA",
+      "note": "judge each talk, not the channel"
+    },
+    {
+      "name": "OpenAI",
+      "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
+      "note": "skip short product promos"
+    }
   ]
 }
