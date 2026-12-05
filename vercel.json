@@ -16,6 +16,10 @@
     "api/translate.js": {
       "includeFiles": "data/videos.published.json",
       "maxDuration": 60
+    },
+    "api/review.js": {
+      "includeFiles": "data/review/queue.json"
     }
-  }
+  },
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)data/review'"
 }
