@@ -314,3 +314,22 @@
 .vslides__dots { position: absolute; z-index: 1; right: 12px; bottom: 24px; display: flex; gap: 5px; }
 .vslides__dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.45); transition: width 0.25s ease, background 0.25s ease; }
 .vslides__dots i.is-on { width: 16px; background: #fff; }
+
+/* Chapter card: swipe left or right to change chapter (videos.js stepChapter) */
+.vnow { position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.vnow__dots { position: absolute; top: 14px; right: 14px; display: flex; gap: 4px; }
+.vnow__dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.vnow__dots i.is-on { background: rgba(255, 255, 255, 0.85); }
+.vnow__dots--n { font-size: 11.5px; color: var(--v-muted); font-variant-numeric: tabular-nums; }
+.vnow.is-in-next > * { animation: vnow-in-next 0.28s ease; }
+.vnow.is-in-prev > * { animation: vnow-in-prev 0.28s ease; }
+.vnow.is-in-next > .vnow__dots, .vnow.is-in-prev > .vnow__dots { animation: none; }
+@keyframes vnow-in-next { from { opacity: 0; transform: translateX(28px); } }
+@keyframes vnow-in-prev { from { opacity: 0; transform: translateX(-28px); } }
+.vnow.is-bump { animation: vnow-bump 0.3s ease; }
+@keyframes vnow-bump { 30% { transform: translateX(-6px); } 70% { transform: translateX(4px); } }
+/* Hold for 2× */
+.vshield { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.vslides { -webkit-touch-callout: none; }
+.vitem.is-fast .vwrap::after { content: "2× ▶▶"; position: absolute; top: 12px; left: 50%; z-index: 30; transform: translateX(-50%);
+  padding: 5px 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; pointer-events: none; }
