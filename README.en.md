@@ -17,7 +17,8 @@ A selection of frontier AI content for Chinese-first readers, updated every morn
 | The best material is in English and slow to read | The Chinese guide comes first; the English original can show a Chinese line under each passage (AI translation) or be read aloud in a natural voice | [3 Listening](#f3) |
 | YouTube and overseas sites are out of reach (mainland China) | Card pictures are stored as small copies on the site; videos have a picture mode that shows YouTube's own preview pictures and reads the guide and quotes aloud, playing on its own like a short-video feed; it is the default in mainland China time zones | [4 Videos](#f4) · [8 Pictures and iPad](#f8) |
 | Sources tell the same story differently, and it is unclear which to read first | Topic cards: several first-hand sources side by side, each claim marked with its source, the points where they disagree listed (never judged), and where to start for what you want to know | [1 Articles](#f1) |
-| An article you found yourself needs a quick judgement too | Paste any article link: a guide and evidence card by the same rules, on the spot, and the full text readable in place | [5 Paste a link](#f5) |
+| An article you found yourself needs a quick judgement too | Paste any article link: a guide and evidence card by the same rules, on the spot, and the full text readable in place | [5 Paste a link and 稍后读](#f5) |
+| Good articles pile up in open browser windows, unsorted | 稍后读 (read later): one click in Chrome saves an article, to read on your phone; make a guide when you want to judge it first | [5 Paste a link and 稍后读](#f5) |
 | Only spare minutes | Built for phone and iPad; listen without looking, with a mini player that follows you between tabs | [3 Listening](#f3) · [8 Pictures and iPad](#f8) |
 
 The numbers match the sections under "What it does" below, each with screenshots.
@@ -37,6 +38,8 @@ Posts (X), long-form articles and podcasts; two or three new cards every morning
 **Topic cards (综述)**: when several first-hand sources cover the same story, they become one topic card. Sources are lettered A, B, C, and every fact names its source; "说法之间的差异" lists only where they disagree, without judging who is right. In the list its picture is the sources' own account pictures put together, like a WeChat group avatar. Items added in the last three days that you have not opened yet have a small purple dot before the title.
 
 <img src="assets/screenshots/board-article.en.jpg" width="100%" alt="The guide and section guide; Listening: the sentence being read is highlighted; Evidence card: quotes, audience, sources">
+
+<img src="assets/screenshots/board-topic.en.jpg" width="100%" alt="A topic card in the list, pictured by its sources' account pictures; each claim names its source and disagreements are listed; 原文 opens the source in a drawer at that sentence">
 
 <a id="f2"></a>
 
@@ -64,11 +67,18 @@ One video per screen (YouTube and Bilibili); swipe to change. A switch at the to
 
 <a id="f5"></a>
 
-### 5. Paste a link
+### 5. Paste a link and 稍后读 (read later)
 
-Tap the link icon at the top of Articles and paste any article's link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". A three-step progress bar shows the wait; you can close the panel and read something else meanwhile; a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match; the full text reads in place, and the result is kept under 我的 · 分析. Articles found elsewhere can be sent in one tap: a 存到 Signal bookmark on a computer, a shortcut on iPhone; the owner can also install Signal's Chrome extension ([extension/](extension/)) so that anything added to Chrome's reading list on any device lands in 稍后读 (read later) on all their devices; a guide is made when they tap 生成导读.
+**Paste a link**: tap the link icon at the top of Articles and paste any article's link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". Progress shows in steps; you can leave and a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match.
 
-<img src="assets/screenshots/board-paste.en.jpg" width="100%" alt="Paste a link; Progress in three steps: read, write guide and card, check quotes; The result, with a note that it is kept under 我的 · 分析">
+<img src="assets/screenshots/board-paste.en.jpg" width="100%" alt="Paste a link; Progress in three steps: read, write guide and card, check quotes; The result: guide and evidence card">
+
+**稍后读 (read later)**: when you find a good article in your browser, one click saves it to Signal, to read on your phone. Only the link and title are kept; open one to read the original in Signal (with Chinese lines and read-aloud), or make a guide first to judge whether it is worth your time.
+
+<img src="assets/screenshots/board-later.en.jpg" width="100%" alt="Click Signal's extension in Chrome to save an article; 我的 · 稍后读 on the phone; open one: read the original or make a guide; the original in the drawer; the Chinese guide and evidence card">
+
+- How to save: on a computer, install Signal's Chrome extension ([extension/](extension/)) and click its toolbar button; after that, anything added to Chrome's reading list on any device is saved too. Edge and other Chromium browsers can install the extension and use the button. Safari and other browsers use a bookmark or an iPhone shortcut.
+- 稍后读 syncs across your devices, so it needs a key. For now only I use it; if you would like to try it, ask me for a trial code.
 
 <a id="f6"></a>
 
@@ -82,7 +92,7 @@ AI events by country (China, UK, US), then city. London is fetched automatically
 
 ### 7. Me (我的)
 
-An overview of saved articles, videos and events, and the articles you had Signal analyse, kept in the browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
+An overview of saved articles, videos and events, and 稍后读. Saved items stay in your browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
 
 <img src="assets/screenshots/board-mine-full.en.jpg" width="100%" alt="Overview: counts of all four, upcoming events; Further down: saved videos and your analyses; Long press: unsave">
 
@@ -98,7 +108,7 @@ On iPad the list and the open article sit side by side, and the article can wide
 
 ## How I built it
 
-I built Signal with Claude Code, in small reviewed steps: I set the direction, judge the result on my phone, and decide when something is not right yet; the AI writes the code and investigates causes. [docs/design/](docs/design/) keeps the record of that work, including a day of feedback quoted in full ([2026-12-03](docs/design/2026-12-03-owner-feedback.md)) and a before-and-after redesign ([quality pass](docs/design/2026-12-03-quality-pass.md)). These documents are in Chinese.
+I built Signal with Claude Code, in small reviewed steps: I set the direction, judge the result on my phone, and decide when something is not right yet; the AI writes the code and investigates causes. [docs/design/](docs/design/) keeps the record of that work, including feedback quoted in full ([December 3](docs/design/2026-12-03-owner-feedback.md), [December 4 to 7](docs/design/2026-12-07-owner-feedback.md)) and a before-and-after redesign ([quality pass](docs/design/2026-12-03-quality-pass.md)). These documents are in Chinese.
 
 The product rules live in [docs/prd.md](docs/prd.md) and `CLAUDE.md`. Each technical question was tested before building on it, with the findings in [docs/spikes/](docs/spikes/): whether Bilibili subtitles are reachable, whether "jump to the sentence" works in WeChat, how to read YouTube transcripts, how to handle podcasts. The daily article cards are drafted by a scheduled cloud run ([docs/daily-routine.md](docs/daily-routine.md)) and checked by a script that matches every quote and anchor against the source; video cards are still made by hand.
 
@@ -106,7 +116,7 @@ Signal started as a London event finder. That part remains as the events tab, no
 
 ## Status
 
-A working prototype. On cards generated automatically by AI, a program checks each quote word for word against the source; the cards have not yet had human review. Fields marked "AI 建议" or "AI 判断" are AI judgements. The next step is watching 3 to 5 target readers use it (PRD §4).
+A working prototype. On cards generated automatically by AI, a program checks each quote word for word against the source; the cards have not yet had human review. The first topic card (Qwen 4) has not been reviewed either, and its page says so. Fields marked "AI 建议" or "AI 判断" are AI judgements. The next step is watching 3 to 5 target readers use it (PRD §4).
 
 ## Copyright
 
