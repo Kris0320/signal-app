@@ -494,7 +494,7 @@
       const had = byUrl.get(c.url);
       if (!had || (had.saved && !c.saved)) byUrl.set(c.url, had && !c.syncId ? { ...c, syncId: had.syncId } : c);   // an analysed card wins over the bare link
     }
-    return [...byUrl.values()].sort((x, y) => (y.made || 0) - (x.made || 0));
+    return [...byUrl.values()].filter(c => !dropping.has(c.url)).sort((x, y) => (y.made || 0) - (x.made || 0));
   };
   const syncFetch = (method, body, qs = "") => fetch(`/api/saved${qs}`, {
     method, headers: { "X-Signal-Key": readKey(), ...(body ? { "Content-Type": "application/json" } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}),
@@ -528,30 +528,112 @@
     // The owner's devices: keep it on the server too (the card as made, not analysed again).
     if (syncOn) syncFetch("POST", { url: card.url, card, source: "paste" }).then(r => r.ok && r.json()).then(j => { if (j?.item) { synced = [j.item, ...synced.filter(x => x.id !== j.item.id)]; dispatchEvent(new Event("signal:adhoc")); } }).catch(() => {});
   };
+  // Making a guide, shown the same way in the paste panel and on a saved link's page (owner, 2026-12-06), after AI
+  // research tools: a short list of steps, the running one shimmering, with only what is really known (the
+  // article's length and sections, read first in reader mode); no made-up percentage. The model answers in one go,
+  // so step 2 shows the seconds so far. A skeleton shows where the guide will appear (on the article page).
+  const GP_STEPS = ["读取原文", "写导读和证据卡", "逐字核对原话"];
+  const gpHtml = skeleton => `<div class="gp" aria-live="polite"><ol class="gp__steps">${GP_STEPS.map(t => `<li><i></i><span class="gp__t">${t}</span><small></small></li>`).join("")}</ol>${
+    skeleton ? `<div class="gp__skel" aria-hidden="true"><b></b><b></b><b></b><b class="is-short"></b><b class="is-gap"></b><b></b><b class="is-short"></b></div>` : ""}</div>`;
+  const peeked = new Map();   // url -> { words, sections } or null, for this visit
+  async function peekArticle(url) {
+    if (peeked.has(url)) return peeked.get(url);
+    let info = null;
+    try {
+      const r = await fetch(`/api/fulltext?url=${encodeURIComponent(url)}&own=1`, { headers: readKey() ? { "X-Signal-Key": readKey() } : {} });
+      if (r.ok) {
+        const doc = new DOMParser().parseFromString((await r.json()).html || "", "text/html").body;
+        const text = doc.textContent || "";
+        const words = (text.match(/[A-Za-z0-9'’-]+/g) || []).length + Math.round((text.match(/[㐀-鿿]/g) || []).length / 2);
+        if (words > 50) info = { words: Math.round(words / 100) * 100 || words, sections: doc.querySelectorAll("h2, h3").length };
+      }
+    } catch { /* the analysis itself will say what went wrong */ }
+    peeked.set(url, info);
+    return info;
+  }
+  function gpRun(box, url, t0 = Date.now()) {
+    const li = [...box.querySelectorAll(".gp__steps li")], st = { on: 0, alive: true, sections: 0 };
+    const set = (k, cls, detail) => { li[k].className = cls; if (detail != null) li[k].querySelector("small").textContent = detail; };
+    const tick = () => {
+      if (!st.alive) return;
+      if (!box.isConnected) return stop();
+      if (st.on === 1) li[1].querySelector("small").textContent = `${Math.round((Date.now() - t0) / 1000)} 秒`;
+    };
+    const timer = setInterval(tick, 1000);
+    const stop = () => { st.alive = false; clearInterval(timer); };
+    set(0, "is-on", "");
+    peekArticle(url).then(info => {
+      if (!st.alive || st.on !== 0) return;
+      set(0, "is-done", info ? `约 ${info.words.toLocaleString()} 词${info.sections ? ` · ${info.sections} 个小节` : ""}` : "");
+      st.on = 1; st.sections = info?.sections || 0;
+      set(1, "is-on", "");
+      li[1].querySelector(".gp__t").textContent = st.sections ? `正在为 ${st.sections} 个小节写导读` : "正在写导读和证据卡";
+      tick();
+    });
+    return {
+      done() { stop(); [0, 1, 2].forEach(k => set(k, "is-done")); li[1].querySelector(".gp__t").textContent = GP_STEPS[1]; li[1].querySelector("small").textContent = ""; },
+      fail(msg) { stop(); set(st.on, "is-fail", msg || "没能完成"); },
+      stop,
+    };
+  }
+  // On a saved link's page: no guide yet, and the button to make one.
+  // A reason a reader can read: anything technical (English, codes) becomes a plain sentence.
+  const plainError = e => (!e || /[A-Za-z]{6,}/.test(String(e).replace(/https?:\/\/\S+/g, "")) && !/[一-鿿]/.test(String(e)) ? "生成导读时出错了，稍后再试" : String(e));
+  const savedBlock = a => `<div class="saved-noguide">
+      <h3>还没有导读</h3>
+      <p>想先判断值不值得读，让 Signal 写一份中文导读，每句原话都能核对。约一分钟。</p>
+      ${a.problem && a.state !== "pending" ? `<p class="saved-problem">${esc(/生成导读/.test(plainError(a.problem)) ? plainError(a.problem) : `没能生成导读：${plainError(a.problem)}`)}</p>` : ""}
+      ${a.state === "pending" ? gpHtml(true) : `<button class="saved-guide" data-detail-guide>${a.problem ? "重试" : "生成导读"}</button>`}
+    </div>`;
+  // While a saved link's guide is made, its page shows the same progress as the paste panel (gpRun).
+  function showGuideProgress(url, t0) {
+    const box = $("#article-evidence .gp");
+    if (box) gpRun(box, url, t0);
+  }
+  const guideStarted = new Map();   // url -> when its guide was asked for, so the page can come back to the same progress
   // Make the guide for a saved link (owner's devices), when asked. The card is kept on the server with the link.
   async function analyseSaved(url) {
     const it = synced.find(x => x.url === url);
     if (!it || it.status === "pending") return;
     it.status = "pending";
     dispatchEvent(new Event("signal:adhoc"));
+    guideStarted.set(url, Date.now());
+    if (current?.saved && current.url === url) { current.state = "pending"; current.problem = ""; $("#article-evidence").innerHTML = savedBlock(current); showGuideProgress(url, guideStarted.get(url)); }
     try {
       const r = await syncFetch("POST", { url, analyse: true });
       const j = await r.json().catch(() => ({}));
       const failed = { status: "error", error: j.error || `出错了（${r.status}）` };
       synced = synced.map(x => (j.item ? (x.id === j.item.id ? j.item : x) : (x.url === url ? { ...x, ...failed } : x)));
-      if (j.item?.status === "done") notice("导读已生成", "查看", () => openCard(fromSync(j.item)));
-      else toast(j.error || j.item?.error || "没能生成导读");
+      if (j.item?.status === "done") {
+        if (current?.saved && current.url === url) openCard(fromSync(j.item));   // still on its page: show the guide there
+        else notice("导读已生成", "查看", () => openCard(fromSync(j.item)));
+      }
+      else if (!(current?.saved && current.url === url)) toast(plainError(j.error || j.item?.error));
     } catch {
       synced = synced.map(x => (x.url === url ? { ...x, status: "error", error: "网络出错" } : x));
       toast("网络出错，导读没有生成");
     }
+    const now = synced.find(x => x.url === url);
+    if (current?.saved && current.url === url && now?.status !== "done") {   // still on its page: say what happened
+      current.state = now?.status || "error"; current.problem = now?.error || "";
+      $("#article-evidence").innerHTML = savedBlock(current);
+    }
     dispatchEvent(new Event("signal:adhoc"));
   }
+  // Deleting (owner, 2026-12-06), after mail and photo apps: it leaves the list at once, with 已删除 · 撤销 for five
+  // seconds; only then is it removed, on this device and on the server. Closing the page in between keeps it.
+  const dropping = new Map();   // url -> timer
   const dropCard = url => {
-    try { localStorage.setItem(ADHOC_STORE, JSON.stringify(localCards().filter(c => c.url !== url))); } catch {}
-    const s = synced.find(x => x.url === url || x.card?.url === url);
-    if (s) { synced = synced.filter(x => x !== s); syncFetch("DELETE", null, `?id=${s.id}`).catch(() => {}); }
+    clearTimeout(dropping.get(url));
+    dropping.set(url, setTimeout(() => {
+      dropping.delete(url);
+      try { localStorage.setItem(ADHOC_STORE, JSON.stringify(localCards().filter(c => c.url !== url))); } catch {}
+      const s = synced.find(x => x.url === url || x.card?.url === url);
+      if (s) { synced = synced.filter(x => x !== s); syncFetch("DELETE", null, `?id=${s.id}`).catch(() => {}); }
+      dispatchEvent(new Event("signal:adhoc"));
+    }, 5000));
     dispatchEvent(new Event("signal:adhoc"));
+    notice("已删除", "撤销", () => { clearTimeout(dropping.get(url)); dropping.delete(url); dispatchEvent(new Event("signal:adhoc")); }, 5000);
   };
   let paste = null, pasteBusy = false;
   function pasteEl() {
@@ -566,42 +648,30 @@
         <div class="paste__head"><b>分析一篇文章</b>
           <button class="icon-btn" data-paste-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
-        <p class="paste__hint">粘贴任意一篇文章的链接，按 Signal 的规则生成导读和证据卡。大约要一分钟，可以先关掉这里去看别的，好了会提醒你；生成的文章在「我的 · 分析」里。卡片由 AI 即时生成，不经挑选和人工审核。</p>
+        <p class="paste__hint">粘贴任意一篇文章的链接，按 Signal 的规则生成导读和证据卡。大约要一分钟，可以先关掉这里去看别的，好了会提醒你；生成的文章在「我的 · 稍后读」里。卡片由 AI 即时生成，不经挑选和人工审核。</p>
         <form class="paste__form" novalidate>
           <input id="paste-url" type="url" inputmode="url" enterkeyhint="go" placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false">
           <button class="paste__go" type="submit">生成导读</button>
         </form>
-        <div class="paste__progress hidden" aria-hidden="true">
-          <ol class="paste__steps"><li>读取原文</li><li>写导读和证据卡</li><li>逐字核对原话</li></ol>
-          <div class="paste__bar"><i></i></div>
-        </div>
+        <p class="paste__more">以后在浏览器里看到好文章，也能一键存进来 · <button type="button" data-paste-setup>怎么设置<i class="chev" aria-hidden="true"></i></button></p>
+        <div class="paste__gp hidden"></div>
         <p class="paste__state" aria-live="polite"></p>
-        <div class="paste__recent"></div>
       </div>`);
     paste = {
       box: host.querySelector(".drawer.paste"), back: host.querySelector("[data-paste-back]"),
-      input: host.querySelector("#paste-url"), state: host.querySelector(".paste__state"), progress: host.querySelector(".paste__progress"),
-      recent: host.querySelector(".paste__recent"), go: host.querySelector(".paste__go"),
+      input: host.querySelector("#paste-url"), state: host.querySelector(".paste__state"), progress: host.querySelector(".paste__gp"),
+      go: host.querySelector(".paste__go"),
     };
     const close = () => { paste.box.classList.add("hidden"); paste.back.classList.add("hidden"); };   // generating goes on
     addEventListener("keydown", e => { if (e.key === "Escape" && !paste.box.classList.contains("hidden")) close(); });
     paste.back.addEventListener("click", close);
     host.querySelector("[data-paste-close]").addEventListener("click", close);
+    host.querySelector("[data-paste-setup]").addEventListener("click", () => { close(); window.SignalSaveGuide?.(); });
     host.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
-    paste.recent.addEventListener("click", e => {
-      const b = e.target.closest("[data-recent-card]");
-      if (b) openCard(recentCards()[+b.dataset.recentCard]);
-    });
     return paste;
   }
-  function renderRecent() {
-    const l = recentCards();
-    paste.recent.innerHTML = l.length ? `<p class="paste__label">最近分析</p>${l.map((c, k) => `<button class="paste__item" data-recent-card="${k}">
-        <b${hasChinese(c.title) ? ' lang="zh"' : ""}>${esc(c.title)}</b><span>${esc(c.platform || "")}</span></button>`).join("")}` : "";
-  }
   function openPaste() {
-    const p = pasteEl();
-    renderRecent();
+    const p = pasteEl();   // analysed links are listed under 我的 · 稍后读, not here (owner, 2026-12-07)
     p.state.textContent = "";
     p.back.classList.remove("hidden");
     requestAnimationFrame(() => p.box.classList.remove("hidden"));
@@ -609,8 +679,11 @@
   }
   function openCard(card) {
     if (!card) return;
-    if (card.saved) { window.open(card.url, "_blank", "noopener"); if (card.syncId) syncFetch("POST", { open: card.syncId }).catch(() => {}); return; }   // not analysed: the original
     if (card.syncId) syncFetch("POST", { open: card.syncId }).catch(() => {});
+    // A saved link without a guide (owner, 2026-12-06): its own simple page, to read the original in the drawer or
+    // to ask for a guide first.
+    if (card.saved) card = { kind: "article", format: "blog", adhoc: true, saved: true, url: card.url, title: card.title, publisher: card.platform,
+      platform: card.platform, summary: [], made: card.made, syncId: card.syncId, state: card.state, problem: card.problem };
     let i = data.articles.findIndex(a => a.adhoc && a.url === card.url);
     if (i < 0) { data.articles.push({ ...card }); i = data.articles.length - 1; }
     else data.articles[i] = { ...card };
@@ -619,7 +692,7 @@
     openArticle(i);
   }
   // A notice with one button, for when the panel was closed while the card was being made.
-  function notice(text, label, act) {
+  function notice(text, label, act, ms = 9000) {
     let n = document.querySelector(".atoast");
     if (!n) {
       n = document.createElement("div");
@@ -633,7 +706,7 @@
     n.querySelector("button").onclick = () => { n.classList.remove("is-on"); act(); };
     requestAnimationFrame(() => n.classList.add("is-on"));
     clearTimeout(n._t);
-    n._t = setTimeout(() => n.classList.remove("is-on"), 9000);
+    n._t = setTimeout(() => n.classList.remove("is-on"), ms);
   }
   async function analyse(raw) {
     const url = String(raw || "").trim();
@@ -645,19 +718,12 @@
     btn?.classList.add("is-busy");
     const panelOpen = () => !paste.box.classList.contains("hidden");
     const t0 = Date.now();
-    // Progress (owner, 2026-12-05: make the wait visible). The model answers in one go, so the bar is an estimate:
-    // quick at first, slowing as it nears 90 %, and full only when the card arrives. The steps say what is happening.
-    const prog = paste.progress, bar = prog.querySelector(".paste__bar i"), steps = [...prog.querySelectorAll("li")];
-    const step = n => steps.forEach((li, k) => { li.classList.toggle("is-done", k < n); li.classList.toggle("is-on", k === n); });
+    // Progress (owner, 2026-12-05: make the wait visible; 2026-12-06: the same steps as on a saved link's page).
+    const prog = paste.progress;
+    prog.innerHTML = gpHtml(false);
     prog.classList.remove("hidden");
-    const tick = () => {
-      const s = Math.round((Date.now() - t0) / 1000);
-      bar.style.width = `${(Math.min(0.92, 0.92 * (1 - Math.exp(-s / 28))) * 100).toFixed(1)}%`;
-      step(s < 4 ? 0 : 1);
-      paste.state.textContent = `预计约 1 分钟 · 已用 ${s} 秒`;
-    };
-    tick();
-    const timer = setInterval(tick, 1000);
+    paste.state.textContent = "";
+    const gp = gpRun(prog.querySelector(".gp"), url, t0);
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
@@ -666,29 +732,27 @@
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
-        prog.classList.add("hidden");
         const msg = json.error || `出错了（${res.status}）`;
-        paste.state.textContent = msg;
+        gp.fail(msg);
         if (!panelOpen()) notice(msg, "重试", () => { openPaste(); paste.input.value = url; });
         return;
       }
       keepCard(json);
-      step(3); bar.style.width = "100%";
-      paste.state.textContent = "完成，已保存到「我的 · 分析」。";
-      await new Promise(r => setTimeout(r, 600));   // let the full bar be seen
+      gp.done();
+      paste.state.textContent = "完成，已保存到「我的 · 稍后读」。";
+      await new Promise(r => setTimeout(r, 700));   // let the finished steps be seen
       prog.classList.add("hidden");
       paste.input.value = "";
       paste.state.textContent = "";
       pasteBusy = false;
       // Still watching the panel: open it. Gone elsewhere: say it is ready, and open it only when asked.
-      if (panelOpen()) openCard(json);
-      else notice("导读已生成，已保存到「我的 · 分析」", "查看", () => openCard(json));
+      if (panelOpen()) openCard({ ...json, fresh: true });
+      else notice("导读已生成，已保存到「我的 · 稍后读」", "查看", () => openCard({ ...json, fresh: true }));
     } catch {
-      prog.classList.add("hidden");
-      paste.state.textContent = "网络出错，没能连上服务器。";
+      gp.fail("网络出错，没能连上服务器");
       if (!panelOpen()) notice("网络出错，导读没有生成", "重试", () => { openPaste(); paste.input.value = url; });
     } finally {
-      clearInterval(timer);
+      gp.stop();
       pasteBusy = false;
       paste.go.disabled = false;
       btn?.classList.remove("is-busy");
@@ -802,9 +866,9 @@
     $("#article-title").lang = hasChinese(a.title) ? "zh" : "en";
     const promo = promoCount(a);
     $("#article-tags").innerHTML = [
-      a.format && a.format !== "article" ? `<span class="tag tag--source ${p.cls}">${esc(p.short)}</span>` : "",  // say what it is
-      `<span class="tag${a.format && a.format !== "article" ? "" : ` tag--source ${p.cls}`}">${esc(a.platform || "文章")}</span>`,
-      a.adhoc ? `<span class="tag art-tag--adhoc">AI 即时分析</span>` : "",
+      a.format && a.format !== "article" && !a.saved ? `<span class="tag tag--source ${p.cls}">${esc(p.short)}</span>` : "",  // say what it is (unknown for a saved link)
+      a.saved ? "" : `<span class="tag${a.format && a.format !== "article" ? "" : ` tag--source ${p.cls}`}">${esc(a.platform || "文章")}</span>`,
+      a.adhoc && !a.saved ? `<span class="tag art-tag--adhoc">AI 即时分析</span>` : "",
       promo ? `<button class="tag art-tag--promo" data-art-promo aria-expanded="false">推广 ${promo}<svg class="tag__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : "",
     ].join("");
     // Promotion is a fact field (PRD §6) but rarely matters to a reader: it opens from the tag instead of a section.
@@ -815,25 +879,28 @@
     // Where an analysed article is kept (owner, 2026-12-05: leaving it should not feel like losing it).
     let keepNote = $("#article-adhoc-note");
     if (!keepNote) { $("#article-tags").insertAdjacentHTML("afterend", `<p class="art-adhoc-note" id="article-adhoc-note"></p>`); keepNote = $("#article-adhoc-note"); }
-    keepNote.classList.toggle("hidden", !a.adhoc);
-    keepNote.innerHTML = a.adhoc ? `已保存在<button type="button" data-open-analyses>「我的 · 分析」</button>，随时可以回来看。只存在这台设备上。` : "";
+    // Only right after a paste analysis (owner, 2026-12-06: anything else repeats what the page already says).
+    const showKeep = a.adhoc && a.fresh;
+    keepNote.classList.toggle("hidden", !showKeep);
+    keepNote.innerHTML = showKeep ? `已保存在<button type="button" data-open-analyses>「我的 · 稍后读」</button>，随时可以回来看。${syncOn ? "在你的设备之间同步。" : "只存在这台设备上。"}` : "";
     $("#article-who").textContent = a.publisher || "";
     $("#article-platform").textContent = a.platform || "";
     const months = a.published ? monthsAgo(a.published) : null;
-    $("#article-date").textContent = a.published ? `${a.published} 发布` : "";
+    $("#article-date").textContent = a.published ? `${a.published} 发布` : a.saved && a.made ? `${new Date(a.made).toLocaleDateString("zh-CN", { month: "long", day: "numeric" })}存入` : "";
     $("#article-length").textContent = [a.published ? ago(a.published) : "", a.length || ""].filter(Boolean).join(" · ");
     const old = $("#article-old");
     old.textContent = OLD_NOTICE;
     old.classList.toggle("hidden", !(months > 12));
     $("#article-summary").textContent = (a.summary || []).map(s => s.text).join("");
-    $("#article-evidence").innerHTML = window.SignalEvidence ? window.SignalEvidence.evidenceHtml(a) : "";
+    $("#article-evidence").innerHTML = a.saved ? savedBlock(a) : window.SignalEvidence ? window.SignalEvidence.evidenceHtml(a) : "";
+    if (a.saved && a.state === "pending") showGuideProgress(a.url, guideStarted.get(a.url) || Date.now());
     const open = $("#article-open");
     closeReader(true);
     if (a.url) {
       open.href = a.url;
       open.classList.remove("is-off");
       open.dataset.reader = canRead(a) ? "1" : "";
-      open.querySelector("span").textContent = canRead(a) && (readKey() || a.adhoc) ? "读全文" : (OPEN_LABEL[a.format] || "读原文");
+      open.querySelector("span").textContent = a.saved ? "读原文" : canRead(a) && (readKey() || a.adhoc) ? "读全文" : (OPEN_LABEL[a.format] || "读原文");
     } else {
       open.removeAttribute("href");
       open.classList.add("is-off");
@@ -841,6 +908,7 @@
     }
     open.classList.toggle("hidden", !!a.topic);   // a topic card has no single original: its sources are linked inside
     if (a.topic) showTopic(a);
+    detail.querySelector("[data-art-speak]")?.classList.toggle("hidden", !!a.saved);   // no guide to listen to yet
     updateDetailSave();
     detail.querySelector("[data-art-save-detail]").classList.toggle("hidden", !!a.adhoc);   // kept under 最近分析 instead
     listenLabel();
@@ -2143,6 +2211,11 @@
     openReader(current);
   });
   // "原文↗" next to a guide line, a fact or a quote: open the drawer at that passage instead of leaving Signal.
+  // A saved link's page: make the guide.
+  detail.addEventListener("click", e => {
+    if (!e.target.closest("[data-detail-guide]") || !current?.saved) return;
+    analyseSaved(current.url);
+  });
   // From a topic card to Signal's own card for one of its sources, and Back to the topic where the reader was.
   let backTo = [];   // [{ item, top, returnTo }]
   detail.addEventListener("click", e => {

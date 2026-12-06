@@ -190,7 +190,7 @@ export default async function handler(req, res) {
     if (n > DAILY) return send(res, 429, { error: `每天最多分析 ${DAILY} 篇，明天再来` });
     await put(id, { ...base, status: "pending", asked: Date.now() });
     let r;
-    try { r = await analyseUrl(url); } catch (e) { r = { status: 502, error: `没能生成导读（${String(e.message || e).slice(0, 80)}）` }; }   // never left "pending"
+    try { r = await analyseUrl(url); } catch (e) { console.error("analyse", e); r = { status: 502, error: "生成导读时出错了，稍后再试" }; }   // never left "pending"; the reader gets a plain reason, the log the details
     const it = r.card ? { ...base, status: "done", card: r.card } : { ...base, status: "error", error: r.error };
     await put(id, it);
     return send(res, r.card ? 200 : (r.status || 502), { item: shown(id, it), ...(r.error ? { error: r.error } : {}) });
