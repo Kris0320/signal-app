@@ -2270,4 +2270,24 @@
   try { if (localStorage.getItem("signal.artFocus.v1") === "1") device?.classList.add("art-focus"); } catch {}
   syncSplit();
   enter();
+
+  // Save to Signal from anywhere (owner, 2026-12-06): a bookmark in the browser or an iPhone shortcut opens
+  // signal.wuqihang.com/#paste=<article address>, and the paste panel starts on it. The address stays in the
+  // fragment, which is never sent to the server. One already analysed on this device opens its card instead.
+  async function pasteFromHash() {
+    const m = location.hash.match(/^#paste=(.+)$/);
+    if (!m) return;
+    let url = "";
+    try { url = decodeURIComponent(m[1]); } catch { url = m[1]; }
+    history.replaceState(history.state, "", location.pathname + location.search);
+    if (!list.classList.contains("is-active") && !detail.classList.contains("is-active")) document.querySelector('.nav-btn[data-nav="articles"]')?.click();
+    if (!data) data = await load();
+    const seen = recentCards().find(c => c.url === url);
+    if (seen) { openCard(seen); return; }
+    openPaste();
+    paste.input.value = url;
+    analyse(url);
+  }
+  window.addEventListener("hashchange", pasteFromHash);
+  pasteFromHash();
 })();
