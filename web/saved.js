@@ -134,7 +134,9 @@
     const evs = (window.SignalEvents?.saved?.() || []);
     const upcoming = evs.filter(ev => new Date(ev.date) >= now);
     const ans = window.SignalArticles?.recent?.() || [];
-    const tiles = [["articles", "文章", savedArts.length], ["videos", "视频", savedVids.length], ["events", "活动", evs.length], ["analyses", "稍后读", ans.length]]
+    // Two kinds of things (owner, 2026-12-06): 收藏, what you bookmarked in Signal, and 稍后读, what you brought in
+    // from elsewhere. The count tiles are only for 收藏, and only once there is something to count.
+    const tiles = [["articles", "文章", savedArts.length], ["videos", "视频", savedVids.length], ["events", "活动", evs.length]]
       .map(([id, label, n]) => `<button class="mh-tile" data-saved-kind="${id}"><b>${n}</b><span>${label}</span></button>`).join("");
     const W = ["日", "一", "二", "三", "四", "五", "六"];
     const evRows = upcoming.slice(0, 3).map(ev => {
@@ -151,27 +153,28 @@
     const anRows = ans.slice(0, 3).map(c => `<div class="mh-an-row"><button class="mh-an" data-saved-analysis="${esc(c.url)}">${tile(c, "mh-an__mark")}<span><b>${esc(c.title)}</b><small>${esc(c.platform || "")}${c.problem ? ` · <span class="saved-problem">没能分析</span>` : ""}</small></span></button>${c.saved ? guideBtn(c) : ""}</div>`).join("");
     const nothing = !savedArts.length && !savedVids.length && !evs.length;
     home.innerHTML = `
-      <div class="mh-tiles">${tiles}</div>
-      ${nothing ? `<p class="mh-hint">在文章、视频或活动上点书签，或者长按列表里的卡片收藏，收藏的内容会出现在这里。</p>` : ""}
+      ${nothing ? sec("", "收藏", 0, `<p class="mh-note">在文章、视频、活动上点书签，或者长按列表里的卡片，收藏会出现在这里。</p>`) : `<div class="mh-tiles mh-tiles--3">${tiles}</div>`}
       ${window.SignalReview?.section?.() || ""}
       ${upcoming.length ? sec("events", "接下来的活动", evs.length, `<div class="mh-evs">${evRows}</div>`) : ""}
       ${savedArts.length ? sec("articles", "收藏的文章", savedArts.length, `<div class="mh-row">${artCards}</div>`) : ""}
       ${savedVids.length ? sec("videos", "收藏的视频", savedVids.length, `<div class="mh-row">${vidCards}</div>`) : ""}
-      ${sec("analyses", "稍后读", ans.length, `${anRows ? `<div class="mh-ans">${anRows}</div>` : `<p class="mh-note">粘贴一篇文章的链接，Signal 会按同样的规则写导读和证据卡；在别处看到的，也可以一键存进来，想判断时再生成导读。</p>`}
-        <button class="mh-cta" data-home-paste><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>分析一篇文章</button>
-        ${saveGuide()}${window.SignalArticles?.synced?.() ? `<p class="mh-note mh-synced">已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章。</p>` : window.SignalArticles?.syncProblem?.() ? `<p class="mh-note mh-synced">同步没有连上：${esc(window.SignalArticles.syncProblem())}</p>` : ""}`)}
+      ${sec(ans.length ? "analyses" : "", "稍后读", ans.length, `${anRows ? `<div class="mh-ans">${anRows}</div>` : `<p class="mh-note">在别处看到的文章存进来，想判断值不值得读时，Signal 帮你写导读和证据卡。</p>`}
+        <div class="mh-actions">
+          <button class="mh-cta mh-cta--soft" data-home-paste><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>粘贴链接</button>
+          ${saveGuide()}
+        </div>${window.SignalArticles?.synced?.() ? `<p class="mh-note mh-synced">已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章。</p>` : window.SignalArticles?.syncProblem?.() ? `<p class="mh-note mh-synced">同步没有连上：${esc(window.SignalArticles.syncProblem())}</p>` : ""}`)}
       <section class="mh-about">
         <h2>关于 Signal</h2>
         <p>每天挑几篇前沿 AI 内容，配中文导读和证据卡，每条事实和原话都能点回原文核对。不打分，结论留给你。</p>
         <p>图片和引文归原作者所有。需要撤下的，请<a href="https://github.com/Kris0320/signal-app/issues/new?template=takedown.yml" target="_blank" rel="noopener">提交撤下请求</a>。</p>
-        <p>全文阅读：${window.SignalArticles?.hasKey?.() ? "已开启" : "未开启（可以读每篇文章的开头部分）"}</p>
+        ${window.SignalArticles?.hasKey?.() ? `<p>全文阅读：已开启</p>` : ""}
       </section>`;
   }
 
   // Save from anywhere (owner, 2026-12-06): a bookmark for the browser and an iPhone shortcut, both opening
   // Signal with #paste=<address> (articles.js starts the analysis). No account; the card stays on this device.
   // On the page it is one quiet line; the how-to opens in a bottom sheet, one device at a time.
-  const saveGuide = () => `<button class="mh-savelink" data-save-guide>从浏览器或 iPhone 一键存进来 ›</button>`;
+  const saveGuide = () => `<button class="mh-savelink" data-save-guide>从浏览器或手机一键存 ›</button>`;
   let saveSheet = null;
   function openSaveGuide() {
     const device = document.querySelector(".device");

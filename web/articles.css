@@ -844,3 +844,10 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 .mh-an-row { border-bottom: 0.5px solid var(--outline-variant); }
 .mh-an-row:last-child { border-bottom: 0; }
 .mh-an-row > .mh-an { border-bottom: 0; }
+/* 我的 (owner, 2026-12-06): 收藏 tiles are three; 稍后读's actions are one soft violet button and a violet link */
+.mh-tiles--3 { grid-template-columns: repeat(3, 1fr); }
+.mh-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
+.mh-actions .mh-cta { margin-top: 0; }
+.mh-cta--soft { background: var(--primary-container); color: var(--primary); height: 38px; padding: 0 16px 0 12px; font-weight: 600; }
+.mh-cta--soft svg { margin-right: 2px; }
+.mh-actions .mh-savelink { margin: 0; color: var(--primary); font-size: 14px; font-weight: 500; }
