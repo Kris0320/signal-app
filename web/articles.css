@@ -822,3 +822,5 @@ span.tc-lead__mark { background: var(--surface-container-high); }
 .mh-savesheet code { font-size: 12.5px; word-break: break-all; background: var(--surface-container); padding: 1px 5px; border-radius: 5px; }
 .mh-savesheet__note { margin: 4px 0 0; font-size: 12.5px; color: var(--outline); }
 .mh-save__bm { display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none; cursor: grab; }
+/* Wide screens (owner, 2026-12-06): these sheets are reading panels, not page-wide bars */
+@media (min-width: 768px) { .drawer.paste, .mh-savesheet { max-width: 560px; margin: 0 auto; } }

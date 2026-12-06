@@ -2216,7 +2216,9 @@
       openCard(c);
     },
     dropRecent: dropCard,
-    paste() { document.querySelector('.nav-btn[data-nav="articles"]')?.click(); setTimeout(openPaste, 250); },
+    // Opens over whatever page asked (owner, 2026-12-06: from 我的 it used to jump to the Articles tab first). The
+    // drawer is at the app level; a finished card still opens on the article page.
+    async paste() { if (!data) data = await load(); openPaste(); },
     hasKey: () => !!readKey(),
     async open(id) {
       const arts = await this.all();
