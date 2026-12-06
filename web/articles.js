@@ -259,7 +259,7 @@
   };
 
   // Decide how a content image sits in its frame, from its shape and the colour of its edges.
-  window.SignalFit = img => {
+  window.SignalFit = (img, retried) => {
     const f = img.closest(".art-art");
     if (!f || !img.naturalWidth) return;
     const r = f.getBoundingClientRect();
@@ -273,9 +273,16 @@
       x.drawImage(img, 0, 0, W, H);
       const d = x.getImageData(0, 0, W, H).data;
       const px = [];
-      const at = (i, j) => { const k = (j * W + i) * 4; px.push([d[k], d[k + 1], d[k + 2]]); };
+      let samples = 0;
+      // Transparent pixels are skipped: iOS can hand over a picture's pixels before it is decoded, all (0,0,0,0),
+      // which read as a flat black edge and filled the frame black (owner, 2026-12-06).
+      const at = (i, j) => { const k = (j * W + i) * 4; samples++; if (d[k + 3] > 200) px.push([d[k], d[k + 1], d[k + 2]]); };
       if (ia > fa) for (let i = 0; i < W; i++) { at(i, 0); at(i, H - 1); }   // bands above and below
       else for (let j = 0; j < H; j++) { at(0, j); at(W - 1, j); }          // bands left and right
+      if (px.length < samples / 2) {   // not readable yet: try once more when the picture is decoded, else no fill
+        if (!retried && img.decode) { img.decode().then(() => window.SignalFit(img, true)).catch(() => {}); return; }
+        throw new Error("edges not readable");
+      }
       const mean = [0, 1, 2].map(ch => px.reduce((s, p) => s + p[ch], 0) / px.length);
       const sd = Math.sqrt(px.reduce((s, p) => s + [0, 1, 2].reduce((t, ch) => t + (p[ch] - mean[ch]) ** 2, 0), 0) / (px.length * 3));
       edge = { mean: mean.map(Math.round), sd };
