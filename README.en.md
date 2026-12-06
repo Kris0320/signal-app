@@ -39,7 +39,7 @@ Posts (X), long-form articles and podcasts; two or three new cards every morning
 
 <img src="assets/screenshots/board-article.en.jpg" width="100%" alt="The guide and section guide; Listening: the sentence being read is highlighted; Evidence card: quotes, audience, sources">
 
-<img src="assets/screenshots/board-topic.en.jpg" width="100%" alt="A topic card in the list, pictured by its sources' account pictures; each claim names its source and disagreements are listed; 原文 opens the source in a drawer at that sentence">
+<img src="assets/screenshots/board-topic-v2.en.jpg" width="100%" alt="A topic card in the list, pictured by its sources' account pictures; each claim names its source and disagreements are listed; 原文 opens the source in a drawer at that sentence">
 
 <a id="f2"></a>
 

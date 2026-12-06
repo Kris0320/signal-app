@@ -39,7 +39,7 @@ AI 内容多到看不完，其中不少很单薄：转述新闻、从不真正�
 
 <img src="assets/screenshots/board-article.zh.jpg" width="100%" alt="导读与分节导读；听导读：正在读的句子变色；证据卡：原话、适合谁、出处">
 
-<img src="assets/screenshots/board-topic.zh.jpg" width="100%" alt="综述卡在列表里，图片是各来源的头像拼在一起；每条说法注明来源，不一致的地方单独列出；点原文，在抽屉里打开那一句">
+<img src="assets/screenshots/board-topic-v2.zh.jpg" width="100%" alt="综述卡在列表里，图片是各来源的头像拼在一起；每条说法注明来源，不一致的地方单独列出；点原文，在抽屉里打开那一句">
 
 <a id="f2"></a>
 

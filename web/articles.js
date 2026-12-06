@@ -1379,7 +1379,11 @@
     const el = hits.sort((x, y) => x.textContent.length - y.textContent.length)[0];  // the tightest block
     if (el) {
       el.classList.add("hit");
-      requestAnimationFrame(() => el.scrollIntoView({ block: "center" }));
+      // Only the drawer scrolls: scrollIntoView also moved the page underneath, pushing its top bar out of view.
+      requestAnimationFrame(() => {
+        const s = r.scroll.getBoundingClientRect(), e = el.getBoundingClientRect();
+        r.scroll.scrollTop += e.top - s.top - Math.max(16, (s.height - e.height) / 2);
+      });
       setTimeout(() => el.classList.add("fade"), 1600);
       return;
     }
