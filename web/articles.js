@@ -343,13 +343,16 @@
       ? `<img class="tc-lead__mark${s.mark_fit === "cover" ? " is-cover" : ""}" src="${esc((thumbs && thumbs[s.mark]) || s.mark)}" alt="" loading="lazy" referrerpolicy="no-referrer"${s.mark_fit === "cover" ? "" : ` onload="SignalTint(this)"`} onerror="this.outerHTML='<span class=&quot;tc-lead__mark&quot;>${esc(s.key)}</span>'">`
       : `<span class="tc-lead__mark">${esc(s.key)}</span>`).join("");
     const diffs = (t.diffs || []).length;
+    // Compact (owner, 2026-12-06: the tall dark card was too heavy): kicker and marks share a row, two lines of guide,
+    // and the source count and the disagreements share the last row.
     return `<article class="art-feature art-feature--topic" data-art="${i}">
-      <p class="art-feature__kicker">${a.issue === new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10) ? "今日精选" : "精选"} · 综述</p>
-      <div class="tc-lead__marks" aria-hidden="true">${marks}${srcs.length > 5 ? `<span class="tc-lead__mark tc-lead__more">+${srcs.length - 5}</span>` : ""}</div>
+      <div class="tc-lead__top">
+        <p class="art-feature__kicker">${a.issue === new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10) ? "今日精选" : "精选"} · 综述</p>
+        <div class="tc-lead__marks" aria-hidden="true">${marks}${srcs.length > 5 ? `<span class="tc-lead__mark tc-lead__more">+${srcs.length - 5}</span>` : ""}</div>
+      </div>
       <h3 class="art-feature__title"${hasChinese(a.title) ? ' lang="zh"' : ""}>${dotHtml(a)}${esc(a.title)}</h3>
       <p class="art-feature__sum">${guideOf(a)}</p>
-      ${diffs ? `<p class="tc-lead__diff">各来源说法有 ${diffs} 处不一致 ›</p>` : ""}
-      <div class="art-meta"><span class="art-meta__src">${[`${srcs.length} 个来源`, a.published ? `最新来源 ${ago(a.published)}` : ""].filter(Boolean).map(esc).join(" · ")}</span>${isSaved(a) ? `<span class="art-meta__saved"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>已收藏</span>` : ""}</div>
+      <div class="tc-lead__foot"><span>${[`${srcs.length} 个来源`, a.published ? `最新来源 ${ago(a.published)}` : ""].filter(Boolean).map(esc).join(" · ")}</span>${diffs ? `<span class="tc-lead__diff">${diffs} 处说法不一致 ›</span>` : ""}</div>
     </article>`;
   }
   function itemRow(a, i) {
@@ -1545,7 +1548,9 @@
     tuck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h11M11 7.5l4.5 4.5-4.5 4.5M19.5 5v14"/></svg>',
   };
   const art = a => a.cover || a.avatar || "";
-  const coverHtml = (a, cls) => art(a)
+  // A topic card's player picture is its list tile: the sources' own marks, 2 × 2 (owner, 2026-12-06: a purple 综述
+  // tile disappeared into the purple player).
+  const coverHtml = (a, cls) => a.topic ? `<span class="${cls} ${cls}--topic">${topicMarks(a)}</span>` : art(a)
     ? `<img class="${cls}" src="${esc(art(a))}" alt="" referrerpolicy="${refPolicy(art(a))}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'${cls} ${cls}--tile',textContent:'${esc(tile(a).short)}'}))">`
     : `<span class="${cls} ${cls}--tile">${esc(tile(a).short)}</span>`;
 

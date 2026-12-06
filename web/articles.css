@@ -450,9 +450,12 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 
 /* Full player text view (read along): passages in reading layout, the current one bright, the rest faded back,
    soft fades at the top and bottom. Phone: the whole player. iPad landscape: beside the cover and controls. */
-.psheet__text { display: none; overflow-y: auto; overscroll-behavior: contain; padding: 30% 0 40%;
+/* No scrollbar (owner, 2026-12-06: a light system bar showed on the dark player): the text follows the voice and
+   fades at both ends, like lyrics; it still scrolls by finger or wheel. */
+.psheet__text { display: none; overflow-y: auto; overscroll-behavior: contain; padding: 30% 0 40%; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 78%, transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 78%, transparent 100%); }
+.psheet__text::-webkit-scrollbar { display: none; }
 .psheet__text p { margin: 0 0 18px; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.38); cursor: pointer;
   transition: color 0.35s ease, font-size 0.35s ease; }
 .psheet__text p small { display: block; margin-bottom: 2px; font-size: 12px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.45); }
@@ -778,20 +781,24 @@ span.topic-marks__m { background: var(--surface-container-high); }
 /* topic card: the link to Signal's own card for a source (a button, styled like 原文↗) */
 .screen--article .tc-card { border: 0; font: inherit; font-size: 12px; color: var(--primary); cursor: pointer; line-height: inherit; }
 
-/* A topic card as the lead (owner, 2026-12-06): text first on a deep, low-saturation panel (the background of
-   MolmoWeb 2's cover, the owner's reference), a row of its sources' marks, and a violet tuned to be as bright on it
-   as that cover's pink. Light panels were tried first: grey, the theme's light violet, and fainter violets. */
-.art-feature--topic { margin: 8px 0 14px; padding: 16px; background: #0A3235; border-radius: 16px; }
+/* A topic card as the lead (owner, 2026-12-06): text first, compact so the dark block stays small, on the listening
+   player's own purple (the same gradient as its 纯色 background), with its sources' marks beside the kicker. Tried
+   before: light grey, light violets, MolmoWeb 2's teal, a dark ink, a violet glow and frosted glass. */
+.art-feature--topic { margin: 8px 0 14px; padding: 14px 16px; background: linear-gradient(160deg, #463C6E, #352D55 55%, #241F3B); border-radius: 16px; }
 .art-feature--topic::after { display: none; }
-.art-feature--topic:active { background: #124241; }
-.art-feature--topic .art-feature__kicker { margin: 0 0 12px; color: #B183F6; }
-.art-feature--topic .art-feature__title { color: #F3F5F4; }
-.art-feature--topic .art-feature__sum { color: rgba(243, 245, 244, 0.74); -webkit-line-clamp: 3; }
-.art-feature--topic .art-meta { color: rgba(243, 245, 244, 0.5); }
-.art-feature--topic .art-dot { background: #A069F2; }
-.tc-lead__marks { display: flex; gap: 8px; margin: 0 0 14px; }
-.tc-lead__mark { flex: none; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; background: #fff; object-fit: contain; padding: 7px;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--on-surface-variant); }
+.art-feature--topic:active { filter: brightness(1.12); }
+.tc-lead__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.art-feature--topic .art-feature__kicker { margin: 0; color: #C9B8FF; }   /* the player's own label violet */
+.art-feature--topic .art-feature__title { color: #F4F3F8; }
+.art-feature--topic .art-feature__sum { color: rgba(244, 243, 248, 0.72); -webkit-line-clamp: 2; }
+.art-feature--topic .art-dot { background: #A47CF6; }
+.tc-lead__marks { display: flex; gap: 5px; }
+.tc-lead__mark { flex: none; width: 28px; height: 28px; box-sizing: border-box; border-radius: 8px; background: #fff; object-fit: contain; padding: 4px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--on-surface-variant); }
 .tc-lead__mark.is-cover { object-fit: cover; padding: 0; }
 span.tc-lead__mark { background: var(--surface-container-high); }
-.tc-lead__diff { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: #B183F6; }
+.tc-lead__foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; font-size: 12px; color: rgba(244, 243, 248, 0.5); }
+.tc-lead__diff { flex: none; font-size: 12.5px; font-weight: 600; color: #C9B8FF; }
+/* a topic card in the player: its 2 × 2 source-mark tile in place of a cover */
+.pmini__img--topic, .psheet__img--topic, .psheet__thumbimg--topic { padding: 0; overflow: hidden; background: #fff; }
+.pmini__img--topic .topic-marks, .psheet__img--topic .topic-marks, .psheet__thumbimg--topic .topic-marks { width: 100%; height: 100%; }
