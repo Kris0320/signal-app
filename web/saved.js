@@ -15,7 +15,7 @@
 
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // 分析 (owner, 2026-12-03): articles the reader had Signal analyse (paste a link), kept on this device.
-  const KINDS = [["articles", "文章"], ["videos", "视频"], ["events", "活动"], ["analyses", "分析"]];
+  const KINDS = [["articles", "文章"], ["videos", "视频"], ["events", "活动"], ["analyses", "稍后读"]];
   // The page opens on an overview (owner, 2026-12-03: four tabs straight away felt like a filing cabinet): a count of
   // each kind, then a short row of each, then what Signal is. "全部" goes to the full list of that kind.
   let kind = "home";
@@ -27,7 +27,7 @@
   const title = screen.querySelector(".page-title");
   title.insertAdjacentHTML("beforebegin", `<button class="icon-btn saved-back hidden" data-saved-home aria-label="回到我的"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`);
   const back = screen.querySelector("[data-saved-home]");
-  const TITLES = { articles: "收藏的文章", videos: "收藏的视频", events: "收藏的活动", analyses: "我的分析" };
+  const TITLES = { articles: "收藏的文章", videos: "收藏的视频", events: "收藏的活动", analyses: "稍后读" };
 
   const count = k => (k === "analyses" ? (window.SignalArticles?.recent?.() || []).length : window.SignalStore.list(k).length);
   function renderKinds() {
@@ -65,15 +65,23 @@
     </article>`;
   }
 
+  // 稍后读 (owner, 2026-12-06): analysed cards, and on the owner's devices links that are only saved, each with a
+  // 生成导读 button (being made, or why it could not be).
+  const guideBtn = c => (c.state === "pending" ? `<span class="saved-guide is-busy">正在生成导读…</span>`
+    : `<button class="saved-guide" data-analyse-saved="${esc(c.url)}">${c.problem ? "重试" : "生成导读"}</button>`);
   function analysisRow(c) {
     const when = c.made ? new Date(c.made).toLocaleDateString("zh-CN", { month: "long", day: "numeric" }) : "";
-    return `<article class="event-card art-card saved-analysis" data-saved-analysis="${esc(c.url)}">
-      <span class="event-card__thumb saved-analysis__mark">AI</span>
+    const meta = c.saved
+      ? `<span>${esc(c.platform || "")}</span>${when ? `<span class="dot"></span><span>${esc(when)}存入</span>` : ""}${c.problem ? `<span class="dot"></span><span>没能分析：${esc(c.problem)}</span>` : ""}`
+      : `<span>${esc(c.platform || "")}</span>${when ? `<span class="dot"></span><span>${esc(when)}分析</span>` : ""}`;
+    return `<article class="event-card art-card saved-analysis${c.saved ? " is-saved" : ""}" data-saved-analysis="${esc(c.url)}">
+      <span class="event-card__thumb saved-analysis__mark">${c.saved ? "链接" : "AI"}</span>
       <div class="event-card__body">
         <h3 class="event-card__title">${esc(c.title)}</h3>
-        <div class="event-card__meta"><span>${esc(c.platform || "")}</span>${when ? `<span class="dot"></span><span>${esc(when)}分析</span>` : ""}</div>
+        <div class="event-card__meta">${meta}</div>
+        ${c.saved ? guideBtn(c) : ""}
       </div>
-      <button class="event-card__save" data-analysis-drop="${esc(c.url)}" aria-label="删除这篇分析"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="event-card__save" data-analysis-drop="${esc(c.url)}" aria-label="从稍后读删除"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </article>`;
   }
 
@@ -82,7 +90,7 @@
     if (kind === "analyses") {
       const l = window.SignalArticles?.recent?.() || [];
       host.innerHTML = l.length ? l.map(analysisRow).join("")
-        : `<div class="empty"><p>还没有分析过文章。在文章页顶部点链接图标，粘贴任意一篇文章的链接试试。</p></div>`;
+        : `<div class="empty"><p>还没有存进来的文章。粘贴一篇文章的链接，或者用书签、快捷指令、Chrome 阅读清单存进来。</p></div>`;
       return;
     }
     const saved = window.SignalStore.list(kind);
@@ -121,7 +129,7 @@
     const evs = (window.SignalEvents?.saved?.() || []);
     const upcoming = evs.filter(ev => new Date(ev.date) >= now);
     const ans = window.SignalArticles?.recent?.() || [];
-    const tiles = [["articles", "文章", savedArts.length], ["videos", "视频", savedVids.length], ["events", "活动", evs.length], ["analyses", "分析", ans.length]]
+    const tiles = [["articles", "文章", savedArts.length], ["videos", "视频", savedVids.length], ["events", "活动", evs.length], ["analyses", "稍后读", ans.length]]
       .map(([id, label, n]) => `<button class="mh-tile" data-saved-kind="${id}"><b>${n}</b><span>${label}</span></button>`).join("");
     const W = ["日", "一", "二", "三", "四", "五", "六"];
     const evRows = upcoming.slice(0, 3).map(ev => {
@@ -135,7 +143,7 @@
     const vidCards = savedVids.slice(0, 8).map(v => `<button class="mh-card mh-card--video" data-saved-video="${esc(window.SignalIds.video(v))}">
         <span class="mh-card__pic">${v.youtube ? `<img src="${esc(ytCover(v))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="mh-card__tile">B 站</span>`}</span>
         <b>${esc(v.title)}</b><small>${esc(v.publisher || "")}</small></button>`).join("");
-    const anRows = ans.slice(0, 3).map(c => `<button class="mh-an" data-saved-analysis="${esc(c.url)}"><span class="mh-an__mark">AI</span><span><b>${esc(c.title)}</b><small>${esc(c.platform || "")}</small></span></button>`).join("");
+    const anRows = ans.slice(0, 3).map(c => `<div class="mh-an-row"><button class="mh-an" data-saved-analysis="${esc(c.url)}"><span class="mh-an__mark">${c.saved ? "链接" : "AI"}</span><span><b>${esc(c.title)}</b><small>${esc(c.platform || "")}${c.problem ? ` · 没能分析` : ""}</small></span></button>${c.saved ? guideBtn(c) : ""}</div>`).join("");
     const nothing = !savedArts.length && !savedVids.length && !evs.length;
     home.innerHTML = `
       <div class="mh-tiles">${tiles}</div>
@@ -144,7 +152,7 @@
       ${upcoming.length ? sec("events", "接下来的活动", evs.length, `<div class="mh-evs">${evRows}</div>`) : ""}
       ${savedArts.length ? sec("articles", "收藏的文章", savedArts.length, `<div class="mh-row">${artCards}</div>`) : ""}
       ${savedVids.length ? sec("videos", "收藏的视频", savedVids.length, `<div class="mh-row">${vidCards}</div>`) : ""}
-      ${sec("analyses", "我的分析", ans.length, `${anRows ? `<div class="mh-ans">${anRows}</div>` : `<p class="mh-note">粘贴任意一篇文章的链接，Signal 会按同样的规则写导读和证据卡。</p>`}
+      ${sec("analyses", "稍后读", ans.length, `${anRows ? `<div class="mh-ans">${anRows}</div>` : `<p class="mh-note">粘贴一篇文章的链接，Signal 会按同样的规则写导读和证据卡；在别处看到的，也可以一键存进来，想判断时再生成导读。</p>`}
         <button class="mh-cta" data-home-paste><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>分析一篇文章</button>
         ${saveGuide()}${window.SignalArticles?.synced?.() ? `<p class="mh-note mh-synced">已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章。</p>` : window.SignalArticles?.syncProblem?.() ? `<p class="mh-note mh-synced">同步没有连上：${esc(window.SignalArticles.syncProblem())}</p>` : ""}`)}
       <section class="mh-about">
@@ -242,6 +250,8 @@
       window.SignalStore.toggle(kind, un.dataset.artSave || un.dataset.savedUnsave);
       return;
     }
+    const gen = e.target.closest("[data-analyse-saved]");
+    if (gen) { e.stopPropagation(); window.SignalArticles.analyseSaved(gen.dataset.analyseSaved); return; }
     const drop = e.target.closest("[data-analysis-drop]");
     if (drop) { e.stopPropagation(); window.SignalArticles.dropRecent(drop.dataset.analysisDrop); return; }
     const an = e.target.closest("[data-saved-analysis]");
@@ -261,7 +271,7 @@
   window.SignalPress?.attach(screen, {
     selector: "[data-saved-art], [data-saved-video], [data-saved-analysis], [data-home-event], .saved-item[data-event]",
     actions: c => c.dataset.savedAnalysis
-      ? [{ id: "drop", label: "删除这篇分析", icon: "remove" }]
+      ? [{ id: "drop", label: "从稍后读删除", icon: "remove" }]
       : [{ id: "unsave", label: "取消收藏", icon: "saved" }],
     onAction: (c, act) => {
       const d = c.dataset;

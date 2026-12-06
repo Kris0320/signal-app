@@ -828,3 +828,11 @@ span.tc-lead__mark { background: var(--surface-container-high); }
   .drawer.paste .drawer__handle, .drawer.mh-savesheet .drawer__handle { display: none; }
 }
 .mh-synced { margin-top: 6px; font-size: 12.5px; color: var(--outline); }
+/* 稍后读 (owner, 2026-12-06): a link that is only saved, with 生成导读 */
+.mh-an-row { display: flex; align-items: center; gap: 10px; }
+.mh-an-row > .mh-an { flex: 1; min-width: 0; }
+.saved-guide { flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 0; border-radius: 14px;
+  background: var(--primary-container); color: var(--primary); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.saved-guide.is-busy { background: none; color: var(--outline); font-weight: 500; padding: 0; cursor: default; }
+.saved-analysis .saved-guide { margin-top: 6px; }
+.saved-analysis.is-saved .saved-analysis__mark, .mh-an-row .mh-an__mark { font-size: 11px; }

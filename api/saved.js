@@ -1,18 +1,22 @@
 // Saved links, synced across the owner's devices (owner's decision, 2026-12-06; docs/plan-save-sync.md).
 //
-// The owner adds an article to Chrome's reading list on any device (or presses 存到 Signal in the extension, or pastes
-// a link in Signal); the article is analysed by the same rules as pasted links (api/analyze.js) and the card is kept
-// here, so every device with the owner's read key shows it under 我的 · 分析. Only the owner's key (SIGNAL_READ_KEY)
+// The owner adds an article to Chrome's reading list on any device (or presses 存到 Signal in the extension or the
+// bookmark, or pastes a link in Signal); it is kept here, so every device with the owner's read key shows it under
+// 我的 · 稍后读. Saving does not analyse (owner, 2026-12-06: most saved articles only need keeping): an item is the
+// link, its title and site; the owner asks for a guide when they want one, and the card is made by the same rules
+// as pasted links (api/analyze.js) and kept with it. A link pasted in the paste panel is analysed at once, as before. Only the owner's key (SIGNAL_READ_KEY)
 // is accepted; guest keys and visitors get 403, and their analyses stay on their own device as before.
 //
 // Stored in Upstash Redis (Vercel Marketplace; env UPSTASH_REDIS_REST_URL / _TOKEN, or KV_REST_API_URL / _TOKEN):
 // the link, when it was added and opened, and our own card. Never the article's text. Each item is encrypted
 // (AES-256-GCM) with a key derived from the read key, which is not in the database; an item's id is an HMAC of its
-// link, so the id does not give the link away. At most 300 items; one not opened for 180 days is deleted; at most 30
-// analyses a day.
+// link, so the id does not give the link away. At most 300 items; one not opened for 180 days is deleted; at most 200
+// saves and 30 analyses a day.
 //
-// GET    /api/saved                          -> { items: [{ id, url, added, opened, status, error, source, card }] }
-// POST   /api/saved { url, source?, card? }  -> { item }   (analyses the link, or keeps a card made by /api/analyze)
+// GET    /api/saved                                   -> { items: [{ id, url, title, site, added, opened, status, error, source, card }] }
+// POST   /api/saved { url, title?, source? }          -> { item }   (saves; status "saved")
+// POST   /api/saved { url, analyse: true }            -> { item }   (makes the guide; status "done" or "error")
+// POST   /api/saved { url, card, source: "paste" }    -> { item }   (keeps a card the paste panel made)
 // POST   /api/saved { open: id }             -> { ok }     (opened: keeps it from expiring)
 // DELETE /api/saved?id=<id>  or  ?all=1      -> { ok }
 // All with header X-Signal-Key: <owner's key>.
@@ -21,7 +25,7 @@ import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes, ti
 import { publicUrl } from "../lib/article.js";
 import { analyseUrl } from "./analyze.js";
 
-const MAX_ITEMS = 300, KEEP_DAYS = 180, DAILY = 30, STALE_MS = 10 * 60e3;
+const MAX_ITEMS = 300, KEEP_DAYS = 180, DAILY = 30, DAILY_SAVES = 200, STALE_MS = 10 * 60e3;
 
 const send = (res, status, body) => {
   res.statusCode = status;
@@ -83,7 +87,25 @@ const canon = u => String(u || "").trim().replace(/#.*$/, "");
 const idOf = url => createHmac("sha256", derive("name")).update(canon(url)).digest("hex").slice(0, 20);
 const K = { index: "sv:index", item: id => `sv:item:${id}`, day: d => `sv:day:${d}` };
 const beijingDay = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
-const shown = (id, it) => ({ id, url: it.url, added: it.added, opened: it.opened || null, status: it.status, error: it.error || "", source: it.source || "", card: it.card || null });
+const shown = (id, it) => ({ id, url: it.url, title: it.title || it.card?.title || "", site: it.site || it.card?.publisher || "", added: it.added, opened: it.opened || null, status: it.status, error: it.error || "", source: it.source || "", card: it.card || null });
+const clip = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
+
+// A saved link's title and site, when the sender did not have them (the bookmark, a shortcut): the page's own
+// <title> / og tags, read from its first 200 KB; nothing else is kept.
+async function peek(url) {
+  try {
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (Signal)", Accept: "text/html" }, redirect: "follow", signal: AbortSignal.timeout(6000) });
+    if (!r.ok || !/html/.test(r.headers.get("content-type") || "")) return {};
+    const reader = r.body.getReader();
+    let html = "", got = 0;
+    while (got < 200_000) { const { done, value } = await reader.read(); if (done) break; got += value.length; html += new TextDecoder().decode(value); }
+    reader.cancel().catch(() => {});
+    const meta = p => (html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]*content=["']([^"']+)`, "i")) || [])[1];
+    const title = meta("og:title") || (html.match(/<title[^>]*>([^<]+)/i) || [])[1];
+    const dec = t => t && t.replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+    return { title: clip(dec(title), 200), site: clip(dec(meta("og:site_name")), 80) };
+  } catch { return {}; }
+}
 
 async function put(id, it) {
   await redis(["SET", K.item(id), seal(it)], ["ZADD", K.index, String(it.added), id]);
@@ -140,22 +162,36 @@ export default async function handler(req, res) {
     const url = canon(u.href), id = idOf(url), source = ["reading-list", "button", "paste"].includes(body.source) ? body.source : "paste";
     const raw = await redis(["GET", K.item(id)]);
     const had = raw && open(raw);
-    if (had && (had.status === "done" || (had.status === "pending" && Date.now() - had.added < STALE_MS))) return send(res, 200, { item: shown(id, had) });
+    const base = { url, added: had?.added || Date.now(), title: had?.title || clip(body.title, 200), site: had?.site || clip(body.site, 80), source: had?.source || source };
 
     // A card already made by /api/analyze on the owner's device: keep it as it is.
     if (body.card && typeof body.card === "object" && body.card.adhoc && canon(body.card.url) === url && JSON.stringify(body.card).length < 200_000) {
-      const it = { url, added: had?.added || Date.now(), status: "done", source, card: body.card };
+      const it = { ...base, status: "done", card: body.card };
       await put(id, it);
       return send(res, 200, { item: shown(id, it) });
     }
 
+    // Save only: the link, its title and site. Saving again changes nothing.
+    if (!body.analyse) {
+      if (had) return send(res, 200, { item: shown(id, had) });
+      const saves = `sv:saves:${beijingDay()}`;
+      const [n] = await redis(["INCR", saves], ["EXPIRE", saves, "172800"]);
+      if (n > DAILY_SAVES) return send(res, 429, { error: `每天最多存 ${DAILY_SAVES} 篇，明天再来` });
+      const it = { ...base, status: "saved", ...(base.title ? {} : await peek(url)) };
+      if (!it.title) delete it.title;
+      await put(id, it);
+      return send(res, 200, { item: shown(id, it) });
+    }
+
+    // Make the guide, when the owner asks.
+    if (had && (had.status === "done" || (had.status === "pending" && Date.now() - (had.asked || had.added) < STALE_MS))) return send(res, 200, { item: shown(id, had) });
     const day = K.day(beijingDay());
     const [n] = await redis(["INCR", day], ["EXPIRE", day, "172800"]);
     if (n > DAILY) return send(res, 429, { error: `每天最多分析 ${DAILY} 篇，明天再来` });
-    const added = had?.added || Date.now();
-    await put(id, { url, added, status: "pending", source });
-    const r = await analyseUrl(url);
-    const it = r.card ? { url, added, status: "done", source, card: r.card } : { url, added, status: "error", source, error: r.error };
+    await put(id, { ...base, status: "pending", asked: Date.now() });
+    let r;
+    try { r = await analyseUrl(url); } catch (e) { r = { status: 502, error: `没能生成导读（${String(e.message || e).slice(0, 80)}）` }; }   // never left "pending"
+    const it = r.card ? { ...base, status: "done", card: r.card } : { ...base, status: "error", error: r.error };
     await put(id, it);
     return send(res, r.card ? 200 : (r.status || 502), { item: shown(id, it), ...(r.error ? { error: r.error } : {}) });
   } catch (e) {
