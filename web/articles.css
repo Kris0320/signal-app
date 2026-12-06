@@ -777,3 +777,21 @@ span.topic-marks__m { background: var(--surface-container-high); }
 .art-art.is-pale::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 1px solid var(--outline-variant); border-radius: inherit; pointer-events: none; }   /* above the picture, all four sides */
 /* topic card: the link to Signal's own card for a source (a button, styled like 原文↗) */
 .screen--article .tc-card { border: 0; font: inherit; font-size: 12px; color: var(--primary); cursor: pointer; line-height: inherit; }
+
+/* A topic card as the lead (owner, 2026-12-06): text first on a deep, low-saturation panel (the background of
+   MolmoWeb 2's cover, the owner's reference), a row of its sources' marks, and a violet tuned to be as bright on it
+   as that cover's pink. Light panels were tried first: grey, the theme's light violet, and fainter violets. */
+.art-feature--topic { margin: 8px 0 14px; padding: 16px; background: #0A3235; border-radius: 16px; }
+.art-feature--topic::after { display: none; }
+.art-feature--topic:active { background: #124241; }
+.art-feature--topic .art-feature__kicker { margin: 0 0 12px; color: #B183F6; }
+.art-feature--topic .art-feature__title { color: #F3F5F4; }
+.art-feature--topic .art-feature__sum { color: rgba(243, 245, 244, 0.74); -webkit-line-clamp: 3; }
+.art-feature--topic .art-meta { color: rgba(243, 245, 244, 0.5); }
+.art-feature--topic .art-dot { background: #A069F2; }
+.tc-lead__marks { display: flex; gap: 8px; margin: 0 0 14px; }
+.tc-lead__mark { flex: none; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; background: #fff; object-fit: contain; padding: 7px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--on-surface-variant); }
+.tc-lead__mark.is-cover { object-fit: cover; padding: 0; }
+span.tc-lead__mark { background: var(--surface-container-high); }
+.tc-lead__diff { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: #B183F6; }

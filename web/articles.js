@@ -333,6 +333,25 @@
       ${metaHtml(a)}
     </article>`;
   }
+  // The lead when it is a topic card: text first, no picture to stretch. A row of its sources' own marks, the title,
+  // the guide, and how many points the sources disagree on (not which: that is on the card).
+  // ?topiclead=1 previews an unreviewed topic as the lead, on a local address only (the live site never shows one).
+  const TOPIC_LEAD_PREVIEW = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(location.hostname) && /[?&]topiclead=1\b/.test(location.search);
+  function topicFeature(a, i) {
+    const t = a.topic, srcs = t.sources || [];
+    const marks = srcs.slice(0, 5).map(s => s.mark
+      ? `<img class="tc-lead__mark${s.mark_fit === "cover" ? " is-cover" : ""}" src="${esc((thumbs && thumbs[s.mark]) || s.mark)}" alt="" loading="lazy" referrerpolicy="no-referrer"${s.mark_fit === "cover" ? "" : ` onload="SignalTint(this)"`} onerror="this.outerHTML='<span class=&quot;tc-lead__mark&quot;>${esc(s.key)}</span>'">`
+      : `<span class="tc-lead__mark">${esc(s.key)}</span>`).join("");
+    const diffs = (t.diffs || []).length;
+    return `<article class="art-feature art-feature--topic" data-art="${i}">
+      <p class="art-feature__kicker">${a.issue === new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10) ? "今日精选" : "精选"} · 综述</p>
+      <div class="tc-lead__marks" aria-hidden="true">${marks}${srcs.length > 5 ? `<span class="tc-lead__mark tc-lead__more">+${srcs.length - 5}</span>` : ""}</div>
+      <h3 class="art-feature__title"${hasChinese(a.title) ? ' lang="zh"' : ""}>${dotHtml(a)}${esc(a.title)}</h3>
+      <p class="art-feature__sum">${guideOf(a)}</p>
+      ${diffs ? `<p class="tc-lead__diff">各来源说法有 ${diffs} 处不一致 ›</p>` : ""}
+      <div class="art-meta"><span class="art-meta__src">${[`${srcs.length} 个来源`, a.published ? `最新来源 ${ago(a.published)}` : ""].filter(Boolean).map(esc).join(" · ")}</span>${isSaved(a) ? `<span class="art-meta__saved"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>已收藏</span>` : ""}</div>
+    </article>`;
+  }
   function itemRow(a, i) {
     return `<article class="art-item" data-art="${i}">
       ${artHtml(a, "art-item__art", true)}
@@ -634,9 +653,14 @@
     const shown = arts.map((a, i) => [a, i]).filter(([a]) => !a.adhoc && (filter === "all" || fmt(a) === filter) && !hidden.includes(a)
       && (!query || query.split(/\s+/).every(w => hay(a).includes(w))));
     // The newest item with a good picture leads; the rest follow in order. Search results are a plain list.
-    const lead = filter === "all" && !query
-      ? shown.find(([a]) => goodCover(a) && readyCovers.has(a.cover)) || shown.find(([a]) => goodCover(a)) : null;
-    $("#articles-list").innerHTML = (lead ? featureCard(lead[0], lead[1]) : "")
+    // A topic card made today and reviewed leads instead (owner, 2026-12-06: content first; a topic is the day's hot
+    // story). Only on the day it is made, and only reviewed, since the lead is the most visible place.
+    const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    const topicLead = filter === "all" && !query
+      ? shown.find(([a]) => a.topic && a.issue === today && (a.topic.reviewed || TOPIC_LEAD_PREVIEW)) : null;
+    const lead = topicLead || (filter === "all" && !query
+      ? shown.find(([a]) => goodCover(a) && readyCovers.has(a.cover)) || shown.find(([a]) => goodCover(a)) : null);
+    $("#articles-list").innerHTML = (lead ? (lead[0].topic ? topicFeature(lead[0], lead[1]) : featureCard(lead[0], lead[1])) : "")
       + shown.filter(x => x !== lead).map(([a, i]) => itemRow(a, i)).join("")
       + (hidden.length ? `<button class="list-hidden" data-art-unhide>已隐藏 ${hidden.length} 条不感兴趣的内容 · 恢复</button>` : "");
     $("#articles-empty").classList.toggle("hidden", shown.length > 0);
@@ -659,7 +683,7 @@
       p.onload = () => readyCovers.add(a.cover);
       p.src = a.cover;
     });
-    if (!lead) return;
+    if (!lead || lead[0].topic) return;   // a topic lead has no picture to wait for
     const cover = lead[0].cover;
     const img = $("#articles-list .art-feature .art-art__img");
     const fail = () => {
