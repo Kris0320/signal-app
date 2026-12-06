@@ -1,0 +1,50 @@
+name: 撤下请求 / Takedown request
+description: 作者或权利人请求撤下 Signal 上的某张图片或某张卡片 · An author or rights holder asks Signal to remove a picture or a card
+title: "撤下请求 / Takedown: "
+labels: ["takedown"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个仓库是公开的，这里写的内容所有人都能看到。请不要填写电话、住址等私人信息。
+        This repository is public: everything written here can be seen by anyone. Please do not include private details such as a phone number or address.
+
+        通常一周内处理；撤下后会在这里回复。 · Usually handled within a week; we reply here once it is removed.
+  - type: input
+    id: where
+    attributes:
+      label: 在 Signal 哪里 / Where on Signal
+      description: 卡片标题，或页面上看到它的位置 · The card's title, or where on the page you saw it
+    validations:
+      required: true
+  - type: input
+    id: original
+    attributes:
+      label: 原作的链接 / Link to the original
+      description: 图片或内容原本发布的地址 · Where the picture or content was first published
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: 你和原作的关系 / Your relation to the original
+      options:
+        - 作者 / Author
+        - 权利人 / Rights holder
+        - 代表作者或权利人 / On behalf of the author or rights holder
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: 希望怎么处理 / What you would like
+      options:
+        - 撤下图片 / Remove the picture
+        - 撤下整张卡片 / Remove the whole card
+        - 更正内容 / Correct something
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明 / Anything else

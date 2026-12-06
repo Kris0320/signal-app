@@ -26,9 +26,9 @@
     "少数派": { short: "少数派", cls: "src-art-sp" },
   };
   const platform = name => PLATFORMS[name] || { short: (name || "文章").slice(0, 3), cls: "src-art-other" };
-  const FORMAT_TILES = { post: { short: "帖子", cls: "src-art-post" }, blog: { short: "长文", cls: "src-art-blog" }  /* not 博客: it reads and sounds like 播客 */, podcast: { short: "播客", cls: "src-art-pod" } };
+  const FORMAT_TILES = { post: { short: "帖子", cls: "src-art-post" }, blog: { short: "长文", cls: "src-art-blog" }  /* not 博客: it reads and sounds like 播客 */, podcast: { short: "播客", cls: "src-art-pod" }, topic: { short: "综述", cls: "src-art-topic" } };
   const tile = a => FORMAT_TILES[a.format] || platform(a.platform);
-  const FILTERS = [["all", "全部"], ["post", "帖子"], ["blog", "长文"], ["podcast", "播客"], ["article", "中文文章"]];
+  const FILTERS = [["all", "全部"], ["post", "帖子"], ["blog", "长文"], ["podcast", "播客"], ["topic", "综述"]];   // 中文文章 dropped with the Chinese articles (owner, 2026-12-06)
   const OPEN_LABEL = { post: "在 X 上看原帖", podcast: "去节目页", blog: "读原文", article: "读原文" };
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
@@ -67,11 +67,40 @@
           const json = await res.json();
           const articles = (json.videos || []).filter(v => v.kind === "article");
           await useStoredThumbs(articles);
-          return { sample: json.sample, articles };
+          return { sample: json.sample, articles: withTopics(articles, await loadTopics()) };
         }
       } catch { /* try the next one */ }
     }
     return { sample: true, articles: [] };
+  }
+
+  // Topic cards (热点综述, owner, 2026-12-06): one topic, several first-hand sources (data/topics.published.json). In the
+  // list they are articles of format "topic", placed by date; the detail page draws their own evidence (topicHtml).
+  async function loadTopics() {
+    try {
+      const res = await fetch("data/topics.published.json", { cache: "no-cache" });
+      return res.ok ? (await res.json()).topics || [] : [];
+    } catch { return []; }
+  }
+  function topicItem(t) {
+    const dates = (t.sources || []).map(s => s.published).filter(Boolean).sort();
+    return {
+      kind: "article", format: "topic", topic: t, id: t.id, title: t.title,
+      publisher: `${(t.sources || []).length} 个来源`, platform: "热点综述",
+      published: dates[dates.length - 1] || t.made, issue: t.made,
+      summary: [{ text: t.summary }],
+      // What 听导读 reads after the summary: one passage per group, the same order as on the page ([data-say]).
+      content: (t.groups || []).map(g => `${g.title.replace(/（.*）/, "")}：${(g.facts || []).map(f => f.text).join("")}`),
+      promotion: (t.promotion || []).map(p => ({ kind: "promo", text: p.text })),
+    };
+  }
+  function withTopics(articles, topics) {
+    const out = [...articles];
+    for (const t of topics.map(topicItem)) {
+      const at = out.findIndex(a => (a.issue || a.published || "") < t.issue);
+      out.splice(at < 0 ? out.length : at, 0, t);
+    }
+    return out;
   }
 
   // Stored thumbnails (owner's decision, 2026-12-04; scripts/thumbs/build.mjs): small copies, on Signal's own site, of
@@ -182,6 +211,7 @@
   const fallback = (a, cls, orig = "") => `${orig ? `data-orig="${esc(origOf(orig))}" ` : ""}onerror="const o=this.dataset.orig;if(o&&!this.dataset.relay&&(this.dataset.timedout||!this.crossOrigin)){this.dataset.relay=1;this.removeAttribute('crossorigin');this.src='/api/img?u='+encodeURIComponent(o)}else if(this.crossOrigin){this.removeAttribute('crossorigin');this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'}else{const f=this.closest('.art-art');f.outerHTML=f.dataset.tile}"`;
   // The picture for an item. Big frames (featured, detail) only ever get a content image.
   const artHtml = (a, cls = "", thumb = false) => {
+    if (a.topic) return thumb ? `<span class="art-art art-art--topic ${cls}" aria-hidden="true">${topicMarks(a)}</span>` : "";
     const tileAttr = `data-tile="${esc(tileHtml(a, cls))}"`;
     if (goodCover(a))
       return `<span class="art-art ${cls}" ${tileAttr}>${pic(coverSrc(a.cover), "art-art__bg", `crossorigin="anonymous" onerror="this.removeAttribute('crossorigin');this.onerror=null;this.src=this.src+(this.src.includes('?')?'&':'?')+'sg=1'"`)}${pic(coverSrc(a.cover), "art-art__img", `crossorigin="anonymous" onload="SignalFit(this)" ${fallback(a, cls, relayCovers.has(a.cover) ? "" : a.cover)}`)}</span>`;
@@ -193,6 +223,41 @@
     if (avatarOk(a)) return `<span class="art-art is-cover ${cls}" ${tileAttr}>${pic(a.avatar, "art-art__img", fallback(a, cls, a.avatar))}</span>`;
     return tileHtml(a, cls);
   };
+  // A topic card's picture (owner, 2026-12-06), after WeChat's group avatars: its sources' own marks (the publisher's
+  // account picture or site icon, stored copies first) filling the tile edge to edge: one whole, two side by side,
+  // three as one wide on top and two below, four in a 2 × 2 grid; more than four shows three and +N. A mark that
+  // does not load becomes its source letter. Nothing taken from inside the sources.
+  function topicMarks(a) {
+    const srcs = a.topic.sources || [], shown = srcs.length > 4 ? srcs.slice(0, 3) : srcs;
+    const letter = k => `<span class="topic-marks__m">${esc(k)}</span>`;
+    const cells = shown.map(s => s.mark
+      ? `<img class="topic-marks__m${s.mark_fit === "cover" ? " is-cover" : ""}" src="${esc((thumbs && thumbs[s.mark]) || s.mark)}" alt="" loading="lazy" referrerpolicy="no-referrer"${s.mark_fit === "cover" ? "" : ` onload="SignalTint(this)"`} onerror="this.outerHTML=${esc(JSON.stringify(letter(s.key)))}">`
+      : letter(s.key));
+    if (srcs.length > 4) cells.push(`<span class="topic-marks__m topic-marks__more">+${srcs.length - 3}</span>`);
+    return `<span class="topic-marks topic-marks--${cells.length}">${cells.join("")}</span>`;
+  }
+  window.SignalTopicMarks = topicMarks;   // saved.js
+  // An icon on white (not a full-bleed picture) gets a light tint of its own main colour behind it, like WeChat's
+  // service accounts (solid colour + icon), so the tile keeps its shape on a white page. Stored copies are on
+  // Signal's own site, so their pixels can be read; an icon from elsewhere keeps the white.
+  window.SignalTint = img => {
+    try {
+      const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+      c.width = c.height = 24;
+      g.drawImage(img, 0, 0, 24, 24);
+      const px = g.getImageData(0, 0, 24, 24).data;
+      let r = 0, gr = 0, b = 0, n = 0;
+      for (let i = 0; i < px.length; i += 4) {
+        const [R, G, B, A] = [px[i], px[i + 1], px[i + 2], px[i + 3]];
+        if (A < 128 || Math.max(R, G, B) - Math.min(R, G, B) < 40) continue;   // skip clear, white, grey and black
+        r += R; gr += G; b += B; n++;
+      }
+      if (!n) { img.style.background = "var(--surface-container-high)"; return; }   // a black, white or grey icon: plain grey, so the cell keeps its edge
+      const mix = v => Math.round(255 - (255 - v / n) * 0.16);   // 16% of the colour on white
+      img.style.background = `rgb(${mix(r)}, ${mix(gr)}, ${mix(b)})`;
+    } catch { /* pixels not readable */ }
+  };
+
   // Decide how a content image sits in its frame, from its shape and the colour of its edges.
   window.SignalFit = img => {
     const f = img.closest(".art-art");
@@ -215,18 +280,44 @@
       const sd = Math.sqrt(px.reduce((s, p) => s + [0, 1, 2].reduce((t, ch) => t + (p[ch] - mean[ch]) ** 2, 0), 0) / (px.length * 3));
       edge = { mean: mean.map(Math.round), sd };
     } catch { /* a host that does not allow reading pixels */ }
-    if (edge && edge.sd < 14) { f.classList.add("is-fill"); f.style.background = `rgb(${edge.mean.join(",")})`; }
+    if (edge && edge.sd < 14) {
+      f.classList.add("is-fill");
+      f.style.background = `rgb(${edge.mean.join(",")})`;
+      // A near-white picture on the white page has no edge (owner, 2026-12-06): a hairline, like WeChat's grey border.
+      f.classList.toggle("is-pale", edge.mean.every(v => v > 238));
+    }
     else if (Math.abs(ia - fa) / fa < 0.2 || f.classList.contains("art-item__art")) f.classList.add("is-cover");  // small squares: a centred crop reads best
     else f.classList.add("is-blur");
   };
 
   // List: one featured item (the newest with a good picture) and compact rows, flat on the page like a music
   // app's list, about six to a phone screen instead of two.
+  // Unread (owner, 2026-12-06), after WeChat's dot: an item added in the last three days that this device has not
+  // opened gets a small dot before its title; opening it clears the dot. It replaces the old purple 今天, which sat
+  // next to "2 天前发布" and read as a contradiction (added today, published two days ago). Kept on this device only.
+  const READ_KEY = "signal.read.v1";
+  let readIds;
+  try { readIds = new Set(JSON.parse(localStorage.getItem(READ_KEY)) || []); } catch { readIds = new Set(); }
+  const fresh = a => {
+    if (!a.issue) return false;
+    const days = (Date.parse(new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)) - Date.parse(a.issue)) / 864e5;
+    return days >= 0 && days <= 2;
+  };
+  const unread = a => fresh(a) && !readIds.has(idOf(a));
+  const dotHtml = a => (unread(a) ? `<i class="art-dot" aria-label="未读"></i>` : "");
+  function markRead(a) {
+    if (a.adhoc || readIds.has(idOf(a))) return;
+    readIds.add(idOf(a));
+    try { localStorage.setItem(READ_KEY, JSON.stringify([...readIds].slice(-500))); } catch {}
+    document.querySelectorAll("#articles-list [data-art]").forEach(c => { if (data.articles[+c.dataset.art] === a) c.querySelector(".art-dot")?.remove(); });
+  }
   function metaHtml(a) {
-    const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);  // Beijing date
-    const promo = promoCount(a);
-    return `<div class="art-meta">${a.issue === today ? `<span class="art-meta__new">今天</span>` : ""}`
-      + `<span class="art-meta__src">${[a.publisher, readTime(a), a.published ? agoPub(a.published) : ""].filter(Boolean).map(esc).join(" · ")}</span>`
+    const promo = a.topic ? 0 : promoCount(a);   // a topic's promotion is in its sources: shown on its page, not here
+    const parts = a.topic
+      ? ["综述", a.publisher, a.published ? `最新来源 ${ago(a.published)}` : ""]
+      : [a.publisher, readTime(a), a.published ? agoPub(a.published) : ""];
+    return `<div class="art-meta">`
+      + `<span class="art-meta__src">${parts.filter(Boolean).map(esc).join(" · ")}</span>`
       + (promo ? `<span class="art-meta__promo">推广 ${promo}</span>` : "")
       + (isSaved(a) ? `<span class="art-meta__saved"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3V3z"/></svg>已收藏</span>` : "")
       + `</div>`;
@@ -237,7 +328,7 @@
     return `<article class="art-feature" data-art="${i}">
       ${artHtml(a, "art-feature__art")}
       <p class="art-feature__kicker">${a.issue === today ? "今日精选" : "精选"} · ${esc(tile(a).short)}</p>
-      <h3 class="art-feature__title"${hasChinese(a.title) ? ' lang="zh"' : ""}>${esc(a.title)}</h3>
+      <h3 class="art-feature__title"${hasChinese(a.title) ? ' lang="zh"' : ""}>${dotHtml(a)}${esc(a.title)}</h3>
       <p class="art-feature__sum">${guideOf(a)}</p>
       ${metaHtml(a)}
     </article>`;
@@ -246,7 +337,7 @@
     return `<article class="art-item" data-art="${i}">
       ${artHtml(a, "art-item__art", true)}
       <div class="art-item__main">
-        <h3 class="art-item__title"${hasChinese(a.title) ? ' lang="zh"' : ""}>${esc(a.title)}</h3>
+        <h3 class="art-item__title"${hasChinese(a.title) ? ' lang="zh"' : ""}>${dotHtml(a)}${esc(a.title)}</h3>
         <p class="art-item__sum">${guideOf(a)}</p>
         ${metaHtml(a)}
       </div>
@@ -598,6 +689,7 @@
     if (!a) return;
     const p = tile(a);
     current = a;
+    markRead(a);
     stopAudio();
     renderTop(a);
     $("#article-title").textContent = a.title;
@@ -641,6 +733,8 @@
       open.classList.add("is-off");
       open.querySelector("span").textContent = "示例条目，没有原文";
     }
+    open.classList.toggle("hidden", !!a.topic);   // a topic card has no single original: its sources are linked inside
+    if (a.topic) showTopic(a);
     updateDetailSave();
     detail.querySelector("[data-art-save-detail]").classList.toggle("hidden", !!a.adhoc);   // kept under 最近分析 instead
     listenLabel();
@@ -651,6 +745,71 @@
     // A hidden page ignores scrollTop, so coming from another tab the last article's position came back (found in
     // the README screenshots, 2026-12-04): reset again once it is showing.
     requestAnimationFrame(() => { $("#article-scroll").scrollTop = 0; });
+  }
+
+  // ----------------------------------------------------------
+  // Topic cards: the article page's own parts (tags, byline, guide, promotion behind its tag, evidence panel), with
+  // the evidence drawn from several sources. Each line names its source by letter; 原文↗ opens that source in the
+  // reading drawer at the sentence (sources marked "drawer"), a time opens the video there.
+  // ----------------------------------------------------------
+  const srcKey = k => `<span class="src-key">${esc(k)}</span>`;
+  const atTime = (url, t) => `${url}${url.includes("?") ? "&" : "?"}t=${t}s`;
+  function srcLink(src, f = {}) {
+    if (!src) return "";
+    if (f.t != null) return `<a class="vsrc" href="${esc(atTime(src.url, f.t))}" target="_blank" rel="noopener">${mmss(f.t)}↗</a>`;
+    const href = f.a ? `${src.url}#:~:text=${encodeURIComponent(f.a).replace(/-/g, "%2D")}` : src.url;
+    return `<a class="vsrc" data-src="${esc(src.key)}" href="${esc(href)}" target="_blank" rel="noopener">${src.duration_s && !f.a ? "原视频↗" : "原文↗"}</a>`;
+  }
+  // Inline marks in a topic's own text: {A} a source letter, {t:N} a time in its video source, **bold**.
+  function topicRich(t, text) {
+    const video = (t.sources || []).find(s => s.duration_s);
+    return esc(text)
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/\{t:(\d+)\}/g, (_, n) => srcLink(video, { t: +n }))
+      .replace(/\{([A-Z])\}/g, (_, k) => srcKey(k));
+  }
+  function topicHtml(t) {
+    const src = k => (t.sources || []).find(s => s.key === k);
+    const line = f => `${srcKey(f.src)}${esc(f.text || "")}${srcLink(src(f.src), f)}`;
+    const ai = label => ` <span class="vp__ai">${label}</span>`;
+    return `<h3>来源</h3><ol class="vp__sections tc-sources">${(t.sources || []).map(s => `<li><b>${srcKey(s.key)}${esc(s.title)}</b><p>${[
+        s.type, s.publisher, s.published ? `${s.published} 发布` : "页面没有写日期", s.published ? ago(s.published) : "",
+        s.duration_s ? `约 ${Math.round(s.duration_s / 60)} 分钟` : "",
+      ].filter(Boolean).map(esc).join(" · ")}${srcLink(s)}</p></li>`).join("")}</ol>`
+      + `<h3>各方说了什么</h3><ol class="vp__sections">${(t.groups || []).map(g =>
+        `<li data-say><b>${esc(g.title)}</b><ul class="vp__facts">${(g.facts || []).map(f => `<li>${line(f)}</li>`).join("")}</ul></li>`).join("")}</ol>`
+      + (t.quotes?.length ? `<h3>关键原话</h3><ul>${t.quotes.map(q => `<li>${line(q)}</li>`).join("")}</ul>` : "")
+      + (t.diffs?.length ? `<h3>说法之间的差异${ai("AI 判断")}</h3><ol class="vp__sections tc-diff">${t.diffs.map(d =>
+        `<li><b>${esc(d.title)}</b><ul class="vp__facts">${d.rows.map(r => `<li>${srcKey(r.src)}<b class="num">${esc(r.value)}</b>${esc(r.text || "")}${srcLink(src(r.src), r)}</li>`).join("")}</ul>`
+        + (d.note ? `<p class="tc-note">${topicRich(t, d.note)}</p>` : "") + `</li>`).join("")}</ol>` : "")
+      + (t.paths?.length ? `<h3>从哪看起${ai("AI 建议")}</h3><ul>${t.paths.map(p => `<li>${esc(p.goal)}：${topicRich(t, p.text)}</li>`).join("")}</ul>` : "")
+      + (t.provenance ? `<p class="vp__prov"><span>出处${ai("AI 判断")}</span>${topicRich(t, t.provenance)}</p>` : "")
+      + `<div class="vp__foot">
+          <p>注意：原话后面括号里的中文是 AI 翻译。</p>
+          ${t.reviewed ? "" : "<p>这张综述卡还没有经过人工审核。</p>"}
+          <p>字母对应上方「来源」。点「原文↗」会在抽屉里打开那一句，点时间去视频的那一秒。</p>
+          <p>Signal 整理于 ${esc(t.made)}。</p>
+        </div>`;
+  }
+  function showTopic(a) {
+    const t = a.topic;
+    const promoBtn = $("#article-tags [data-art-promo]")?.outerHTML || "";
+    $("#article-tags").innerHTML = `<span class="tag tag--source src-art-topic">热点综述</span><span class="tag">${esc(a.publisher)}</span>${promoBtn}`;
+    $("#article-promo").innerHTML = `<p class="art-promo-list__title">来源里的推广信息</p><ul>${(t.promotion || [])
+      .map(p => `<li>${srcKey(p.src)}${esc(p.text)}${srcLink((t.sources || []).find(s => s.key === p.src), p)}</li>`).join("")}</ul>`;
+    const dates = (t.sources || []).map(s => s.published).filter(Boolean).sort();
+    $("#article-date").textContent = dates.length > 1 ? `${dates[0]} 至 ${dates[dates.length - 1]} 发布` : dates[0] ? `${dates[0]} 发布` : "";
+    $("#article-length").textContent = dates.length ? `最新 ${ago(dates[dates.length - 1])}` : "";
+    $("#article-evidence").innerHTML = topicHtml(t);
+  }
+  // A topic's source as the reading drawer needs it (the drawer serves sources marked "drawer", api/fulltext.js).
+  const topicSources = new Map();
+  function sourceArticle(topicItem, key) {
+    const s = (topicItem.topic.sources || []).find(x => x.key === key);
+    if (!s?.drawer) return null;
+    const id = `${topicItem.id}|${key}`;
+    if (!topicSources.has(id)) topicSources.set(id, { kind: "article", format: "blog", url: s.url, title: s.title, publisher: s.publisher, parent: topicItem });
+    return topicSources.get(id);
   }
 
   // ----------------------------------------------------------
@@ -984,6 +1143,9 @@
     .by { font-size: 14px; color: #46464F; margin: 0 0 20px; }
     h2, h3, h4 { line-height: 1.4; margin: 1.6em 0 0.5em; }
     img, figure { max-width: 100%; height: auto; }
+    /* a hairline around content pictures, so a white one keeps its edge on the white page (owner, 2026-12-06);
+       not on small inline icons */
+    figure img, picture img, p > img:only-child, .doc div > img:only-child { border: 1px solid #E3E1E6; border-radius: 8px; box-sizing: border-box; }
     figure { margin: 1.2em 0; } figcaption { font-size: 13px; color: #76767F; }
     a { color: #6A3DFF; }
     pre { overflow-x: auto; background: #EFEDF1; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
@@ -1009,6 +1171,7 @@
     doc.innerHTML = `<p class="note">${body.access === "full" ? "全文" : "节选"}由 Signal 打开时临时获取，以原网站为准。</p>
       <div class="miss" hidden></div>
       <h1>${esc(body.title || a.title)}</h1>${body.byline ? `<p class="by">${esc(body.byline)}</p>` : ""}`;
+    dropRepeatedTitle(src, body.title || a.title);
     doc.append(cleanNode(src, a.url));
     // Excerpt end, after Medium: the last lines fade into the page, then a plain panel says how much more there is.
     const EXT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M7 17L17 7M9 7h8v8"/></svg>';
@@ -1084,7 +1247,7 @@
     requestAnimationFrame(() => { r.box.classList.remove("hidden"); setReaderHeight(readerH, false); });
     const { body, error } = await getBody(a);
     if (error) { r.state.textContent = `${error}。可以点右上角去原网站看。`; return; }
-    if (current !== a) return;  // the reader moved on while this loaded
+    if (current !== a && current !== a.parent) return;  // the reader moved on while this loaded (a.parent: a topic's source)
     renderDoc(a, body);
     r.state.classList.add("hidden");
     r.doc.classList.remove("hidden");
@@ -1135,11 +1298,21 @@
   const blocksOf = root => [...root.querySelectorAll(BLOCKS)].filter(el => !el.closest(".note, .miss, .more") && !el.classList.contains("by") && el.textContent.trim());
   function originalPassages(a, body) {
     const doc = new DOMParser().parseFromString(body.html, "text/html").body;
+    dropRepeatedTitle(doc, body.title || a.title);
     return [{ text: body.title || a.title }, ...blocksOf(doc).map(el => ({ text: el.textContent.replace(/\s+/g, " ").trim() }))];
+  }
+  // Many pages start their body with the title again: the drawer shows it once (owner, 2026-12-06). The same rule as
+  // lib/article.js (sameTitle), so the passages listening counts here match the server's.
+  const titleKey = t => String(t || "").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, " ").trim().toLowerCase();
+  function dropRepeatedTitle(root, title) {
+    const first = blocksOf(root)[0];
+    if (first && /^H[1-4]$/.test(first.tagName) && titleKey(title) && titleKey(first.textContent) === titleKey(title)) first.remove();
   }
   // The elements on screen for each passage, when that article is showing.
   function screenEls(kind, a) {
+    if (a.parent && a.parent === current) return reader?.shown?.a === a ? blocksOf(reader.root.querySelector(".doc")) : [];   // a topic's source, in the drawer
     if (a !== current) return [];
+    if (kind === "zh" && a.topic) return [$("#article-summary"), ...$("#article-evidence").querySelectorAll("[data-say]")];
     if (kind === "zh") {
       const ev = $("#article-evidence");
       const secs = [...ev.querySelectorAll(".vp__sections > li > p")];
@@ -1570,7 +1743,7 @@
     // it); else the device's own voice.
     // A pasted article: the natural voice for its original, and for its guide when the card carries our signatures
     // (cards made before 2026-12-03 evening do not); else the device's voice, which iPhone mutes on silent.
-    const cloud = (!a.adhoc || kind === "en" || !!a.voice?.length) && await probeTts();
+    const cloud = !a.topic && (!a.parent || kind === "en") && (!a.adhoc || kind === "en" || !!a.voice?.length) && await probeTts();
     if (!cloud && !CAN_SPEAK) { toast("这个浏览器不支持朗读"); return; }
     E = cloud ? Cloud : Speaker;
     E.load(passages, kind, { article: a, kind, part, passages, voice: cloud ? "natural" : "device" });
@@ -1607,13 +1780,14 @@
     const m = E.meta;
     if (!m) return;
     const k = E.q[Math.min(E.i, E.q.length - 1)]?.k || 0;
-    if (current !== m.article) {
-      const idx = data.articles.indexOf(m.article);
+    const page = m.article.parent || m.article;   // a topic's source is read on its topic's page
+    if (current !== page) {
+      const idx = data.articles.indexOf(page);
       if (idx < 0) return;
       if (!list.classList.contains("is-active") && !detail.classList.contains("is-active")) document.querySelector('.nav-btn[data-nav="articles"]')?.click();
       openArticle(idx);
     } else if (!detail.classList.contains("is-active") && !WIDE.matches) {
-      openArticle(data.articles.indexOf(m.article));
+      openArticle(data.articles.indexOf(page));
     }
     if (m.kind === "en") await openReader(m.article);
     highlight(k);
@@ -1821,12 +1995,13 @@
     // In the drawer: listen to the original, from the passage shown.
     detail.addEventListener("click", e => {
       if (!e.target.closest("[data-reader-speak]")) return;
+      const a = reader?.shown?.a || current;   // what the drawer shows: on a topic card, one of its sources
       const m = E.meta;
-      if (m?.article === current && m.kind === "en" && E.q.length) { E.playing ? E.pause() : E.play(); render(); return; }
+      if (m?.article === a && m.kind === "en" && E.q.length) { E.playing ? E.pause() : E.play(); render(); return; }
       const hit = reader.root.querySelector(".hit");
-      const els = screenEls("en", current);
+      const els = screenEls("en", a);
       const k = hit ? Math.max(0, els.findIndex(el => el === hit || el.contains(hit) || hit.contains(el))) : 0;
-      listen(current, "en", k);
+      listen(a, "en", k);
     });
     // The bar follows the page: re-place it, and pause while a video page is open (videos have their own sound).
     const reflow = () => {
@@ -1855,6 +2030,14 @@
   // "原文↗" next to a guide line, a fact or a quote: open the drawer at that passage instead of leaving Signal.
   detail.addEventListener("click", e => {
     const link = e.target.closest("a.vsrc");
+    if (link && current?.topic) {   // a topic card: the drawer for a source that allows it, else the link as it is
+      const src = link.dataset.src && sourceArticle(current, link.dataset.src);
+      if (!src) return;
+      e.preventDefault();
+      const m = (link.getAttribute("href") || "").match(/#:~:text=(.+)$/);
+      openReader(src, m ? decodeURIComponent(m[1]) : undefined);
+      return;
+    }
     if (!link || !current || !canRead(current)) return;
     const m = (link.getAttribute("href") || "").match(/#:~:text=(.+)$/);
     if (!m) return;

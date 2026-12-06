@@ -104,7 +104,9 @@
     }
   }
 
-  const COVER_TILE = a => `<span class="mh-card__tile">${esc((a.publisher || a.platform || "Signal").slice(0, 14))}</span>`;
+  const COVER_TILE = a => a.topic && window.SignalTopicMarks   // a topic card: its sources' marks, as in the list
+    ? `<span class="mh-card__tile art-art--topic">${window.SignalTopicMarks(a)}</span>`
+    : `<span class="mh-card__tile">${esc((a.publisher || a.platform || "Signal").slice(0, 14))}</span>`;
   const sec = (id, label, n, body) => `<section class="mh-sec"><div class="mh-sec__head"><h2>${label}</h2>${n ? `<button class="mh-more" data-saved-kind="${id}">全部 ${n} ›</button>` : ""}</div>${body}</section>`;
   async function renderHome() {
     const [arts, vids] = await Promise.all([
@@ -148,6 +150,7 @@
         <h2>关于 Signal</h2>
         <p>Signal 每天挑几篇前沿 AI 内容。每一条都配中文导读和证据卡：事实和原话都标出在原文里的位置，你可以自己点过去核对。Signal 不打分，结论留给你。</p>
         <p class="mh-about__credit">播放器背景图来自 Unsplash 和 Wikimedia Commons（Unsplash License、CC0 和公共领域），来源见 assets/bg/CREDITS.md。</p>
+        <p class="mh-about__credit">卡片上的封面、头像和图标来自各原网站，只用来说明出处，并链接到原文。如果你是作者或权利人，希望撤下某张图片或卡片，请<a href="https://github.com/Kris0320/signal-app/issues/new?template=takedown.yml" target="_blank" rel="noopener">提交撤下请求</a>，通常一周内处理。</p>
         <p class="mh-about__key">全文阅读：${window.SignalArticles?.hasKey?.() ? "已开启" : "未开启（可以读每篇文章的开头部分）"}</p>
       </section>`;
   }

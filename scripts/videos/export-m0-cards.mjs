@@ -1,6 +1,7 @@
-// Export the hand-made M0 video cards, M0.5 article cards, M0.6 YouTube cards and M0.7 English samples into the feed's data format, for local development only.
+// Export the hand-made M0 video cards, M0.6 YouTube cards and M0.7 English samples into the feed's data format, for local development only.
 //
-// Reads the private, git-ignored material in research/m0-cards/, m0-articles/, m0.6-youtube/ and m0.7-english/,
+// Reads the private, git-ignored material in research/m0-cards/, m0.6-youtube/ and m0.7-english/ (the M0.5 Chinese
+// articles in m0-articles/ are no longer exported),
 // and writes
 // data/videos.local.json (one list; the page shows videos and articles in two tabs),
 // which is also git-ignored. Never commit the output: it quotes real creators and is not reviewed.
@@ -14,7 +15,6 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const CARDS_DIR = path.join(ROOT, "research/m0-cards");
-const ARTICLES = path.join(ROOT, "research/m0-articles/cards.md");
 const YOUTUBE = path.join(ROOT, "research/m0.6-youtube/cards.md");
 const ENGLISH = path.join(ROOT, "research/m0.7-english/cards.md");
 // Daily cards (PRD v1.2): tracked in the repo, one file per day (content/daily/YYYY-MM-DD.md), written by the
@@ -256,17 +256,17 @@ const yts = existsSync(YOUTUBE)  // YouTube first (PRD v1.1), then the Bilibili 
 const vids = md.split(/\n(?=## \d+\. )/).slice(1).map(parseCard)
   .filter(c => !wanted.length || wanted.includes(c.n))
   .map(c => ({ n: c.n, ...toVideo(c, sums) }));
-const arts = existsSync(ARTICLES)
-  ? readFileSync(ARTICLES, "utf8").split(/\n(?=## A\d+\. )/).slice(1).map(parseCard).map(c => ({ n: c.n, ...toArticle(c) }))
-  : [];
+// The Chinese articles (M0.5, A1 to A3) are no longer published (owner, 2026-12-06): Signal is English first-hand
+// content with a Chinese guide, and the usability test does not use them. Their cards stay in research/m0-articles/.
+const isChineseArticle = v => /^A\d+$/.test(String(v.n));
 const engl = existsSync(ENGLISH)  // English first in the Articles tab (PRD v1.1); the Chinese ones stay for usability tests
   ? readFileSync(ENGLISH, "utf8").split(/\n(?=## E\d+\. )/).slice(1).map(parseCard).map(c => ({ n: c.n, ...toArticle(c) }))
   : [];
 const prev = existsSync(PUBLISHED) ? JSON.parse(readFileSync(PUBLISHED, "utf8")).videos || [] : [];
 const keep = prev.filter(v => !String(v.n).startsWith("D"));
 const videos = LOCAL
-  ? [...yts, ...vids, ...daily, ...engl, ...arts]  // articles are told apart by kind: "article"; daily ones first
-  : [...keep.filter(v => v.kind !== "article"), ...daily, ...keep.filter(v => v.kind === "article")];
+  ? [...yts, ...vids, ...daily, ...engl]  // articles are told apart by kind: "article"; daily ones first
+  : [...keep.filter(v => v.kind !== "article"), ...daily, ...keep.filter(v => v.kind === "article" && !isChineseArticle(v))];
 
 for (const v of videos) {
   const w = check(v);
@@ -280,5 +280,5 @@ const doc = JSON.stringify({
 if (LOCAL) writeFileSync(OUT, doc);
 writeFileSync(PUBLISHED, doc);
 console.log(LOCAL
-  ? `wrote ${path.relative(ROOT, OUT)} and ${path.relative(ROOT, PUBLISHED)} (${yts.length} YouTube + ${vids.length} Bilibili videos, ${daily.length} daily + ${engl.length} English + ${arts.length} Chinese articles)`
+  ? `wrote ${path.relative(ROOT, OUT)} and ${path.relative(ROOT, PUBLISHED)} (${yts.length} YouTube + ${vids.length} Bilibili videos, ${daily.length} daily + ${engl.length} English articles)`
   : `cloud mode: kept ${keep.length} published items, ${daily.length} daily articles; wrote ${path.relative(ROOT, PUBLISHED)}`);

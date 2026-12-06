@@ -1,10 +1,10 @@
 {
   "functions": {
     "api/fulltext.js": {
-      "includeFiles": "data/videos.published.json"
+      "includeFiles": "data/{videos,topics}.published.json"
     },
     "api/tts.js": {
-      "includeFiles": "data/videos.published.json",
+      "includeFiles": "data/{videos,topics}.published.json",
       "maxDuration": 60
     },
     "api/img.js": {
@@ -14,7 +14,7 @@
       "maxDuration": 300
     },
     "api/translate.js": {
-      "includeFiles": "data/videos.published.json",
+      "includeFiles": "data/{videos,topics}.published.json",
       "maxDuration": 60
     },
     "api/review.js": {

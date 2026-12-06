@@ -9,7 +9,7 @@
 // GET /api/translate?url=<article>&k=<first passage>&n=<how many, up to 4>[&own=1]   optional header X-Signal-Key
 // -> { k, t: [Chinese, ...] }
 
-import { published, access, extract, excerpt, originalPassages, publicUrl, dailyLimit, ZHIPU_MODELS, zhipuThinks } from "../lib/article.js";
+import { readable, access, extract, excerpt, originalPassages, publicUrl, dailyLimit, ZHIPU_MODELS, zhipuThinks } from "../lib/article.js";
 
 const send = (res, status, body) => {
   res.statusCode = status;
@@ -60,7 +60,7 @@ export default async function handler(req, res) {
   const url = q.get("url") || "", k = Number(q.get("k")), n = Math.min(4, Math.max(1, Number(q.get("n")) || 1));
   if (!Number.isInteger(k) || k < 0) return send(res, 400, { error: "bad passage" });
   let full;
-  if (published(url)) full = access(req.headers["x-signal-key"]) === "full";
+  if (readable(url)) full = access(req.headers["x-signal-key"]) === "full";
   else {
     if (q.get("own") !== "1" || !(await publicUrl(url))) return send(res, 404, { error: "not an article" });
     full = true;   // a pasted article, read in reader mode
