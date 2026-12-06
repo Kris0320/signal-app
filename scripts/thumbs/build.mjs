@@ -3,8 +3,9 @@
 // own site first, and the original address only if that copy is missing.
 //
 // What is kept: only pictures a published card already shows — its share image (cover, the page's og:image), the
-// account's picture (avatar) and brand mark, and the platform logos named in articles.js. Never pictures from inside an
-// article. YouTube videos: the cover and the three preview stills YouTube itself publishes. Covers are scaled to 960 px wide, icons to 192 px, as WebP. A picture no published card uses any more is
+// account's picture (avatar) and brand mark, the platform logos named in articles.js, and the marks of a topic card's
+// sources. Never pictures from inside an
+// article. YouTube videos: the cover and the three preview stills YouTube itself publishes. Article covers are scaled to 1280 px wide, YouTube pictures to 960 px, icons to 192 px, as WebP. A picture no published card uses any more is
 // deleted on the next run.
 //
 //   node scripts/thumbs/build.mjs        (after scripts/videos/export-m0-cards.mjs; needs `npm install` for sharp)
@@ -34,7 +35,7 @@ const add = (url, width, others = []) => {
 const published = JSON.parse(readFileSync(path.join(root, "data/videos.published.json"), "utf8"));
 for (const v of published.videos || []) {
   if (v.kind === "article") {
-    add(v.cover, 960);
+    add(v.cover, 1280);   // an article's cover can lead the list at full width: 1280 px stays sharp on a 3× phone (owner, 2026-12-06)
     add(v.avatar, 192);
     add(v.brand_mark, 192);
   } else if (v.youtube) {
@@ -46,6 +47,10 @@ for (const v of published.videos || []) {
     for (const k of [1, 2, 3]) add(y(`maxres${k}`), 960, [y(`sd${k}`), y(`hq${k}`)]);
   }
 }
+// Topic cards (data/topics.published.json): each source's mark, its publisher's own picture or site icon.
+const topicsPath = path.join(root, "data/topics.published.json");
+if (existsSync(topicsPath))
+  for (const t of JSON.parse(readFileSync(topicsPath, "utf8")).topics || []) for (const s of t.sources || []) add(s.mark, 192);
 // The brand marks and platform logos written into articles.js (BRAND_MARKS, LOGOS).
 const js = readFileSync(path.join(root, "web/articles.js"), "utf8");
 for (const name of ["BRAND_MARKS", "LOGOS"]) {
@@ -55,7 +60,8 @@ for (const name of ["BRAND_MARKS", "LOGOS"]) {
   for (const m of block.matchAll(/"(https?:\/\/[^"]+)"/g)) add(m[1], 192);
 }
 
-const fileFor = url => `assets/thumbs/${createHash("sha1").update(url).digest("hex").slice(0, 16)}.webp`;
+// A copy larger than the old 960 px cap gets its own name, so raising a size makes a new copy instead of keeping the old.
+const fileFor = (url, width) => `assets/thumbs/${createHash("sha1").update(width > 960 ? `${url}@${width}` : url).digest("hex").slice(0, 16)}.webp`;
 const old = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, "utf8")) : {};
 const manifest = {};
 let made = 0, kept = 0, failed = 0;
@@ -88,7 +94,7 @@ function viaCurl(url, why) {
 }
 
 for (const [url, width] of wanted) {
-  const file = fileFor(url);
+  const file = fileFor(url, width);
   if (old[url] === file && existsSync(path.join(root, file))) { manifest[url] = file; kept++; continue; }
   try {
     let input = null, why = null;

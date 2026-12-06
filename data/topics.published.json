@@ -1,0 +1,216 @@
+{
+  "about": "Topic cards (热点综述): one topic, several first-hand sources, shown in the Articles tab. Only our own Chinese text, short quotes, links, sentence anchors (a) and video times (t). Never article text, transcripts or translations of whole passages. Sources with \"drawer\": true may be opened in the reading drawer (api/fulltext.js), under the same excerpt rule as published article cards. Each source's \"mark\" is its publisher's own account picture or site icon; the list shows them edge to edge (up to four; more shows three and +N); \"mark_fit\": \"cover\" for a full-bleed account picture, else the icon sits centred on white (stored copies, scripts/thumbs/build.mjs).",
+  "topics": [
+    {
+      "id": "T20261206-qwen4",
+      "made": "2026-12-06",
+      "reviewed": false,
+      "title": "Qwen 4 首个开放模型 Qwen4-35B-A3B 发布",
+      "summary": "阿里巴巴 11 月 16 日先推出闭源旗舰 Qwen4-Max，并称较小的开放权重模型\"即将发布\"；12 月上旬，Qwen 账号在 Hugging Face 发布了系列第一个开放权重模型 Qwen4-35B-A3B。它能接收文字、图片和视频，上下文约 100 万 token，许可证是 Apache-2.0。名字里的 35B 只算主参数，各来源给出的总参数量不同，见\"说法之间的差异\"。",
+      "sources": [
+        {
+          "key": "A",
+          "type": "发布方新闻稿",
+          "title": "Alibaba Unveils Qwen4-Max: New AI Teammate for Work, Creativity, and Discovery",
+          "publisher": "Alibaba Cloud Community",
+          "published": "2026-11-16",
+          "url": "https://www.alibabacloud.com/blog/alibaba-unveils-qwen4-max-new-ai-teammate-for-work-creativity-and-discovery_603783",
+          "drawer": true,
+          "mark": "https://img.alicdn.com/tfs/TB1ugg7M9zqK1RjSZPxXXc4tVXa-32-32.png"
+        },
+        {
+          "key": "B",
+          "type": "发布方模型页",
+          "title": "Qwen/Qwen4-35B-A3B 模型卡",
+          "publisher": "Qwen",
+          "published": null,
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "drawer": true,
+          "mark": "https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg",
+          "mark_fit": "cover"
+        },
+        {
+          "key": "C",
+          "type": "平台技术博客",
+          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "publisher": "Hugging Face",
+          "published": "2026-12-04",
+          "url": "https://huggingface.co/blog/qwen4",
+          "drawer": true,
+          "mark": "https://huggingface.co/front/assets/huggingface_logo-noborder.svg"
+        },
+        {
+          "key": "D",
+          "type": "个人实测视频",
+          "title": "Qwen 4 35B on 24GB: Can It Replace Qwen 3.8 27B?",
+          "publisher": "Morgans Code",
+          "published": "2026-12-04",
+          "duration_s": 785,
+          "url": "https://www.youtube.com/watch?v=jWsGKNuWTXs",
+          "mark": "https://yt3.ggpht.com/cFJh2bgMtLcALKC8T7aVByGYRSMZ2JdHgBocMQ1q6cBac-fKkdHBB0cQYWppMB8tbs87R43Auw=s176-c-k-c0x00ffffff-no-rj",
+          "mark_fit": "cover"
+        }
+      ],
+      "groups": [
+        {
+          "title": "发布了什么",
+          "facts": [
+            {
+              "src": "A",
+              "text": "Qwen4-Max 是 Qwen 家族目前最强的模型。",
+              "a": "the most capable model in the Qwen family to date"
+            },
+            {
+              "src": "A",
+              "text": "开放权重的小模型\"即将\"发布给全球开发者。",
+              "a": "will soon be released to developers worldwide"
+            },
+            {
+              "src": "C",
+              "text": "输入支持文字、图片、视频，上下文 1M token，许可证 Apache-2.0。",
+              "a": "is licensed under Apache-2.0"
+            },
+            {
+              "src": "B",
+              "text": "上下文长度为 1,048,576 token。",
+              "a": "Context Length: 1,048,576 natively"
+            }
+          ]
+        },
+        {
+          "title": "怎么用",
+          "facts": [
+            {
+              "src": "B",
+              "text": "模型卡建议通过 API 使用。",
+              "a": "we recommend using Qwen4-35B-A3B via APIs"
+            },
+            {
+              "src": "B",
+              "text": "默认开启思考模式。",
+              "a": "operates in thinking mode"
+            },
+            {
+              "src": "C",
+              "text": "提供 4-bit、6-bit、8-bit 三种量化版本。",
+              "a": "We ship 3 quantized versions to the Hub"
+            }
+          ]
+        },
+        {
+          "title": "实测（只有一个来源）",
+          "facts": [
+            {
+              "src": "D",
+              "text": "稍小的 4-bit 版本能完整放进 24GB 显卡，约 20GB。",
+              "t": 173
+            },
+            {
+              "src": "D",
+              "text": "在一张租来的较慢显卡上，写代码速度为每秒 82 token。",
+              "t": 186
+            },
+            {
+              "src": "D",
+              "text": "llama.cpp 发布前一天才支持，还有一个未修复的 bug。",
+              "t": 712
+            },
+            {
+              "src": "D",
+              "text": "作者建议把功能写清楚再让它做。",
+              "t": 762
+            }
+          ]
+        }
+      ],
+      "quotes": [
+        {
+          "src": "D",
+          "text": "「I think it's a very good model, especially for building things. For real daily use, though, I'd give it a few weeks.」（中文：我觉得这是个很好的模型，尤其适合拿来做东西。不过日常真正使用，我会再等几周。）",
+          "t": 703
+        },
+        {
+          "src": "D",
+          "text": "「The name says 35 billion parameters, but the files hold about 57 billion.」（中文：名字写的是 350 亿参数，但文件里大约有 570 亿。）",
+          "t": 117
+        }
+      ],
+      "diffs": [
+        {
+          "title": "总参数量",
+          "rows": [
+            {
+              "src": "B",
+              "value": "35B + 20B + 2B",
+              "text": "模型卡写 35B（激活 3B），另列 20B n-gram 嵌入和 2B MTP，没有写总数。",
+              "a": "35B with 3B activated, plus 20B n-gram embedding"
+            },
+            {
+              "src": "C",
+              "value": "约 56B",
+              "text": "约 35B 主参数，加约 20.5B 的 PLE 参数，总计约 56B。",
+              "a": "~56B total"
+            },
+            {
+              "src": "D",
+              "value": "约 57B",
+              "text": "作者说文件里约 570 亿。",
+              "t": 117
+            }
+          ],
+          "note": "Hugging Face 模型页的大小标签显示 57B。三处的差别可能在于是否计入 2B 的 MTP 部分，这是推断，来源都没有说明。"
+        },
+        {
+          "title": "每个 token 激活的参数",
+          "rows": [
+            {
+              "src": "B",
+              "value": "3B",
+              "a": "35B with 3B activated"
+            },
+            {
+              "src": "C",
+              "value": "约 3.8B",
+              "a": "~3.8B active parameters per token"
+            },
+            {
+              "src": "D",
+              "value": "约 3B",
+              "t": 11
+            }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "goal": "只想知道发布了什么",
+          "text": "{C} 开篇一段，加上 {B} Model Overview，约 2 分钟。"
+        },
+        {
+          "goal": "想在自己电脑上跑",
+          "text": "{C} llama.cpp 一节，加上 {D} 能不能放进 24GB 的部分 {t:162}。"
+        },
+        {
+          "goal": "想知道值不值得现在换",
+          "text": "{D} 结尾两节，一位作者的看法 {t:703}。"
+        },
+        {
+          "goal": "关心闭源旗舰和公司路线",
+          "text": "{A} 全文。"
+        }
+      ],
+      "provenance": "**A、B、C 给了可查的出处**，都是发布方或平台的一手页面。**D 不适用**，主体是作者自己的测试；{t:145} 引用的 Qwen 原话出自 {B}。有一处提到了但查不到：\"打包的人\"测出冷启动慢十倍以上，没说是谁 {t:215}。",
+      "promotion": [
+        {
+          "src": "D",
+          "text": "视频下方标了 3 个商品（显卡），其中 1 个被 YouTube 标为 \"Earns commission\"。"
+        },
+        {
+          "src": "D",
+          "text": "结尾请观众订阅，以便看 Qwen 4 27B 的同类测试。",
+          "t": 778
+        }
+      ]
+    }
+  ]
+}

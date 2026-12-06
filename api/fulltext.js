@@ -6,9 +6,11 @@
 // into the repo and responses are not cached by shared caches. Only article URLs on a published card are served,
 // so this cannot be used as an open proxy.
 //
+// Sources of a published topic card (data/topics.published.json, "drawer": true) are served the same way.
+//
 // GET /api/fulltext?url=<article url>   optional header: X-Signal-Key: <key>
 
-import { published, access, extract, excerpt, publicUrl, dailyLimit } from "../lib/article.js";
+import { readable, access, extract, excerpt, publicUrl, dailyLimit } from "../lib/article.js";
 
 const send = (res, status, body) => {
   res.statusCode = status;
@@ -27,7 +29,7 @@ export default async function handler(req, res) {
   const key = access(req.headers["x-signal-key"]);
   const q = new URL(req.url, "http://x").searchParams;
   const url = q.get("url") || "";
-  const own = !published(url);
+  const own = !readable(url);
   if (own) {
     if (q.get("own") !== "1" || !(await publicUrl(url))) return send(res, 404, { error: "not a published article" });
     if (key !== "full" && overLimit(req)) return send(res, 429, { error: "today's reading limit" });

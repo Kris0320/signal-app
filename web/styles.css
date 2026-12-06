@@ -765,12 +765,14 @@ input { font-family: inherit; }
 /* Detail tag row — descriptive tags + source badge live together */
 .detail-scroll .tag-row { padding-top: 4px; }
 
+/* Sans-serif, as on the article page (owner, 2026-12-06): the serif had no Chinese, so Chinese titles mixed Songti
+   with Newsreader's Latin and digits in one line. */
 .detail-title {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 26px;
-  line-height: 1.15;
-  letter-spacing: -0.2px;
+  font-family: var(--font-sans), "PingFang SC", sans-serif;
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
   padding: 8px 24px 12px;
   color: var(--on-surface);
 }

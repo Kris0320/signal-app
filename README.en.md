@@ -109,6 +109,8 @@ A working prototype. On cards generated automatically by AI, a program checks ea
 
 © 2026 Qihang Wu. All rights reserved. This repository is public as a portfolio piece; please do not copy, modify or reuse it in other projects without permission. Quotes, linked articles and pictures shown on the cards belong to their authors; the player backgrounds' sources and licences are in [assets/bg/CREDITS.md](assets/bg/CREDITS.md).
 
+**Takedown requests**: if you are an author or rights holder and want Signal to remove a picture or a card, please [open a takedown request](https://github.com/Kris0320/signal-app/issues/new?template=takedown.yml); it is usually handled within a week.
+
 ---
 
 ## Developer notes

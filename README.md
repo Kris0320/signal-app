@@ -109,6 +109,8 @@ Signal 最初是一个伦敦活动查找工具，那部分保留下来，成了�
 
 © 2026 Qihang Wu. 保留所有权利。本仓库公开用于作品展示，未经许可，请勿复制、修改或用于其他项目。卡片里引用的原文、链接的文章和图片，版权归各自的作者所有；播放器背景图的来源和许可见 [assets/bg/CREDITS.md](assets/bg/CREDITS.md)。
 
+**撤下请求**：如果你是作者或权利人，希望 Signal 撤下某张图片或某张卡片，请[提交撤下请求](https://github.com/Kris0320/signal-app/issues/new?template=takedown.yml)，通常一周内处理。
+
 ---
 
 ## 开发说明

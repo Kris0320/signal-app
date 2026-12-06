@@ -17,7 +17,7 @@
 // each passage (POST { text, sig }), the original rebuilt from its address; a daily limit per address. Env: GOOGLE_TTS_KEY (an API key restricted to the Text-to-Speech API);
 // optional GOOGLE_TTS_VOICE_ZH / GOOGLE_TTS_VOICE_EN to change voices.
 
-import { published, publishedVideo, videoGuidePassages, videoQuotePassages, access, extract, excerpt, guidePassages, originalPassages, publicUrl, dailyLimit, voiceSigOk } from "../lib/article.js";
+import { topicSource, published, publishedVideo, videoGuidePassages, videoQuotePassages, access, extract, excerpt, guidePassages, originalPassages, publicUrl, dailyLimit, voiceSigOk } from "../lib/article.js";
 
 const VOICES = {
   zh: { languageCode: "cmn-CN", name: process.env.GOOGLE_TTS_VOICE_ZH || "cmn-CN-Chirp3-HD-Aoede" },
@@ -115,7 +115,9 @@ export default async function handler(req, res) {
   }
   if (!process.env.GOOGLE_TTS_KEY) return json(res, 503, { error: "not configured" });
   const url = q.get("url") || "", kind = q.get("kind"), k = Number(q.get("k"));
-  const card = published(url), video = card ? null : publishedVideo(url);
+  // A topic card's source (data/topics.published.json, "drawer": true) is voiced like a published article's original:
+  // the opening for everyone, the whole text with a key; its guide is the topic's, which this server does not voice.
+  const card = published(url) || (kind === "en" ? topicSource(url) : null), video = card ? null : publishedVideo(url);
   if (!VOICES[kind] || !Number.isInteger(k) || k < 0) return json(res, 404, { error: "no such passage" });
   let passages, text;
   if (video) {   // a published video: its Chinese guide, or (en) the short quotes its card shows

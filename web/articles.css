@@ -748,3 +748,30 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
 .rv-item__state span { font-weight: 400; color: var(--on-surface-variant); }
 .rv-item__state button { padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 400; color: var(--primary); text-decoration: underline; cursor: pointer; }
 .rv-item__err { margin: 4px 0 0; font-size: 12.5px; color: #B3261E; }
+
+/* Topic cards (热点综述, owner, 2026-12-06): the article page's own parts; only the source letters and the
+   difference rows are new. The list picture is a plain grey tile reading 综述 (no one's image). */
+.art-art--topic { display: flex; align-items: center; justify-content: center; padding: 0; background: var(--surface-container-high); }
+/* WeChat-group style (owner, 2026-12-06): the marks cover the whole tile, split evenly, with thin white seams */
+.topic-marks { display: grid; width: 100%; height: 100%; gap: 2px; background: #fff; }
+.topic-marks--2 { grid-template-columns: 1fr 1fr; }
+.topic-marks--3 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.topic-marks--3 > :first-child { grid-column: 1 / 3; }
+.topic-marks--4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.topic-marks__m { width: 100%; height: 100%; min-height: 0; box-sizing: border-box; background: #fff; object-fit: contain; padding: 16%;
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--on-surface-variant); }
+.topic-marks__m.is-cover { object-fit: cover; padding: 0; }   /* a full-bleed account picture */
+span.topic-marks__m { background: var(--surface-container-high); }
+.topic-marks__more { background: var(--surface-container-highest); font-size: 13px; }
+.mh-card__tile.art-art--topic { padding: 0; }
+.src-key { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; margin-right: 6px; padding: 0 3px; border-radius: 5px; box-sizing: border-box;
+  background: var(--surface-container-high); color: var(--on-surface); font-size: 11.5px; font-weight: 700; font-style: normal; vertical-align: 1px; }
+.screen--article .tc-diff .vp__facts li > b.num { display: inline; font-size: inherit; font-variant-numeric: tabular-nums; color: var(--on-surface); margin-right: 6px; }
+.screen--article .tc-diff > li > .tc-note { margin: 6px 0 0; font-size: 13px; color: var(--on-surface-variant); }
+.art-promo-list .src-key { margin-right: 4px; }
+.screen--article .vp__prov > .src-key { display: inline-flex; font-size: 11.5px; font-weight: 700; color: var(--on-surface); margin: 0 4px 0 2px; }
+
+/* Unread dot (owner, 2026-12-06): before the title of an item added in the last three days and not yet opened */
+.art-dot { display: inline-block; width: 7px; height: 7px; margin: 0 6px 0 1px; border-radius: 50%; background: var(--primary); vertical-align: 0.2em; }
+/* a near-white picture keeps its edge on the white page */
+.art-art.is-pale::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 1px solid var(--outline-variant); border-radius: inherit; pointer-events: none; }   /* above the picture, all four sides */
