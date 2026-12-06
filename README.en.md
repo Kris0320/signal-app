@@ -2,7 +2,7 @@
 
 [中文](README.md) | **English**
 
-A selection of frontier AI content for Chinese-first readers, updated every morning. Each article and video comes with a short Chinese guide and an evidence card: every fact and quote points to the exact place in the source, one tap away. For an article you found yourself, paste its link and get the same guide and evidence card on the spot. The reader decides whether it is worth their time.
+A selection of frontier AI content for Chinese-first readers, updated every morning. Each article and video comes with a short Chinese guide and an evidence card: every fact and quote points to the exact place in the source, one tap away. For an article you found yourself, paste its link and get the same guide and evidence card on the spot. When several first-hand sources cover the same story, a topic card sets out what each one says and where they disagree. The reader decides whether it is worth their time.
 
 **[Live demo](https://signal.wuqihang.com)** · Built for phone and iPad (add it to the home screen to use it like an app). The interface is in Chinese.
 
@@ -16,6 +16,7 @@ A selection of frontier AI content for Chinese-first readers, updated every morn
 | AI summaries can make things up | Every fact and quote links to its exact place in the source (a timestamp in a video, a sentence in an article); quotes a model writes are checked word for word against the source and dropped if they do not match | [2 Original](#f2) |
 | The best material is in English and slow to read | The Chinese guide comes first; the English original can show a Chinese line under each passage (AI translation) or be read aloud in a natural voice | [3 Listening](#f3) |
 | YouTube and overseas sites are out of reach (mainland China) | Card pictures are stored as small copies on the site; videos have a picture mode that shows YouTube's own preview pictures and reads the guide and quotes aloud, playing on its own like a short-video feed; it is the default in mainland China time zones | [4 Videos](#f4) · [8 Pictures and iPad](#f8) |
+| Sources tell the same story differently, and it is unclear which to read first | Topic cards: several first-hand sources side by side, each claim marked with its source, the points where they disagree listed (never judged), and where to start for what you want to know | [1 Articles](#f1) |
 | An article you found yourself needs a quick judgement too | Paste any article link: a guide and evidence card by the same rules, on the spot, and the full text readable in place | [5 Paste a link](#f5) |
 | Only spare minutes | Built for phone and iPad; listen without looking, with a mini player that follows you between tabs | [3 Listening](#f3) · [8 Pictures and iPad](#f8) |
 
@@ -33,13 +34,15 @@ There is more AI content than anyone can watch or read, and much of it is thin: 
 
 Posts (X), long-form articles and podcasts; two or three new cards every morning at 08:00 Beijing time. An article opens to a short Chinese guide, then its evidence card: a section guide, the key quotes, who it suits, where its claims come from, and any promotion. Every fact and quote has a "原文↗" link. Tap 听导读 and the sentence being read changes colour, with a floating player following you.
 
+**Topic cards (综述)**: when several first-hand sources cover the same story, they become one topic card. Sources are lettered A, B, C, and every fact names its source; "说法之间的差异" lists only where they disagree, without judging who is right. In the list its picture is the sources' own account pictures put together, like a WeChat group avatar. Items added in the last three days that you have not opened yet have a small purple dot before the title.
+
 <img src="assets/screenshots/board-article.en.jpg" width="100%" alt="The guide and section guide; Listening: the sentence being read is highlighted; Evidence card: quotes, audience, sources">
 
 <a id="f2"></a>
 
 ### 2. Read the original side by side
 
-Tap any "原文↗" and the original opens in a drawer at the bottom, scrolled to that passage and highlighted, without leaving Signal. The drawer stays at any height: the Chinese guide above, the English original below. Visitors can read the opening (about 500 words), then follow a link to the original site.
+Tap any "原文↗" and the original opens in a drawer at the bottom, scrolled to that passage and highlighted, without leaving Signal (the same for each article source of a topic card). The drawer stays at any height: the Chinese guide above, the English original below. Visitors can read the opening (about 500 words), then follow a link to the original site.
 
 <img src="assets/screenshots/board-reader.en.jpg" width="100%" alt="At the quoted passage, highlighted; Half height: guide and original side by side; End of the excerpt: continue on the original site">
 
@@ -87,7 +90,7 @@ An overview of saved articles, videos and events, and the articles you had Signa
 
 ### 8. Pictures and iPad
 
-Each picture is placed by its shape and edge colour (filled with its own background, shown whole, or cropped only when small). Small copies of the pictures cards show (share images, account pictures, YouTube preview pictures) are kept on the site, so they appear quickly on any network, with the original address as a fallback.
+Each picture is placed by its shape and edge colour (filled with its own background, shown whole, or cropped only when small). Small copies of the pictures cards show (share images, account pictures, YouTube preview pictures) are kept on the site, so they appear quickly on any network, with the original address as a fallback. A picture with near-white edges gets a hairline so it keeps its shape on the white page; a topic card, which has no picture, gets one made from its sources' account pictures or site icons.
 
 On iPad the list and the open article sit side by side, and the article can widen to full width; in landscape the tab bar becomes a rail on the left and the video's evidence card sits beside the video.
 
