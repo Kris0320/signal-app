@@ -455,6 +455,8 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .psheet__text { display: none; overflow-y: auto; overscroll-behavior: contain; padding: 30% 0 40%; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 78%, transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 78%, transparent 100%); }
+/* the bar near the screen edge (owner, 2026-12-06), the text where it was: reach 22 px into the side padding, pad it back */
+.psheet__text { margin-right: -22px; padding-right: 22px; }
 .psheet__text::-webkit-scrollbar { width: 4px; }
 .psheet__text::-webkit-scrollbar-track { background: transparent; }
 .psheet__text::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.28); border-radius: 4px; }
