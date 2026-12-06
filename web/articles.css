@@ -450,12 +450,14 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 
 /* Full player text view (read along): passages in reading layout, the current one bright, the rest faded back,
    soft fades at the top and bottom. Phone: the whole player. iPad landscape: beside the cover and controls. */
-/* No scrollbar (owner, 2026-12-06: a light system bar showed on the dark player): the text follows the voice and
-   fades at both ends, like lyrics; it still scrolls by finger or wheel. */
-.psheet__text { display: none; overflow-y: auto; overscroll-behavior: contain; padding: 30% 0 40%; scrollbar-width: none;
+/* A thin, translucent scrollbar (owner, 2026-12-06): it shows how long the text is (status visible), without the
+   light system bar that stood out on the dark player. Same style as the video page's evidence panel. */
+.psheet__text { display: none; overflow-y: auto; overscroll-behavior: contain; padding: 30% 0 40%; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 78%, transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 78%, transparent 100%); }
-.psheet__text::-webkit-scrollbar { display: none; }
+.psheet__text::-webkit-scrollbar { width: 4px; }
+.psheet__text::-webkit-scrollbar-track { background: transparent; }
+.psheet__text::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.28); border-radius: 4px; }
 .psheet__text p { margin: 0 0 18px; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.38); cursor: pointer;
   transition: color 0.35s ease, font-size 0.35s ease; }
 .psheet__text p small { display: block; margin-bottom: 2px; font-size: 12px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.45); }
