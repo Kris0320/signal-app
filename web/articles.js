@@ -555,6 +555,7 @@
       recent: host.querySelector(".paste__recent"), go: host.querySelector(".paste__go"),
     };
     const close = () => { paste.box.classList.add("hidden"); paste.back.classList.add("hidden"); };   // generating goes on
+    addEventListener("keydown", e => { if (e.key === "Escape" && !paste.box.classList.contains("hidden")) close(); });
     paste.back.addEventListener("click", close);
     host.querySelector("[data-paste-close]").addEventListener("click", close);
     host.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
@@ -2166,8 +2167,8 @@
   });
 
   // Player background (owner, 2026-12-04): the plain tone gradient (the default), a photo, or the reader's own picture.
-  // The photos are free to use (assets/bg/CREDITS.md; credited under 我的 · 关于 Signal, owner 2026-12-04: no credit
-  // line in the picker, the same for every choice). 我的图 is a picture from
+  // The photos are free to use (Unsplash License, CC0, public domain: none asks for a credit on the page), with their
+  // sources in assets/bg/CREDITS.md; no credit line in the picker or under 关于 Signal (owner, 2026-12-04 and 12-06). 我的图 is a picture from
   // the reader's own device, kept only on that device (never uploaded). The choice is kept on the device, like 译.
   const PHOTOS = {   // owner's picks (2026-12-04): night scenes, then a colour wheel (green, blue, violet, red, brown)
     aurora: { name: "极光" },
