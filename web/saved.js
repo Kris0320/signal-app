@@ -146,7 +146,7 @@
       ${savedVids.length ? sec("videos", "收藏的视频", savedVids.length, `<div class="mh-row">${vidCards}</div>`) : ""}
       ${sec("analyses", "我的分析", ans.length, `${anRows ? `<div class="mh-ans">${anRows}</div>` : `<p class="mh-note">粘贴任意一篇文章的链接，Signal 会按同样的规则写导读和证据卡。</p>`}
         <button class="mh-cta" data-home-paste><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>分析一篇文章</button>
-        ${saveGuide()}`)}
+        ${saveGuide()}${window.SignalArticles?.synced?.() ? `<p class="mh-note mh-synced">已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章。</p>` : ""}`)}
       <section class="mh-about">
         <h2>关于 Signal</h2>
         <p>Signal 每天挑几篇前沿 AI 内容。每一条都配中文导读和证据卡：事实和原话都标出在原文里的位置，你可以自己点过去核对。Signal 不打分，结论留给你。</p>
@@ -176,6 +176,7 @@
           <div class="mh-savesheet__tabs" role="tablist">
             <button role="tab" data-save-tab="pc">电脑</button><button role="tab" data-save-tab="ios">iPhone</button></div>
           <div class="mh-savesheet__pane" data-save-pane="pc">
+            ${window.SignalArticles?.synced?.() ? `<p><b>Chrome 插件（推荐）</b>：装好以后，在任何设备的 Chrome 上"添加到阅读清单"，文章就会自动存进来，在你每台设备上都能看到。<a href="https://github.com/Kris0320/signal-app/tree/main/extension" target="_blank" rel="noopener">安装方法</a></p><p>或者用书签：</p>` : ""}
             <p>把下面的按钮拖到浏览器的书签栏。以后看文章时点它，Signal 会在新标签页里开始分析。</p>
             <p><a class="mh-save__bm" href="${esc(bm)}" data-bookmarklet>存到 Signal</a></p>
           </div>

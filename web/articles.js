@@ -472,16 +472,56 @@
   // The last 10 are kept on this device only.
   // ----------------------------------------------------------
   const ADHOC_STORE = "signal.adhoc.v1";
-  const recentCards = () => { try { return JSON.parse(localStorage.getItem(ADHOC_STORE) || "[]"); } catch { return []; } };
+  const localCards = () => { try { return JSON.parse(localStorage.getItem(ADHOC_STORE) || "[]"); } catch { return []; } };
   const ADHOC_MAX = 30;
+
+  // Synced (owner, 2026-12-06; docs/plan-save-sync.md): on a device with the owner's key, links saved from Chrome's
+  // reading list, the extension's button or the paste panel are analysed and kept by api/saved.js, so every device
+  // shows them. Visitors and guest keys keep their analyses on this device only, as before.
+  let synced = [], syncOn = false, syncTimer = null;
+  const shortUrl = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + (x.pathname.length > 1 ? x.pathname : ""); } catch { return u; } };
+  const fromSync = it => it.status === "done" && it.card
+    ? { ...it.card, made: it.added, syncId: it.id }
+    : { url: it.url, title: shortUrl(it.url), platform: it.status === "pending" ? "正在分析…" : `没能分析：${it.error || "出错了"}`, made: it.added, syncId: it.id, pending: true };
+  // This device's analyses and the synced ones, newest first, one per link.
+  const recentCards = () => {
+    const seen = new Set(), out = [];
+    for (const c of [...synced.map(fromSync), ...localCards()].sort((x, y) => (y.made || 0) - (x.made || 0))) {
+      if (seen.has(c.url)) continue;
+      seen.add(c.url);
+      out.push(c);
+    }
+    return out;
+  };
+  const syncFetch = (method, body, qs = "") => fetch(`/api/saved${qs}`, {
+    method, headers: { "X-Signal-Key": readKey(), ...(body ? { "Content-Type": "application/json" } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+  async function syncLoad() {
+    if (!readKey()) { syncOn = false; return; }
+    try {
+      const r = await syncFetch("GET");
+      if (!r.ok) { syncOn = false; return; }   // 403: not the owner's key; 503: storage not set up
+      synced = (await r.json()).items || [];
+      syncOn = true;
+      dispatchEvent(new Event("signal:adhoc"));
+      clearTimeout(syncTimer);
+      if (synced.some(it => it.status === "pending")) syncTimer = setTimeout(syncLoad, 30000);   // check again while one is being analysed
+    } catch { /* offline: keep what is shown */ }
+  }
+  addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncLoad(); });
+
   const keepCard = card => {
-    const l = recentCards().filter(c => c.url !== card.url);
+    const l = localCards().filter(c => c.url !== card.url);
     l.unshift({ ...card, made: Date.now() });
     try { localStorage.setItem(ADHOC_STORE, JSON.stringify(l.slice(0, ADHOC_MAX))); } catch {}
     dispatchEvent(new Event("signal:adhoc"));   // 我的 → 我的分析 updates its count
+    // The owner's devices: keep it on the server too (the card as made, not analysed again).
+    if (syncOn) syncFetch("POST", { url: card.url, card, source: "paste" }).then(r => r.ok && r.json()).then(j => { if (j?.item) { synced = [j.item, ...synced.filter(x => x.id !== j.item.id)]; dispatchEvent(new Event("signal:adhoc")); } }).catch(() => {});
   };
   const dropCard = url => {
-    try { localStorage.setItem(ADHOC_STORE, JSON.stringify(recentCards().filter(c => c.url !== url))); } catch {}
+    try { localStorage.setItem(ADHOC_STORE, JSON.stringify(localCards().filter(c => c.url !== url))); } catch {}
+    const s = synced.find(x => x.url === url || x.card?.url === url);
+    if (s) { synced = synced.filter(x => x !== s); syncFetch("DELETE", null, `?id=${s.id}`).catch(() => {}); }
     dispatchEvent(new Event("signal:adhoc"));
   };
   let paste = null, pasteBusy = false;
@@ -539,6 +579,8 @@
   }
   function openCard(card) {
     if (!card) return;
+    if (card.pending) { toast(card.platform); return; }
+    if (card.syncId) syncFetch("POST", { open: card.syncId }).catch(() => {});
     let i = data.articles.findIndex(a => a.adhoc && a.url === card.url);
     if (i < 0) { data.articles.push({ ...card }); i = data.articles.length - 1; }
     else data.articles[i] = { ...card };
@@ -2220,6 +2262,7 @@
     // drawer is at the app level; a finished card still opens on the article page.
     async paste() { if (!data) data = await load(); openPaste(); },
     hasKey: () => !!readKey(),
+    synced: () => syncOn,   // the owner's analyses are synced across devices (api/saved.js)
     async open(id) {
       const arts = await this.all();
       const i = arts.findIndex(a => idOf(a) === id);
@@ -2292,4 +2335,5 @@
   }
   window.addEventListener("hashchange", pasteFromHash);
   pasteFromHash();
+  syncLoad();   // the owner's synced analyses (api/saved.js); nothing for other devices
 })();
