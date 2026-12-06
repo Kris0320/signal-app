@@ -145,7 +145,8 @@
       ${savedArts.length ? sec("articles", "收藏的文章", savedArts.length, `<div class="mh-row">${artCards}</div>`) : ""}
       ${savedVids.length ? sec("videos", "收藏的视频", savedVids.length, `<div class="mh-row">${vidCards}</div>`) : ""}
       ${sec("analyses", "我的分析", ans.length, `${anRows ? `<div class="mh-ans">${anRows}</div>` : `<p class="mh-note">粘贴任意一篇文章的链接，Signal 会按同样的规则写导读和证据卡。</p>`}
-        <button class="mh-cta" data-home-paste><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>分析一篇文章</button>`)}
+        <button class="mh-cta" data-home-paste><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>分析一篇文章</button>
+        ${saveGuide()}`)}
       <section class="mh-about">
         <h2>关于 Signal</h2>
         <p>Signal 每天挑几篇前沿 AI 内容。每一条都配中文导读和证据卡：事实和原话都标出在原文里的位置，你可以自己点过去核对。Signal 不打分，结论留给你。</p>
@@ -153,6 +154,27 @@
         <p class="mh-about__credit">卡片上的封面、头像和图标来自各原网站，只用来说明出处，并链接到原文。如果你是作者或权利人，希望撤下某张图片或卡片，请<a href="https://github.com/Kris0320/signal-app/issues/new?template=takedown.yml" target="_blank" rel="noopener">提交撤下请求</a>，通常一周内处理。</p>
         <p class="mh-about__key">全文阅读：${window.SignalArticles?.hasKey?.() ? "已开启" : "未开启（可以读每篇文章的开头部分）"}</p>
       </section>`;
+  }
+
+  // Save from anywhere (owner, 2026-12-06): a bookmark for the browser and an iPhone shortcut, both opening
+  // Signal with #paste=<address> (articles.js starts the analysis). No account; the card stays on this device.
+  function saveGuide() {
+    const base = `${location.origin}/#paste=`;
+    const bm = `javascript:(()=>{window.open('${base}'+encodeURIComponent(location.href),'_blank')})()`;
+    return `<details class="mh-save">
+      <summary>在别处看到好文章，一键存进 Signal</summary>
+      <p><b>电脑</b>：把这个按钮拖到浏览器的书签栏。以后看文章时点它，就会在 Signal 里生成导读和证据卡。</p>
+      <p><a class="mh-save__bm" href="${esc(bm)}" data-bookmarklet>存到 Signal</a></p>
+      <p><b>iPhone</b>：用"快捷指令"做一个分享按钮。</p>
+      <ol>
+        <li>打开"快捷指令"App，点右上角 ＋ 新建。</li>
+        <li>点底部 ⓘ，打开"在共享表单中显示"，类型只留"URL"。</li>
+        <li>添加操作"URL 编码"，编码"快捷指令输入"。</li>
+        <li>添加操作"文本"，填 <code>${esc(base)}</code>，后面接上一步的"URL 编码后文本"。</li>
+        <li>添加操作"打开 URL"，打开上一步的"文本"。把快捷指令命名为"存到 Signal"。</li>
+      </ol>
+      <p>以后在 Safari 或其他 App 里，点"分享 → 存到 Signal"。卡片只存在这台设备上，不需要账号；需要登录才能看的页面和微信公众号文章暂时分析不了。</p>
+    </details>`;
   }
 
   function render() {
@@ -172,6 +194,13 @@
     if (k) { kind = k.dataset.savedKind; render(); scroll.scrollTop = 0; return; }
     if (e.target.closest("[data-saved-home]")) { kind = "home"; render(); scroll.scrollTop = 0; return; }
     if (e.target.closest("[data-home-paste]")) { window.SignalArticles.paste(); return; }
+    const bm = e.target.closest("[data-bookmarklet]");
+    if (bm) {   // it is meant to be dragged to the bookmarks bar, not run here
+      e.preventDefault();
+      bm.textContent = "拖到书签栏，不要点这里";
+      setTimeout(() => { bm.textContent = "存到 Signal"; }, 2200);
+      return;
+    }
     const hev = e.target.closest("[data-home-event]");
     if (hev) { e.stopPropagation(); window.SignalEvents?.open(hev.dataset.homeEvent); return; }
     const un = e.target.closest("[data-art-save], [data-saved-unsave]");
