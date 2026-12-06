@@ -37,8 +37,19 @@ const owner = given => {
 };
 
 // Upstash's REST interface: one command, or several in a pipeline.
-const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+// The names depend on the prefix chosen when connecting the database in Vercel (KV_, STORAGE_, UPSTASH_REDIS_, ...):
+// the first ..._REST_API_URL / ..._REST_URL with its matching token is used.
+const envPair = () => {
+  const env = process.env;
+  for (const [u, t] of [["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"], ["KV_REST_API_URL", "KV_REST_API_TOKEN"]]) if (env[u] && env[t]) return [env[u], env[t]];
+  for (const name of Object.keys(env)) {
+    const m = name.match(/^(.*)_REST_(API_)?URL$/);
+    const token = m && (env[`${m[1]}_REST_${m[2] || ""}TOKEN`]);
+    if (m && token && /^https:\/\//.test(env[name])) return [env[name], token];
+  }
+  return [null, null];
+};
+const [REDIS_URL, REDIS_TOKEN] = envPair();
 async function redis(...commands) {
   const pipe = commands.length > 1;
   const r = await fetch(pipe ? `${REDIS_URL}/pipeline` : REDIS_URL, {

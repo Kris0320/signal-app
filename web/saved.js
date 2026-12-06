@@ -146,7 +146,7 @@
       ${savedVids.length ? sec("videos", "收藏的视频", savedVids.length, `<div class="mh-row">${vidCards}</div>`) : ""}
       ${sec("analyses", "我的分析", ans.length, `${anRows ? `<div class="mh-ans">${anRows}</div>` : `<p class="mh-note">粘贴任意一篇文章的链接，Signal 会按同样的规则写导读和证据卡。</p>`}
         <button class="mh-cta" data-home-paste><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>分析一篇文章</button>
-        ${saveGuide()}${window.SignalArticles?.synced?.() ? `<p class="mh-note mh-synced">已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章。</p>` : ""}`)}
+        ${saveGuide()}${window.SignalArticles?.synced?.() ? `<p class="mh-note mh-synced">已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章。</p>` : window.SignalArticles?.syncProblem?.() ? `<p class="mh-note mh-synced">同步没有连上：${esc(window.SignalArticles.syncProblem())}</p>` : ""}`)}
       <section class="mh-about">
         <h2>关于 Signal</h2>
         <p>每天挑几篇前沿 AI 内容，配中文导读和证据卡，每条事实和原话都能点回原文核对。不打分，结论留给你。</p>
