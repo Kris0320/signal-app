@@ -447,7 +447,9 @@
     const saved = isSaved(a);
     const pics = [a.cover, a.avatar, LOGOS[a.platform]].filter(Boolean);
     const tileInner = esc(p.short);
-    const thumb = pics.length
+    const thumb = a.topic   // a topic card: its sources' marks, as in the Articles list
+      ? `<span class="event-card__thumb art-art--topic" aria-hidden="true">${topicMarks(a)}</span>`
+      : pics.length
       ? `<span class="event-card__thumb event-card__thumb--img${pics[0] === LOGOS[a.platform] ? " art-thumb--logo" : ""}"><img src="${esc(pics[0])}" alt="" loading="lazy" referrerpolicy="${refPolicy(pics[0])}" data-next="${esc(pics.slice(1).join(" "))}" data-logo="${esc(LOGOS[a.platform] || "")}" data-tile="${tileInner}" data-cls="${p.cls}" onerror="const n=this.dataset.next.split(' ').filter(Boolean);const t=this.parentElement;if(n.length){this.dataset.next=n.slice(1).join(' ');this.referrerPolicy=/qpic|qlogo|twimg/.test(n[0])?'no-referrer':'strict-origin-when-cross-origin';t.classList.toggle('art-thumb--logo',n[0]===this.dataset.logo);this.src=n[0];}else{t.className='event-card__thumb '+this.dataset.cls;t.textContent=this.dataset.tile;}"></span>`
       : `<span class="event-card__thumb ${p.cls}">${tileInner}</span>`;
     return `<article class="event-card art-card" ${attr}="${i}">
@@ -533,7 +535,7 @@
   // article's length and sections, read first in reader mode); no made-up percentage. The model answers in one go,
   // so step 2 shows the seconds so far. A skeleton shows where the guide will appear (on the article page).
   const GP_STEPS = ["读取原文", "写导读和证据卡", "逐字核对原话"];
-  const gpHtml = skeleton => `<div class="gp" aria-live="polite"><ol class="gp__steps">${GP_STEPS.map(t => `<li><i></i><span class="gp__t">${t}</span><small></small></li>`).join("")}</ol>${
+  const gpHtml = skeleton => `<div class="gp" aria-live="polite"><ol class="gp__steps">${GP_STEPS.map(t => `<li><i></i><span class="gp__t">${t}</span><small></small></li>`).join("")}<li class="gp__leave"><span></span><span>可以先离开，好了会提醒你</span></li></ol>${
     skeleton ? `<div class="gp__skel" aria-hidden="true"><b></b><b></b><b></b><b class="is-short"></b><b class="is-gap"></b><b></b><b class="is-short"></b></div>` : ""}</div>`;
   const peeked = new Map();   // url -> { words, sections } or null, for this visit
   async function peekArticle(url) {
@@ -571,8 +573,8 @@
       tick();
     });
     return {
-      done() { stop(); [0, 1, 2].forEach(k => set(k, "is-done")); li[1].querySelector(".gp__t").textContent = GP_STEPS[1]; li[1].querySelector("small").textContent = ""; },
-      fail(msg) { stop(); set(st.on, "is-fail", msg || "没能完成"); },
+      done() { stop(); box.querySelector(".gp__leave")?.remove(); [0, 1, 2].forEach(k => set(k, "is-done")); li[1].querySelector(".gp__t").textContent = GP_STEPS[1]; li[1].querySelector("small").textContent = ""; },
+      fail(msg) { stop(); box.querySelector(".gp__leave")?.remove(); set(st.on, "is-fail", msg || "没能完成"); },
       stop,
     };
   }
@@ -648,7 +650,7 @@
         <div class="paste__head"><b>分析一篇文章</b>
           <button class="icon-btn" data-paste-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
-        <p class="paste__hint">粘贴任意一篇文章的链接，按 Signal 的规则生成导读和证据卡。大约要一分钟，可以先关掉这里去看别的，好了会提醒你；生成的文章在「我的 · 稍后读」里。卡片由 AI 即时生成，不经挑选和人工审核。</p>
+        <p class="paste__hint">粘贴任意一篇文章的链接，按 Signal 的规则生成导读和证据卡，大约要一分钟；生成的文章在「我的 · 稍后读」里。卡片由 AI 即时生成，不经挑选和人工审核。</p>
         <form class="paste__form" novalidate>
           <input id="paste-url" type="url" inputmode="url" enterkeyhint="go" placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false">
           <button class="paste__go" type="submit">生成导读</button>
