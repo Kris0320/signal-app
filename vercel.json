@@ -17,6 +17,9 @@
       "includeFiles": "data/{videos,topics}.published.json",
       "maxDuration": 60
     },
+    "api/saved.js": {
+      "maxDuration": 300
+    },
     "api/review.js": {
       "includeFiles": "data/review/queue.json"
     }

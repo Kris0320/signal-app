@@ -66,7 +66,7 @@ AI 内容多到看不完，其中不少很单薄：转述新闻、从不真正�
 
 ### 5. 粘贴链接分析
 
-在文章页右上角点链接图标，粘贴任意一篇文章的链接，大约一分钟就得到同样规则的导读和证据卡，标着"AI 即时分析"。生成时有分步进度条，也可以关掉面板去看别的，好了会提醒你。模型写出的每句原话都逐字核对原文，对不上就删掉；全文可以在本站直接读，结果保存在"我的 · 分析"里。
+在文章页右上角点链接图标，粘贴任意一篇文章的链接，大约一分钟就得到同样规则的导读和证据卡，标着"AI 即时分析"。生成时有分步进度条，也可以关掉面板去看别的，好了会提醒你。模型写出的每句原话都逐字核对原文，对不上就删掉；全文可以在本站直接读，结果保存在"我的 · 分析"里。在别处看到的文章也能一键存进来：电脑上把"存到 Signal"拖进书签栏，iPhone 上做一个快捷指令；负责人还可以装 Signal 的 Chrome 插件（[extension/](extension/)），在任何设备的 Chrome 上"添加到阅读清单"就会自动分析，卡片在自己每台设备上同步。
 
 <img src="assets/screenshots/board-paste.zh.jpg" width="100%" alt="粘贴链接；进度分三步：读原文、写导读和证据卡、核对原话；结果：导读和证据卡，标明已存在「我的 · 分析」">
 
@@ -142,6 +142,7 @@ npm run serve         # python3 -m http.server 8000，然后打开 http://localh
 | `translate.js` | "译"：按段翻译读者正在读的原文，不存储，每个地址每天有上限 | 用 `ZHIPU_API_KEY` |
 | `analyze.js` | 粘贴链接分析 | `ZHIPU_API_KEY`（免费的智谱 GLM），或 `ANTHROPIC_API_KEY`（仅钥匙持有者） |
 | `img.js` | 图片中转：只转发已发布卡片上的图片，不存储 | 无 |
+| `saved.js` | 收藏同步：负责人在任何设备 Chrome 上加进阅读清单的文章（经 `extension/` 插件）、插件按钮存的页面、粘贴分析的文章，卡片加密存在服务器上，负责人每台设备的「我的 · 分析」都能看到；只认负责人的钥匙，不存原文 | `SIGNAL_READ_KEY`；Upstash Redis（`UPSTASH_REDIS_REST_URL` / `_TOKEN`） |
 | `review.js` | 负责人审核：列出每日任务找到的视频候选，在「我的 · 审核」里选做卡或跳过；只认负责人的钥匙，访客看不到 | `SIGNAL_READ_KEY`；`GITHUB_TOKEN`（只对本仓库有内容读写权限） |
 
 在设备上打开一次 `#readkey=<钥匙>` 就会保存钥匙（`#readkey=off` 删除）。主屏幕 App 有自己的存储，在那里连点"精选文章"标题五次可以输入钥匙。修改环境变量后需要重新部署。
@@ -163,6 +164,7 @@ signal-app/
 │   └── press-menu.js, edge-back.js, img-timeout.js, frame.js
 ├── api/                       # Vercel 函数（见上表）
 ├── lib/article.js             # 服务端共用：正文抽取、段落、签名、限额
+├── extension/                 # 「存到 Signal」Chrome 插件（阅读清单同步，负责人用）
 ├── content/daily/             # 每日文章卡片（Markdown）
 ├── data/                      # 已发布卡片、活动、缩略图列表
 ├── assets/                    # 截图、背景图（bg/，来源见 CREDITS.md）、缩略图（thumbs/）

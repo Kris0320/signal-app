@@ -66,7 +66,7 @@ One video per screen (YouTube and Bilibili); swipe to change. A switch at the to
 
 ### 5. Paste a link
 
-Tap the link icon at the top of Articles and paste any article's link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". A three-step progress bar shows the wait; you can close the panel and read something else meanwhile; a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match; the full text reads in place, and the result is kept under 我的 · 分析.
+Tap the link icon at the top of Articles and paste any article's link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". A three-step progress bar shows the wait; you can close the panel and read something else meanwhile; a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match; the full text reads in place, and the result is kept under 我的 · 分析. Articles found elsewhere can be sent in one tap: a 存到 Signal bookmark on a computer, a shortcut on iPhone; the owner can also install Signal's Chrome extension ([extension/](extension/)) so that anything added to Chrome's reading list on any device is analysed and synced to all their devices.
 
 <img src="assets/screenshots/board-paste.en.jpg" width="100%" alt="Paste a link; Progress in three steps: read, write guide and card, check quotes; The result, with a note that it is kept under 我的 · 分析">
 
@@ -142,6 +142,7 @@ To try it on a phone on the same Wi-Fi, bind to the computer's LAN address, e.g.
 | `translate.js` | 译: translates the passages a reader is reading, stores nothing, daily limit per address | uses `ZHIPU_API_KEY` |
 | `analyze.js` | Paste a link | `ZHIPU_API_KEY` (Zhipu's free GLM model), or `ANTHROPIC_API_KEY` (key holders only) |
 | `img.js` | Picture relay: only pictures named on published cards, stores nothing | none |
+| `saved.js` | Saved links, synced: articles the owner adds to Chrome's reading list on any device (through the `extension/` add-on), saves with its button, or pastes; the cards are kept encrypted on the server and shown under 我的 · 分析 on all the owner's devices; owner key only, never the article text | `SIGNAL_READ_KEY`; Upstash Redis (`UPSTASH_REDIS_REST_URL` / `_TOKEN`) |
 | `review.js` | Owner review: video candidates from the daily run, picked under 我的 · 审核; owner key only, visitors never see it | `SIGNAL_READ_KEY`; `GITHUB_TOKEN` (Contents read/write on this repo only) |
 
 Open the site once with `#readkey=<key>` on a device to save a key (`#readkey=off` removes it). A home-screen app has its own storage: there, tap the 精选文章 title five times to enter the key. Redeploy after changing the variables.
@@ -164,6 +165,7 @@ signal-app/
 │   └── press-menu.js, edge-back.js, img-timeout.js, frame.js
 ├── api/                       # Vercel functions (table above)
 ├── lib/article.js             # shared server code: extraction, passages, signatures, limits
+├── extension/                 # 存到 Signal Chrome extension (reading-list sync, owner only)
 ├── content/daily/             # daily article cards (Markdown)
 ├── data/                      # published cards, events, thumbnail list
 ├── assets/                    # screenshots, backgrounds (bg/, sources in CREDITS.md), thumbnails (thumbs/)

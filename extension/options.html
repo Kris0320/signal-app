@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>存到 Signal · 设置</title>
+<style>
+  body { font: 15px/1.6 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; color: #1B1B21; max-width: 520px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { color: #46464F; margin: 6px 0 16px; }
+  label { display: block; font-weight: 600; margin: 18px 0 6px; }
+  input[type=password], input[type=url] { width: 100%; box-sizing: border-box; padding: 9px 12px; font: inherit; border: 1px solid #DCDCE1; border-radius: 10px; }
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 400; }
+  button { margin-top: 20px; padding: 9px 18px; border: 0; border-radius: 999px; background: #6A3DFF; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  #state { margin-top: 12px; min-height: 1.6em; }
+  small { color: #76767F; }
+</style>
+</head>
+<body>
+  <h1>存到 Signal</h1>
+  <p>在任何设备的 Chrome 上"添加到阅读清单"，或者在电脑上点工具栏里的 Signal 按钮，文章就会存进 Signal，生成中文导读和证据卡，出现在你每台设备的「我的 · 分析」里。这台电脑的 Chrome 开着时才会处理。</p>
+
+  <label for="key">阅读钥匙</label>
+  <input id="key" type="password" autocomplete="off" placeholder="和 Signal 网站上用的是同一把">
+  <small>只存在这个插件里，只发给 Signal 自己的网站。</small>
+
+  <label class="row"><input id="watch" type="checkbox"> 自动处理阅读清单里新加的文章（安装前就在清单里的不处理）</label>
+
+  <label for="base">Signal 网址</label>
+  <input id="base" type="url" placeholder="https://signal.wuqihang.com">
+  <small>一般不用改。</small>
+
+  <div><button id="save">保存并检查</button></div>
+  <div id="state" aria-live="polite"></div>
+
+<script src="options.js"></script>
+</body>
+</html>

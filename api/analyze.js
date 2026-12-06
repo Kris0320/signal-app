@@ -188,23 +188,30 @@ export default async function handler(req, res) {
   if (!holder && overLimit(req)) return send(res, 429, { error: `每台设备每天最多分析 ${DAILY} 篇，明天再来` });
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
-  const u = await publicUrl(body?.url);
-  if (!u) return send(res, 400, { error: "这个链接打不开（只支持公开的网页地址）" });
+  const r = await analyseUrl(body?.url);
+  if (r.error) return send(res, r.status || 502, { error: r.error, ...(r.detail ? { detail: r.detail } : {}) });
+  send(res, 200, r.card);
+}
+
+// The analysis itself, also used by api/saved.js (owner's saved links, 2026-12-06): { card } or { status, error }.
+export async function analyseUrl(rawUrl) {
+  const u = await publicUrl(rawUrl);
+  if (!u) return { status: 400, error: "这个链接打不开（只支持公开的网页地址）" };
 
   const page = await extract(u.href);
   if (page.error) {
     const why = page.error === "source unreachable" ? "原网站连不上"
       : page.error === "no readable body" ? "页面里没有能读的正文（可能需要登录，或者是视频、图片页）"
       : /^source answered (\d+)/.test(page.error) ? `原网站返回 ${page.error.match(/\d+/)[0]}` : "没能取到原文";
-    return send(res, 502, { error: why });
+    return { status: 502, error: why };
   }
   const text = plainText(page.html || "");
-  if (text.length < 400) return send(res, 422, { error: "页面里没有能读的正文（可能需要登录，或者是视频、图片页）" });
-  if (text.length > MAX_CHARS) return send(res, 413, { error: "文章太长，暂时处理不了" });
+  if (text.length < 400) return { status: 422, error: "页面里没有能读的正文（可能需要登录，或者是视频、图片页）" };
+  if (text.length > MAX_CHARS) return { status: 413, error: "文章太长，暂时处理不了" };
 
   const prompt = `为下面这篇文章写证据卡。\n\n标题：${page.title || ""}\n网址：${u.href}\n\n<article>\n${text}\n</article>`;
   const made = process.env.ZHIPU_API_KEY ? await fromZhipu(prompt) : await fromClaude(prompt);
-  if (made.error) return send(res, made.status || 502, { error: made.error, ...(made.detail ? { detail: made.detail } : {}) });
+  if (made.error) return { status: made.status || 502, error: made.error, detail: made.detail };
   const card = made.card;
 
   // Word-for-word check against the article: keep only what can be found.
@@ -245,5 +252,5 @@ export default async function handler(req, res) {
   };
   // The natural voice reads our own guide only with our signature on each passage (api/tts.js).
   out.voice = guidePassages(out).map(voiceSig);
-  send(res, 200, out);
+  return { card: out };
 }
