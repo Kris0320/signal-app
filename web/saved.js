@@ -149,10 +149,9 @@
         ${saveGuide()}${window.SignalArticles?.synced?.() ? `<p class="mh-note mh-synced">已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章。</p>` : ""}`)}
       <section class="mh-about">
         <h2>关于 Signal</h2>
-        <p>Signal 每天挑几篇前沿 AI 内容。每一条都配中文导读和证据卡：事实和原话都标出在原文里的位置，你可以自己点过去核对。Signal 不打分，结论留给你。</p>
-        <p class="mh-about__credit">播放器背景图来自 Unsplash 和 Wikimedia Commons（Unsplash License、CC0 和公共领域），来源见 assets/bg/CREDITS.md。</p>
-        <p class="mh-about__credit">卡片上的封面、头像和图标来自各原网站，只用来说明出处，并链接到原文。如果你是作者或权利人，希望撤下某张图片或卡片，请<a href="https://github.com/Kris0320/signal-app/issues/new?template=takedown.yml" target="_blank" rel="noopener">提交撤下请求</a>，通常一周内处理。</p>
-        <p class="mh-about__key">全文阅读：${window.SignalArticles?.hasKey?.() ? "已开启" : "未开启（可以读每篇文章的开头部分）"}</p>
+        <p>每天挑几篇前沿 AI 内容，配中文导读和证据卡，每条事实和原话都能点回原文核对。不打分，结论留给你。</p>
+        <p>图片和引文归原作者所有。需要撤下的，请<a href="https://github.com/Kris0320/signal-app/issues/new?template=takedown.yml" target="_blank" rel="noopener">提交撤下请求</a>。</p>
+        <p>全文阅读：${window.SignalArticles?.hasKey?.() ? "已开启" : "未开启（可以读每篇文章的开头部分）"}</p>
       </section>`;
   }
 
@@ -199,6 +198,7 @@
         saveSheet.box.querySelectorAll("[data-save-pane]").forEach(p => { p.hidden = p.dataset.savePane !== id; });
       };
       const close = () => { saveSheet.box.classList.add("hidden"); saveSheet.back.classList.add("hidden"); };
+      addEventListener("keydown", e => { if (e.key === "Escape" && !saveSheet.box.classList.contains("hidden")) close(); });
       [saveSheet.box, saveSheet.back].forEach(el => el.addEventListener("click", e => {
         if (e.target.closest("[data-save-close]")) return close();
         const t = e.target.closest("[data-save-tab]");
