@@ -835,4 +835,12 @@ span.tc-lead__mark { background: var(--surface-container-high); }
   background: var(--primary-container); color: var(--primary); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .saved-guide.is-busy { background: none; color: var(--outline); font-weight: 500; padding: 0; cursor: default; }
 .saved-analysis .saved-guide { margin-top: 4px; align-self: flex-start; width: auto; }   /* its own width, not the column's */
-.saved-analysis.is-saved .saved-analysis__mark, .mh-an-row .mh-an__mark { font-size: 11px; }
+/* tiles: green with AI = has a guide; grey with a link = only saved (violet is the button's) */
+.saved-analysis__mark.is-done, .mh-an__mark.is-done { background: var(--tag-green); color: var(--tag-green-on); }
+.saved-analysis__mark.is-link, .mh-an__mark.is-link { background: var(--surface-container-high); color: var(--on-surface-variant); }
+.saved-problem { color: var(--tag-coral-on); }
+div.saved-problem { font-size: 13px; line-height: 1.4; }
+/* one full-width line between rows, button included */
+.mh-an-row { border-bottom: 0.5px solid var(--outline-variant); }
+.mh-an-row:last-child { border-bottom: 0; }
+.mh-an-row > .mh-an { border-bottom: 0; }
