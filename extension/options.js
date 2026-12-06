@@ -9,7 +9,7 @@ $("save").addEventListener("click", async () => {
   $("state").textContent = "正在检查…";
   const { status } = await chrome.runtime.sendMessage({ type: "test" });
   $("state").textContent = {
-    200: "可以用了。以后添加到阅读清单的文章会自动存进 Signal。",
+    200: "可以用了。以后添加到阅读清单的文章会自动存进 Signal 的「稍后读」。",
     403: "钥匙不对：只有负责人的阅读钥匙可以用（访客钥匙不行）。",
     503: "Signal 的服务器还没设置好存储（需要在 Vercel 添加 Upstash Redis）。",
     0: "连不上 Signal，检查一下网址和网络。",

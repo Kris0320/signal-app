@@ -1,6 +1,7 @@
 // 存到 Signal (owner's decision, 2026-12-06; docs/plan-save-sync.md).
 //
-// Sends links to Signal's api/saved.js, which analyses them and keeps the cards for the owner's devices:
+// Sends links to Signal's api/saved.js, which keeps them in 稍后读 on all the owner's devices (owner, 2026-12-06: saving
+// only, with the title; the guide is made in Signal when the owner asks):
 // - every article newly added to Chrome's reading list (on any device: Chrome syncs the list to this computer);
 //   what was in the list before the extension was installed is left alone;
 // - the current page, when the toolbar button is pressed.
@@ -37,8 +38,8 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
 chrome.runtime.onStartup.addListener(() => { chrome.alarms.create("reconcile", { periodInMinutes: 15 }); reconcile(); });
 chrome.alarms.onAlarm.addListener(a => { if (a.name === "reconcile") reconcile(); });
 
-chrome.readingList.onEntryAdded.addListener(entry => enqueue(entry.url, "reading-list"));
-chrome.action.onClicked.addListener(tab => { if (tab?.url) enqueue(tab.url, "button", true); });
+chrome.readingList.onEntryAdded.addListener(entry => enqueue(entry.url, "reading-list", false, entry.title));
+chrome.action.onClicked.addListener(tab => { if (tab?.url) enqueue(tab.url, "button", true, tab.title); });
 
 // Entries that arrived while Chrome was closed or the worker was asleep.
 async function reconcile() {
@@ -46,16 +47,16 @@ async function reconcile() {
   if (!s.watch) return;
   const entries = await chrome.readingList.query({});
   const seen = new Set(s.seen), queued = new Set(s.queue.map(q => q.url));
-  for (const e of entries) if (e.creationTime >= s.since && !seen.has(e.url) && !queued.has(e.url)) await enqueue(e.url, "reading-list");
+  for (const e of entries) if (e.creationTime >= s.since && !seen.has(e.url) && !queued.has(e.url)) await enqueue(e.url, "reading-list", false, e.title);
   run();
 }
 
-async function enqueue(url, source, now = false) {
+async function enqueue(url, source, now = false, title = "") {
   if (!/^https?:\/\//.test(url)) { if (source === "button") badge("×", "#B3261E"); return; }
   const s = await settings();
   if (source === "reading-list" && !s.watch) return;
   if (s.queue.some(q => q.url === url)) return;
-  await set({ queue: [...s.queue, { url, source, tries: 0 }] });
+  await set({ queue: [...s.queue, { url, source, title: String(title || "").slice(0, 200), tries: 0 }] });
   if (now) badge("…", "#6A3DFF", 0);
   run();
 }
@@ -76,12 +77,12 @@ async function run() {
         r = await fetch(`${s.base}/api/saved`, {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-Signal-Key": s.key },
-          body: JSON.stringify({ url: job.url, source: job.source }),
+          body: JSON.stringify({ url: job.url, source: job.source, title: job.title || "" }),
         });
       } catch { /* offline: try again later */ }
       const rest = (await settings()).queue.filter(q => q.url !== job.url);
       if (r && r.status === 403) { badge("!", "#B3261E", 0); break; }   // wrong key: keep the queue
-      if (r && r.status === 429) { await set({ pausedUntil: Date.now() + 6 * 3600e3 }); break; }   // today's limit
+      if (r && r.status === 429) { await set({ pausedUntil: Date.now() + 6 * 3600e3 }); break; }   // today's limit (200 saves)
       // Network or server trouble (not an article that cannot be read, which the server records as 502): up to
       // three tries, on later runs; then it is given up.
       const trouble = !r || (r.status >= 500 && r.status !== 502);
@@ -89,7 +90,7 @@ async function run() {
         await set({ queue: [...rest, { ...job, tries: job.tries + 1 }] });
         break;
       }
-      // Done, or an article that cannot be analysed (the server keeps the reason; 我的 · 分析 shows it).
+      // Saved (or a link the server refuses, e.g. not a public page).
       const seen = [...(await settings()).seen, job.url].slice(-1000);
       await set({ queue: rest, seen });
       if (job.source === "button") badge(r?.ok ? "✓" : "×", r?.ok ? "#1E8E3E" : "#B3261E");

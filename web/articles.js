@@ -480,18 +480,21 @@
   // shows them. Visitors and guest keys keep their analyses on this device only, as before.
   let synced = [], syncOn = false, syncTimer = null, syncProblem = "";
   const shortUrl = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + (x.pathname.length > 1 ? x.pathname : ""); } catch { return u; } };
+  // A synced item: a card once its guide is made; until then the saved link (owner, 2026-12-06: save first, analyse
+  // when asked), or one being analysed, or one that could not be.
+  const siteOf = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
   const fromSync = it => it.status === "done" && it.card
     ? { ...it.card, made: it.added, syncId: it.id }
-    : { url: it.url, title: shortUrl(it.url), platform: it.status === "pending" ? "正在分析…" : `没能分析：${it.error || "出错了"}`, made: it.added, syncId: it.id, pending: true };
+    : { url: it.url, title: it.title || shortUrl(it.url), platform: it.site || siteOf(it.url), made: it.added, syncId: it.id,
+        saved: true, state: it.status, problem: it.status === "error" ? (it.error || "出错了") : "" };
   // This device's analyses and the synced ones, newest first, one per link.
   const recentCards = () => {
-    const seen = new Set(), out = [];
-    for (const c of [...synced.map(fromSync), ...localCards()].sort((x, y) => (y.made || 0) - (x.made || 0))) {
-      if (seen.has(c.url)) continue;
-      seen.add(c.url);
-      out.push(c);
+    const byUrl = new Map();
+    for (const c of [...synced.map(fromSync), ...localCards()]) {
+      const had = byUrl.get(c.url);
+      if (!had || (had.saved && !c.saved)) byUrl.set(c.url, had && !c.syncId ? { ...c, syncId: had.syncId } : c);   // an analysed card wins over the bare link
     }
-    return out;
+    return [...byUrl.values()].sort((x, y) => (y.made || 0) - (x.made || 0));
   };
   const syncFetch = (method, body, qs = "") => fetch(`/api/saved${qs}`, {
     method, headers: { "X-Signal-Key": readKey(), ...(body ? { "Content-Type": "application/json" } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}),
@@ -525,6 +528,25 @@
     // The owner's devices: keep it on the server too (the card as made, not analysed again).
     if (syncOn) syncFetch("POST", { url: card.url, card, source: "paste" }).then(r => r.ok && r.json()).then(j => { if (j?.item) { synced = [j.item, ...synced.filter(x => x.id !== j.item.id)]; dispatchEvent(new Event("signal:adhoc")); } }).catch(() => {});
   };
+  // Make the guide for a saved link (owner's devices), when asked. The card is kept on the server with the link.
+  async function analyseSaved(url) {
+    const it = synced.find(x => x.url === url);
+    if (!it || it.status === "pending") return;
+    it.status = "pending";
+    dispatchEvent(new Event("signal:adhoc"));
+    try {
+      const r = await syncFetch("POST", { url, analyse: true });
+      const j = await r.json().catch(() => ({}));
+      const failed = { status: "error", error: j.error || `出错了（${r.status}）` };
+      synced = synced.map(x => (j.item ? (x.id === j.item.id ? j.item : x) : (x.url === url ? { ...x, ...failed } : x)));
+      if (j.item?.status === "done") notice("导读已生成", "查看", () => openCard(fromSync(j.item)));
+      else toast(j.error || j.item?.error || "没能生成导读");
+    } catch {
+      synced = synced.map(x => (x.url === url ? { ...x, status: "error", error: "网络出错" } : x));
+      toast("网络出错，导读没有生成");
+    }
+    dispatchEvent(new Event("signal:adhoc"));
+  }
   const dropCard = url => {
     try { localStorage.setItem(ADHOC_STORE, JSON.stringify(localCards().filter(c => c.url !== url))); } catch {}
     const s = synced.find(x => x.url === url || x.card?.url === url);
@@ -587,7 +609,7 @@
   }
   function openCard(card) {
     if (!card) return;
-    if (card.pending) { toast(card.platform); return; }
+    if (card.saved) { window.open(card.url, "_blank", "noopener"); if (card.syncId) syncFetch("POST", { open: card.syncId }).catch(() => {}); return; }   // not analysed: the original
     if (card.syncId) syncFetch("POST", { open: card.syncId }).catch(() => {});
     let i = data.articles.findIndex(a => a.adhoc && a.url === card.url);
     if (i < 0) { data.articles.push({ ...card }); i = data.articles.length - 1; }
@@ -2271,6 +2293,7 @@
     async paste() { if (!data) data = await load(); openPaste(); },
     hasKey: () => !!readKey(),
     synced: () => syncOn,   // the owner's analyses are synced across devices (api/saved.js)
+    analyseSaved: url => analyseSaved(url),
     syncProblem: () => syncProblem,   // why syncing failed on the owner's device, or ""
     async open(id) {
       const arts = await this.all();
@@ -2334,15 +2357,27 @@
     let url = "";
     try { url = decodeURIComponent(m[1]); } catch { url = m[1]; }
     history.replaceState(history.state, "", location.pathname + location.search);
-    if (!list.classList.contains("is-active") && !detail.classList.contains("is-active")) document.querySelector('.nav-btn[data-nav="articles"]')?.click();
     if (!data) data = await load();
     const seen = recentCards().find(c => c.url === url);
-    if (seen) { openCard(seen); return; }
+    if (seen && !seen.saved) { openCard(seen); return; }
+    if (syncOn) {   // the owner's devices: keep it in 稍后读; the guide is made when asked
+      if (seen) { toast("已经在「稍后读」里了"); return; }
+      try {
+        const r = await syncFetch("POST", { url, source: "button" });
+        const j = await r.json().catch(() => ({}));
+        if (!j.item) { toast(j.error || "没能存进来"); return; }
+        synced = [j.item, ...synced.filter(x => x.id !== j.item.id)];
+        dispatchEvent(new Event("signal:adhoc"));
+        notice("已存进「稍后读」", "去看看", () => document.querySelector('.nav-btn[data-nav="saved"]')?.click());
+      } catch { toast("网络出错，没能存进来"); }
+      return;
+    }
+    if (!list.classList.contains("is-active") && !detail.classList.contains("is-active")) document.querySelector('.nav-btn[data-nav="articles"]')?.click();
     openPaste();
     paste.input.value = url;
     analyse(url);
   }
   window.addEventListener("hashchange", pasteFromHash);
-  pasteFromHash();
-  syncLoad();   // the owner's synced analyses (api/saved.js); nothing for other devices
+  // The owner's synced items first (api/saved.js; nothing for other devices), so a #paste= link knows where it goes.
+  syncLoad().finally(pasteFromHash);
 })();
