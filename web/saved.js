@@ -67,18 +67,23 @@
 
   // 稍后读 (owner, 2026-12-06): analysed cards, and on the owner's devices links that are only saved, each with a
   // 生成导读 button (being made, or why it could not be).
+  // The tile says the state (owner, 2026-12-06): green with AI once there is a guide, grey with a link while it is
+  // only saved; violet is left to the 生成导读 button, the one thing to tap.
+  const LINK_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>`;
+  const tile = (c, cls) => (c.saved ? `<span class="${cls} is-link" aria-label="只存了链接">${LINK_ICON}</span>` : `<span class="${cls} is-done" aria-label="已有导读">AI</span>`);
   const guideBtn = c => (c.state === "pending" ? `<span class="saved-guide is-busy">正在生成导读…</span>`
     : `<button class="saved-guide" data-analyse-saved="${esc(c.url)}">${c.problem ? "重试" : "生成导读"}</button>`);
   function analysisRow(c) {
     const when = c.made ? new Date(c.made).toLocaleDateString("zh-CN", { month: "long", day: "numeric" }) : "";
     const meta = c.saved
-      ? `<span>${esc(c.platform || "")}</span>${when ? `<span class="dot"></span><span>${esc(when)}存入</span>` : ""}${c.problem ? `<span class="dot"></span><span>没能分析：${esc(c.problem)}</span>` : ""}`
+      ? `<span>${esc(c.platform || "")}</span>${when ? `<span class="dot"></span><span>${esc(when)}存入</span>` : ""}`
       : `<span>${esc(c.platform || "")}</span>${when ? `<span class="dot"></span><span>${esc(when)}分析</span>` : ""}`;
     return `<article class="event-card art-card saved-analysis${c.saved ? " is-saved" : ""}" data-saved-analysis="${esc(c.url)}">
-      <span class="event-card__thumb saved-analysis__mark">${c.saved ? "链接" : "AI"}</span>
+      ${tile(c, "event-card__thumb saved-analysis__mark")}
       <div class="event-card__body">
         <h3 class="event-card__title">${esc(c.title)}</h3>
         <div class="event-card__meta">${meta}</div>
+        ${c.problem ? `<div class="saved-problem">没能分析：${esc(c.problem)}</div>` : ""}
         ${c.saved ? guideBtn(c) : ""}
       </div>
       <button class="event-card__save" data-analysis-drop="${esc(c.url)}" aria-label="从稍后读删除"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -143,7 +148,7 @@
     const vidCards = savedVids.slice(0, 8).map(v => `<button class="mh-card mh-card--video" data-saved-video="${esc(window.SignalIds.video(v))}">
         <span class="mh-card__pic">${v.youtube ? `<img src="${esc(ytCover(v))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="mh-card__tile">B 站</span>`}</span>
         <b>${esc(v.title)}</b><small>${esc(v.publisher || "")}</small></button>`).join("");
-    const anRows = ans.slice(0, 3).map(c => `<div class="mh-an-row"><button class="mh-an" data-saved-analysis="${esc(c.url)}"><span class="mh-an__mark">${c.saved ? "链接" : "AI"}</span><span><b>${esc(c.title)}</b><small>${esc(c.platform || "")}${c.problem ? ` · 没能分析` : ""}</small></span></button>${c.saved ? guideBtn(c) : ""}</div>`).join("");
+    const anRows = ans.slice(0, 3).map(c => `<div class="mh-an-row"><button class="mh-an" data-saved-analysis="${esc(c.url)}">${tile(c, "mh-an__mark")}<span><b>${esc(c.title)}</b><small>${esc(c.platform || "")}${c.problem ? ` · <span class="saved-problem">没能分析</span>` : ""}</small></span></button>${c.saved ? guideBtn(c) : ""}</div>`).join("");
     const nothing = !savedArts.length && !savedVids.length && !evs.length;
     home.innerHTML = `
       <div class="mh-tiles">${tiles}</div>
