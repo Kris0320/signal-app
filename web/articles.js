@@ -478,7 +478,7 @@
   // Synced (owner, 2026-12-06; docs/plan-save-sync.md): on a device with the owner's key, links saved from Chrome's
   // reading list, the extension's button or the paste panel are analysed and kept by api/saved.js, so every device
   // shows them. Visitors and guest keys keep their analyses on this device only, as before.
-  let synced = [], syncOn = false, syncTimer = null;
+  let synced = [], syncOn = false, syncTimer = null, syncProblem = "";
   const shortUrl = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + (x.pathname.length > 1 ? x.pathname : ""); } catch { return u; } };
   const fromSync = it => it.status === "done" && it.card
     ? { ...it.card, made: it.added, syncId: it.id }
@@ -500,7 +500,14 @@
     if (!readKey()) { syncOn = false; return; }
     try {
       const r = await syncFetch("GET");
-      if (!r.ok) { syncOn = false; return; }   // 403: not the owner's key; 503: storage not set up
+      if (!r.ok) {   // 403: not the owner's key (says nothing); otherwise the owner is told why, under 我的 · 分析
+        syncOn = false;
+        const why = r.status === 403 ? "" : ((await r.json().catch(() => ({}))).error || `错误 ${r.status}`);
+        syncProblem = why === "storage not set up" ? "服务器还没连上存储（Vercel 里的 Upstash Redis）" : why;
+        dispatchEvent(new Event("signal:adhoc"));
+        return;
+      }
+      syncProblem = "";
       synced = (await r.json()).items || [];
       syncOn = true;
       dispatchEvent(new Event("signal:adhoc"));
@@ -2264,6 +2271,7 @@
     async paste() { if (!data) data = await load(); openPaste(); },
     hasKey: () => !!readKey(),
     synced: () => syncOn,   // the owner's analyses are synced across devices (api/saved.js)
+    syncProblem: () => syncProblem,   // why syncing failed on the owner's device, or ""
     async open(id) {
       const arts = await this.all();
       const i = arts.findIndex(a => idOf(a) === id);
