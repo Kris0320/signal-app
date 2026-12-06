@@ -1080,6 +1080,97 @@
       "notes": []
     },
     {
+      "n": "D20261206-1",
+      "issue": "2026-12-06",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "cover": "https://images.ctfassets.net/kftzwdyauwt9/5mpKOX08Mu3GehDy7Tc9Ts/67d3138e9e55851fb909c1ff4a566710/Sierra-SEO-1920.png?w=1600&h=900&fit=fill",
+      "title": "Sierra completes 3 months of work in 2 days with Codex",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 870 词",
+      "published": "2026-12-04",
+      "summary": [
+        {
+          "text": "文章讲 Sierra 公司如何用 Codex 的 agent harness 搭建名为 Pinecone 的内部 AI 平台，一周内跑起端到端的云端 agent。",
+          "a": [
+            "it had an end-to-end cloud agent running in just one week"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中说，工程师 Allen Chen 用 Codex 在两天内完成了 Pinecone 的权限控制改造，涉及 80 项权限，并由子 agent 并行生成 pull request。",
+          "a": [
+            "The two-day overhaul covered 80 permissions"
+          ],
+          "t": []
+        }
+      ],
+      "type": "实操演示（一家公司的客户案例，讲它如何用 Codex 搭建并扩展内部 AI 平台）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "介绍 Sierra 做 AI agent，并为了把同样的技术用在内部而搭建 Pinecone；上线三个月后全公司超过 90% 的人在使用。{a:more than 90% of Sierra was using it}"
+        },
+        {
+          "h": "Getting a cloud agent running in a week with Codex",
+          "text": "团队不想自己再造 agent harness，通过 Codex app server 接入 Codex 的现成 harness，一周内跑通云端 agent。{a:The team connected Pinecone to Codex’s agent harness through the Codex app server}"
+        },
+        {
+          "h": "Bringing agents into everyday work at Sierra",
+          "text": "说明市场、人事、财务等团队都在用 Pinecone，用途包括回答内部问题、生成会议纪要和议程、跟进代码审查和 Slack 消息。{a:Teams across Sierra now rely on Pinecone}"
+        },
+        {
+          "h": "Shipping a major platform upgrade in two days",
+          "text": "讲 Allen 为 Pinecone 做角色权限控制，据他估计没有 Codex 至少要一个季度，实际两天完成，流程包括规划、子 agent 并行写代码、再用浏览器工具验证。{a:Codex delegated work to sub-agents that produced the pull requests in parallel}"
+        }
+      ],
+      "tools": [
+        "Codex",
+        "Codex app server",
+        "Pinecone",
+        "MCP"
+      ],
+      "content": [
+        "文中说 Sierra 做 AI agent，客户包括 DIRECTV 和 Rocket Mortgage。{a:companies like DIRECTV and Rocket Mortgage}（开头）",
+        "文中说 Pinecone 上线三个月后，Sierra 超过 90% 的人在使用它。{a:more than 90% of Sierra was using it}（开头）",
+        "文中说团队通过 Codex app server 管理工具、MCP 连接和技能，开启和停止线程、创建旁线程，并在工作进行中调整方向。{a:start and stop threads, create side threads, and steer work in progress}（Getting a cloud agent running in a week with Codex）",
+        "文中说团队几天内梳理出大部分沙箱基础设施和产品，用 Codex app server 一周内得到端到端的云端 agent。{a:mapped out much of the sandbox infrastructure and product in a couple of days}（Getting a cloud agent running in a week with Codex）",
+        "文中说 Pinecone 还会生成会议纪要和议程，并帮助员工跟进代码审查和 Slack 消息。{a:generates meeting notes and agendas}（Bringing agents into everyday work at Sierra）",
+        "文中说角色权限控制需要定义角色和权限、在各处落实、让员工申请权限、让管理员管理用户。{a:give employees a way to request access, and let administrators manage users}（Shipping a major platform upgrade in two days）",
+        "文中说 Allen 估计这项工作没有 Codex 至少要一个季度。{a:would have taken at least a quarter without Codex}（Shipping a major platform upgrade in two days）",
+        "文中说 Allen 批准计划后，Codex 把工作分派给子 agent 并行生成 pull request，再由 Codex 编排器用浏览器工具验证，并返回一份测试矩阵报告。{a:a report with a testing matrix showing the scenarios it had checked}（Shipping a major platform upgrade in two days）",
+        "文中说这次改造覆盖 80 项权限、大量代码改动、权限申请和管理工具、测试以及全公司上线。{a:The two-day overhaul covered 80 permissions}（Shipping a major platform upgrade in two days）"
+      ],
+      "quotes": [
+        "「With Codex, I was able to output over a hundred pull requests and 50,000 lines of code and have it agentically verified with browser use all within just two days.」（中文：用 Codex，我在短短两天内产出了一百多个 pull request 和 5 万行代码，并通过浏览器操作由 agent 完成了验证。）{a:over a hundred pull requests and 50,000 lines of code}",
+        "「We knew that we didn’t want to invest most of our resources in building something that already existed in open source that Codex had already optimized and made available as a great product for us.」（中文：我们知道，不想把大部分资源投到一个开源里已有、Codex 已经优化好并作为很好的产品提供给我们的东西上。）{a:didn’t want to invest most of our resources in building something that already existed in open source}"
+      ],
+      "promotion": [
+        {
+          "text": "页面顶部和底部有开始使用 OpenAI 的入口：「Start building with OpenAI」。{a:Start building with OpenAI}",
+          "kind": "promo"
+        },
+        {
+          "text": "页面还写有「OpenAI <3 startups」并附加入社区的入口。{a:Join the community}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "文章是 OpenAI 对客户 Sierra 使用自家产品的介绍，数字来自 Sierra 工程师的自述，文中没有给出外部来源。"
+        ]
+      },
+      "audience": [
+        "想了解团队如何用编码 agent 搭建内部工具的读者；需要知道 agent、pull request 等基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261205-1",
       "issue": "2026-12-05",
       "kind": "article",
