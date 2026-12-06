@@ -158,23 +158,61 @@
 
   // Save from anywhere (owner, 2026-12-06): a bookmark for the browser and an iPhone shortcut, both opening
   // Signal with #paste=<address> (articles.js starts the analysis). No account; the card stays on this device.
-  function saveGuide() {
-    const base = `${location.origin}/#paste=`;
-    const bm = `javascript:(()=>{window.open('${base}'+encodeURIComponent(location.href),'_blank')})()`;
-    return `<details class="mh-save">
-      <summary>在别处看到好文章，一键存进 Signal</summary>
-      <p><b>电脑</b>：把这个按钮拖到浏览器的书签栏。以后看文章时点它，就会在 Signal 里生成导读和证据卡。</p>
-      <p><a class="mh-save__bm" href="${esc(bm)}" data-bookmarklet>存到 Signal</a></p>
-      <p><b>iPhone</b>：用"快捷指令"做一个分享按钮。</p>
-      <ol>
-        <li>打开"快捷指令"App，点右上角 ＋ 新建。</li>
-        <li>点底部 ⓘ，打开"在共享表单中显示"，类型只留"URL"。</li>
-        <li>添加操作"URL 编码"，编码"快捷指令输入"。</li>
-        <li>添加操作"文本"，填 <code>${esc(base)}</code>，后面接上一步的"URL 编码后文本"。</li>
-        <li>添加操作"打开 URL"，打开上一步的"文本"。把快捷指令命名为"存到 Signal"。</li>
-      </ol>
-      <p>以后在 Safari 或其他 App 里，点"分享 → 存到 Signal"。卡片只存在这台设备上，不需要账号；需要登录才能看的页面和微信公众号文章暂时分析不了。</p>
-    </details>`;
+  // On the page it is one quiet line; the how-to opens in a bottom sheet, one device at a time.
+  const saveGuide = () => `<button class="mh-savelink" data-save-guide>从浏览器或 iPhone 一键存进来 ›</button>`;
+  let saveSheet = null;
+  function openSaveGuide() {
+    const device = document.querySelector(".device");
+    if (!saveSheet) {
+      const base = `${location.origin}/#paste=`;
+      const bm = `javascript:(()=>{window.open('${base}'+encodeURIComponent(location.href),'_blank')})()`;
+      device.insertAdjacentHTML("beforeend", `
+        <div class="drawer-backdrop hidden" data-save-close></div>
+        <aside class="drawer drawer--tall mh-savesheet hidden" role="dialog" aria-label="一键存进 Signal">
+          <div class="drawer__handle" aria-hidden="true"></div>
+          <div class="mh-savesheet__head"><b>一键存进 Signal</b>
+            <button class="icon-btn" data-save-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+          <p class="mh-savesheet__lead">在别处看到好文章，一下就能存进来，Signal 会生成导读和证据卡。不需要账号，卡片只存在这台设备上。</p>
+          <div class="mh-savesheet__tabs" role="tablist">
+            <button role="tab" data-save-tab="pc">电脑</button><button role="tab" data-save-tab="ios">iPhone</button></div>
+          <div class="mh-savesheet__pane" data-save-pane="pc">
+            <p>把下面的按钮拖到浏览器的书签栏。以后看文章时点它，Signal 会在新标签页里开始分析。</p>
+            <p><a class="mh-save__bm" href="${esc(bm)}" data-bookmarklet>存到 Signal</a></p>
+          </div>
+          <div class="mh-savesheet__pane" data-save-pane="ios">
+            <p>用"快捷指令"做一个分享按钮：</p>
+            <ol>
+              <li>打开"快捷指令"App，点右上角 ＋ 新建。</li>
+              <li>点底部 ⓘ，打开"在共享表单中显示"，类型只留"URL"。</li>
+              <li>添加操作"URL 编码"，编码"快捷指令输入"。</li>
+              <li>添加操作"文本"，填 <code>${esc(base)}</code>，后面接上一步的"URL 编码后文本"。</li>
+              <li>添加操作"打开 URL"，打开上一步的"文本"。命名为"存到 Signal"。</li>
+            </ol>
+            <p>以后在 Safari 或其他 App 里，点"分享 → 存到 Signal"。</p>
+          </div>
+          <p class="mh-savesheet__note">需要登录才能看的页面和微信公众号文章暂时分析不了。</p>
+        </aside>`);
+      saveSheet = { box: device.querySelector(".mh-savesheet"), back: device.querySelector(".mh-savesheet").previousElementSibling };
+      const tab = id => {
+        saveSheet.box.querySelectorAll("[data-save-tab]").forEach(b => b.classList.toggle("is-on", b.dataset.saveTab === id));
+        saveSheet.box.querySelectorAll("[data-save-pane]").forEach(p => { p.hidden = p.dataset.savePane !== id; });
+      };
+      const close = () => { saveSheet.box.classList.add("hidden"); saveSheet.back.classList.add("hidden"); };
+      [saveSheet.box, saveSheet.back].forEach(el => el.addEventListener("click", e => {
+        if (e.target.closest("[data-save-close]")) return close();
+        const t = e.target.closest("[data-save-tab]");
+        if (t) return tab(t.dataset.saveTab);
+        const bm = e.target.closest("[data-bookmarklet]");
+        if (bm) {   // meant to be dragged to the bookmarks bar, not run here
+          e.preventDefault();
+          bm.textContent = "拖到书签栏，不要点这里";
+          setTimeout(() => { bm.textContent = "存到 Signal"; }, 2200);
+        }
+      }));
+      tab(/iPhone|iPad|iPod/.test(navigator.userAgent) ? "ios" : "pc");
+    }
+    saveSheet.back.classList.remove("hidden");
+    requestAnimationFrame(() => saveSheet.box.classList.remove("hidden"));
   }
 
   function render() {
@@ -194,13 +232,7 @@
     if (k) { kind = k.dataset.savedKind; render(); scroll.scrollTop = 0; return; }
     if (e.target.closest("[data-saved-home]")) { kind = "home"; render(); scroll.scrollTop = 0; return; }
     if (e.target.closest("[data-home-paste]")) { window.SignalArticles.paste(); return; }
-    const bm = e.target.closest("[data-bookmarklet]");
-    if (bm) {   // it is meant to be dragged to the bookmarks bar, not run here
-      e.preventDefault();
-      bm.textContent = "拖到书签栏，不要点这里";
-      setTimeout(() => { bm.textContent = "存到 Signal"; }, 2200);
-      return;
-    }
+    if (e.target.closest("[data-save-guide]")) { openSaveGuide(); return; }
     const hev = e.target.closest("[data-home-event]");
     if (hev) { e.stopPropagation(); window.SignalEvents?.open(hev.dataset.homeEvent); return; }
     const un = e.target.closest("[data-art-save], [data-saved-unsave]");
