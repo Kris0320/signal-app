@@ -10,17 +10,17 @@ A selection of frontier AI content for Chinese-first readers, updated every morn
 
 ## What it solves
 
-| | Pain point | What Signal does | See |
+| Level | Pain point | What Signal does | See |
 |---|---|---|---|
-| 1 | Too much AI content; no way to tell before opening whether it is worth the time | A two- or three-sentence Chinese guide first, then an evidence card: the facts, the actual quotes, any promotion, where claims come from, who it suits | [Articles](#f1) |
-| 2 | Good articles pile up in open browser windows, unsorted; an article you found yourself needs a quick judgement too | 稍后读 (read later): one click in Chrome saves an article, to read on your phone; paste any article link, or open a saved one and tap 生成导读, for a guide and evidence card by the same rules on the spot, with the full text readable in place | [Paste a link and 稍后读](#f5) |
-| 3 | AI summaries can make things up | Every fact and quote links to its exact place in the source (a timestamp in a video, a sentence in an article); quotes a model writes are checked word for word against the source and dropped if they do not match | [Original](#f2) |
-| 4 | Sources tell the same story differently, and it is unclear which to read first | Topic cards: several first-hand sources side by side, each claim marked with its source, the points where they disagree listed (never judged), and where to start for what you want to know | [Articles](#f1) |
-| 5 | The best material is in English and slow to read | The Chinese guide comes first; the English original can show a Chinese line under each passage (AI translation) or be read aloud in a natural voice | [Listening](#f3) |
-| 6 | YouTube and overseas sites are out of reach (mainland China) | Card pictures are stored as small copies on the site; videos have a picture mode that shows YouTube's own preview pictures and reads the guide and quotes aloud, playing on its own like a short-video feed; it is the default in mainland China time zones | [Videos](#f4) · [Pictures and iPad](#f8) |
-| 7 | Only spare minutes | Built for phone and iPad; listen without looking, with a mini player that follows you between tabs | [Listening](#f3) · [Pictures and iPad](#f8) |
+| <img src="assets/badges/core.en.svg" alt="Core"> | Too much AI content; no way to tell before opening whether it is worth the time | A two- or three-sentence Chinese guide first, then an evidence card: the facts, the actual quotes, any promotion, where claims come from, who it suits | [1 Articles](#f1) |
+| <img src="assets/badges/core.en.svg" alt="Core"> | Good articles pile up in open browser windows, unsorted; an article you found yourself needs a quick judgement too | 稍后读 (read later): one click in Chrome saves an article, to read on your phone; paste any article link, or open a saved one and tap 生成导读, for a guide and evidence card by the same rules on the spot, with the full text readable in place | [5 Paste a link and 稍后读](#f5) |
+| <img src="assets/badges/major.en.svg" alt="Major"> | AI summaries can make things up | Every fact and quote links to its exact place in the source (a timestamp in a video, a sentence in an article); quotes a model writes are checked word for word against the source and dropped if they do not match | [2 Original](#f2) |
+| <img src="assets/badges/major.en.svg" alt="Major"> | Sources tell the same story differently, and it is unclear which to read first | Topic cards: several first-hand sources side by side, each claim marked with its source, the points where they disagree listed (never judged), and where to start for what you want to know | [1 Articles](#f1) |
+| <img src="assets/badges/major.en.svg" alt="Major"> | The best material is in English and slow to read | The Chinese guide comes first; the English original can show a Chinese line under each passage (AI translation) or be read aloud in a natural voice | [3 Listening](#f3) |
+| <img src="assets/badges/major.en.svg" alt="Major"> | YouTube and overseas sites are out of reach (mainland China) | Card pictures are stored as small copies on the site; videos have a picture mode that shows YouTube's own preview pictures and reads the guide and quotes aloud, playing on its own like a short-video feed; it is the default in mainland China time zones | [4 Videos](#f4) · [8 Pictures and iPad](#f8) |
+| <img src="assets/badges/minor.en.svg" alt="Minor"> | Only spare minutes | Built for phone and iPad; listen without looking, with a mini player that follows you between tabs | [3 Listening](#f3) · [8 Pictures and iPad](#f8) |
 
-Ordered by value. Each feature name links to its section under "What it does" below, with screenshots.
+Ordered by how much it hurts: core, major, minor. The feature numbers match the sections under "What it does" below, each with screenshots.
 
 ## Why I built it
 
