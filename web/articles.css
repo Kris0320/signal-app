@@ -775,3 +775,5 @@ span.topic-marks__m { background: var(--surface-container-high); }
 .art-dot { display: inline-block; width: 7px; height: 7px; margin: 0 6px 0 1px; border-radius: 50%; background: var(--primary); vertical-align: 0.2em; }
 /* a near-white picture keeps its edge on the white page */
 .art-art.is-pale::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 1px solid var(--outline-variant); border-radius: inherit; pointer-events: none; }   /* above the picture, all four sides */
+/* topic card: the link to Signal's own card for a source (a button, styled like 原文↗) */
+.screen--article .tc-card { border: 0; font: inherit; font-size: 12px; color: var(--primary); cursor: pointer; line-height: inherit; }

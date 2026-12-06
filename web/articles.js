@@ -768,6 +768,13 @@
       .replace(/\{t:(\d+)\}/g, (_, n) => srcLink(video, { t: +n }))
       .replace(/\{([A-Z])\}/g, (_, k) => srcKey(k));
   }
+  // A source that Signal has also carded on its own (owner, 2026-12-06): a link to that card, whose Back returns here.
+  const sameUrl = (x, y) => !!x && !!y && String(x).replace(/#.*$/, "").replace(/\/+$/, "") === String(y).replace(/#.*$/, "").replace(/\/+$/, "");
+  const cardOf = s => (data?.articles || []).findIndex(a => !a.topic && !a.adhoc && sameUrl(a.url, s.url));
+  const cardLink = s => {
+    const i = cardOf(s);
+    return i < 0 ? "" : `<button type="button" class="vsrc tc-card" data-card="${i}">Signal 卡片›</button>`;
+  };
   function topicHtml(t) {
     const src = k => (t.sources || []).find(s => s.key === k);
     const line = f => `${srcKey(f.src)}${esc(f.text || "")}${srcLink(src(f.src), f)}`;
@@ -775,7 +782,7 @@
     return `<h3>来源</h3><ol class="vp__sections tc-sources">${(t.sources || []).map(s => `<li><b>${srcKey(s.key)}${esc(s.title)}</b><p>${[
         s.type, s.publisher, s.published ? `${s.published} 发布` : "页面没有写日期", s.published ? ago(s.published) : "",
         s.duration_s ? `约 ${Math.round(s.duration_s / 60)} 分钟` : "",
-      ].filter(Boolean).map(esc).join(" · ")}${srcLink(s)}</p></li>`).join("")}</ol>`
+      ].filter(Boolean).map(esc).join(" · ")}${srcLink(s)}${cardLink(s)}</p></li>`).join("")}</ol>`
       + `<h3>各方说了什么</h3><ol class="vp__sections">${(t.groups || []).map(g =>
         `<li data-say><b>${esc(g.title)}</b><ul class="vp__facts">${(g.facts || []).map(f => `<li>${line(f)}</li>`).join("")}</ul></li>`).join("")}</ol>`
       + (t.quotes?.length ? `<h3>关键原话</h3><ul>${t.quotes.map(q => `<li>${line(q)}</li>`).join("")}</ul>` : "")
@@ -952,7 +959,7 @@
     const c = e.target.closest("[data-art-chip]");
     if (c) { e.stopPropagation(); filter = c.dataset.artChip; renderList(); return; }
     const a = e.target.closest("[data-art]");
-    if (a) { e.stopPropagation(); listTop = $("#articles-scroll").scrollTop; openArticle(+a.dataset.art); return; }
+    if (a) { e.stopPropagation(); listTop = $("#articles-scroll").scrollTop; backTo = []; openArticle(+a.dataset.art); return; }
     if (e.target.closest("[data-art-paste]")) { openPaste(); return; }
     if (e.target.closest("[data-art-search]")) { searchOpen(true); return; }
     if (e.target.closest("[data-art-search-cancel]")) { searchOpen(false); return; }
@@ -2028,6 +2035,16 @@
     openReader(current);
   });
   // "原文↗" next to a guide line, a fact or a quote: open the drawer at that passage instead of leaving Signal.
+  // From a topic card to Signal's own card for one of its sources, and Back to the topic where the reader was.
+  let backTo = [];   // [{ item, top, returnTo }]
+  detail.addEventListener("click", e => {
+    const b = e.target.closest("[data-card]");
+    if (!b || !current?.topic) return;
+    e.preventDefault();
+    backTo.push({ item: current, top: $("#article-scroll").scrollTop, returnTo });
+    returnTo = null;
+    openArticle(+b.dataset.card);
+  });
   detail.addEventListener("click", e => {
     const link = e.target.closest("a.vsrc");
     if (link && current?.topic) {   // a topic card: the drawer for a source that allows it, else the link as it is
@@ -2058,6 +2075,13 @@
   detail.querySelector("[data-art-back]").addEventListener("click", () => {
     closeReader(true);
     stopAudio();
+    const back = backTo.pop();
+    if (back) {   // back to the topic card this one was opened from
+      returnTo = back.returnTo;
+      openArticle(data.articles.indexOf(back.item));
+      requestAnimationFrame(() => { $("#article-scroll").scrollTop = back.top; });
+      return;
+    }
     if (returnTo === "saved") { returnTo = null; document.querySelector('.nav-btn[data-nav="saved"]')?.click(); return; }
     showScreen("articles");
     requestAnimationFrame(() => { $("#articles-scroll").scrollTop = listTop; });
@@ -2163,6 +2187,7 @@
       const i = arts.findIndex(a => idOf(a) === id);
       if (i < 0) return false;
       returnTo = "saved";
+      backTo = [];
       openArticle(i);
       return true;
     },
@@ -2174,6 +2199,7 @@
     if (list.classList.contains("is-active")) {
       if (!data) data = await load();
       returnTo = null;
+      backTo = [];
       renderList();
       // Side by side, the right pane should not start empty: open the first article.
       if (WIDE.matches && !current) {
