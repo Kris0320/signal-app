@@ -30,13 +30,16 @@
   const decided = () => (state?.items || []).filter(x => x.decision || x.done).sort((a, b) => String(b.decided || b.added || "").localeCompare(String(a.decided || a.added || "")));
 
   // The entry on 我的: only for the owner.
+  // On 我的 (owner, 2026-12-06): with candidates waiting, the violet block at the top; with none, one quiet line
+  // near the bottom, so an empty queue does not take the page's attention.
   function section() {
     if (!state) return "";
     const n = todo().length;
+    if (!n) return `<button class="mh-quiet" data-review-open>审核 · 没有待挑选的候选${decided().length ? ` · 已决定 ${decided().length} 条` : ""}<i class="chev" aria-hidden="true"></i></button>`;
     return `<section class="mh-sec mh-review">
       <div class="mh-sec__head"><h2>审核</h2><span class="mh-review__only">只有你看得到</span></div>
       <button class="mh-review__open" data-review-open>
-        <span>${n ? `<b>${n}</b> 条候选等你挑选` : "没有待挑选的候选"}</span><small>${decided().length ? `已决定 ${decided().length} 条` : ""} ›</small>
+        <span>${n ? `<b>${n}</b> 条候选等你挑选` : "没有待挑选的候选"}</span><small>${decided().length ? `已决定 ${decided().length} 条` : ""}<i class="chev" aria-hidden="true"></i></small>
       </button>
     </section>`;
   }
@@ -142,6 +145,6 @@
   document.addEventListener("click", e => { if (e.target.closest("[data-review-open]")) open(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && panel && !panel.classList.contains("hidden")) close(); });
 
-  window.SignalReview = { section, open, reload: load };
+  window.SignalReview = { section, open, reload: load, pending: () => (state ? todo().length : 0) };
   load();
 })();

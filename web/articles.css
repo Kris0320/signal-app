@@ -566,11 +566,6 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
   font-size: 15px; font-weight: 600; cursor: pointer; }
 .paste__go:disabled { opacity: 0.5; }
 .paste__state { min-height: 1.6em; margin: 10px 2px 4px; font-size: 13.5px; color: var(--on-surface-variant); }
-.paste__label { margin: 10px 0 4px; font-size: 13px; font-weight: 600; color: var(--on-surface-variant); }
-.paste__item { display: block; width: 100%; padding: 10px 0; border: 0; border-bottom: 0.5px solid var(--outline-variant); background: none;
-  text-align: left; font: inherit; cursor: pointer; }
-.paste__item b { display: block; font-size: 15px; font-weight: 600; color: var(--on-surface); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.paste__item span { font-size: 12.5px; color: var(--on-surface-variant); }
 .art-tag--adhoc { background: var(--primary-container, #EFEAFF); color: var(--primary); }
 
 /* While typing, the tab bar steps aside (articles.js "Typing"); phones only, the iPad rail stays */
@@ -851,3 +846,59 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 .mh-cta--soft { background: var(--primary-container); color: var(--primary); height: 38px; padding: 0 16px 0 12px; font-weight: 600; }
 .mh-cta--soft svg { margin-right: 2px; }
 .mh-actions .mh-savelink { margin: 0; color: var(--primary); font-size: 14px; font-weight: 500; }
+/* a saved link's page: no guide yet (owner, 2026-12-06) */
+.saved-noguide { margin: 8px 0 0; padding: 16px; border-radius: 14px; background: var(--surface-container-low); }
+.saved-noguide h3, .vpanel .saved-noguide h3 { margin: 0 0 4px; font-size: 15px; color: var(--on-surface); }
+.saved-noguide p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: var(--on-surface-variant); }
+.saved-noguide .saved-guide { height: 36px; padding: 0 16px; font-size: 14px; }
+.saved-noguide__busy { color: var(--outline) !important; }
+.saved-noguide .saved-problem { margin: -4px 0 12px; font-size: 13px; }
+.saved-noguide__progress { margin: 4px 0 8px; }
+.saved-noguide p.saved-noguide__busy { margin: 0; font-size: 13px; }
+
+/* Making a guide (owner, 2026-12-06): steps like an AI research tool's, shared by the paste panel and a saved link's page */
+.gp__steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 11px; }
+.gp__steps li { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 10px; font-size: 14px; color: var(--outline); }
+.gp__steps li i { width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--outline-variant); }
+.gp__steps li small { font-size: 12.5px; color: var(--outline); font-variant-numeric: tabular-nums; text-align: right; }
+.gp__steps li.is-on { color: var(--on-surface); }
+.gp__steps li.is-on i { border-color: var(--primary); border-right-color: transparent; animation: gp-spin 0.9s linear infinite; }
+.gp__steps li.is-on .gp__t { background: linear-gradient(90deg, var(--on-surface) 0%, var(--on-surface) 35%, color-mix(in srgb, var(--primary) 45%, #fff) 50%, var(--on-surface) 65%, var(--on-surface) 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gp-sweep 1.8s linear infinite; }
+.gp__steps li.is-done { color: var(--on-surface-variant); }
+.gp__steps li.is-done i { border: 0; background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.gp__steps li.is-fail { color: var(--on-surface); }
+.gp__steps li.is-fail i { border: 0; background: var(--tag-coral-on); }
+.gp__steps li.is-fail small { color: var(--tag-coral-on); white-space: normal; }
+.gp__skel { margin-top: 18px; display: grid; gap: 9px; }
+.gp__skel b { display: block; height: 10px; border-radius: 5px;
+  background: linear-gradient(90deg, var(--surface-container-high) 25%, var(--surface-container) 50%, var(--surface-container-high) 75%); background-size: 250% 100%; animation: gp-sweep 1.6s linear infinite; }
+.gp__skel b.is-short { width: 62%; }
+.gp__skel b.is-gap { height: 0; margin: 4px 0; }
+@keyframes gp-sweep { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@keyframes gp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .gp__steps li.is-on i, .gp__steps li.is-on .gp__t, .gp__skel b { animation: none; } .gp__steps li.is-on .gp__t { color: var(--on-surface); background: none; } }
+.paste__gp { margin: 6px 2px 0; }
+.tag-row:empty { display: none; }   /* a saved link has no tags */
+.saved-noguide p.saved-problem { color: var(--tag-coral-on); }
+
+/* 我的 (owner, 2026-12-06): quiet status and secondary links */
+.mh-sync { margin-left: 8px; font-size: 12px; font-weight: 500; color: var(--outline); vertical-align: 2px; }
+.mh-inline { display: inline; margin-left: 6px; padding: 0; border: 0; background: none; font: inherit; color: var(--primary); cursor: pointer; }
+.mh-quiet { display: block; width: 100%; margin: 24px 0 0; padding: 12px 0; border: 0; border-top: 0.5px solid var(--outline-variant); background: none;
+  font: inherit; font-size: 13.5px; color: var(--on-surface-variant); text-align: left; cursor: pointer; }
+.saved-faded { font-size: 13px; color: var(--outline); }
+.paste__more { margin: 10px 2px 0; font-size: 13px; color: var(--on-surface-variant); }
+.paste__more button { padding: 0; border: 0; background: none; font: inherit; color: var(--primary); cursor: pointer; }
+/* chevron (owner, 2026-12-06: the text › was small and thin): the standard chevron-right, in the text's colour */
+.chev { display: inline-block; width: 16px; height: 16px; margin-left: 1px; vertical-align: -3px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.mh-review__open small .chev, .mh-quiet .chev { opacity: 0.8; }
+
+/* 稍后读 rows: deleting is in the long-press menu on touch screens; with a mouse the × shows on the row under it. */
+@media (hover: none) { .saved-analysis [data-analysis-drop] { display: none; } }
+@media (hover: hover) and (pointer: fine) {
+  .saved-analysis [data-analysis-drop] { opacity: 0; transition: opacity .15s; }
+  .saved-analysis:hover [data-analysis-drop], .saved-analysis [data-analysis-drop]:focus-visible { opacity: 1; }
+}
