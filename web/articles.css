@@ -877,7 +877,10 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 .gp__skel b.is-gap { height: 0; margin: 4px 0; }
 @keyframes gp-sweep { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 @keyframes gp-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .gp__steps li.is-on i, .gp__steps li.is-on .gp__t, .gp__skel b { animation: none; } .gp__steps li.is-on .gp__t { color: var(--on-surface); background: none; } }
+/* With 减弱动态效果 on, the sweeps stop but the spinner keeps turning, slower: it is the one sign the work is still going
+   (the system's own spinners do the same). */
+@media (prefers-reduced-motion: reduce) { .gp__steps li.is-on .gp__t, .gp__skel b { animation: none; } .gp__steps li.is-on .gp__t { color: var(--on-surface); background: none; }
+  .gp__steps li.is-on i { animation-duration: 1.6s; } }
 .paste__gp { margin: 6px 2px 0; }
 .tag-row:empty { display: none; }   /* a saved link has no tags */
 .saved-noguide p.saved-problem { color: var(--tag-coral-on); }
