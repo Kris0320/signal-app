@@ -94,7 +94,7 @@ AI events by country (China, UK, US), then city. London is fetched automatically
 
 An overview of saved articles, videos and events, and 稍后读. Saved items stay in your browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
 
-<img src="assets/screenshots/board-mine-v2.en.jpg" width="100%" alt="Overview: counts of all three, upcoming events; Further down: saved videos and 稍后读; Long press: unsave">
+<img src="assets/screenshots/board-mine-v3.en.jpg" width="100%" alt="At first: nothing saved yet, each part says how to start; With saved items: long press to unsave; Further down: saved videos and 稍后读">
 
 <a id="f8"></a>
 
