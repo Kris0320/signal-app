@@ -834,5 +834,5 @@ span.tc-lead__mark { background: var(--surface-container-high); }
 .saved-guide { flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 0; border-radius: 14px;
   background: var(--primary-container); color: var(--primary); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .saved-guide.is-busy { background: none; color: var(--outline); font-weight: 500; padding: 0; cursor: default; }
-.saved-analysis .saved-guide { margin-top: 6px; }
+.saved-analysis .saved-guide { margin-top: 4px; align-self: flex-start; width: auto; }   /* its own width, not the column's */
 .saved-analysis.is-saved .saved-analysis__mark, .mh-an-row .mh-an__mark { font-size: 11px; }
