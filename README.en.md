@@ -71,7 +71,7 @@ One video per screen (YouTube and Bilibili); swipe to change. A switch at the to
 
 **Paste a link**: tap the link icon at the top of Articles and paste any article's link: in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". Progress shows in steps; you can leave and a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match.
 
-<img src="assets/screenshots/board-paste.en.jpg" width="100%" alt="Paste a link; Progress in three steps: read, write guide and card, check quotes; The result: guide and evidence card">
+<img src="assets/screenshots/board-paste-v2.en.jpg" width="100%" alt="Paste a link; Progress in three steps: read, write guide and card, check quotes; The result: guide and evidence card, kept in 我的 · 稍后读">
 
 **稍后读 (read later)**: when you find a good article in your browser, one click saves it to Signal, to read on your phone. Only the link and title are kept; open one to read the original in Signal (with Chinese lines and read-aloud), or make a guide first to judge whether it is worth your time.
 
@@ -94,7 +94,7 @@ AI events by country (China, UK, US), then city. London is fetched automatically
 
 An overview of saved articles, videos and events, and 稍后读. Saved items stay in your browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
 
-<img src="assets/screenshots/board-mine-full.en.jpg" width="100%" alt="Overview: counts of all four, upcoming events; Further down: saved videos and your analyses; Long press: unsave">
+<img src="assets/screenshots/board-mine-v2.en.jpg" width="100%" alt="Overview: counts of all three, upcoming events; Further down: saved videos and 稍后读; Long press: unsave">
 
 <a id="f8"></a>
 
