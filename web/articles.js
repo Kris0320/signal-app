@@ -237,6 +237,7 @@
     return `<span class="topic-marks topic-marks--${cells.length}">${cells.join("")}</span>`;
   }
   window.SignalTopicMarks = topicMarks;   // saved.js
+  window.SignalArtPic = (a, cls) => artHtml(a, cls, true);   // saved.js: 我的 shows the same pictures as the list
   // An icon on white (not a full-bleed picture) gets a light tint of its own main colour behind it, like WeChat's
   // service accounts (solid colour + icon), so the tile keeps its shape on a white page. Stored copies are on
   // Signal's own site, so their pixels can be read; an icon from elsewhere keeps the white.
@@ -442,16 +443,11 @@
   // The compact row used on the Saved page (same layout as before; only the picture follows the image ladder:
   // cover, author or account picture, platform icon, and the old tile only if none of them loads).
   function card(a, i, attr = "data-art") {
-    const p = tile(a);
     const promo = promoCount(a);
     const saved = isSaved(a);
-    const pics = [a.cover, a.avatar, LOGOS[a.platform]].filter(Boolean);
-    const tileInner = esc(p.short);
-    const thumb = a.topic   // a topic card: its sources' marks, as in the Articles list
-      ? `<span class="event-card__thumb art-art--topic" aria-hidden="true">${topicMarks(a)}</span>`
-      : pics.length
-      ? `<span class="event-card__thumb event-card__thumb--img${pics[0] === LOGOS[a.platform] ? " art-thumb--logo" : ""}"><img src="${esc(pics[0])}" alt="" loading="lazy" referrerpolicy="${refPolicy(pics[0])}" data-next="${esc(pics.slice(1).join(" "))}" data-logo="${esc(LOGOS[a.platform] || "")}" data-tile="${tileInner}" data-cls="${p.cls}" onerror="const n=this.dataset.next.split(' ').filter(Boolean);const t=this.parentElement;if(n.length){this.dataset.next=n.slice(1).join(' ');this.referrerPolicy=/qpic|qlogo|twimg/.test(n[0])?'no-referrer':'strict-origin-when-cross-origin';t.classList.toggle('art-thumb--logo',n[0]===this.dataset.logo);this.src=n[0];}else{t.className='event-card__thumb '+this.dataset.cls;t.textContent=this.dataset.tile;}"></span>`
-      : `<span class="event-card__thumb ${p.cls}">${tileInner}</span>`;
+    // The same picture as in the Articles list (artHtml: placed by shape and edge colour, topic marks, the tile),
+    // only smaller, so a saved article looks the same here as there.
+    const thumb = artHtml(a, "event-card__thumb art-saved__art", true);
     return `<article class="event-card art-card" ${attr}="${i}">
       ${thumb}
       <div class="event-card__body">

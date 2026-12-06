@@ -145,7 +145,7 @@
         <span class="mh-ev__body"><b>${esc(ev.title)}</b><small>${esc([ev.city, ev.venue].filter(Boolean).join(" · ").slice(0, 40))}</small></span></button>`;
     }).join("");
     const artCards = savedArts.slice(0, 8).map(a => `<button class="mh-card" data-saved-art="${esc(window.SignalIds.article(a))}">
-        <span class="mh-card__pic">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mh-card__tile',textContent:${JSON.stringify((a.publisher || "Signal").slice(0, 14)).replace(/"/g, "&quot;")}}))">` : COVER_TILE(a)}</span>
+        <span class="mh-card__pic">${window.SignalArtPic ? window.SignalArtPic(a, "mh-card__art") : COVER_TILE(a)}</span>
         <b>${esc(a.title)}</b><small>${esc(a.publisher || "")}</small></button>`).join("");
     const vidCards = savedVids.slice(0, 8).map(v => `<button class="mh-card mh-card--video" data-saved-video="${esc(window.SignalIds.video(v))}">
         <span class="mh-card__pic">${v.youtube ? `<img src="${esc(ytCover(v))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="mh-card__tile">B 站</span>`}</span>
