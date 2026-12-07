@@ -701,7 +701,10 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
    text reads as well as on the plain gradient. */
 .psheet > :not(.psheet__bg) { position: relative; z-index: 1; }
 .psheet__bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.5s ease;
-  background: #111 center / cover no-repeat; }
+  background: #111 center / cover no-repeat; background-image: var(--bg-tall, none); }
+/* Wider than tall (iPad landscape, a computer): a 16:9 copy of the photo (owner, 2026-12-07: the tall one stretched
+   3 to 4 times and blurred). A reader's own picture has only the one. */
+@media (min-aspect-ratio: 1/1) { .psheet__bg { background-image: var(--bg-wide, var(--bg-tall, none)); } }
 .psheet:not([data-bg="plain"]) .psheet__bg { opacity: 1; }
 .psheet__bg::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.45) 72%, rgba(0, 0, 0, 0.66) 100%); }
