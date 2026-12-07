@@ -2422,8 +2422,12 @@
     try { localStorage.setItem("signal.pbg.v1", v); } catch {}
     if (!sheet) return;
     sheet.dataset.bg = v;
-    const url = PHOTOS[v] ? `assets/bg/${v}.jpg` : v === "mine" ? mine() : "";
-    sheet.querySelector(".psheet__bg").style.backgroundImage = url ? `url("${url}")` : "";
+    // Full addresses: a url() in a custom property is read against the stylesheet's folder (web/), not the page.
+    const abs = path => new URL(path, document.baseURI).href;
+    const url = PHOTOS[v] ? abs(`assets/bg/${v}.jpg`) : v === "mine" ? mine() : "";
+    const bg = sheet.querySelector(".psheet__bg");
+    bg.style.setProperty("--bg-tall", url ? `url("${url}")` : "none");
+    if (PHOTOS[v]) bg.style.setProperty("--bg-wide", `url("${abs(`assets/bg/wide/${v}.jpg`)}")`); else bg.style.removeProperty("--bg-wide");
     const b = sheet.querySelector('[data-p="bg"]');
     b.textContent = sceneName(v);
     b.setAttribute("aria-label", `背景：${sceneName(v)}，点一下换`);
