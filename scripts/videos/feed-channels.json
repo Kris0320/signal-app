@@ -1,0 +1,17 @@
+{
+  "note": "YouTube channels for the Videos tab's 最新 layer: the latest first-hand AI videos, shown at once and played with YouTube's own player; an evidence card only when asked. Approved by the owner on 2026-12-07; do not add a channel without asking. Read through YouTube's public channel feeds (no key). Mixed channels need a filter for short or non-AI videos.",
+  "approved": "2026-12-07",
+  "channels": [
+    { "name": "Anthropic", "group": "lab", "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA" },
+    { "name": "OpenAI", "group": "lab", "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A", "note": "many customer stories and short promos" },
+    { "name": "Google DeepMind", "group": "lab", "channel_id": "UCP7jMXSY2xbc3KCAE0MHQ-A" },
+    { "name": "AI at Meta", "group": "lab", "channel_id": "UC5qxlwEKM7-5YZudb24l0bg" },
+    { "name": "Bloomberg Tech", "group": "news", "channel_id": "UCrM7B7SL_g1edFOnmj-SDKg", "note": "mixed tech news; keep AI items" },
+    { "name": "Dwarkesh Patel", "group": "interview", "channel_id": "UCXl4i9dYBrFOabk0xGmbkRA" },
+    { "name": "No Priors", "group": "interview", "channel_id": "UCSI7h9hydQ40K5MJHnCrQvw" },
+    { "name": "Latent Space", "group": "interview", "channel_id": "UCvi5jNRoRVm436TVAXet1kQ" },
+    { "name": "Sequoia Capital", "group": "interview", "channel_id": "UCWrF0oN6unbXrWsTN7RctTw", "note": "Training Data episodes" },
+    { "name": "Cognitive Revolution", "group": "interview", "channel_id": "UCjNRVMBVI30Sak_p6HRWhIA" },
+    { "name": "AI Engineer", "group": "talk", "channel_id": "UCLKPca3kwwd-B59HNr-_lvA", "note": "judge each talk, not the channel" }
+  ]
+}
