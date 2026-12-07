@@ -1,0 +1,38 @@
+# Prepare guides for new 最新 videos (owner, 2026-12-07): Gemini needs one to several minutes per video, so this asks
+# the live site for the guides of the newest videos ahead of time; a reader then gets them at once. A guide that is
+# already kept comes back in a second and costs nothing; at most 4 new ones are made per run. Nothing is committed.
+name: Prepare video guides
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-video-guides
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Ask for the newest guides
+        run: |
+          set -u
+          site="https://signal.wuqihang.com"
+          ids=$(curl -sf -m 30 "$site/api/feed" | python3 -c 'import json,sys; print(" ".join(v["id"] for v in json.load(sys.stdin)["videos"][:15]))') || { echo "feed unavailable"; exit 0; }
+          made=0
+          for id in $ids; do
+            [ "$made" -ge 4 ] && break
+            last=$(curl -s -N -m 295 "$site/api/videoguide?id=$id" | tail -n 1)
+            case "$last" in
+              *'"kept":true'*) echo "$id kept" ;;
+              *'"done":true'*) echo "$id made"; made=$((made + 1)) ;;
+              *) echo "$id not made: ${last:0:120}"; made=$((made + 1)) ;;
+            esac
+          done
+          echo "new guides this run: $made"
