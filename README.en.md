@@ -64,7 +64,7 @@ The Chinese guide or the English original, read aloud in a natural voice (Google
 
 **精选 (picks)**: one video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up with the video still in view.
 
-<img src="assets/screenshots/board-video.en.jpg" width="100%" alt="Video mode: plays in place, the bar split by chapter; Picture mode: pictures with the guide read aloud; The evidence card pulled up, the video still above">
+<img src="assets/screenshots/board-video-e1904a04.en.jpg" width="100%" alt="最新: the newest videos from first-hand AI channels; a Chinese guide with timed points; 精选 picture mode with the guide read aloud; the evidence card pulled up under the video">
 
 <a id="f5"></a>
 
