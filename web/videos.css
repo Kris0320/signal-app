@@ -369,7 +369,7 @@
 .vl-guide h3 { margin: 18px 0 8px; font-size: 15px; color: #fff; }
 .vl-guide h3 span { margin-left: 6px; font-size: 12px; font-weight: 400; color: #8A8A95; }
 .vl-guide p { margin: 0 0 8px; font-size: 15px; line-height: 1.65; color: #D8D8DE; }
-.vl-guide .vl-guide__go { height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: #fff; color: #111114; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.vl-player .vl-guide__go { height: 38px; padding: 0 18px; border: 0; border-radius: 20px; background: #fff; color: #111114; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .vl-guide .vl-guide__note { margin-top: 10px; font-size: 12.5px; color: #6E6E78; }
 .vl-guide .vl-guide__err { color: #F2A99A; }
 .vl-guide__busy { display: flex; align-items: center; gap: 10px; }
@@ -381,3 +381,23 @@
 .vl-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .vl-points li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.6; color: #D8D8DE; }
 .vl-guide .vl-t { padding: 1px 7px; border: 0; border-radius: 6px; background: rgba(201, 184, 255, 0.14); color: #C9B8FF; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; }
+
+/* 最新 player (owner, 2026-12-07): the guide button sits on the channel row, right-aligned, like YouTube's Subscribe;
+   the guide below lines up with the video. */
+.vl-info { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "title title" "meta act"; align-items: center; column-gap: 12px; }
+.vl-info h2 { grid-area: title; }
+.vl-info .vl-meta { grid-area: meta; margin: 6px 0 0; }
+.vl-info .vl-guide__go { grid-area: act; margin-top: 6px; }
+.vl-meta a { color: #C9B8FF; text-decoration: none; }
+.vl-guide { padding-top: 4px; }
+@media (min-width: 768px) { .vl-player .vl-guide { width: min(100%, 960px); margin-inline: auto; box-sizing: border-box; } }
+.vl-live h3:first-child, .vl-guide > h3:first-child { margin-top: 10px; }
+/* The article guide's steps (.gp, articles.css) on the dark player */
+.vl-guide .gp { margin: 10px 0 6px; }
+.vl-guide .gp__steps li { color: #6E6E78; }
+.vl-guide .gp__steps li i { border-color: #3A3A44; }
+.vl-guide .gp__steps li.is-on, .vl-guide .gp__steps li.is-done { color: #D8D8DE; }
+.vl-guide .gp__steps li.is-on .gp__t { background: linear-gradient(90deg, #D8D8DE 0%, #D8D8DE 35%, #fff 50%, #D8D8DE 65%, #D8D8DE 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.vl-guide .gp__steps li.is-on i { background: conic-gradient(from 0deg, transparent 0deg, rgba(201, 184, 255, 0.15) 60deg, #C9B8FF 330deg, transparent 331deg); }
+.vl-guide .gp__steps li.is-done i { background-color: #6A3DFF; }
+.vl-guide .gp__steps li small, .vl-guide .gp__leave { color: #6E6E78; }
