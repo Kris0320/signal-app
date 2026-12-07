@@ -60,7 +60,9 @@ The Chinese guide or the English original, read aloud in a natural voice (Google
 
 ### 4. Videos: picture mode or video
 
-One video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up with the video still in view.
+**最新 (latest)**: the last three weeks of videos from 11 first-hand AI channels (Anthropic, OpenAI, Google DeepMind, Bloomberg Tech, Dwarkesh Patel and more), there at once and played in YouTube's own player. 生成中文导读 has Gemini watch the video and write a few sentences and timed points, shown as they are written; tap a time to jump there. With no transcript to check against, it is marked as an AI summary, not an evidence card. Guides for new videos are prepared every hour; a video can be kept in 稍后读.
+
+**精选 (picks)**: one video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up with the video still in view.
 
 <img src="assets/screenshots/board-video.en.jpg" width="100%" alt="Video mode: plays in place, the bar split by chapter; Picture mode: pictures with the guide read aloud; The evidence card pulled up, the video still above">
 
@@ -93,7 +95,7 @@ AI events by country (China, UK, US), then city. London is fetched automatically
 
 An overview of saved articles, videos and events, and 稍后读. Saved items stay in your browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
 
-<img src="assets/screenshots/board-mine-v3.en.jpg" width="100%" alt="At first: nothing saved yet, each part says how to start; With saved items: long press to unsave; Further down: saved videos and 稍后读">
+<img src="assets/screenshots/board-mine-v4.en.jpg" width="100%" alt="At first: nothing saved yet; with saved items: counts on top, 稍后读 holds articles and videos; tap a count: the saved list">
 
 <a id="f8"></a>
 

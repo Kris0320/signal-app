@@ -483,7 +483,7 @@
   const shortUrl = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + (x.pathname.length > 1 ? x.pathname : ""); } catch { return u; } };
   // A synced item: a card once its guide is made; until then the saved link (owner, 2026-12-06: save first, analyse
   // when asked), or one being analysed, or one that could not be.
-  const siteOf = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  const siteOf = u => { try { const h = new URL(u).hostname.replace(/^www\./, ""); return /(^|\.)youtube\.com$|^youtu\.be$/.test(h) ? "YouTube" : h; } catch { return ""; } };
   const fromSync = it => it.status === "done" && it.card
     ? { ...it.card, made: it.added, syncId: it.id }
     : { url: it.url, title: it.title || shortUrl(it.url), platform: it.site || siteOf(it.url), made: it.added, syncId: it.id,
@@ -640,6 +640,28 @@
       dispatchEvent(new Event("signal:adhoc"));
     });
   }
+  // A 最新 video in 稍后读 (owner, 2026-12-07): saved from its player, or kept once its guide was asked for. Stored
+  // like any saved link (the owner's devices: api/saved.js, synced; others: this browser), opened in the video player.
+  const ytId = u => (String(u || "").match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/) || [])[1] || "";
+  const ytUrl = id => `https://www.youtube.com/watch?v=${id}`;
+  async function saveVideo({ id, title, channel }, quiet = false) {
+    const url = ytUrl(id);
+    if (recentCards().some(c => c.url === url)) return true;
+    const said = () => { dispatchEvent(new Event("signal:adhoc")); if (!quiet) notice("已存进「稍后读」", "去看看", () => document.querySelector('.nav-btn[data-nav="saved"]')?.click()); };
+    if (syncOn) {
+      try {
+        const r = await syncFetch("POST", { url, title, source: "video" });
+        const j = await r.json().catch(() => ({}));
+        if (!j.item) return false;
+        synced = [j.item, ...synced.filter(x => x.id !== j.item.id)];
+        said(); return true;
+      } catch { return false; }
+    }
+    const l = localCards().filter(c => c.url !== url);
+    l.unshift({ url, title: title || "YouTube 视频", platform: channel || "YouTube", saved: true, state: "saved", made: Date.now() });
+    try { localStorage.setItem(ADHOC_STORE, JSON.stringify(l.slice(0, ADHOC_MAX))); } catch {}
+    said(); return true;
+  }
   const setLocal = (url, patch) => {
     const m = localCards().map(c => (c.url === url ? { ...c, ...patch } : c));
     try { localStorage.setItem(ADHOC_STORE, JSON.stringify(m)); } catch {}
@@ -791,6 +813,7 @@
     openArticle(i);
   }
   // A notice with one button, for when the panel was closed while the card was being made.
+  window.SignalNotice = (...a) => notice(...a);   // videos.js: the same notice for a finished video guide
   function notice(text, label, act, ms = 9000, closable = false) {
     let n = document.querySelector(".atoast");
     if (!n) {
@@ -2468,10 +2491,14 @@
       if (!data) data = await load();
       const c = recentCards().find(x => x.url === url);
       if (!c) return;
+      if (ytId(url)) { window.SignalVideos?.openSaved?.({ id: ytId(url), title: c.title, channel: c.platform }); return; }
       returnTo = "saved";
       openCard(c);
     },
     dropRecent: dropCard,
+    saveVideo,
+    hasVideo: id => recentCards().some(c => c.url === ytUrl(id)),
+    dropVideo: id => dropCard(ytUrl(id)),
     // Opens over whatever page asked (owner, 2026-12-06: from 我的 it used to jump to the Articles tab first). The
     // drawer is at the app level; a finished card still opens on the article page.
     async paste() { if (!data) data = await load(); openPaste(); },
