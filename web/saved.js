@@ -189,7 +189,9 @@
           <div class="drawer__handle" aria-hidden="true"></div>
           <div class="mh-savesheet__head"><button class="icon-btn mh-savesheet__back" data-save-back aria-label="返回" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>一键存进 Signal</b>
             <button class="icon-btn" data-save-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-          <p class="mh-savesheet__lead">在别处看到好文章，一下就能存进来，Signal 会生成导读和证据卡。不需要账号，卡片只存在这台设备上。</p>
+          <p class="mh-savesheet__lead">${window.SignalArticles?.synced?.()
+            ? "在别处看到好文章，一下就存进「稍后读」，在你的设备之间同步；想读时再生成导读。"
+            : "在别处看到好文章，点一下就打开 Signal，生成导读和证据卡。不需要账号，只存在这台设备上。"}</p>
           <div class="seg mh-savesheet__tabs" role="tablist"><i class="seg__knob" aria-hidden="true"></i>
             <button role="tab" data-save-tab="pc">电脑</button><button role="tab" data-save-tab="ios">iPhone</button></div>
           <div class="mh-savesheet__pane" data-save-pane="pc">
