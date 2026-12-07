@@ -47,25 +47,5 @@
       "name": "Anthropic engineering",
       "url": "https://www.anthropic.com/engineering"
     }
-  ],
-  "youtube": [
-    {
-      "name": "Anthropic",
-      "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA"
-    },
-    {
-      "name": "Google DeepMind",
-      "channel_id": "UCP7jMXSY2xbc3KCAE0MHQ-A"
-    },
-    {
-      "name": "AI Engineer",
-      "channel_id": "UCLKPca3kwwd-B59HNr-_lvA",
-      "note": "judge each talk, not the channel"
-    },
-    {
-      "name": "OpenAI",
-      "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
-      "note": "skip short product promos"
-    }
   ]
 }

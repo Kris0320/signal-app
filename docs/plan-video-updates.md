@@ -14,7 +14,7 @@
 
 **怎么发现新视频**：每个 YouTube 频道都有公开的 RSS（`https://www.youtube.com/feeds/videos.xml?channel_id=…`），列出最近 15 条，带标题、发布时间和简介。云端用 `curl` 就能读，和现在读博客 RSS 一样，不需要浏览器，也不需要 API key。这一步可以直接放进每日任务。
 
-**候选频道**（只是建议，**负责人批准之前一个都不加**，批准后写进 `scripts/daily/sources.json` 的新字段 `youtube`）：
+**候选频道**（只是建议，**负责人批准之前一个都不加**，批准后写进 `scripts/daily/sources.json` 的新字段 `youtube`；2026-12-07 起改为和「视频 · 最新」共用 `scripts/videos/feed-channels.json` 的 11 个频道）：
 
 | 类别 | 频道 | 说明 |
 |---|---|---|
