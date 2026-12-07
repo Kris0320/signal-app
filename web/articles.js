@@ -534,13 +534,16 @@
   const gpHtml = skeleton => `<div class="gp" aria-live="polite"><ol class="gp__steps">${GP_STEPS.map(t => `<li><i></i><span class="gp__t">${t}</span><small></small></li>`).join("")}<li class="gp__leave"><span></span><span>可以先离开，好了会提醒你</span></li></ol>${
     skeleton ? `<div class="gp__skel" aria-hidden="true"><b></b><b></b><b></b><b class="is-short"></b><b class="is-gap"></b><b></b><b class="is-short"></b></div>` : ""}</div>`;
   const peeked = new Map();   // url -> { words, sections } or null, for this visit
+  const peekTitles = new Map();   // url -> the article's own title, as the reader-mode fetch found it
   async function peekArticle(url) {
     if (peeked.has(url)) return peeked.get(url);
     let info = null;
     try {
       const r = await fetch(`/api/fulltext?url=${encodeURIComponent(url)}&own=1`, { headers: readKey() ? { "X-Signal-Key": readKey() } : {} });
       if (r.ok) {
-        const doc = new DOMParser().parseFromString((await r.json()).html || "", "text/html").body;
+        const j = await r.json();
+        if (j.title) peekTitles.set(url, j.title);
+        const doc = new DOMParser().parseFromString(j.html || "", "text/html").body;
         const text = doc.textContent || "";
         const words = (text.match(/[A-Za-z0-9'’-]+/g) || []).length + Math.round((text.match(/[㐀-鿿]/g) || []).length / 2);
         if (words > 50) info = { words: Math.round(words / 100) * 100 || words, sections: doc.querySelectorAll("h2, h3").length };
@@ -590,9 +593,81 @@
   }
   const guideStarted = new Map();   // url -> when its guide was asked for, so the page can come back to the same progress
   // Make the guide for a saved link (owner's devices), when asked. The card is kept on the server with the link.
+  // Save a pasted link without analysing it (owner, 2026-12-07): like the extension's button, the link goes to
+  // 稍后读 and the guide is made when asked. The owner's devices keep it on the server (api/saved.js, synced);
+  // anyone else keeps it in this browser only. Nothing is sent to a model.
+  async function saveLink(raw) {
+    const url = String(raw || "").trim();
+    if (!/^https?:\/\/\S+\.\S+/.test(url)) { paste.state.textContent = "请粘贴一个以 http 或 https 开头的完整链接。"; return; }
+    const seen = recentCards().find(c => c.url === url);
+    const done = () => {
+      paste.input.value = ""; paste.state.textContent = "";
+      paste.box.classList.add("hidden"); paste.back.classList.add("hidden");
+      dispatchEvent(new Event("signal:adhoc"));
+      notice("已存进「稍后读」", "去看看", () => document.querySelector('.nav-btn[data-nav="saved"]')?.click());
+    };
+    if (seen) { paste.state.textContent = "这篇已经在「稍后读」里了。"; return; }
+    if (syncOn) {
+      try {
+        const r = await syncFetch("POST", { url, source: "paste" });
+        const j = await r.json().catch(() => ({}));
+        if (!j.item) { paste.state.textContent = "没能存进来，稍后再试"; return; }
+        synced = [j.item, ...synced.filter(x => x.id !== j.item.id)];
+        done();
+      } catch { paste.state.textContent = "网络出错，没能存进来"; }
+      return;
+    }
+    const l = localCards().filter(c => c.url !== url);
+    l.unshift({ url, title: shortUrl(url), platform: siteOf(url), saved: true, state: "saved", made: Date.now() });
+    try { localStorage.setItem(ADHOC_STORE, JSON.stringify(l.slice(0, ADHOC_MAX))); } catch {}
+    done();
+    // Its own title, when the reader-mode fetch finds one (the same fetch the progress steps use later).
+    peekArticle(url).then(() => {
+      const t = peekTitles.get(url);
+      if (!t) return;
+      const m = localCards().map(c => (c.url === url && c.saved ? { ...c, title: t } : c));
+      try { localStorage.setItem(ADHOC_STORE, JSON.stringify(m)); } catch {}
+      dispatchEvent(new Event("signal:adhoc"));
+    });
+  }
+  const setLocal = (url, patch) => {
+    const m = localCards().map(c => (c.url === url ? { ...c, ...patch } : c));
+    try { localStorage.setItem(ADHOC_STORE, JSON.stringify(m)); } catch {}
+  };
+  // The guide for a link saved on this device only (visitors, guest keys): made by api/analyze.js as in the paste
+  // panel, then kept in place of the bare link.
+  async function analyseLocal(url) {
+    const it = localCards().find(c => c.url === url && c.saved);
+    if (!it || it.state === "pending") return;
+    setLocal(url, { state: "pending", problem: "" });
+    dispatchEvent(new Event("signal:adhoc"));
+    guideStarted.set(url, Date.now());
+    if (current?.saved && current.url === url) { current.state = "pending"; current.problem = ""; $("#article-evidence").innerHTML = savedBlock(current); showGuideProgress(url, guideStarted.get(url)); }
+    let problem = "";
+    try {
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...(readKey() ? { "X-Signal-Key": readKey() } : {}) },
+        body: JSON.stringify({ url }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        keepCard({ ...json, made: it.made });
+        if (current?.saved && current.url === url) openCard(json);
+        else notice("导读已生成", "查看", () => openCard(json));
+        return;
+      }
+      problem = plainError(json.error || `出错了（${res.status}）`);
+    } catch { problem = "网络出错"; }
+    setLocal(url, { state: "error", problem });
+    if (current?.saved && current.url === url) { current.state = "error"; current.problem = problem; $("#article-evidence").innerHTML = savedBlock(current); }
+    else toast(problem);
+    dispatchEvent(new Event("signal:adhoc"));
+  }
   async function analyseSaved(url) {
     const it = synced.find(x => x.url === url);
-    if (!it || it.status === "pending") return;
+    if (!it) return analyseLocal(url);
+    if (it.status === "pending") return;
     it.status = "pending";
     dispatchEvent(new Event("signal:adhoc"));
     guideStarted.set(url, Date.now());
@@ -641,17 +716,20 @@
     const host = document.querySelector(".device");
     host.insertAdjacentHTML("beforeend", `
       <div class="drawer-backdrop hidden" data-paste-back></div>
-      <div class="drawer paste hidden" role="dialog" aria-label="分析一篇文章">
+      <div class="drawer paste hidden" role="dialog" aria-label="添加一篇文章">
         <div class="drawer__handle"></div>
-        <div class="paste__head"><b>分析一篇文章</b>
+        <div class="paste__head"><b>添加一篇文章</b>
           <button class="icon-btn" data-paste-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
-        <p class="paste__hint">粘贴任意一篇文章的链接，按 Signal 的规则生成导读和证据卡，大约要一分钟；生成的文章在「我的 · 稍后读」里。卡片由 AI 即时生成，不经挑选和人工审核。</p>
+        <p class="paste__hint">粘贴任意一篇文章的链接：先存进「我的 · 稍后读」，想读时再生成导读；也可以现在就生成，约一分钟。导读由 AI 即时生成，不经人工审核。</p>
         <form class="paste__form" novalidate>
           <input id="paste-url" type="url" inputmode="url" enterkeyhint="go" placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false">
-          <button class="paste__go" type="submit">生成导读</button>
+          <div class="paste__acts">
+            <button class="paste__save" type="button" data-paste-save>存进稍后读</button>
+            <button class="paste__go" type="submit">生成导读</button>
+          </div>
         </form>
-        <p class="paste__more">以后在浏览器里看到好文章，也能一键存进来 · <button type="button" data-paste-setup>怎么设置<i class="chev" aria-hidden="true"></i></button></p>
+        <p class="paste__more">在浏览器里看到好文章，也能一键存 · <button type="button" data-paste-setup>怎么设置<i class="chev" aria-hidden="true"></i></button></p>
         <div class="paste__gp hidden"></div>
         <p class="paste__state" aria-live="polite"></p>
       </div>`);
@@ -666,6 +744,7 @@
     host.querySelector("[data-paste-close]").addEventListener("click", close);
     host.querySelector("[data-paste-setup]").addEventListener("click", () => { close(); window.SignalSaveGuide?.(); });
     host.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
+    host.querySelector("[data-paste-save]").addEventListener("click", () => saveLink(paste.input.value));
     return paste;
   }
   function openPaste() {
