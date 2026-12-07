@@ -960,3 +960,7 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 /* 稍后读 marks: violet while a guide is being made (the grey and green states are above) */
 .saved-analysis__mark.is-busy, .mh-an__mark.is-busy { background: var(--primary-container, #EFEAFF); color: var(--primary); }
 .mh-gear[hidden] { display: none; }
+
+/* 稍后读 marks a size up (owner, 2026-12-07: 18 px looked too small) */
+.saved-analysis__mark svg { width: 26px; height: 26px; }
+.mh-an__mark svg { width: 22px; height: 22px; }
