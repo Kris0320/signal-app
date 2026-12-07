@@ -177,7 +177,8 @@
   // On the page it is one quiet line; the how-to opens in a bottom sheet, one device at a time.
   const saveGuide = () => `<button class="mh-savelink" data-save-guide>从浏览器或手机一键存<i class="chev" aria-hidden="true"></i></button>`;
   let saveSheet = null;
-  function openSaveGuide() {
+  // From the paste panel the sheet gets a back arrow to that panel (owner, 2026-12-07); ✕ still closes both.
+  function openSaveGuide(onBack) {
     const device = document.querySelector(".device");
     if (!saveSheet) {
       const base = `${location.origin}/#paste=`;
@@ -186,7 +187,7 @@
         <div class="drawer-backdrop hidden" data-save-close></div>
         <aside class="drawer drawer--tall mh-savesheet hidden" role="dialog" aria-label="一键存进 Signal">
           <div class="drawer__handle" aria-hidden="true"></div>
-          <div class="mh-savesheet__head"><b>一键存进 Signal</b>
+          <div class="mh-savesheet__head"><button class="icon-btn mh-savesheet__back" data-save-back aria-label="返回" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>一键存进 Signal</b>
             <button class="icon-btn" data-save-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
           <p class="mh-savesheet__lead">在别处看到好文章，一下就能存进来，Signal 会生成导读和证据卡。不需要账号，卡片只存在这台设备上。</p>
           <div class="mh-savesheet__tabs" role="tablist">
@@ -218,6 +219,7 @@
       addEventListener("keydown", e => { if (e.key === "Escape" && !saveSheet.box.classList.contains("hidden")) close(); });
       [saveSheet.box, saveSheet.back].forEach(el => el.addEventListener("click", e => {
         if (e.target.closest("[data-save-close]")) return close();
+        if (e.target.closest("[data-save-back]")) { close(); return saveSheet.onBack?.(); }
         const t = e.target.closest("[data-save-tab]");
         if (t) return tab(t.dataset.saveTab);
         const bm = e.target.closest("[data-bookmarklet]");
@@ -229,11 +231,13 @@
       }));
       tab(/iPhone|iPad|iPod/.test(navigator.userAgent) ? "ios" : "pc");
     }
+    saveSheet.onBack = onBack || null;
+    saveSheet.box.querySelector("[data-save-back]").hidden = !onBack;
     saveSheet.back.classList.remove("hidden");
     requestAnimationFrame(() => saveSheet.box.classList.remove("hidden"));
   }
 
-  window.SignalSaveGuide = () => openSaveGuide();
+  window.SignalSaveGuide = onBack => openSaveGuide(onBack);
   function render() {
     const atHome = kind === "home";
     screen.classList.toggle("is-home", atHome);

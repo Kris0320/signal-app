@@ -596,6 +596,7 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
   font-size: 14px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
 .atoast.is-on { opacity: 1; transform: none; pointer-events: auto; }
 .atoast span { flex: 1; min-width: 0; }
+.atoast button.atoast__x { width: 34px; padding: 0; margin-left: -4px; display: inline-flex; align-items: center; justify-content: center; background: none; color: rgba(255, 255, 255, 0.75); }
 .atoast button { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 17px; background: #fff; color: #111114; font: inherit;
   font-size: 14px; font-weight: 600; cursor: pointer; }
 .saved-analysis__mark { display: flex; align-items: center; justify-content: center; background: var(--primary-container, #EFEAFF);
@@ -817,7 +818,9 @@ span.tc-lead__mark { background: var(--surface-container-high); }
 .mh-savelink { display: block; margin: 12px 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--on-surface-variant); cursor: pointer; }
 .mh-savesheet { font-size: 14.5px; line-height: 1.65; color: var(--on-surface-variant); }
 .mh-savesheet__head { display: flex; align-items: center; justify-content: space-between; }
-.mh-savesheet__head b { font-size: 18px; color: var(--on-surface); }
+.mh-savesheet__head b { flex: 1; font-size: 18px; color: var(--on-surface); }
+.mh-savesheet__back { margin: 0 4px 0 -10px; }
+.mh-savesheet__back[hidden] { display: none; }
 .mh-savesheet__lead { margin: 4px 0 14px; }
 .mh-savesheet__tabs { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface-container); margin-bottom: 12px; }
 .mh-savesheet__tabs button { border: 0; background: none; font: inherit; font-size: 14px; padding: 5px 16px; border-radius: 999px; color: var(--on-surface-variant); cursor: pointer; }
