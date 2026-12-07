@@ -11,8 +11,28 @@ import { dailyLimit } from "../lib/article.js";
 
 const DAILY = 20;
 const overLimit = dailyLimit("videoguide", DAILY);
-// Tried in order; a model this key cannot use (404) or that is busy (429, 503) passes to the next.
-const MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []).concat(["gemini-3-flash", "gemini-2.5-flash", "gemini-2.0-flash"]);
+// Which models: GEMINI_MODEL if set, else the Flash models this key can use, newest first (asked from Google once
+// per instance, since names change: the first guesses, gemini-3-flash / 2.5 / 2.0, all answered 404 on 2026-12-07).
+// A model that is busy (429, 503) or not open to the key (404) passes to the next.
+let modelList = null;
+async function models() {
+  if (process.env.GEMINI_MODEL) return [process.env.GEMINI_MODEL];
+  if (modelList) return modelList;
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": process.env.GEMINI_API_KEY } });
+    const j = await r.json();
+    const ver = n => (n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, "0"])[1];
+    modelList = (j.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+      .map(m => m.name.replace(/^models\//, ""))
+      .filter(n => /^gemini-[\d.]+-flash(-preview[\w-]*)?$/.test(n) || /^gemini-flash-latest$/.test(n))
+      .sort((a, b) => (/latest/.test(a) ? 99 : +ver(a)) < (/latest/.test(b) ? 99 : +ver(b)) ? 1 : -1)
+      .slice(0, 4);
+    console.log("videoguide models", modelList.join(", "));
+  } catch (e) { console.log("videoguide models list failed", String(e.message || e)); modelList = []; }
+  if (!modelList.length) modelList = ["gemini-flash-latest", "gemini-2.5-flash"];
+  return modelList;
+}
 
 const PROMPT = `你为 Signal 写一条视频的中文导读。Signal 帮中文读者在花时间看一条英文视频之前，先知道它讲了什么。
 规则：
@@ -61,7 +81,7 @@ export default async function handler(req, res) {
   if (!v) return send(res, 404, { error: "只能为「最新」里的视频生成导读" });
   if (overLimit(req)) return send(res, 429, { error: `每台设备每天最多生成 ${DAILY} 条视频导读，明天再来` });
   let last = null;
-  for (const model of MODELS) {
+  for (const model of await models()) {
     const got = await ask(model, id);
     if (got.card) {
       const c = got.card;
