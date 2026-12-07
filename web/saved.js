@@ -135,7 +135,9 @@
     const upcoming = evs.filter(ev => new Date(ev.date) >= now);
     const ans = window.SignalArticles?.recent?.() || [];
     // Two kinds of things (owner, 2026-12-06): 收藏, what you bookmarked in Signal, and 稍后读, what you brought in
-    // from elsewhere. The count tiles are only for 收藏, and only once there is something to count.
+    // from elsewhere. The count tiles are only for 收藏, and only once there is something to count. 我的 shows what
+    // asks for something (owner, 2026-12-07): the tiles open the saved lists (no more strips of saved cards), then
+    // 稍后读, then the coming events.
     const tiles = [["articles", "文章", savedArts.length], ["videos", "视频", savedVids.length], ["events", "活动", evs.length]]
       .map(([id, label, n]) => `<button class="mh-tile" data-saved-kind="${id}"><b>${n}</b><span>${label}</span></button>`).join("");
     const W = ["日", "一", "二", "三", "四", "五", "六"];
@@ -144,25 +146,17 @@
       return `<button class="mh-ev" data-home-event="${esc(ev.id)}"><span class="mh-ev__date"><small>${d.getMonth() + 1}月</small><b>${d.getDate()}</b><small>周${W[d.getDay()]}</small></span>
         <span class="mh-ev__body"><b>${esc(ev.title)}</b><small>${esc([ev.city, ev.venue].filter(Boolean).join(" · ").slice(0, 40))}</small></span></button>`;
     }).join("");
-    const artCards = savedArts.slice(0, 8).map(a => `<button class="mh-card" data-saved-art="${esc(window.SignalIds.article(a))}">
-        <span class="mh-card__pic">${window.SignalArtPic ? window.SignalArtPic(a, "mh-card__art") : COVER_TILE(a)}</span>
-        <b>${esc(a.title)}</b><small>${esc(a.publisher || "")}</small></button>`).join("");
-    const vidCards = savedVids.slice(0, 8).map(v => `<button class="mh-card mh-card--video" data-saved-video="${esc(window.SignalIds.video(v))}">
-        <span class="mh-card__pic">${v.youtube ? `<img src="${esc(ytCover(v))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="mh-card__tile">B 站</span>`}</span>
-        <b>${esc(v.title)}</b><small>${esc(v.publisher || "")}</small></button>`).join("");
     const anRows = ans.slice(0, 3).map(c => `<div class="mh-an-row"><button class="mh-an" data-saved-analysis="${esc(c.url)}">${tile(c, "mh-an__mark")}<span><b>${esc(c.title)}</b><small>${esc(c.platform || "")}${c.problem ? ` · 上次没能分析` : ""}</small></span></button>${c.saved ? guideBtn(c) : ""}</div>`).join("");
     const nothing = !savedArts.length && !savedVids.length && !evs.length;
     home.innerHTML = `
       ${nothing ? sec("", "收藏", 0, `<p class="mh-note">在文章、视频、活动上点书签，或者长按列表里的卡片，收藏会出现在这里。</p>`) : `<div class="mh-tiles mh-tiles--3">${tiles}</div>`}
       ${window.SignalReview?.pending?.() ? window.SignalReview.section() : ""}
-      ${upcoming.length ? sec("events", "接下来的活动", evs.length, `<div class="mh-evs">${evRows}</div>`) : ""}
-      ${savedArts.length ? sec("articles", "收藏的文章", savedArts.length, `<div class="mh-row">${artCards}</div>`) : ""}
-      ${savedVids.length ? sec("videos", "收藏的视频", savedVids.length, `<div class="mh-row">${vidCards}</div>`) : ""}
       ${sec(ans.length ? "analyses" : "", `稍后读${window.SignalArticles?.synced?.() ? `<span class="mh-sync" title="已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章">已同步</span>` : ""}`, ans.length,
         `${window.SignalArticles?.syncProblem?.() ? `<p class="mh-note mh-synced">同步没有连上：${esc(window.SignalArticles.syncProblem())}</p>` : ""}${anRows ? `<div class="mh-ans">${anRows}</div>` : `<p class="mh-note">在别处看到的文章存进来，想判断值不值得读时，Signal 帮你写导读和证据卡。<button class="mh-inline" data-save-guide>怎么从浏览器一键存<i class="chev" aria-hidden="true"></i></button></p>`}
         <div class="mh-actions">
           <button class="mh-cta mh-cta--soft" data-home-paste>${LINK_ICON.replace('width="18" height="18"', 'width="16" height="16"')}粘贴链接</button>
         </div>`)}
+      ${upcoming.length ? sec("events", "接下来的活动", evs.length, `<div class="mh-evs">${evRows}</div>`) : ""}
       ${window.SignalReview && !window.SignalReview.pending?.() ? window.SignalReview.section() : ""}
       <section class="mh-about">
         <h2>关于 Signal</h2>
