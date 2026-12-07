@@ -1240,8 +1240,17 @@
   const markDone = id => { const d = doneIds(); d.add(id); try { localStorage.setItem(GDONE, JSON.stringify([...d].slice(-300))); } catch {} };
   const busy = new Set();
   const badge = id => (busy.has(id) ? `<em class="vl-badge is-busy">导读生成中</em>` : doneIds().has(id) ? `<em class="vl-badge">有导读</em>` : "");
+  // Where YouTube's picture host is out of reach (mainland China, owner, 2026-12-07), a row shows a tile with the
+  // channel's name instead: no network needed. The first picture that fails or hangs (img-timeout.js) switches the
+  // rest of the list to tiles, so no one waits five seconds per row.
+  let ytPicsDown = false;
+  window.SignalYtDown = () => { if (ytPicsDown) return; ytPicsDown = true; latestBox.querySelectorAll(".vl-pic img").forEach(i => window.SignalVlTile(i)); };
+  const TILE_TONES = ["#2A2440", "#1F3340", "#3A2A30", "#22362C", "#38321F", "#2B2B3A"];
+  const tone = s => TILE_TONES[[...String(s)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % TILE_TONES.length];
+  window.SignalVlTile = img => { const p = img.parentElement; if (!p) return; p.classList.add("is-tile"); img.remove(); };
+  const latestPic = v => `<span class="vl-pic${ytPicsDown ? " is-tile" : ""}" style="--tone:${tone(v.channel)}"><span class="vl-pic__name">${esc(v.channel)}</span>${ytPicsDown ? "" : `<img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy" onerror="window.SignalVlTile(this);window.SignalYtDown()">`}</span>`;
   const latestRow = (v, k) => `<button class="vl-item" data-vl="${k}">
-      <span class="vl-pic"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"></span>
+      ${latestPic(v)}
       <span class="vl-text"><b>${esc(v.title)}</b><small>${esc(v.channel)} · ${esc(sinceText(v.published))}</small>${badge(v.id)}</span>
     </button>`;
   const refreshRows = () => { if (latest && !latestBox.hidden && latestBox.querySelector(".vl-list")) showLatest(); dispatchEvent(new Event("signal:adhoc")); };
