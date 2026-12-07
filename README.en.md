@@ -60,7 +60,7 @@ The Chinese guide or the English original, read aloud in a natural voice (Google
 
 ### 4. Videos: picture mode or video
 
-**最新 (latest)**: the last three weeks of videos from 11 first-hand AI channels (Anthropic, OpenAI, Google DeepMind, Bloomberg Tech, Dwarkesh Patel and more), there at once and played in YouTube's own player. 生成中文导读 has Gemini watch the video and write a few sentences and timed points, shown as they are written; tap a time to jump there. With no transcript to check against, it is marked as an AI summary, not an evidence card. Guides for new videos are prepared every hour; a video can be kept in 稍后看.
+**最新 (latest)**: the last three weeks of videos from 11 first-hand AI channels (Anthropic, OpenAI, Google DeepMind, Bloomberg Tech, Dwarkesh Patel and more), there at once and played in YouTube's own player. 生成中文导读 has Gemini watch the video and write a few sentences and timed points, shown as they are written; tap a time to jump there. With no transcript to check against, it is marked as an AI summary, not an evidence card. Guides for new videos are prepared every hour; the bookmark saves a video to 收藏, beside the 精选 ones.
 
 **精选 (picks)**: one video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up with the video still in view.
 

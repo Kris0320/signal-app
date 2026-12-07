@@ -43,6 +43,8 @@
   // Video rows follow the same image order: the video's own thumbnail (YouTube publishes one per video), then the
   // platform's icon (B 站 thumbnails need its API, which refuses scripted requests), then nothing.
   const VIDEO_LOGO = { bili: "https://www.bilibili.com/favicon.ico" };
+  // A 最新 video saved from its player (owner, 2026-12-07): shown from what the bookmark kept, not the site's data.
+  const fromMeta = s => (s.meta && /^yt:/.test(s.id) ? { youtube: s.id.slice(3), title: s.meta.title || "YouTube 视频", publisher: s.meta.channel || "" } : null);
   function videoCard(v, id) {
     const logo = v.bvid ? `<span class="art-row__thumb art-row__thumb--logo"><img src="${VIDEO_LOGO.bili}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></span>` : "";
     const thumb = v.youtube
@@ -128,7 +130,7 @@
     } else {
       const all = await window.SignalVideos.all();
       const byId = new Map(all.map(v => [window.SignalIds.video(v), v]));
-      host.innerHTML = saved.filter(s => byId.has(s.id)).map(s => videoCard(byId.get(s.id), s.id)).join("")
+      host.innerHTML = saved.map(s => [byId.get(s.id) || fromMeta(s), s.id]).filter(x => x[0]).map(([v, id]) => videoCard(v, id)).join("")
         || `<div class="empty"><p>收藏的视频已经不在本周的内容里了。</p></div>`;
     }
   }
@@ -155,7 +157,7 @@
     const artById = new Map(arts.map(a => [window.SignalIds.article(a), a]));
     const vidById = new Map(vids.map(v => [window.SignalIds.video(v), v]));
     const savedArts = window.SignalStore.list("articles").map(x => artById.get(x.id)).filter(Boolean);
-    const savedVids = window.SignalStore.list("videos").map(x => vidById.get(x.id)).filter(Boolean);
+    const savedVids = window.SignalStore.list("videos").map(x => vidById.get(x.id) || fromMeta(x)).filter(Boolean);
     const now = new Date(); now.setHours(0, 0, 0, 0);
     const evs = (window.SignalEvents?.saved?.() || []);
     const upcoming = evs.filter(ev => new Date(ev.date) >= now);

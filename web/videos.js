@@ -1210,7 +1210,10 @@
       if (!data) { data = await load(); data.videos = (data.videos || []).filter(v => v.kind !== "article"); render(); }
       return data.videos;
     },
-    open(id) {
+    async open(id) {
+      // A 最新 video in 收藏: its own player, from what the bookmark kept (back returns to 我的).
+      const meta = window.SignalStore?.get("videos", id)?.meta;
+      if (meta && indexOf(id) < 0 && (await this.all(), indexOf(id) < 0)) return openSaved({ id: id.replace(/^yt:/, ""), ...meta });
       pendingId = id;
       returnTo = "saved";
       document.querySelector('.nav-btn[data-nav="videos"]')?.click();
@@ -1258,7 +1261,10 @@
   }
   function openLatest(k) { const v = latest?.[k]; if (v) openVideo(v); }
   const BOOK = on => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></svg>`;
-  const laterBtn = id => { const on = !!window.SignalArticles?.hasVideo?.(id); return `<button class="vl-save${on ? " is-on" : ""}" data-vl-save aria-pressed="${on}" aria-label="${on ? "从稍后看移除" : "存进稍后看"}">${BOOK(on)}</button>`; };
+  // The bookmark on a 最新 video is 收藏, like on every other card (owner, 2026-12-07: one icon, one place); 稍后看 is
+  // for what a reader brings in from elsewhere. The entry keeps the title, channel and date, as 最新 changes daily.
+  const favId = id => `yt:${id}`;
+  const laterBtn = id => { const on = !!window.SignalStore?.has("videos", favId(id)); return `<button class="vl-save${on ? " is-on" : ""}" data-vl-save aria-pressed="${on}" aria-label="${on ? "取消收藏" : "收藏"}">${BOOK(on)}</button>`; };
   function openVideo(v, fromSaved = false) {
     closeLatest();
     latestPlayer = document.createElement("div");
@@ -1302,8 +1308,6 @@
     btn?.remove();
     const id = box.dataset.vlId, t0 = Date.now(), v = latestPlayer._v;
     busy.add(id);
-    // Asking for a guide keeps the video in 稍后看 (owner, 2026-12-07), so it can be found again.
-    window.SignalArticles?.saveVideo?.({ id, title: v?.title, channel: v?.channel }, true).then(() => { const b = latestPlayer?.querySelector("[data-vl-save]"); if (b && latestPlayer.dataset.id === id) b.outerHTML = laterBtn(id); });
     refreshRows();
     box.innerHTML = `<div class="gp"><ol class="gp__steps">${GSTEPS.map(t => `<li><i></i><span class="gp__t">${t}</span><small></small></li>`).join("")}
       <li class="gp__leave"><span></span><span>通常一到几分钟；先去看别的也行，回来时做好的会直接显示</span></li></ol></div>
@@ -1362,9 +1366,9 @@
     const sv = e.target.closest("[data-vl-save]");
     if (sv && latestPlayer) {
       const v = latestPlayer._v;
-      if (window.SignalArticles?.hasVideo?.(v.id)) window.SignalArticles.dropVideo(v.id);
-      else window.SignalArticles?.saveVideo?.(v);
-      setTimeout(() => { const b = latestPlayer?.querySelector("[data-vl-save]"); if (b) b.outerHTML = laterBtn(v.id); }, 300);
+      window.SignalStore?.toggle("videos", favId(v.id), { title: v.title, channel: v.channel, published: v.published || "" });
+      const b = latestPlayer.querySelector("[data-vl-save]");
+      if (b) b.outerHTML = laterBtn(v.id);
     }
   });
   function setTab(name, remember = true) {
