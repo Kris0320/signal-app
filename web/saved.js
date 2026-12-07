@@ -70,9 +70,17 @@
   // The tile says the state (owner, 2026-12-06): green with AI once there is a guide, grey with a link while it is
   // only saved; violet is left to the 生成导读 button, the one thing to tap.
   const LINK_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>`;
-  const tile = (c, cls) => (c.saved ? `<span class="${cls} is-link" aria-label="只存了链接">${LINK_ICON}</span>` : `<span class="${cls} is-done" aria-label="已有导读">AI</span>`);
+  // A YouTube video (owner, 2026-12-07): a play mark, green once its guide exists, grey until then.
+  const PLAY_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>`;
+  const ytOf = u => (String(u || "").match(/youtube\.com\/watch\?v=([\w-]{11})/) || [])[1] || "";
+  const tile = (c, cls) => {
+    const v = ytOf(c.url);
+    if (v) return window.SignalVideos?.hasGuide?.(v) ? `<span class="${cls} is-done" aria-label="视频，已有导读">${PLAY_ICON}</span>` : `<span class="${cls} is-link" aria-label="视频">${PLAY_ICON}</span>`;
+    return c.saved ? `<span class="${cls} is-link" aria-label="只存了链接">${LINK_ICON}</span>` : `<span class="${cls} is-done" aria-label="已有导读">AI</span>`;
+  };
   // The list only shows what there is (owner, 2026-12-06): reading or making a guide happens on the item's page.
-  const guideBtn = c => (c.state === "pending" ? `<span class="saved-guide is-busy">正在生成导读…</span>` : "");
+  const guideBtn = c => (ytOf(c.url) ? (window.SignalVideos?.guideBusy?.(ytOf(c.url)) ? `<span class="saved-guide is-busy">正在生成导读…</span>` : "")
+    : c.state === "pending" ? `<span class="saved-guide is-busy">正在生成导读…</span>` : "");
   function analysisRow(c) {
     const when = c.made ? new Date(c.made).toLocaleDateString("zh-CN", { month: "long", day: "numeric" }) : "";
     const meta = c.saved
