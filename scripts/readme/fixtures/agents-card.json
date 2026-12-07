@@ -1,0 +1,137 @@
+{
+ "kind": "article",
+ "format": "blog",
+ "adhoc": true,
+ "url": "https://www.anthropic.com/engineering/building-effective-agents",
+ "title": "Building effective agents",
+ "publisher": "Anthropic",
+ "platform": "anthropic.com",
+ "published": "2024-12-31",
+ "length": "约 2800 词",
+ "type": "",
+ "summary": [
+  {
+   "text": "本文介绍了与客户合作和自身构建代理的经验，为开发者提供构建有效代理的实用建议。文章区分了工作流和代理的概念，讨论了何时使用代理以及如何使用框架。还探讨了常见的代理模式，如增强型LLM、提示链、路由、并行化、协调器-工作器、评估器-优化器，以及代理本身。最后，文章强调了保持简单性、透明度和精心设计代理-计算机界面的重要性。"
+  }
+ ],
+ "sections": [
+  {
+   "h": "开头",
+   "text": "文章介绍了与客户合作和自身构建代理的经验，为开发者提供构建有效代理的实用建议。{a:Over the past year, we've worked with dozens of teams building large language model (LLM) agents across industries.}"
+  },
+  {
+   "h": "What are agents?",
+   "text": "定义了“代理”的概念，区分了工作流和代理在架构上的不同。{a:Some customers define agents as fully autonomous systems that operate independently over extended periods, using various tools to accomplish complex tasks.}"
+  },
+  {
+   "h": "When (and when not) to use agents",
+   "text": "讨论了何时以及何时不适合使用代理，建议找到最简单的解决方案。{a:When building applications with LLMs, we recommend finding the simplest solution possible, and only increasing complexity when needed.}"
+  },
+  {
+   "h": "When and how to use frameworks",
+   "text": "列举了一些框架，并建议开发者直接使用LLM API，如果使用框架要理解底层代码。{a:There are many frameworks that make agentic systems easier to implement, including: The Claude Agent SDK;}"
+  },
+  {
+   "h": "Building blocks, workflows, and agents",
+   "text": "介绍了常见的代理模式。{a:In this section, we’ll explore the common patterns for agentic systems we’ve seen in production.}"
+  },
+  {
+   "h": "Building block: The augmented LLM",
+   "text": "介绍了增强型LLM作为代理系统的基本构建块。{a:The basic building block of agentic systems is an LLM enhanced with augmentations such as retrieval, tools, and memory.}"
+  },
+  {
+   "h": "Workflow: Prompt chaining",
+   "text": "描述了提示链工作流，将其分解为一系列步骤。{a:Prompt chaining decomposes a task into a sequence of steps, where each LLM call processes the output of the previous one.}"
+  },
+  {
+   "h": "Workflow: Routing",
+   "text": "介绍了路由工作流，根据输入分类并引导到特定的后续任务。{a:Routing classifies an input and directs it to a specialized followup task.}"
+  },
+  {
+   "h": "Workflow: Parallelization",
+   "text": "讨论了并行化工作流，包括分段和投票两种变体。{a:LLMs can sometimes work simultaneously on a task and have their outputs aggregated programmatically.}"
+  },
+  {
+   "h": "Workflow: Orchestrator-workers",
+   "text": "介绍了协调器-工作器工作流，中央LLM动态分解任务并委托给工作LLM。{a:In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.}"
+  },
+  {
+   "h": "Workflow: Evaluator-optimizer",
+   "text": "描述了评估器-优化器工作流，一个LLM生成响应，另一个提供评估和反馈。{a:In the evaluator-optimizer workflow, one LLM call generates a response while another provides evaluation and feedback in a loop.}"
+  },
+  {
+   "h": "Agents",
+   "text": "介绍了代理的概念，它们可以处理复杂任务，但实现通常简单。{a:Agents are emerging in production as LLMs mature in key capabilities—understanding complex inputs, engaging in reasoning and planning, using tools reliably, and recovering from errors.}"
+  },
+  {
+   "h": "Combining and customizing these patterns",
+   "text": "强调了这些构建块不是规定，而是可以组合以适应不同的用例。{a:These building blocks aren't prescriptive. They're common patterns that developers can shape and combine to fit different use cases.}"
+  },
+  {
+   "h": "Summary",
+   "text": "总结了成功的关键在于构建适合需求的系统，并强调了代理设计的三个核心原则。{a:Success in the LLM space isn't about building the most sophisticated system. It's about building the right system for your needs.}"
+  },
+  {
+   "h": "Appendix 1: Agents in practice",
+   "text": "描述了两个代理的实际应用：客户支持和编码代理。{a:Our work with customers has revealed two particularly promising applications for AI agents that demonstrate the practical value of the patterns discussed above.}"
+  },
+  {
+   "h": "A. Customer support",
+   "text": "介绍了客户支持如何结合聊天机器人界面和工具集成。{a:Customer support combines familiar chatbot interfaces with enhanced capabilities through tool integration.}"
+  },
+  {
+   "h": "B. Coding agents",
+   "text": "讨论了编码代理在软件开发中的潜力。{a:The software development space has shown remarkable potential for LLM features, with capabilities evolving from code completion to autonomous problem-solving.}"
+  },
+  {
+   "h": "Appendix 2: Prompt engineering your tools",
+   "text": "介绍了如何提示工程工具，以帮助LLM更好地与外部服务交互。{a:No matter which agentic system you're building, tools will likely be an important part of your agent.}"
+  }
+ ],
+ "content": [
+  "与客户合作和自身构建代理的经验。{a:Over the past year, we've worked with dozens of teams building large language model (LLM) agents across industries.}（开头）",
+  "最成功的实现不是使用复杂的框架或专业库，而是使用简单、可组合的模式。{a:Consistently, the most successful implementations weren't using complex frameworks or specialized libraries. Instead, they were building with simple, composable patterns.}（开头）",
+  "代理是使用各种工具独立运行数个星期的完全自主系统。{a:Some customers define agents as fully autonomous systems that operate independently over extended periods, using various tools to accomplish complex tasks.}（What are agents?）",
+  "工作流是通过预定义的代码路径编排LLM和工具。{a:Workflows are systems where LLMs and tools are orchestrated through predefined code paths.}（What are agents?）",
+  "代理是LLM动态指导其自己的过程和工具使用。{a:Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.}（What are agents?）",
+  "建议找到最简单的解决方案，仅在需要时增加复杂性。{a:When building applications with LLMs, we recommend finding the simplest solution possible, and only increasing complexity when needed.}（When (and when not) to use agents）",
+  "代理通常以延迟和成本换取更好的任务性能。{a:Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense.}（When (and when not) to use agents）",
+  "工作流为定义明确的任务提供可预测性和一致性。{a:When more complexity is warranted, workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale.}（When (and when not) to use agents）",
+  "代理开始工作时，可能需要来自人类用户的命令或交互式讨论。{a:Agents begin their work with either a command from, or interactive discussion with, the human user.}（Agents）",
+  "代理在执行过程中需要从环境中获取“真实情况”以评估其进度。{a:During execution, it's crucial for the agents to gain “ground truth” from the environment at each step (such as tool call results or code execution) to assess its progress.}（Agents）",
+  "代理的自主性使它们非常适合在受信任的环境中扩展任务。{a:Agents' autonomy makes them ideal for scaling tasks in trusted environments.}（Agents）",
+  "代理的自主性会导致更高的成本和潜在的错误累积。{a:The autonomous nature of agents means higher costs, and the potential for compounding errors.}（Agents）"
+ ],
+ "quotes": [
+  "「Consistently, the most successful implementations weren't using complex frameworks or specialized libraries. Instead, they were building with simple, composable patterns.」（中文：始终如一，最成功的实现不是使用复杂的框架或专业库，而是使用简单、可组合的模式。）{a:Consistently, the most successful implementations weren't using complex frameworks or}",
+  "「Workflows are systems where LLMs and tools are orchestrated through predefined code paths. Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.」（中文：工作流是通过预定义的代码路径编排LLM和工具。另一方面，代理是LLM动态指导其自己的过程和工具使用，控制它们如何完成任务的系统。）{a:Workflows are systems where LLMs and tools are orchestrated through}",
+  "「When building applications with LLMs, we recommend finding the simplest solution possible, and only increasing complexity when needed.」（中文：在构建使用LLM的应用程序时，我们建议找到尽可能简单的解决方案，仅在需要时增加复杂性。）{a:When building applications with LLMs, we recommend finding the simplest}",
+  "「Agents can handle sophisticated tasks, but their implementation is often straightforward. They are typically just LLMs using tools based on environmental feedback in a loop.」（中文：代理可以处理复杂的任务，但它们的实现通常很简单。它们通常是仅使用基于环境反馈在循环中使用工具的LLM。）{a:Agents can handle sophisticated tasks, but their implementation is often}"
+ ],
+ "promotion": [
+  {
+   "kind": "promo",
+   "text": "For our current approach, see how we built Claude Managed Agents and the Managed Agents documentation.{a:For our current approach, see how we built Claude Managed Agents and the Managed Agents documentation.}"
+  }
+ ],
+ "provenance": {
+  "value": "给了可查的出处",
+  "detail": [
+   "文章提供了具体的网址：https://www.anthropic.com/engineering/building-effective-agents"
+  ]
+ },
+ "audience": [
+  "开发者"
+ ],
+ "tools": [
+  "Claude Agent SDK",
+  "Strands Agents SDK by AWS",
+  "Rivet",
+  "Vellum",
+  "Model Context Protocol"
+ ],
+ "model": "智谱 GLM",
+ "notes": [
+  "这张卡片由 AI（智谱 GLM）即时生成，没有经过挑选和人工审核。原话后面括号里的中文是 AI 翻译。"
+ ]
+}
