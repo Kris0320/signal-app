@@ -25,6 +25,10 @@
     },
     "api/feed.js": {
       "includeFiles": "scripts/videos/feed-channels.json"
+    },
+    "api/videoguide.js": {
+      "includeFiles": "scripts/videos/feed-channels.json",
+      "maxDuration": 300
     }
   },
   "ignoreCommand": "git diff --quiet \"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\" HEAD -- . ':(exclude)data/review'"
