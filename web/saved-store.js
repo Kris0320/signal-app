@@ -20,13 +20,16 @@ window.SignalStore = (() => {
 
   return {
     has: (kind, id) => state[kind].some(x => x.id === id),
+    /** One entry ({id, t, meta?}), or undefined. */
+    get: (kind, id) => state[kind].find(x => x.id === id),
     /** Newest first: [{id, t}] */
     list: kind => [...state[kind]].sort((a, b) => b.t - a.t),
     /** Returns true when the item is now saved. */
-    toggle(kind, id) {
+    // meta: what is needed to show an item that is not in the site's own data (a 最新 video: title, channel, date).
+    toggle(kind, id, meta) {
       const i = state[kind].findIndex(x => x.id === id);
       if (i >= 0) state[kind].splice(i, 1);
-      else state[kind].push({ id, t: Date.now() });
+      else state[kind].push(meta ? { id, t: Date.now(), meta } : { id, t: Date.now() });
       persist();
       return i < 0;
     },
