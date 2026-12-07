@@ -483,7 +483,7 @@
   const shortUrl = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + (x.pathname.length > 1 ? x.pathname : ""); } catch { return u; } };
   // A synced item: a card once its guide is made; until then the saved link (owner, 2026-12-06: save first, analyse
   // when asked), or one being analysed, or one that could not be.
-  const siteOf = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  const siteOf = u => { try { const h = new URL(u).hostname.replace(/^www\./, ""); return /(^|\.)youtube\.com$|^youtu\.be$/.test(h) ? "YouTube" : h; } catch { return ""; } };
   const fromSync = it => it.status === "done" && it.card
     ? { ...it.card, made: it.added, syncId: it.id }
     : { url: it.url, title: it.title || shortUrl(it.url), platform: it.site || siteOf(it.url), made: it.added, syncId: it.id,
