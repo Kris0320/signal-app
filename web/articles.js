@@ -653,8 +653,8 @@
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
         keepCard({ ...json, made: it.made });
-        if (current?.saved && current.url === url) openCard(json);
-        else notice("导读已生成", "查看", () => openCard(json));
+        if (watchingPage(url)) openCard(json);
+        else guideReady(json);
         return;
       }
       problem = plainError(json.error || `出错了（${res.status}）`);
@@ -678,8 +678,8 @@
       const failed = { status: "error", error: j.error || `出错了（${r.status}）` };
       synced = synced.map(x => (j.item ? (x.id === j.item.id ? j.item : x) : (x.url === url ? { ...x, ...failed } : x)));
       if (j.item?.status === "done") {
-        if (current?.saved && current.url === url) openCard(fromSync(j.item));   // still on its page: show the guide there
-        else notice("导读已生成", "查看", () => openCard(fromSync(j.item)));
+        if (watchingPage(url)) openCard(fromSync(j.item));   // still on its page: show the guide there
+        else guideReady(fromSync(j.item));
       }
       else if (!(current?.saved && current.url === url)) toast(plainError(j.error || j.item?.error));
     } catch {
@@ -742,14 +742,14 @@
     addEventListener("keydown", e => { if (e.key === "Escape" && !paste.box.classList.contains("hidden")) close(); });
     paste.back.addEventListener("click", close);
     host.querySelector("[data-paste-close]").addEventListener("click", close);
-    host.querySelector("[data-paste-setup]").addEventListener("click", () => { close(); window.SignalSaveGuide?.(); });
+    host.querySelector("[data-paste-setup]").addEventListener("click", () => { close(); window.SignalSaveGuide?.(() => openPaste({ keep: true })); });
     host.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
     host.querySelector("[data-paste-save]").addEventListener("click", () => saveLink(paste.input.value));
     return paste;
   }
-  function openPaste() {
+  function openPaste(opts = {}) {
     const p = pasteEl();   // analysed links are listed under 我的 · 稍后读, not here (owner, 2026-12-07)
-    p.state.textContent = "";
+    if (!opts.keep) p.state.textContent = "";
     p.back.classList.remove("hidden");
     requestAnimationFrame(() => p.box.classList.remove("hidden"));
     setTimeout(() => p.input.focus(), 250);
@@ -769,7 +769,7 @@
     openArticle(i);
   }
   // A notice with one button, for when the panel was closed while the card was being made.
-  function notice(text, label, act, ms = 9000) {
+  function notice(text, label, act, ms = 9000, closable = false) {
     let n = document.querySelector(".atoast");
     if (!n) {
       n = document.createElement("div");
@@ -777,14 +777,20 @@
       n.setAttribute("role", "status");
       document.querySelector(".device").appendChild(n);
     }
-    n.innerHTML = `<span></span><button type="button"></button>`;
+    n.innerHTML = `<span></span><button type="button"></button>${closable ? `<button type="button" class="atoast__x" aria-label="关闭"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : ""}`;
     n.querySelector("span").textContent = text;
     n.querySelector("button").textContent = label;
     n.querySelector("button").onclick = () => { n.classList.remove("is-on"); act(); };
+    const x = n.querySelector(".atoast__x");
+    if (x) x.onclick = () => { clearTimeout(n._t); n.classList.remove("is-on"); };
     requestAnimationFrame(() => n.classList.add("is-on"));
     clearTimeout(n._t);
     n._t = setTimeout(() => n.classList.remove("is-on"), ms);
   }
+  // A guide that finishes while the reader is elsewhere never takes over the screen (owner, 2026-12-07): a notice
+  // offers 去阅读 or ✕, and stays a while. It opens by itself only on the page or panel the reader is still watching.
+  const guideReady = (card, text = "导读已生成") => notice(text, "去阅读", () => openCard(card), 20000, true);
+  const watchingPage = url => document.visibilityState === "visible" && detail.classList.contains("is-active") && current?.saved && current.url === url;
   async function analyse(raw) {
     const url = String(raw || "").trim();
     if (pasteBusy) return;
@@ -823,8 +829,8 @@
       paste.state.textContent = "";
       pasteBusy = false;
       // Still watching the panel: open it. Gone elsewhere: say it is ready, and open it only when asked.
-      if (panelOpen()) openCard({ ...json, fresh: true });
-      else notice("导读已生成，已保存到「我的 · 稍后读」", "查看", () => openCard({ ...json, fresh: true }));
+      if (panelOpen() && document.visibilityState === "visible") openCard({ ...json, fresh: true });
+      else guideReady({ ...json, fresh: true }, "导读已生成，在「稍后读」里");
     } catch {
       gp.fail("网络出错，没能连上服务器");
       if (!panelOpen()) notice("网络出错，导读没有生成", "重试", () => { openPaste(); paste.input.value = url; });
@@ -2484,8 +2490,11 @@
   };
   new MutationObserver(enter).observe(list, { attributes: true, attributeFilter: ["class"] });
   // While either the list or an article is showing, the wide layout shows both.
+  // An article opened from 我的 is read on its own, with its back button to 我的, not beside the Articles list it
+  // did not come from (owner, 2026-12-07, iPad).
   const syncSplit = () => {
-    const on = list.classList.contains("is-active") || detail.classList.contains("is-active");
+    const solo = detail.classList.contains("is-active") && (returnTo === "saved" || backTo.some(b => b.returnTo === "saved"));
+    const on = list.classList.contains("is-active") || (detail.classList.contains("is-active") && !solo);
     device?.classList.toggle("art-mode", on);
   };
   [list, detail].forEach(el => new MutationObserver(syncSplit).observe(el, { attributes: true, attributeFilter: ["class"] }));
