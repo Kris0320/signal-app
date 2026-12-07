@@ -878,7 +878,11 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 .gp__steps li i { width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--outline-variant); }
 .gp__steps li small { font-size: 12.5px; color: var(--outline); font-variant-numeric: tabular-nums; text-align: right; }
 .gp__steps li.is-on { color: var(--on-surface); }
-.gp__steps li.is-on i { border-color: var(--primary); border-right-color: transparent; animation: gp-spin 0.9s linear infinite; }
+/* The running step's ring: a stroke that fades along its tail (owner, 2026-12-07), cut from a conic gradient. */
+.gp__steps li.is-on i { border: 0; background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--primary) 15%, transparent) 60deg, var(--primary) 330deg, transparent 331deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.6px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.6px));
+  animation: gp-spin 0.9s linear infinite; }
 .gp__steps li.is-on .gp__t { background: linear-gradient(90deg, var(--on-surface) 0%, var(--on-surface) 35%, color-mix(in srgb, var(--primary) 45%, #fff) 50%, var(--on-surface) 65%, var(--on-surface) 100%);
   background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gp-sweep 1.8s linear infinite; }
 .gp__steps li.is-done { color: var(--on-surface-variant); }
@@ -908,6 +912,10 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 .mh-quiet { display: block; width: 100%; margin: 24px 0 0; padding: 12px 0; border: 0; border-top: 0.5px solid var(--outline-variant); background: none;
   font: inherit; font-size: 13.5px; color: var(--on-surface-variant); text-align: left; cursor: pointer; }
 .saved-faded { font-size: 13px; color: var(--outline); }
+.paste__lang { display: flex; align-items: center; gap: 6px; margin: 12px 2px 0; font-size: 13px; color: var(--on-surface-variant); }
+.paste__lang span { margin-right: 4px; }
+.paste__lang button { height: 28px; padding: 0 12px; border: 0; border-radius: 14px; background: var(--surface-container); color: var(--on-surface-variant); font: inherit; cursor: pointer; }
+.paste__lang button.is-on { background: var(--on-surface); color: var(--surface, #fff); font-weight: 600; }
 .paste__more { margin: 10px 2px 0; font-size: 13px; color: var(--on-surface-variant); }
 .paste__more button { padding: 0; border: 0; background: none; font: inherit; color: var(--primary); cursor: pointer; }
 /* chevron (owner, 2026-12-06: the text › was small and thin): the standard chevron-right, in the text's colour */
