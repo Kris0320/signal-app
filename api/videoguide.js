@@ -77,7 +77,7 @@ const cleanGuide = c => ({
 });
 
 // One model, streamed (server-sent events from Gemini); onText gets the reply so far. { text } or { status, error }.
-async function askStream(model, id, onText) {
+async function askStream(model, id, onText, light = true) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 280000);
   try {
@@ -86,10 +86,12 @@ async function askStream(model, id, onText) {
       signal: ctl.signal,
       headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
       body: JSON.stringify({
-        contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${id}` } }, { text: PROMPT }] }],
+        // One frame every 5 s (owner, 2026-12-07): the guide rests on what is said; fewer frames, less waiting.
+        contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${id}` }, ...(light ? { video_metadata: { fps: 0.2 } } : {}) }, { text: PROMPT }] }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.2, mediaResolution: "MEDIA_RESOLUTION_LOW" },
       }),
     });
+    if (!r.ok && r.status === 400 && light) return askStream(model, id, onText, false);   // frame rate refused: ask plainly
     if (!r.ok) { const j = await r.json().catch(() => ({})); return { status: r.status, error: j?.error?.message || `Gemini ${r.status}` }; }
     const dec = new TextDecoder();
     let buf = "", text = "", usage = null;
@@ -157,7 +159,8 @@ export default async function handler(req, res) {
       return res.end();
     }
     last = got;
-    if (wrote || ![404, 429, 503].includes(got.status)) break;   // a model that started answering is not swapped mid-way
+    if (wrote) break;   // a model that started answering is not swapped mid-way
+    if (got.status && ![404, 429, 503].includes(got.status)) break;   // an empty reply (no status) tries the next model
   }
   console.log("videoguide fail", id, last?.status, last?.error);
   say({ error: last?.status === 429 ? "Gemini 现在太忙，稍后再试" : "这条视频暂时生成不了导读" });
