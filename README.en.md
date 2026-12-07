@@ -107,6 +107,25 @@ On iPad the list and the open article sit side by side, and the article can wide
 
 ![iPad landscape: the rail on the left, the list and the article side by side](assets/screenshots/board-ipad.jpg)
 
+## Which AI models, and why
+
+Each model sits where it fits best; whatever it writes is never trusted as is.
+
+| Model | Used for | Why this one | Limits | Cost |
+|---|---|---|---|---|
+| Claude Code (Anthropic) | Building the product; the 08:00 cloud run that picks articles, writes cards, runs checks, commits | Works for long stretches by the rules in `CLAUDE.md` | Cards still pass the word-for-word checker | Subscription |
+| Zhipu GLM free models | Visitors' paste-a-link analysis; bilingual reading | Free, fine for a public demo | Sometimes busy, so the next free model is tried; 8 a day per device | Free |
+| Claude (Anthropic API) | Article analysis for key holders | Structured output keeps the card's shape | Key holders only | Pay per use |
+| Gemini (Google, Flash family) | Chinese guides for 最新 videos | Watches the YouTube video itself, so Signal fetches no captions | Watches the whole video before writing (one to several minutes); no transcript to check against, so marked "AI summary, times not checked word for word" | ~30k tokens for 5 minutes of video, ~240k for 45; prepared hourly, at most 4 a run |
+| Google Cloud Text-to-Speech (Chirp 3 HD) | Natural voice for guides and English originals | Natural in both languages | Original audio is never cached; the device voice when not set up | Per character |
+
+**Rules for all of them**
+
+- Every quote and anchor in an article card is checked word for word against the source by a program and dropped if it does not match.
+- Video guides have no transcript to check against, so they say so and are kept apart from evidence cards.
+- Nothing a platform does not allow programs to take (YouTube captions, for one) is scraped: official APIs, or the reader's own browser.
+- No scores; verdict words such as "must-read" are removed.
+
 ## Milestones
 
 Each step started from a real problem met in use. The full record is in [docs/design/](docs/design/) and in each PR.
