@@ -704,7 +704,14 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
   background: #111 center / cover no-repeat; background-image: var(--bg-tall, none); }
 /* Wider than tall (iPad landscape, a computer): a 16:9 copy of the photo (owner, 2026-12-07: the tall one stretched
    3 to 4 times and blurred). A reader's own picture has only the one. */
-@media (min-aspect-ratio: 1/1) { .psheet__bg { background-image: var(--bg-wide, var(--bg-tall, none)); } }
+/* Soft focus there too (owner, 2026-12-07, like Apple Music's and NetEase's players): at full size the night photos'
+   sensor grain shows, and denoising takes the stars with it. Blurred, the picture keeps its colour and mood and the
+   grain is gone, whatever the original. The blur sits on a layer larger than the screen, so its edges stay out of view. */
+@media (min-aspect-ratio: 1/1) {
+  .psheet__bg { background-image: none; }
+  .psheet__bg::before { content: ""; position: absolute; inset: -80px; background: center / cover no-repeat;
+    background-image: var(--bg-wide, var(--bg-tall, none)); filter: blur(var(--bg-blur, 28px)) saturate(1.15); }
+}
 .psheet:not([data-bg="plain"]) .psheet__bg { opacity: 1; }
 .psheet__bg::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.45) 72%, rgba(0, 0, 0, 0.66) 100%); }
