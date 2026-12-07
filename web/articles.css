@@ -915,6 +915,7 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 /* 导读语言 (owner, 2026-12-07): a segmented control, like iOS's, not two buttons: a grey track and a white knob
    that slides to the choice. It is a setting, so it stays quieter than the panel's two action buttons. */
 .paste__lang { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 2px 0; font-size: 13px; color: var(--on-surface-variant); }
+.paste__lang > span { font-size: 15px; font-weight: 500; color: var(--on-surface); }   /* the setting's name, in body text */
 .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 2px; border-radius: 9px; background: var(--surface-container-high); }
 .seg__knob { position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 7px; background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04); transition: transform 0.22s cubic-bezier(.3, .7, .4, 1); }
