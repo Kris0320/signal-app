@@ -22,6 +22,9 @@
     },
     "api/review.js": {
       "includeFiles": "data/review/queue.json"
+    },
+    "api/feed.js": {
+      "includeFiles": "scripts/videos/feed-channels.json"
     }
   },
   "ignoreCommand": "git diff --quiet \"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\" HEAD -- . ':(exclude)data/review'"

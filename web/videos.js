@@ -44,7 +44,9 @@
   let thumbs = {};
   fetch("data/thumbs.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).then(t => { thumbs = t || {}; }).catch(() => {});
   const ytPic = (v, name) => `https://i.ytimg.com/vi/${v.youtube}/${name}.jpg`;
-  const stored = u => thumbs[u] || "";
+  // From the site root: a stored path is also used inside CSS (--poster), where a relative one would resolve against
+  // web/videos.css and miss (404, a blank poster).
+  const stored = u => (thumbs[u] ? (/^(https?:|\/)/.test(thumbs[u]) ? thumbs[u] : "/" + thumbs[u]) : "");
   const stills = v => (v.youtube ? ["maxresdefault", "maxres1", "maxres2", "maxres3"].map(n => stored(ytPic(v, n)) || ytPic(v, n)) : []);
 
   // ----------------------------------------------------------
@@ -711,6 +713,7 @@
   // ----------------------------------------------------------
   let current = -1, settleTimer;
   function settle() {
+    if (screen.classList.contains("is-latest")) return;   // 最新 is showing: nothing plays or reads by itself
     if (LAND.matches || !screen.classList.contains("is-active") || !data?.videos?.length || !feed.clientHeight) return;  // hidden pane: no height yet
     const i = Math.max(0, Math.min(data.videos.length - 1, Math.round(feed.scrollTop / feed.clientHeight)));
     $("#videos-count").textContent = `${i + 1}/${data.videos.length}`;
@@ -1213,6 +1216,65 @@
       document.querySelector('.nav-btn[data-nav="videos"]')?.click();
     },
   };
+  // ----------------------------------------------------------
+  // 最新 (owner, 2026-12-07): a fast list of the latest first-hand AI videos (api/feed.js, from the channels the owner
+  // approved). Only YouTube's own title, picture and date; a tap opens YouTube's player here. No evidence card yet:
+  // it will be made only when asked. Mainland China time zones start on 精选, which works without YouTube.
+  // ----------------------------------------------------------
+  const latestBox = $("#videos-latest");
+  const TAB_STORE = "signal.vtab.v1";
+  let latest = null, latestAt = 0, latestPlayer = null;
+  const sinceText = iso => {
+    const h = (Date.now() - Date.parse(iso)) / 36e5;
+    if (h < 1) return "刚刚";
+    if (h < 24) return `${Math.floor(h)} 小时前`;
+    return ago(new Date(Date.parse(iso) + 8 * 36e5).toISOString().slice(0, 10));
+  };
+  const latestRow = (v, k) => `<button class="vl-item" data-vl="${k}">
+      <span class="vl-pic"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"></span>
+      <span class="vl-text"><b>${esc(v.title)}</b><small>${esc(v.channel)} · ${esc(sinceText(v.published))}</small></span>
+    </button>`;
+  async function showLatest() {
+    if (!latest || Date.now() - latestAt > 10 * 60e3) {
+      if (!latest) latestBox.innerHTML = `<div class="vl-list">${'<div class="vl-item is-skel"><span class="vl-pic"></span><span class="vl-text"><b></b><small></small></span></div>'.repeat(6)}</div>`;
+      try {
+        const r = await fetch("/api/feed");
+        if (!r.ok) throw new Error(r.status);
+        latest = (await r.json()).videos || [];
+        latestAt = Date.now();
+      } catch {
+        if (!latest) { latestBox.innerHTML = `<p class="vl-empty">暂时取不到最新视频，稍后再试。</p>`; return; }
+      }
+    }
+    latestBox.innerHTML = `<div class="vl-list">${latest.map(latestRow).join("")}</div><p class="vl-foot">来自 ${new Set(latest.map(v => v.channel)).size} 个一手 AI 频道，最近三周。证据卡之后可以按需生成。</p>`;
+  }
+  function openLatest(k) {
+    const v = latest?.[k];
+    if (!v) return;
+    closeLatest();
+    latestPlayer = document.createElement("div");
+    latestPlayer.className = "vl-player";
+    latestPlayer.innerHTML = `<div class="vl-player__bar"><button class="vtop__ic" data-vl-close aria-label="返回"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+      <div class="vl-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?autoplay=1&playsinline=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="vl-info"><h2>${esc(v.title)}</h2><p>${esc(v.channel)} · ${esc(sinceText(v.published))}</p>
+      <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">在 YouTube 打开 ↗</a></div>`;
+    screen.appendChild(latestPlayer);
+  }
+  function closeLatest() { latestPlayer?.remove(); latestPlayer = null; }
+  latestBox.addEventListener("click", e => { const b = e.target.closest("[data-vl]"); if (b) openLatest(+b.dataset.vl); });
+  screen.addEventListener("click", e => { if (e.target.closest("[data-vl-close]")) closeLatest(); });
+  function setTab(name, remember = true) {
+    const isLatest = name === "latest";
+    screen.classList.toggle("is-latest", isLatest);
+    $$("[data-vtab]").forEach(b => { const on = b.dataset.vtab === name; b.classList.toggle("is-on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    feed.hidden = isLatest;
+    latestBox.hidden = !isLatest;
+    if (remember) try { localStorage.setItem(TAB_STORE, name); } catch {}
+    if (isLatest) { if (data) stopAll(); narrStop(); showLatest(); }
+    else { closeLatest(); if (data) { current = -1; requestAnimationFrame(settle); } }
+  }
+  $$("[data-vtab]").forEach(b => b.addEventListener("click", () => setTab(b.dataset.vtab)));
+  const startTab = () => { let t = null; try { t = localStorage.getItem(TAB_STORE); } catch {} if (t) return t; try { return CN_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "picks" : "latest"; } catch { return "picks"; } };
   const toast = $("#videos-toast");
   $$("[data-soon]").forEach(b => b.addEventListener("click", () => {
     toast.textContent = `「${b.dataset.soon}」还没开放`;
@@ -1248,6 +1310,8 @@
     if (screen.classList.contains("is-active") && history.state?.signal !== "videos") history.pushState({ signal: "videos" }, "");
     if (!screen.classList.contains("is-active") && history.state?.signal === "videos") history.replaceState(null, "");
     document.documentElement.style.background = screen.classList.contains("is-active") ? "#0E0E12" : "";
+    if (screen.classList.contains("is-active") && !screen.dataset.tabSet) { screen.dataset.tabSet = "1"; setTab(startTab(), false); }
+    if (!screen.classList.contains("is-active")) closeLatest();
     if (screen.classList.contains("is-active")) {
       if (!data) {
         data = await load();
