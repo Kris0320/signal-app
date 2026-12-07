@@ -1,47 +1,359 @@
 {
-  "note": "README screenshot boards, made by scripts/readme/shoot.mjs from the local site with sample data. Each board: the files it shows (for check.mjs), a script of steps that takes named shots, the rows of shots in the board, and the captions. Steps: open (path; key: owner views; fresh: empty storage), seed, post, nav, click, js, wait, shot. A row item 'static:<file>' is a picture kept in scripts/readme/static.",
+  "note": "README screenshot boards, made by scripts/readme/shoot.mjs from the local site with sample data. Each board: the files it shows (for check.mjs), a script of steps that takes named shots, the rows of shots in the board, and the captions. Steps: open (path; key: owner views; fresh: empty storage), seed, post, nav, click, js, wait, shot. A row item 'static:<file>' is a picture kept in scripts/readme/static. Headless Chrome does not draw YouTube's player, so a board may show the video's own YouTube cover in its place (what the player shows before play).",
   "boards": {
     "board-mine": {
-      "watch": ["web/saved.js", "web/articles.css"],
-      "script": [
-        { "open": "/", "fresh": true },
-        { "nav": "saved" }, { "wait": 2500 }, { "shot": "empty" },
-        { "open": "/", "key": true, "fresh": true },
-        { "seed": { "articles": 3, "videos": 3, "events": 3, "vguides": ["HyOg_PdrvGg"], "later": [
-          { "url": "https://www.anthropic.com/engineering/building-effective-agents", "card": "agents-card.json" },
-          { "url": "https://www.youtube.com/watch?v=Sq9zdlfNrAA", "title": "Nvidia Shares Slide as Huang Faces Mounting Scrutiny" },
-          { "url": "https://www.youtube.com/watch?v=HyOg_PdrvGg", "title": "Getting started with dots" }
-        ] } },
-        { "nav": "saved" }, { "wait": 3000 }, { "shot": "full" },
-        { "click": "[data-mine-settings]" }, { "wait": 1500 }, { "shot": "settings" }
+      "watch": [
+        "web/saved.js",
+        "web/articles.css"
       ],
-      "rows": [["empty", "full", "settings"]],
+      "script": [
+        {
+          "open": "/",
+          "fresh": true
+        },
+        {
+          "nav": "saved"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "shot": "empty"
+        },
+        {
+          "open": "/",
+          "key": true,
+          "fresh": true
+        },
+        {
+          "seed": {
+            "articles": 3,
+            "videos": 3,
+            "events": 3,
+            "vguides": [
+              "HyOg_PdrvGg"
+            ],
+            "later": [
+              {
+                "url": "https://www.anthropic.com/engineering/building-effective-agents",
+                "card": "agents-card.json"
+              },
+              {
+                "url": "https://www.youtube.com/watch?v=Sq9zdlfNrAA",
+                "title": "Nvidia Shares Slide as Huang Faces Mounting Scrutiny"
+              },
+              {
+                "url": "https://www.youtube.com/watch?v=HyOg_PdrvGg",
+                "title": "Getting started with dots"
+              }
+            ]
+          }
+        },
+        {
+          "nav": "saved"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "shot": "full"
+        },
+        {
+          "click": "[data-mine-settings]"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "shot": "settings"
+        }
+      ],
+      "rows": [
+        [
+          "empty",
+          "full",
+          "settings"
+        ]
+      ],
       "caps": {
-        "zh": { "empty": "初始：还没有收藏，<br>每一类都说明怎么开始", "full": "收藏多了：数字卡在上，<br>稍后读里有文章也有视频", "settings": "设置：选择「我的」显示哪些，<br>导读语言、视频页先打开什么" },
-        "en": { "empty": "At first: nothing saved yet, each part says how to start", "full": "With saved items: counts on top; 稍后读 holds articles and videos", "settings": "Settings: what 我的 shows, the guide language, which videos open first" }
+        "zh": {
+          "empty": "初始：还没有收藏，<br>每一类都说明怎么开始",
+          "full": "收藏多了：数字卡在上，<br>稍后读里有文章也有视频",
+          "settings": "设置：选择「我的」显示哪些，<br>导读语言、视频页先打开什么"
+        },
+        "en": {
+          "empty": "At first: nothing saved yet, each part says how to start",
+          "full": "With saved items: counts on top; 稍后读 holds articles and videos",
+          "settings": "Settings: what 我的 shows, the guide language, which videos open first"
+        }
       }
     },
     "board-later": {
-      "watch": ["web/saved.js", "web/articles.js", "web/articles.css"],
-      "script": [
-        { "open": "/", "key": true, "fresh": true },
-        { "seed": { "articles": 3, "vguides": ["HyOg_PdrvGg"], "later": [
-          { "url": "https://www.anthropic.com/engineering/building-effective-agents", "card": "agents-card.json" },
-          { "url": "https://www.youtube.com/watch?v=HyOg_PdrvGg", "title": "Getting started with dots" },
-          { "url": "https://openai.com/index/how-we-measure-alignment", "title": "How we measure alignment" }
-        ] } },
-        { "nav": "saved" }, { "wait": 3000 }, { "shot": "list" },
-        { "js": "window.SignalArticles.openRecent('https://openai.com/index/how-we-measure-alignment')" }, { "wait": 2500 }, { "shot": "page" },
-        { "click": "#article-open" }, { "wait": 9000 }, { "shot": "drawer" },
-        { "post": { "url": "https://openai.com/index/how-we-measure-alignment", "card": "howwe-card.json" } },
-        { "open": "/", "key": true },
-        { "nav": "saved" }, { "wait": 2000 },
-        { "js": "window.SignalArticles.openRecent('https://openai.com/index/how-we-measure-alignment')" }, { "wait": 3000 }, { "shot": "card" }
+      "watch": [
+        "web/saved.js",
+        "web/articles.js",
+        "web/articles.css"
       ],
-      "rows": [["static:later-chrome.jpg"], ["list", "page", "drawer", "card"]],
+      "script": [
+        {
+          "open": "/",
+          "key": true,
+          "fresh": true
+        },
+        {
+          "seed": {
+            "articles": 3,
+            "vguides": [
+              "HyOg_PdrvGg"
+            ],
+            "later": [
+              {
+                "url": "https://www.anthropic.com/engineering/building-effective-agents",
+                "card": "agents-card.json"
+              },
+              {
+                "url": "https://www.youtube.com/watch?v=HyOg_PdrvGg",
+                "title": "Getting started with dots"
+              },
+              {
+                "url": "https://openai.com/index/how-we-measure-alignment",
+                "title": "How we measure alignment"
+              }
+            ]
+          }
+        },
+        {
+          "nav": "saved"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "shot": "list"
+        },
+        {
+          "js": "window.SignalArticles.openRecent('https://openai.com/index/how-we-measure-alignment')"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "shot": "page"
+        },
+        {
+          "click": "#article-open"
+        },
+        {
+          "wait": 9000
+        },
+        {
+          "shot": "drawer"
+        },
+        {
+          "post": {
+            "url": "https://openai.com/index/how-we-measure-alignment",
+            "card": "howwe-card.json"
+          }
+        },
+        {
+          "open": "/",
+          "key": true
+        },
+        {
+          "nav": "saved"
+        },
+        {
+          "wait": 2000
+        },
+        {
+          "js": "window.SignalArticles.openRecent('https://openai.com/index/how-we-measure-alignment')"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "shot": "card"
+        }
+      ],
+      "rows": [
+        [
+          "static:later-chrome.jpg"
+        ],
+        [
+          "list",
+          "page",
+          "drawer",
+          "card"
+        ]
+      ],
       "caps": {
-        "zh": { "static:later-chrome.jpg": "装上 Signal 的 Chrome 扩展，看到好文章点一下，就存进「稍后读」", "list": "换到手机，<br>存下的文章都在「稍后读」", "page": "点开一篇：<br>直接读原文，或先生成导读", "drawer": "读原文：<br>在 Signal 里读，可中英对照、朗读", "card": "生成导读：<br>中文导读，每句原话都能核对" },
-        "en": { "static:later-chrome.jpg": "Install Signal’s Chrome extension; when you find a good article, one click saves it to 稍后读 (read later)", "list": "On your phone, everything you saved is in 稍后读", "page": "Open one: read the original, or make a guide first", "drawer": "Read the original in Signal, with Chinese lines and read-aloud", "card": "Make a guide: in Chinese, every quote checkable" }
+        "zh": {
+          "static:later-chrome.jpg": "装上 Signal 的 Chrome 扩展，看到好文章点一下，就存进「稍后读」",
+          "list": "换到手机，<br>存下的文章都在「稍后读」",
+          "page": "点开一篇：<br>直接读原文，或先生成导读",
+          "drawer": "读原文：<br>在 Signal 里读，可中英对照、朗读",
+          "card": "生成导读：<br>中文导读，每句原话都能核对"
+        },
+        "en": {
+          "static:later-chrome.jpg": "Install Signal’s Chrome extension; when you find a good article, one click saves it to 稍后读 (read later)",
+          "list": "On your phone, everything you saved is in 稍后读",
+          "page": "Open one: read the original, or make a guide first",
+          "drawer": "Read the original in Signal, with Chinese lines and read-aloud",
+          "card": "Make a guide: in Chinese, every quote checkable"
+        }
+      }
+    },
+    "board-video": {
+      "watch": [
+        "web/videos.js",
+        "web/videos.css"
+      ],
+      "script": [
+        {
+          "open": "/",
+          "fresh": true
+        },
+        {
+          "js": "(localStorage.setItem('signal.vtab.v1','latest'), localStorage.setItem('signal.vmode.v1','video'), 1)"
+        },
+        {
+          "nav": "videos"
+        },
+        {
+          "wait": 3500
+        },
+        {
+          "shot": "latest"
+        },
+        {
+          "js": "[...document.querySelectorAll('.vl-item')].find(b => /Machine Trust/.test(b.textContent)).click()"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "js": "(() => { const of = window.fetch; window.__fetch = of; window.fetch = (u, o) => String(u).includes('/api/videoguide') ? Promise.resolve(new Response(new ReadableStream({ start(c) { const e = new TextEncoder(); [{stage:'watch'},{stage:'write'},{summary:['演讲者 CJ Avilla 讲 Anthropic 如何让 agent 在生产环境中获得信任。']},{point:{t:41,text:'为什么 agent 需要被约束，以及信任从哪里来。'}}].forEach((o, i) => setTimeout(() => c.enqueue(e.encode(JSON.stringify(o) + '\\n')), 300 + i * 400)); } }), { headers: { 'Content-Type': 'application/x-ndjson' } })) : of(u, o); return 1; })()"
+        },
+        {
+          "click": "[data-vl-guide]"
+        },
+        {
+          "wait": 6500
+        },
+        {
+          "js": "(document.querySelector('.vl-frame').innerHTML = '<img src=\"https://i.ytimg.com/vi/_uyN-ie7L9g/hqdefault.jpg\" style=\"width:100%;height:100%;object-fit:cover;display:block\">', 1 , new Promise(ok => { const i = document.querySelector('.vl-frame img'); if (i.complete && i.naturalWidth) return ok(1); i.onload = () => ok(1); i.onerror = () => ok(0); setTimeout(() => ok(0), 15000); }))"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "shot": "making"
+        },
+        {
+          "js": "(window.fetch = window.__fetch, 1)"
+        },
+        {
+          "click": "[data-vl-close]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "js": "[...document.querySelectorAll('.vl-item')].find(b => /dots/.test(b.textContent)).click()"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "click": "[data-vl-guide]"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "js": "(document.querySelector('.vl-player').scrollTop = 0, document.querySelector('.vl-frame').innerHTML = '<img src=\"https://i.ytimg.com/vi/HyOg_PdrvGg/hqdefault.jpg\" style=\"width:100%;height:100%;object-fit:cover;display:block\">', 1 , new Promise(ok => { const i = document.querySelector('.vl-frame img'); if (i.complete && i.naturalWidth) return ok(1); i.onload = () => ok(1); i.onerror = () => ok(0); setTimeout(() => ok(0), 15000); }))"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "shot": "guide"
+        },
+        {
+          "click": "[data-vl-close]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "[data-vtab=\"picks\"]"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "click": "[data-vmode=\"video\"]"
+        },
+        {
+          "wait": 900
+        },
+        {
+          "js": "(document.querySelectorAll('.vhost').forEach(h => h.style.display = 'none'), 1)"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "shot": "picks-video"
+        },
+        {
+          "click": "[data-vmode=\"slides\"]"
+        },
+        {
+          "wait": 5000
+        },
+        {
+          "shot": "slides"
+        },
+        {
+          "js": "[...document.querySelectorAll('.vsheet__grip')].find(g => { const r = g.getBoundingClientRect(); return r.top > 0 && r.top < innerHeight; }).click()"
+        },
+        {
+          "wait": 1800
+        },
+        {
+          "shot": "evidence"
+        }
+      ],
+      "rows": [
+        [
+          "latest",
+          "making",
+          "guide"
+        ],
+        [
+          "picks-video",
+          "slides",
+          "evidence"
+        ]
+      ],
+      "caps": {
+        "zh": {
+          "latest": "最新：一手 AI 频道的新视频，<br>打开就有",
+          "making": "点「生成中文导读」：<br>Gemini 看视频，导读边写边出现",
+          "guide": "导读做好：<br>要点带时间，点了就跳过去",
+          "picks-video": "精选 · 视频：直接播放，<br>进度条按章节分段",
+          "slides": "精选 · 图文：打不开 YouTube 时，<br>边看图边听导读",
+          "evidence": "拉起证据卡：<br>视频还在上面"
+        },
+        "en": {
+          "latest": "最新: the newest videos from first-hand AI channels, there at once",
+          "making": "生成中文导读: Gemini watches; the guide appears as it is written",
+          "guide": "Done: timed points that jump the video",
+          "picks-video": "精选 · video: plays in place, the bar split by chapter",
+          "slides": "精选 · picture mode: the guide read aloud where YouTube is out of reach",
+          "evidence": "Pull up the evidence card with the video still in view"
+        }
       }
     }
   }
