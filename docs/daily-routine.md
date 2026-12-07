@@ -111,7 +111,7 @@ In `data/events.curated.json`, remove events whose date is more than one day in 
 
 The owner picks videos in the app (我的 · 审核, owner's key only; `web/review.js`, `api/review.js`), not in a chat. This step only lists candidates; it never makes or publishes a video card.
 
-- Channels: the `youtube` list in `scripts/daily/sources.json` (`{ "name", "channel_id" }`). **If it is missing or empty, skip this step.** Channels are added only with the owner's approval (`docs/plan-video-updates.md` §2).
+- Channels: `channels` in `scripts/videos/feed-channels.json`, the same owner-approved list as Videos · 最新 (owner, 2026-12-07). **If it is missing or empty, skip this step.** Never add a channel without the owner's approval. A channel marked `"filter": "ai"` gives only videos whose title is about AI; follow each channel's `note`.
 - Read each channel's public feed: `curl -sL "https://www.youtube.com/feeds/videos.xml?channel_id=<id>"`. Keep videos published in the last 7 days.
 - Skip any video already in `data/review/queue.json` (any status), in `data/videos.published.json` or in `content/daily/`.
 - Keep only first-hand ones by the rules in §2 above plus `docs/plan-video-updates.md` §2 (5 to 60 minutes when the length is known; no recaps or explainer channels). At most 5 new candidates a day.

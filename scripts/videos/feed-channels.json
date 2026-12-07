@@ -1,5 +1,5 @@
 {
-  "note": "YouTube channels for the Videos tab's 最新 layer: the latest first-hand AI videos, shown at once and played with YouTube's own player; an evidence card only when asked. Approved by the owner on 2026-12-07; do not add a channel without asking. Read through YouTube's public channel feeds (no key). Shorts are left out; a channel marked \"filter\": \"ai\" keeps only videos whose title is about AI (api/feed.js).",
+  "note": "YouTube channels for the Videos tab's 最新 layer: the latest first-hand AI videos, shown at once and played with YouTube's own player; an evidence card only when asked. Approved by the owner on 2026-12-07; do not add a channel without asking. Read through YouTube's public channel feeds (no key). Shorts are left out; a channel marked \"filter\": \"ai\" keeps only videos whose title is about AI (api/feed.js). The daily run lists review candidates (我的 · 审核) from the same channels (docs/daily-routine.md §8).",
   "approved": "2026-12-07",
   "channels": [
     {
@@ -11,7 +11,7 @@
       "name": "OpenAI",
       "group": "lab",
       "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
-      "note": "many customer stories and short promos"
+      "note": "many customer stories and short promos; skip short product promos"
     },
     {
       "name": "Google DeepMind",
