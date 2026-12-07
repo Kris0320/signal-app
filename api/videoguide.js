@@ -4,10 +4,16 @@
 // evidence cards. Only videos in the current 最新 list (the owner-approved channels) are served. The guide is
 // Signal's own text, so shared caches may keep it for a week; a few per address a day.
 //
-// GET /api/videoguide?id=<YouTube id> -> { id, model, summary: [..], points: [{ t, text }] }
+// GET /api/videoguide?id=<YouTube id> -> a stream of JSON lines, as the guide is written (owner, 2026-12-07: the wait
+// is one to several minutes, so the page shows what is there as soon as it is there):
+//   {"stage":"watch"}  Gemini is watching       {"stage":"write"}  the first words arrive
+//   {"summary":[..]}   sentences so far          {"point":{t,text}} each timed point as it is complete
+//   {"done":true,"model":..,"summary":[..],"points":[..]}   or   {"error":".."}
+// A finished guide is kept in Redis for a week, so the next reader gets it at once.
 
 import { latest } from "./feed.js";
 import { dailyLimit } from "../lib/article.js";
+import { redis, REDIS_URL, REDIS_TOKEN } from "../lib/redis.js";
 
 const DAILY = 20;
 const overLimit = dailyLimit("videoguide", DAILY);
@@ -52,25 +58,57 @@ const toSec = t => String(t || "").split(":").map(Number).reduce((s, n) => (Numb
 const firstJson = s => { const i = s.indexOf("{"), j = s.lastIndexOf("}"); try { return JSON.parse(s.slice(i, j + 1)); } catch { return null; } };
 const VERDICT = /值得一看|值得看|必看|精彩|低质量|优质|强烈推荐/;
 
-async function ask(model, id) {
+// The guide's sentences and points that are already complete in a partial JSON reply.
+function partial(acc) {
+  const out = { summary: [], points: [] };
+  const sm = acc.match(/"summary"\s*:\s*\[([\s\S]*)/);
+  if (sm) {
+    const body = sm[1].split(/,\s*"points"\s*:/)[0];   // keeps the closing ] so the last sentence counts
+    for (const m of body.matchAll(/"((?:[^"\\]|\\.)*)"(?=\s*[,\]])/g)) { try { out.summary.push(JSON.parse(`"${m[1]}"`)); } catch {} }
+  }
+  const pi = acc.indexOf('"points"');
+  if (pi >= 0) for (const m of acc.slice(pi).matchAll(/\{[^{}]*\}/g)) { try { out.points.push(JSON.parse(m[0])); } catch {} }
+  return out;
+}
+const cleanGuide = c => ({
+  summary: (Array.isArray(c.summary) ? c.summary : [c.summary]).map(String).filter(s => s && !VERDICT.test(s)).slice(0, 3),
+  points: (c.points || []).map(p => ({ t: toSec(p.t), text: String(p.text || "") }))
+    .filter(p => Number.isFinite(p.t) && p.text && !VERDICT.test(p.text)).sort((a, b) => a.t - b.t).slice(0, 8),
+});
+
+// One model, streamed (server-sent events from Gemini); onText gets the reply so far. { text } or { status, error }.
+async function askStream(model, id, onText) {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 270000);
+  const timer = setTimeout(() => ctl.abort(), 280000);
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
       method: "POST",
       signal: ctl.signal,
       headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
       body: JSON.stringify({
         contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${id}` } }, { text: PROMPT }] }],
-        // Low resolution (2026-12-07): the first live guide took 3 min 39 s for a 4-minute video, a news clip timed out;
-        // a guide needs what is said and roughly when, not sharp frames.
         generationConfig: { responseMimeType: "application/json", temperature: 0.2, mediaResolution: "MEDIA_RESOLUTION_LOW" },
       }),
     });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) return { status: r.status, error: j?.error?.message || `Gemini ${r.status}` };
-    const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
-    return { card: firstJson(text), usage: j.usageMetadata };
+    if (!r.ok) { const j = await r.json().catch(() => ({})); return { status: r.status, error: j?.error?.message || `Gemini ${r.status}` }; }
+    const dec = new TextDecoder();
+    let buf = "", text = "", usage = null;
+    for await (const chunk of r.body) {
+      buf += dec.decode(chunk, { stream: true });
+      let k;
+      while ((k = buf.indexOf("\n\n")) >= 0) {
+        const ev = buf.slice(0, k); buf = buf.slice(k + 2);
+        const line = ev.split("\n").find(l => l.startsWith("data: "));
+        if (!line) continue;
+        try {
+          const j = JSON.parse(line.slice(6));
+          text += (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+          if (j.usageMetadata) usage = j.usageMetadata;
+          onText(text);
+        } catch {}
+      }
+    }
+    return { text, usage };
   } catch (e) { return { status: 504, error: e.name === "AbortError" ? "Gemini 太久没有回应" : String(e.message || e) }; }
   finally { clearTimeout(timer); }
 }
@@ -81,22 +119,47 @@ export default async function handler(req, res) {
   if (!/^[\w-]{11}$/.test(id)) return send(res, 400, { error: "视频编号不对" });
   const v = (await latest()).find(x => x.id === id);
   if (!v) return send(res, 404, { error: "只能为「最新」里的视频生成导读" });
-  if (overLimit(req)) return send(res, 429, { error: `每台设备每天最多生成 ${DAILY} 条视频导读，明天再来` });
+  const store = REDIS_URL && REDIS_TOKEN;
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "application/x-ndjson; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Accel-Buffering", "no");
+  const say = o => res.write(JSON.stringify(o) + "\n");
+  if (store) {
+    try {
+      const kept = await redis(["GET", `vg:${id}`]);
+      if (kept) { say({ done: true, kept: true, ...JSON.parse(kept) }); return res.end(); }
+    } catch (e) { console.log("videoguide cache read", String(e.message || e)); }
+  }
+  if (overLimit(req)) { say({ error: `每台设备每天最多生成 ${DAILY} 条视频导读，明天再来` }); return res.end(); }
+  say({ stage: "watch" });
   let last = null;
   for (const model of await models()) {
-    const got = await ask(model, id);
-    if (got.card) {
-      const c = got.card;
-      const summary = (Array.isArray(c.summary) ? c.summary : [c.summary]).map(String).filter(s => s && !VERDICT.test(s)).slice(0, 3);
-      const points = (c.points || []).map(p => ({ t: toSec(p.t), text: String(p.text || "") }))
-        .filter(p => Number.isFinite(p.t) && p.text && !VERDICT.test(p.text)).sort((a, b) => a.t - b.t).slice(0, 8);
-      if (!summary.length) return send(res, 502, { error: "生成的导读格式不对，请再试一次" });
+    let wrote = false, sentS = 0, sentP = 0;
+    const got = await askStream(model, id, text => {
+      if (!wrote && text.trim()) { wrote = true; say({ stage: "write" }); }
+      const p = partial(text);
+      const s = p.summary.filter(x => !VERDICT.test(x));
+      if (s.length > sentS) { sentS = s.length; say({ summary: s.slice(0, 3) }); }
+      for (; sentP < p.points.length; sentP++) {
+        const q = p.points[sentP], t = toSec(q.t);
+        if (Number.isFinite(t) && q.text && !VERDICT.test(q.text)) say({ point: { t, text: String(q.text) } });
+      }
+    });
+    if (got.text) {
+      const c = firstJson(got.text);
+      const g = c && cleanGuide(c);
+      if (!g?.summary.length) { say({ error: "生成的导读格式不对，请再试一次" }); return res.end(); }
+      const out = { id, model, ...g };
       console.log("videoguide", id, model, JSON.stringify(got.usage || {}));
-      return send(res, 200, { id, model, summary, points }, "public, s-maxage=604800, stale-while-revalidate=86400");
+      if (store) redis(["SET", `vg:${id}`, JSON.stringify(out), "EX", 7 * 86400]).catch(e => console.log("videoguide cache write", String(e.message || e)));
+      say({ done: true, ...out });
+      return res.end();
     }
     last = got;
-    if (![404, 429, 503].includes(got.status)) break;
+    if (wrote || ![404, 429, 503].includes(got.status)) break;   // a model that started answering is not swapped mid-way
   }
   console.log("videoguide fail", id, last?.status, last?.error);
-  send(res, last?.status === 429 ? 429 : 502, { error: last?.status === 429 ? "Gemini 现在太忙，稍后再试" : "这条视频暂时生成不了导读" });
+  say({ error: last?.status === 429 ? "Gemini 现在太忙，稍后再试" : "这条视频暂时生成不了导读" });
+  res.end();
 }

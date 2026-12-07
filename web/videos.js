@@ -1256,10 +1256,10 @@
     latestPlayer.className = "vl-player";
     latestPlayer.innerHTML = `<div class="vl-player__bar"><button class="vtop__ic" data-vl-close aria-label="返回"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
       <div class="vl-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-      <div class="vl-info"><h2>${esc(v.title)}</h2><p>${esc(v.channel)} · ${esc(sinceText(v.published))}</p>
-      <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">在 YouTube 打开 ↗</a></div>
-      <section class="vl-guide" data-vl-id="${esc(v.id)}">${guideCache.has(v.id) ? guideHtml(guideCache.get(v.id)) : `<button class="vl-guide__go" data-vl-guide>生成中文导读</button>
-        <p class="vl-guide__note">由 Gemini 看完视频后概括：几句导读和带时间点的要点，点时间跳到那里。约半分钟到两分钟。</p>`}</section>`;
+      <div class="vl-info"><h2>${esc(v.title)}</h2>
+        <p class="vl-meta">${esc(v.channel)} · ${esc(sinceText(v.published))} · <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">YouTube ↗</a></p>
+        ${guideCache.has(v.id) ? "" : `<button class="vl-guide__go" data-vl-guide>生成中文导读</button>`}</div>
+      <section class="vl-guide" data-vl-id="${esc(v.id)}">${guideCache.has(v.id) ? guideHtml(guideCache.get(v.id)) : ""}</section>`;
     screen.appendChild(latestPlayer);
     // The player answers commands (seek from a guide's time) only after this handshake, as in 精选.
     const f = latestPlayer.querySelector("iframe");
@@ -1271,25 +1271,54 @@
   const guideCache = new Map();   // id -> guide, for this visit (the server and CDN keep it longer)
   const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`; };
   const guideHtml = g => `<h3>导读 <span>AI 概括</span></h3>${g.summary.map(t => `<p>${esc(t)}</p>`).join("")}
-    ${g.points.length ? `<h3>要点</h3><ol class="vl-points">${g.points.map(p => `<li><button class="vl-t" data-vl-seek="${p.t}">${clock(p.t)}</button><span>${esc(p.text)}</span></li>`).join("")}</ol>` : ""}
+    ${g.points.length ? `<h3>要点</h3><ol class="vl-points">${g.points.map(p => pointLi(p)).join("")}</ol>` : ""}
     <p class="vl-guide__note">由 Gemini 看完视频后概括，时间点没有逐字核对；不是证据卡。</p>`;
-  async function makeGuide(box) {
+  // Made in stages, read as they arrive (owner, 2026-12-07; the same steps as an article's guide): Gemini watches,
+  // the guide's sentences appear, then each timed point. The server streams JSON lines (api/videoguide.js).
+  const GSTEPS = ["Gemini 看视频", "写导读", "整理带时间的要点"];
+  const pointLi = p => `<li><button class="vl-t" data-vl-seek="${p.t}">${clock(p.t)}</button><span>${esc(p.text)}</span></li>`;
+  async function makeGuide(btn) {
+    const box = latestPlayer?.querySelector(".vl-guide");
+    if (!box) return;
+    btn?.remove();
     const id = box.dataset.vlId, t0 = Date.now();
-    box.innerHTML = `<p class="vl-guide__busy"><i></i><span>Gemini 正在看这条视频… <b>0</b> 秒</span></p>`;
-    const tick = setInterval(() => { const b = box.querySelector(".vl-guide__busy b"); if (b) b.textContent = Math.round((Date.now() - t0) / 1000); else clearInterval(tick); }, 1000);
+    box.innerHTML = `<div class="gp"><ol class="gp__steps">${GSTEPS.map(t => `<li><i></i><span class="gp__t">${t}</span><small></small></li>`).join("")}
+      <li class="gp__leave"><span></span><span>通常一到几分钟；先去看别的也行，回来时做好的会直接显示</span></li></ol></div>
+      <div class="vl-live"><div class="vl-live__sum"></div><ol class="vl-points"></ol></div>`;
+    const li = [...box.querySelectorAll(".gp__steps li:not(.gp__leave)")];
+    let on = -1;
+    const step = k => { for (let n = 0; n < li.length; n++) li[n].className = n < k ? "is-done" : n === k ? "is-on" : ""; if (on >= 0 && on < k) li[on].querySelector("small").textContent = ""; on = k; };
+    step(0);
+    const tick = setInterval(() => { if (!box.isConnected) return clearInterval(tick); if (on >= 0) li[on].querySelector("small").textContent = `${Math.round((Date.now() - t0) / 1000)} 秒`; }, 1000);
+    const fail = msg => { if (box.isConnected) box.innerHTML = `<p class="vl-guide__err">${esc(msg || "没能生成导读")}</p><button class="vl-guide__go" data-vl-guide>重试</button>`; };
     try {
       const r = await fetch(`/api/videoguide?id=${encodeURIComponent(id)}`);
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error || `出错了（${r.status}）`);
-      guideCache.set(id, j);
-      if (box.isConnected) box.innerHTML = guideHtml(j);
-    } catch (e) {
-      if (box.isConnected) box.innerHTML = `<p class="vl-guide__err">${esc(e.message || "没能生成导读")}</p><button class="vl-guide__go" data-vl-guide>重试</button>`;
-    } finally { clearInterval(tick); }
+      if (!r.body || !/ndjson/.test(r.headers.get("content-type") || "")) { const j = await r.json().catch(() => ({})); return fail(j.error || `出错了（${r.status}）`); }
+      const reader = r.body.getReader(), dec = new TextDecoder();
+      let buf = "", finished = false;
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let k;
+        while ((k = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, k); buf = buf.slice(k + 1);
+          let ev; try { ev = JSON.parse(line); } catch { continue; }
+          if (ev.error) return fail(ev.error);
+          if (ev.done) { finished = true; guideCache.set(id, ev); if (box.isConnected) box.innerHTML = guideHtml(ev); continue; }
+          if (!box.isConnected) continue;
+          if (ev.stage === "write") step(1);
+          if (ev.summary) box.querySelector(".vl-live__sum").innerHTML = `<h3>导读 <span>AI 概括</span></h3>${ev.summary.map(t => `<p>${esc(t)}</p>`).join("")}`;
+          if (ev.point) { if (on < 2) step(2); const ol = box.querySelector(".vl-live .vl-points"); if (!ol.children.length) ol.insertAdjacentHTML("beforebegin", "<h3>要点</h3>"); ol.insertAdjacentHTML("beforeend", pointLi(ev.point)); }
+        }
+      }
+      if (!finished) fail("连接中断了，再试一次");
+    } catch { fail("网络出错，再试一次"); }
+    finally { clearInterval(tick); }
   }
   screen.addEventListener("click", e => {
     const go = e.target.closest("[data-vl-guide]");
-    if (go) return makeGuide(go.closest(".vl-guide"));
+    if (go) return makeGuide(go);
     const seek = e.target.closest("[data-vl-seek]");
     if (seek) { const f = latestPlayer?.querySelector("iframe"); ytCommand(f, "seekTo", [+seek.dataset.vlSeek, true]); ytCommand(f, "playVideo"); }
   });
