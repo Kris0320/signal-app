@@ -116,24 +116,6 @@
       "image": "https://wimg.huodongxing.com/logo/202612/2889702738411/616178504711776_v2.jpg@!wmlogo"
     },
     {
-      "id": "hdx:8889454224400",
-      "city": "Beijing",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/8889454224400",
-      "title": "AI工具-属于你的 Grok Bot 新媒体工作室！",
-      "desc": "活动行上的 AI 活动。主办方在活动行上的名称：氪空间 原生增长。",
-      "date": "2026-12-05T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "海淀 中关村创业大街社区39号2号楼3层",
-      "area": "北京",
-      "price": null,
-      "tags": [
-        "工作坊"
-      ],
-      "format": "In person"
-    },
-    {
       "id": "hdx:6888139615711",
       "city": "Shanghai",
       "source": "HDX",
