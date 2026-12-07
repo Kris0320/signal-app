@@ -70,7 +70,7 @@ One video per screen (YouTube and Bilibili); swipe to change. A switch at the to
 
 **Paste a link**: tap the link icon at the top of Articles and paste any article's link. Save it to 稍后读 (存进稍后读) and make the guide when you want to read it, or make the guide now (生成导读): in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". Progress shows in steps; you can leave and a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match.
 
-<img src="assets/screenshots/board-paste-v2.en.jpg" width="100%" alt="Paste a link; Progress in three steps: read, write guide and card, check quotes; The result: guide and evidence card, kept in 我的 · 稍后读">
+<img src="assets/screenshots/board-paste-v3.en.jpg" width="100%" alt="Paste a link: save it to 稍后读, or make the guide now; Progress in three steps: read, write guide and card, check quotes; The result: guide and evidence card, kept in 我的 · 稍后读">
 
 **稍后读 (read later)**: when you find a good article in your browser, one click saves it to Signal, to read on your phone. Only the link and title are kept; open one to read the original in Signal (with Chinese lines and read-aloud), or make a guide first to judge whether it is worth your time.
 
