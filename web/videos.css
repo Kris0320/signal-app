@@ -362,3 +362,22 @@
 }
 
 .screen--videos .vfeed[hidden], .screen--videos .vlatest[hidden] { display: none !important; }
+
+/* 最新 · the guide under the player (api/videoguide.js) */
+.vl-player { overflow-y: auto; }
+.vl-guide { padding: 0 16px 32px; }
+.vl-guide h3 { margin: 18px 0 8px; font-size: 15px; color: #fff; }
+.vl-guide h3 span { margin-left: 6px; font-size: 12px; font-weight: 400; color: #8A8A95; }
+.vl-guide p { margin: 0 0 8px; font-size: 15px; line-height: 1.65; color: #D8D8DE; }
+.vl-guide .vl-guide__go { height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: #fff; color: #111114; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.vl-guide .vl-guide__note { margin-top: 10px; font-size: 12.5px; color: #6E6E78; }
+.vl-guide .vl-guide__err { color: #F2A99A; }
+.vl-guide__busy { display: flex; align-items: center; gap: 10px; }
+.vl-guide__busy i { width: 16px; height: 16px; border-radius: 50%; flex: none;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(201, 184, 255, 0.15) 60deg, #C9B8FF 330deg, transparent 331deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.6px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.6px));
+  animation: vl-spin 0.9s linear infinite; }
+@keyframes vl-spin { to { transform: rotate(360deg); } }
+.vl-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.vl-points li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.6; color: #D8D8DE; }
+.vl-guide .vl-t { padding: 1px 7px; border: 0; border-radius: 6px; background: rgba(201, 184, 255, 0.14); color: #C9B8FF; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; }
