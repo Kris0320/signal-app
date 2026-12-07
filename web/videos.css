@@ -401,3 +401,6 @@
 .vl-guide .gp__steps li.is-on i { background: conic-gradient(from 0deg, transparent 0deg, rgba(201, 184, 255, 0.15) 60deg, #C9B8FF 330deg, transparent 331deg); }
 .vl-guide .gp__steps li.is-done i { background-color: #6A3DFF; }
 .vl-guide .gp__steps li small, .vl-guide .gp__leave { color: #6E6E78; }
+
+/* The seconds stay next to their step on wide screens (owner, 2026-12-07: they sat far right on iPad). */
+.vl-guide .gp__steps { max-width: 440px; }
