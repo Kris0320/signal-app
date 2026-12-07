@@ -71,12 +71,20 @@
   // only saved; violet is left to the 生成导读 button, the one thing to tap.
   const LINK_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>`;
   // A YouTube video (owner, 2026-12-07): a play mark, green once its guide exists, grey until then.
-  const PLAY_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>`;
+  const PLAY_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8.5 6.4v11.2a1.2 1.2 0 0 0 1.8 1l9-5.6a1.2 1.2 0 0 0 0-2L10.3 5.4a1.2 1.2 0 0 0-1.8 1z"/></svg>`;   // rounded corners (owner, 2026-12-07: the sharp one looked harsh)
   const ytOf = u => (String(u || "").match(/youtube\.com\/watch\?v=([\w-]{11})/) || [])[1] || "";
+  // One rule for every row (owner, 2026-12-07): the mark says what it is (a page for an article, a play mark for a
+  // video), the colour says how far it got: grey saved, violet while its guide is being made, green with a guide;
+  // a guide that could not be made stays grey, with the reason in the row.
+  const DOC_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h4"/></svg>`;
   const tile = (c, cls) => {
     const v = ytOf(c.url);
-    if (v) return window.SignalVideos?.hasGuide?.(v) ? `<span class="${cls} is-done" aria-label="视频，已有导读">${PLAY_ICON}</span>` : `<span class="${cls} is-link" aria-label="视频">${PLAY_ICON}</span>`;
-    return c.saved ? `<span class="${cls} is-link" aria-label="只存了链接">${LINK_ICON}</span>` : `<span class="${cls} is-done" aria-label="已有导读">AI</span>`;
+    const busy = v ? window.SignalVideos?.guideBusy?.(v) : c.state === "pending";
+    const done = v ? window.SignalVideos?.hasGuide?.(v) : !c.saved;
+    const state = busy ? "is-busy" : done ? "is-done" : "is-link";
+    const what = v ? "视频" : "文章";
+    const how = busy ? "导读生成中" : done ? "已有导读" : c.problem ? "没能生成导读" : "还没有导读";
+    return `<span class="${cls} ${state}" aria-label="${what}，${how}">${v ? PLAY_ICON : DOC_ICON}</span>`;
   };
   // The list only shows what there is (owner, 2026-12-06): reading or making a guide happens on the item's page.
   const guideBtn = c => (ytOf(c.url) ? (window.SignalVideos?.guideBusy?.(ytOf(c.url)) ? `<span class="saved-guide is-busy">正在生成导读…</span>` : "")
@@ -129,7 +137,14 @@
     ? `<span class="mh-card__tile art-art--topic">${window.SignalTopicMarks(a)}</span>`
     : `<span class="mh-card__tile">${esc((a.publisher || a.platform || "Signal").slice(0, 14))}</span>`;
   const sec = (id, label, n, body) => `<section class="mh-sec"><div class="mh-sec__head"><h2>${label}</h2>${n ? `<button class="mh-more" data-saved-kind="${id}">全部 ${n}<i class="chev" aria-hidden="true"></i></button>` : ""}</div>${body}</section>`;
+  // What 我的 shows (owner, 2026-12-07: a reader who reads a lot may want the saved articles right here). Kept on this
+  // device; by default the lists stay one tap away behind the count tiles.
+  const PREFS = "signal.mine.v1";
+  const DEFAULTS = { articles: false, videos: false, later: true, events: true };
+  const prefs = () => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(PREFS) || "{}") }; } catch { return { ...DEFAULTS }; } };
+  const setPref = (k, v) => { const p = prefs(); p[k] = v; try { localStorage.setItem(PREFS, JSON.stringify(p)); } catch {} };
   async function renderHome() {
+    const show = prefs();
     const [arts, vids] = await Promise.all([
       window.SignalArticles?.all?.() || [],
       count("videos") ? window.SignalVideos?.all?.() || [] : [],
@@ -154,17 +169,25 @@
       return `<button class="mh-ev" data-home-event="${esc(ev.id)}"><span class="mh-ev__date"><small>${d.getMonth() + 1}月</small><b>${d.getDate()}</b><small>周${W[d.getDay()]}</small></span>
         <span class="mh-ev__body"><b>${esc(ev.title)}</b><small>${esc([ev.city, ev.venue].filter(Boolean).join(" · ").slice(0, 40))}</small></span></button>`;
     }).join("");
+    const artCards = savedArts.slice(0, 8).map(a => `<button class="mh-card" data-saved-art="${esc(window.SignalIds.article(a))}">
+        <span class="mh-card__pic">${window.SignalArtPic ? window.SignalArtPic(a, "mh-card__art") : COVER_TILE(a)}</span>
+        <b>${esc(a.title)}</b><small>${esc(a.publisher || "")}</small></button>`).join("");
+    const vidCards = savedVids.slice(0, 8).map(v => `<button class="mh-card mh-card--video" data-saved-video="${esc(window.SignalIds.video(v))}">
+        <span class="mh-card__pic">${v.youtube ? `<img src="${esc(ytCover(v))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="mh-card__tile">B 站</span>`}</span>
+        <b>${esc(v.title)}</b><small>${esc(v.publisher || "")}</small></button>`).join("");
     const anRows = ans.slice(0, 3).map(c => `<div class="mh-an-row"><button class="mh-an" data-saved-analysis="${esc(c.url)}">${tile(c, "mh-an__mark")}<span><b>${esc(c.title)}</b><small>${esc(c.platform || "")}${c.problem ? ` · 上次没能分析` : ""}</small></span></button>${c.saved ? guideBtn(c) : ""}</div>`).join("");
     const nothing = !savedArts.length && !savedVids.length && !evs.length;
     home.innerHTML = `
       ${nothing ? sec("", "收藏", 0, `<p class="mh-note">在文章、视频、活动上点书签，或者长按列表里的卡片，收藏会出现在这里。</p>`) : `<div class="mh-tiles mh-tiles--3">${tiles}</div>`}
       ${window.SignalReview?.pending?.() ? window.SignalReview.section() : ""}
-      ${sec(ans.length ? "analyses" : "", `稍后读${window.SignalArticles?.synced?.() ? `<span class="mh-sync" title="已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章">已同步</span>` : ""}`, ans.length,
+      ${show.articles && savedArts.length ? sec("articles", "收藏的文章", savedArts.length, `<div class="mh-row">${artCards}</div>`) : ""}
+      ${show.videos && savedVids.length ? sec("videos", "收藏的视频", savedVids.length, `<div class="mh-row">${vidCards}</div>`) : ""}
+      ${!show.later ? "" : sec(ans.length ? "analyses" : "", `稍后读${window.SignalArticles?.synced?.() ? `<span class="mh-sync" title="已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章">已同步</span>` : ""}`, ans.length,
         `${window.SignalArticles?.syncProblem?.() ? `<p class="mh-note mh-synced">同步没有连上：${esc(window.SignalArticles.syncProblem())}</p>` : ""}${anRows ? `<div class="mh-ans">${anRows}</div>` : `<p class="mh-note">在别处看到的文章存进来，想判断值不值得读时，Signal 帮你写导读和证据卡。<button class="mh-inline" data-save-guide>怎么从浏览器一键存<i class="chev" aria-hidden="true"></i></button></p>`}
         <div class="mh-actions">
           <button class="mh-cta mh-cta--soft" data-home-paste>${LINK_ICON.replace('width="18" height="18"', 'width="16" height="16"')}粘贴链接</button>
         </div>`)}
-      ${upcoming.length ? sec("events", "接下来的活动", evs.length, `<div class="mh-evs">${evRows}</div>`) : ""}
+      ${show.events && upcoming.length ? sec("events", "接下来的活动", evs.length, `<div class="mh-evs">${evRows}</div>`) : ""}
       ${window.SignalReview && !window.SignalReview.pending?.() ? window.SignalReview.section() : ""}
       <section class="mh-about">
         <h2>关于 Signal</h2>
@@ -243,11 +266,55 @@
   }
 
   window.SignalSaveGuide = onBack => openSaveGuide(onBack);
+
+  // Settings (owner, 2026-12-07), behind the gear on 我的: what 我的 shows, the guide's language, which videos open
+  // first. All kept on this device.
+  let setSheet = null;
+  const swRow = (k, label, on) => `<label class="mh-set__row"><span>${label}</span><input type="checkbox" class="mh-switch" data-set-pref="${k}"${on ? " checked" : ""}></label>`;
+  const segRow = (label, attr, a, b, second) => `<div class="mh-set__row"><span>${label}</span><div class="seg${second ? " is-second" : ""}" role="radiogroup"><i class="seg__knob" aria-hidden="true"></i><button type="button" role="radio" ${attr}="${a[0]}" aria-checked="${!second}">${a[1]}</button><button type="button" role="radio" ${attr}="${b[0]}" aria-checked="${second}">${b[1]}</button></div></div>`;
+  function settingsHtml() {
+    const p = prefs();
+    let lang = "zh", tab = "";
+    try { lang = localStorage.getItem("signal.guideLang.v1") === "en" ? "en" : "zh"; tab = localStorage.getItem("signal.vtab.v1") || ""; } catch {}
+    return `<div class="drawer__handle" aria-hidden="true"></div>
+      <div class="mh-savesheet__head"><b>设置</b><button class="icon-btn" data-set-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <h3 class="mh-set__h">「我的」页面显示</h3>
+      <div class="mh-set__group">${swRow("articles", "收藏的文章", p.articles)}${swRow("videos", "收藏的视频", p.videos)}${swRow("later", "稍后读", p.later)}${swRow("events", "接下来的活动", p.events)}</div>
+      <p class="mh-set__note">关掉的部分，点顶部的数字卡或「全部」仍然能看到。</p>
+      <h3 class="mh-set__h">阅读</h3>
+      <div class="mh-set__group">${segRow("导读语言", "data-set-lang", ["zh", "中文"], ["en", "English"], lang === "en")}${segRow("视频页先打开", "data-set-vtab", ["latest", "最新"], ["picks", "精选"], tab === "picks")}</div>
+      <p class="mh-set__note">设置只存在这台设备上。</p>`;
+  }
+  function openSettings() {
+    const device = document.querySelector(".device");
+    if (!setSheet) {
+      device.insertAdjacentHTML("beforeend", `<div class="drawer-backdrop hidden" data-set-close></div><aside class="drawer drawer--tall mh-savesheet mh-settings hidden" role="dialog" aria-label="设置"></aside>`);
+      setSheet = { box: device.querySelector(".mh-settings"), back: device.querySelector(".mh-settings").previousElementSibling };
+      const close = () => { setSheet.box.classList.add("hidden"); setSheet.back.classList.add("hidden"); };
+      addEventListener("keydown", e => { if (e.key === "Escape" && !setSheet.box.classList.contains("hidden")) close(); });
+      [setSheet.box, setSheet.back].forEach(el => el.addEventListener("click", e => {
+        if (e.target.closest("[data-set-close]")) return close();
+        const lang = e.target.closest("[data-set-lang]");
+        if (lang) { try { localStorage.setItem("signal.guideLang.v1", lang.dataset.setLang); } catch {} setSheet.box.innerHTML = settingsHtml(); return; }
+        const vt = e.target.closest("[data-set-vtab]");
+        if (vt) { try { localStorage.setItem("signal.vtab.v1", vt.dataset.setVtab); } catch {} setSheet.box.innerHTML = settingsHtml(); }
+      }));
+      setSheet.box.addEventListener("change", e => {
+        const k = e.target.dataset?.setPref;
+        if (k) { setPref(k, e.target.checked); renderHome(); }
+      });
+    }
+    setSheet.box.innerHTML = settingsHtml();
+    setSheet.back.classList.remove("hidden");
+    requestAnimationFrame(() => setSheet.box.classList.remove("hidden"));
+  }
+  document.querySelector("[data-mine-settings]")?.addEventListener("click", openSettings);
   function render() {
     const atHome = kind === "home";
     screen.classList.toggle("is-home", atHome);
     back.classList.toggle("hidden", atHome);
     title.textContent = atHome ? "我的" : TITLES[kind];
+    screen.querySelector("[data-mine-settings]")?.toggleAttribute("hidden", !atHome);   // settings belong to 我的 itself
     if (atHome) { renderHome(); return; }
     screen.classList.toggle("is-media", kind !== "events");
     screen.classList.toggle("is-empty-events", count("events") === 0);  // no grouping or clash card for nothing

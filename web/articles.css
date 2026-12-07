@@ -942,3 +942,25 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 /* Saved articles (收藏 list, 我的) use the list's own picture (artHtml), sized to their frames. */
 .event-card__thumb.art-saved__art { display: block; padding: 0; }
 .mh-card__art { width: 100%; height: 100%; }
+
+/* 我的 · settings (owner, 2026-12-07) */
+.topbar--saved { display: flex; align-items: center; justify-content: space-between; }
+.mh-gear { margin-left: auto; color: var(--on-surface); }
+.mh-set__h { margin: 18px 0 8px; font-size: 13px; font-weight: 600; color: var(--on-surface-variant); }
+.mh-set__group { border-radius: 14px; background: var(--surface-container); padding: 0 14px; }
+.mh-set__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; font-size: 15px; color: var(--on-surface); cursor: pointer; }
+.mh-set__row + .mh-set__row { border-top: 0.5px solid var(--outline-variant); }
+.mh-set__note { margin: 8px 2px 0; font-size: 12.5px; color: var(--on-surface-variant); }
+.mh-settings .seg { background: var(--surface-container-high); }
+.mh-switch { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 46px; height: 28px; margin: 0; border-radius: 14px; background: var(--outline-variant); cursor: pointer; transition: background 0.2s ease; }
+.mh-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); transition: transform 0.2s ease; }
+.mh-switch:checked { background: var(--primary); }
+.mh-switch:checked::after { transform: translateX(18px); }
+
+/* 稍后读 marks: violet while a guide is being made (the grey and green states are above) */
+.saved-analysis__mark.is-busy, .mh-an__mark.is-busy { background: var(--primary-container, #EFEAFF); color: var(--primary); }
+.mh-gear[hidden] { display: none; }
+
+/* 稍后读 marks a size up (owner, 2026-12-07: 18 px looked too small) */
+.saved-analysis__mark svg { width: 26px; height: 26px; }
+.mh-an__mark svg { width: 22px; height: 22px; }
