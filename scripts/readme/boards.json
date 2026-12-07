@@ -214,7 +214,7 @@
           "fresh": true
         },
         {
-          "js": "(localStorage.setItem('signal.vtab.v1','latest'), localStorage.setItem('signal.vmode.v1','slides'), 1)"
+          "js": "(localStorage.setItem('signal.vtab.v1','latest'), localStorage.setItem('signal.vmode.v1','video'), 1)"
         },
         {
           "nav": "videos"
@@ -226,10 +226,43 @@
           "shot": "latest"
         },
         {
+          "js": "[...document.querySelectorAll('.vl-item')].find(b => /Machine Trust/.test(b.textContent)).click()"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "js": "(() => { const of = window.fetch; window.__fetch = of; window.fetch = (u, o) => String(u).includes('/api/videoguide') ? Promise.resolve(new Response(new ReadableStream({ start(c) { const e = new TextEncoder(); [{stage:'watch'},{stage:'write'},{summary:['演讲者 CJ Avilla 讲 Anthropic 如何让 agent 在生产环境中获得信任。']},{point:{t:41,text:'为什么 agent 需要被约束，以及信任从哪里来。'}}].forEach((o, i) => setTimeout(() => c.enqueue(e.encode(JSON.stringify(o) + '\\n')), 300 + i * 400)); } }), { headers: { 'Content-Type': 'application/x-ndjson' } })) : of(u, o); return 1; })()"
+        },
+        {
+          "click": "[data-vl-guide]"
+        },
+        {
+          "wait": 6500
+        },
+        {
+          "js": "(document.querySelector('.vl-frame').innerHTML = '<img src=\"https://i.ytimg.com/vi/_uyN-ie7L9g/hqdefault.jpg\" style=\"width:100%;height:100%;object-fit:cover;display:block\">', 1 , new Promise(ok => { const i = document.querySelector('.vl-frame img'); if (i.complete && i.naturalWidth) return ok(1); i.onload = () => ok(1); i.onerror = () => ok(0); setTimeout(() => ok(0), 15000); }))"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "shot": "making"
+        },
+        {
+          "js": "(window.fetch = window.__fetch, 1)"
+        },
+        {
+          "click": "[data-vl-close]"
+        },
+        {
+          "wait": 800
+        },
+        {
           "js": "[...document.querySelectorAll('.vl-item')].find(b => /dots/.test(b.textContent)).click()"
         },
         {
-          "wait": 7000
+          "wait": 2500
         },
         {
           "click": "[data-vl-guide]"
@@ -238,7 +271,7 @@
           "wait": 2500
         },
         {
-          "js": "(document.querySelector('.vl-player').scrollTop = 0, document.querySelector('.vl-frame').innerHTML = '<img src=\"https://i.ytimg.com/vi/HyOg_PdrvGg/hqdefault.jpg\" style=\"width:100%;height:100%;object-fit:cover;display:block\">', 1)"
+          "js": "(document.querySelector('.vl-player').scrollTop = 0, document.querySelector('.vl-frame').innerHTML = '<img src=\"https://i.ytimg.com/vi/HyOg_PdrvGg/hqdefault.jpg\" style=\"width:100%;height:100%;object-fit:cover;display:block\">', 1 , new Promise(ok => { const i = document.querySelector('.vl-frame img'); if (i.complete && i.naturalWidth) return ok(1); i.onload = () => ok(1); i.onerror = () => ok(0); setTimeout(() => ok(0), 15000); }))"
         },
         {
           "wait": 2500
@@ -254,6 +287,27 @@
         },
         {
           "click": "[data-vtab=\"picks\"]"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "click": "[data-vmode=\"video\"]"
+        },
+        {
+          "wait": 900
+        },
+        {
+          "js": "(document.querySelectorAll('.vhost').forEach(h => h.style.display = 'none'), 1)"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "shot": "picks-video"
+        },
+        {
+          "click": "[data-vmode=\"slides\"]"
         },
         {
           "wait": 5000
@@ -274,7 +328,11 @@
       "rows": [
         [
           "latest",
-          "guide",
+          "making",
+          "guide"
+        ],
+        [
+          "picks-video",
           "slides",
           "evidence"
         ]
@@ -282,14 +340,18 @@
       "caps": {
         "zh": {
           "latest": "最新：一手 AI 频道的新视频，<br>打开就有",
-          "guide": "生成中文导读：<br>要点带时间，点了就跳过去",
+          "making": "点「生成中文导读」：<br>Gemini 看视频，导读边写边出现",
+          "guide": "导读做好：<br>要点带时间，点了就跳过去",
+          "picks-video": "精选 · 视频：直接播放，<br>进度条按章节分段",
           "slides": "精选 · 图文：打不开 YouTube 时，<br>边看图边听导读",
           "evidence": "拉起证据卡：<br>视频还在上面"
         },
         "en": {
           "latest": "最新: the newest videos from first-hand AI channels, there at once",
-          "guide": "Chinese guide: timed points that jump the video",
-          "slides": "精选 · picture mode: pictures with the guide read aloud where YouTube is out of reach",
+          "making": "生成中文导读: Gemini watches; the guide appears as it is written",
+          "guide": "Done: timed points that jump the video",
+          "picks-video": "精选 · video: plays in place, the bar split by chapter",
+          "slides": "精选 · picture mode: the guide read aloud where YouTube is out of reach",
           "evidence": "Pull up the evidence card with the video still in view"
         }
       }
