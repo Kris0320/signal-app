@@ -1183,3 +1183,7 @@ html.standalone .screen { padding-top: calc(var(--safe-top) + 10px); }
 html.standalone .psheet { padding-top: calc(var(--safe-top) + 18px); }
 /* While the full player is open, the page base takes its top colour (iOS tints the status bar area from it) */
 html.on-player, html.on-player body { background: var(--ps-top, #463C6E); }
+
+/* The app frame never scrolls (owner, 2026-12-07: the whole page sometimes shifted up, leaving blank space at the
+   bottom). overflow: hidden still lets a script scroll it (scrollIntoView did); clip does not. */
+.device { overflow: clip; }

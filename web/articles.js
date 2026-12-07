@@ -1197,7 +1197,7 @@
     const seg = e.target.closest(".art-seg, .vts");
     if (!seg || !audioEl()) return;
     playFrom(seg.dataset.t);
-    if (seg.classList.contains("vts")) media.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (seg.classList.contains("vts")) { const sc = $("#article-scroll"); sc.scrollBy({ top: media.getBoundingClientRect().top - sc.getBoundingClientRect().top, behavior: "smooth" }); }   // only the article scrolls
   });
 
   // script.js owns screen switching; a nav button click is the public way in.
@@ -2064,7 +2064,9 @@
     el.classList.add("is-reading");
     const scroller = m.kind === "zh" ? $("#article-scroll") : reader.scroll;
     const r = el.getBoundingClientRect(), s = scroller.getBoundingClientRect();
-    if (r.top < s.top + 40 || r.bottom > s.bottom - 140) el.scrollIntoView({ block: "center", behavior: "smooth" });
+    // Only that scroller moves (owner, 2026-12-07): scrollIntoView also scrolled the app frame, shifting the whole page
+    // up and leaving blank space at the bottom.
+    if (r.top < s.top + 40 || r.bottom > s.bottom - 140) scroller.scrollBy({ top: r.top + r.height / 2 - (s.top + s.height / 2), behavior: "smooth" });
   }
 
   // "回到文章" (was 看文字; the player now shows the text itself): go to the article, at the passage being read (the drawer for the original).

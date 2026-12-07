@@ -54,7 +54,7 @@ const VERDICT = /值得一看|值得看|必看|精彩|低质量|优质|强烈推
 
 async function ask(model, id) {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 240000);
+  const timer = setTimeout(() => ctl.abort(), 270000);
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
@@ -62,7 +62,9 @@ async function ask(model, id) {
       headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
       body: JSON.stringify({
         contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${id}` } }, { text: PROMPT }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.2 },
+        // Low resolution (2026-12-07): the first live guide took 3 min 39 s for a 4-minute video, a news clip timed out;
+        // a guide needs what is said and roughly when, not sharp frames.
+        generationConfig: { responseMimeType: "application/json", temperature: 0.2, mediaResolution: "MEDIA_RESOLUTION_LOW" },
       }),
     });
     const j = await r.json().catch(() => ({}));
