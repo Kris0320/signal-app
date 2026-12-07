@@ -2,7 +2,7 @@
 //
 // The owner adds an article to Chrome's reading list on any device (or presses 存到 Signal in the extension or the
 // bookmark, or pastes a link in Signal); it is kept here, so every device with the owner's read key shows it under
-// 我的 · 稍后读. Saving does not analyse (owner, 2026-12-06: most saved articles only need keeping): an item is the
+// 我的 · 稍后看. Saving does not analyse (owner, 2026-12-06: most saved articles only need keeping): an item is the
 // link, its title and site; the owner asks for a guide when they want one, and the card is made by the same rules
 // as pasted links (api/analyze.js) and kept with it. A link pasted in the paste panel is analysed at once, as before. Only the owner's key (SIGNAL_READ_KEY)
 // is accepted; guest keys and visitors get 403, and their analyses stay on their own device as before.

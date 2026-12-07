@@ -13,7 +13,7 @@ A selection of frontier AI content for Chinese-first readers, updated every morn
 | Pain point | What Signal does | See |
 |---|---|---|
 | <img src="assets/badges/core.en.svg" alt="Core"><br>Too much AI content; no way to tell before opening whether it is worth the time | A two- or three-sentence Chinese guide first, then an evidence card: the facts, the actual quotes, any promotion, where claims come from, who it suits | [1 Articles](#f1) |
-| <img src="assets/badges/core.en.svg" alt="Core"><br>Good articles pile up in open browser windows, unsorted; an article you found yourself needs a quick judgement too | 稍后读 (read later): one click in Chrome saves an article, to read on your phone; paste any article link, or open a saved one and tap 生成导读, for a guide and evidence card by the same rules on the spot, with the full text readable in place | [5 Paste a link and 稍后读](#f5) |
+| <img src="assets/badges/core.en.svg" alt="Core"><br>Good articles pile up in open browser windows, unsorted; an article you found yourself needs a quick judgement too | 稍后看 (for later): one click in Chrome saves an article, to read on your phone; paste any article link, or open a saved one and tap 生成导读, for a guide and evidence card by the same rules on the spot, with the full text readable in place | [5 Paste a link and 稍后看](#f5) |
 | <img src="assets/badges/major.en.svg" alt="Major"><br>AI summaries can make things up | Every fact and quote links to its exact place in the source (a timestamp in a video, a sentence in an article); quotes a model writes are checked word for word against the source and dropped if they do not match | [2 Original](#f2) |
 | <img src="assets/badges/major.en.svg" alt="Major"><br>Sources tell the same story differently, and it is unclear which to read first | Topic cards: several first-hand sources side by side, each claim marked with its source, the points where they disagree listed (never judged), and where to start for what you want to know | [1 Articles](#f1) |
 | <img src="assets/badges/major.en.svg" alt="Major"><br>The best material is in English and slow to read | The Chinese guide comes first; the English original can show a Chinese line under each passage (AI translation) or be read aloud in a natural voice | [3 Listening](#f3) |
@@ -60,26 +60,26 @@ The Chinese guide or the English original, read aloud in a natural voice (Google
 
 ### 4. Videos: picture mode or video
 
-**最新 (latest)**: the last three weeks of videos from 11 first-hand AI channels (Anthropic, OpenAI, Google DeepMind, Bloomberg Tech, Dwarkesh Patel and more), there at once and played in YouTube's own player. 生成中文导读 has Gemini watch the video and write a few sentences and timed points, shown as they are written; tap a time to jump there. With no transcript to check against, it is marked as an AI summary, not an evidence card. Guides for new videos are prepared every hour; a video can be kept in 稍后读.
+**最新 (latest)**: the last three weeks of videos from 11 first-hand AI channels (Anthropic, OpenAI, Google DeepMind, Bloomberg Tech, Dwarkesh Patel and more), there at once and played in YouTube's own player. 生成中文导读 has Gemini watch the video and write a few sentences and timed points, shown as they are written; tap a time to jump there. With no transcript to check against, it is marked as an AI summary, not an evidence card. Guides for new videos are prepared every hour; a video can be kept in 稍后看.
 
 **精选 (picks)**: one video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up with the video still in view.
 
-<img src="assets/screenshots/board-video-cab75481.en.jpg" width="100%" alt="最新: the newest first-hand AI videos; the Chinese guide being written; the finished guide with timed points; 精选 video mode; 精选 picture mode; the evidence card under the video">
+<img src="assets/screenshots/board-video-4c815dbe.en.jpg" width="100%" alt="最新: the newest first-hand AI videos; the Chinese guide being written; the finished guide with timed points; 精选 video mode; 精选 picture mode; the evidence card under the video">
 
 <a id="f5"></a>
 
-### 5. Paste a link and 稍后读 (read later)
+### 5. Paste a link and 稍后看 (for later)
 
-**Paste a link**: tap the link icon at the top of Articles and paste any article's link. Save it to 稍后读 (存进稍后读) and make the guide when you want to read it, or make the guide now (生成导读): in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". Progress shows in steps; you can leave and a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match.
+**Paste a link**: tap the link icon at the top of Articles and paste any article's link. Save it to 稍后看 (存进稍后看) and make the guide when you want to read it, or make the guide now (生成导读): in about a minute you get a guide and evidence card by the same rules, marked "AI 即时分析". Progress shows in steps; you can leave and a notice says when it is ready. Every quote the model writes is checked word for word against the article and dropped if it does not match.
 
-<img src="assets/screenshots/board-paste-v3.en.jpg" width="100%" alt="Paste a link: save it to 稍后读, or make the guide now; Progress in three steps: read, write guide and card, check quotes; The result: guide and evidence card, kept in 我的 · 稍后读">
+<img src="assets/screenshots/board-paste-391e609b.en.jpg" width="100%" alt="Paste a link: save it to 稍后看, or make the guide now; Progress in three steps: read, write guide and card, check quotes; The result: guide and evidence card, kept in 我的 · 稍后看">
 
-**稍后读 (read later)**: when you find a good article in your browser, one click saves it to Signal, to read on your phone. Only the link and title are kept; open one to read the original in Signal (with Chinese lines and read-aloud), or make a guide first to judge whether it is worth your time.
+**稍后看 (for later)**: when you find a good article in your browser, one click saves it to Signal, to read on your phone. Only the link and title are kept; open one to read the original in Signal (with Chinese lines and read-aloud), or make a guide first to judge whether it is worth your time.
 
-<img src="assets/screenshots/board-later-e7d4c64a.en.jpg" width="100%" alt="Click Signal's extension in Chrome to save an article; 我的 · 稍后读 on the phone; open one: read the original or make a guide; the original in the drawer; the Chinese guide and evidence card">
+<img src="assets/screenshots/board-later-2f843f33.en.jpg" width="100%" alt="Click Signal's extension in Chrome to save an article; 我的 · 稍后看 on the phone; open one: read the original or make a guide; the original in the drawer; the Chinese guide and evidence card">
 
 - How to save: on a computer, install Signal's Chrome extension ([extension/](extension/)) and click its toolbar button; after that, anything added to Chrome's reading list on any device is saved too. Edge and other Chromium browsers can install the extension and use the button. Safari and other browsers use a bookmark or an iPhone shortcut.
-- 稍后读 syncs across your devices, so it needs a key. For now only I use it; if you would like to try it, ask me for a trial code.
+- 稍后看 syncs across your devices, so it needs a key. For now only I use it; if you would like to try it, ask me for a trial code.
 
 <a id="f6"></a>
 
@@ -93,9 +93,9 @@ AI events by country (China, UK, US), then city. London is fetched automatically
 
 ### 7. Me (我的)
 
-An overview of saved articles, videos and events, and 稍后读. Saved items stay in your browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
+An overview of saved articles, videos and events, and 稍后看. Saved items stay in your browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back. In settings (the gear) you choose which parts 我的 shows, and drag ≡ to reorder them.
 
-<img src="assets/screenshots/board-mine-2ca7ebad.en.jpg" width="100%" alt="At first: nothing saved yet; with saved items: counts on top, 稍后读 holds articles and videos; tap a count: the saved list">
+<img src="assets/screenshots/board-mine-800093ee.en.jpg" width="100%" alt="At first: nothing saved yet; with saved items: counts on top, 稍后看 holds articles and videos; settings: which parts show and in what order, the guide language, which videos open first">
 
 <a id="f8"></a>
 
@@ -139,7 +139,7 @@ Each step started from a real problem met in use. The full record is in [docs/de
 | Dec 3 | [Listening](#f3) (natural voice), [bilingual reading](#f2), [paste a link](#f5) | Spare minutes, the English barrier, judging articles you found yourself | [A day of feedback](docs/design/2026-12-03-owner-feedback.md) · [quality pass](docs/design/2026-12-03-quality-pass.md) |
 | Dec 4 | [Picture mode for videos](#f4); [card pictures stored on the site](#f8) | A friend in mainland China could not open YouTube; pictures took 10+ s | [Four days of feedback](docs/design/2026-12-07-owner-feedback.md) |
 | Dec 5 | Owner review in the app; step-by-step progress | Not picking videos in a chat; waiting should be visible | [Four days of feedback](docs/design/2026-12-07-owner-feedback.md) |
-| Dec 6 | [Topic cards](#f1); [稍后读 (read later) and a Chrome extension](#f5) | Sources disagree; good articles pile up in browser windows | [Four days of feedback](docs/design/2026-12-07-owner-feedback.md) · [sync plan](docs/plan-save-sync.md) |
+| Dec 6 | [Topic cards](#f1); [稍后看 (for later) and a Chrome extension](#f5) | Sources disagree; good articles pile up in browser windows | [Four days of feedback](docs/design/2026-12-07-owner-feedback.md) · [sync plan](docs/plan-save-sync.md) |
 | Dec 7 | [Videos · 最新 and Gemini video guides](#f4); English guides on request; [settings in 我的](#f7) | Breakfast still started on YouTube; a demo for English readers | [Which AI models](#which-ai-models-and-why) |
 
 **Next**

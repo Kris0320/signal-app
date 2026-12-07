@@ -78,13 +78,13 @@
       "caps": {
         "zh": {
           "empty": "初始：还没有收藏，<br>每一类都说明怎么开始",
-          "full": "收藏多了：数字卡在上，<br>稍后读里有文章也有视频",
-          "settings": "设置：选择「我的」显示哪些，<br>导读语言、视频页先打开什么"
+          "full": "收藏多了：数字卡在上，<br>稍后看里有文章也有视频",
+          "settings": "设置：「我的」显示哪些、按什么顺序，<br>导读语言、视频页先打开什么"
         },
         "en": {
           "empty": "At first: nothing saved yet, each part says how to start",
-          "full": "With saved items: counts on top; 稍后读 holds articles and videos",
-          "settings": "Settings: what 我的 shows, the guide language, which videos open first"
+          "full": "With saved items: counts on top; 稍后看 holds articles and videos",
+          "settings": "Settings: what 我的 shows and in what order, the guide language, which videos open first"
         }
       }
     },
@@ -188,15 +188,15 @@
       ],
       "caps": {
         "zh": {
-          "static:later-chrome.jpg": "装上 Signal 的 Chrome 扩展，看到好文章点一下，就存进「稍后读」",
-          "list": "换到手机，<br>存下的文章都在「稍后读」",
+          "static:later-chrome.jpg": "装上 Signal 的 Chrome 扩展，看到好文章点一下，就存进「稍后看」",
+          "list": "换到手机，<br>存下的文章都在「稍后看」",
           "page": "点开一篇：<br>直接读原文，或先生成导读",
           "drawer": "读原文：<br>在 Signal 里读，可中英对照、朗读",
           "card": "生成导读：<br>中文导读，每句原话都能核对"
         },
         "en": {
-          "static:later-chrome.jpg": "Install Signal’s Chrome extension; when you find a good article, one click saves it to 稍后读 (read later)",
-          "list": "On your phone, everything you saved is in 稍后读",
+          "static:later-chrome.jpg": "Install Signal’s Chrome extension; when you find a good article, one click saves it to 稍后看 (for later)",
+          "list": "On your phone, everything you saved is in 稍后看",
           "page": "Open one: read the original, or make a guide first",
           "drawer": "Read the original in Signal, with Chinese lines and read-aloud",
           "card": "Make a guide: in Chinese, every quote checkable"
@@ -353,6 +353,93 @@
           "picks-video": "精选 · video: plays in place, the bar split by chapter",
           "slides": "精选 · picture mode: the guide read aloud where YouTube is out of reach",
           "evidence": "Pull up the evidence card with the video still in view"
+        }
+      }
+    },
+    "board-paste": {
+      "watch": [
+        "web/articles.js",
+        "web/articles.css"
+      ],
+      "script": [
+        {
+          "open": "/",
+          "key": true,
+          "fresh": true
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "[data-art-paste]"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "js": "(document.querySelector('#paste-url').value = \"https://www.anthropic.com/engineering/building-effective-agents\", document.querySelector('#paste-url').blur(), 1)"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "shot": "panel"
+        },
+        {
+          "js": "(() => { const of = window.fetch; window.fetch = (u, o) => String(u).includes('/api/analyze') ? new Promise(() => {}) : of(u, o); return 1; })()"
+        },
+        {
+          "click": ".paste__go"
+        },
+        {
+          "wait": 14000
+        },
+        {
+          "shot": "making"
+        },
+        {
+          "post": {
+            "url": "https://www.anthropic.com/engineering/building-effective-agents",
+            "card": "agents-card.json"
+          }
+        },
+        {
+          "open": "/",
+          "key": true
+        },
+        {
+          "nav": "saved"
+        },
+        {
+          "wait": 2000
+        },
+        {
+          "js": "window.SignalArticles.openRecent(\"https://www.anthropic.com/engineering/building-effective-agents\")"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "shot": "card"
+        }
+      ],
+      "rows": [
+        [
+          "panel",
+          "making",
+          "card"
+        ]
+      ],
+      "caps": {
+        "zh": {
+          "panel": "粘贴链接：<br>先存进稍后看，或现在就生成导读",
+          "making": "进度分三步：读原文、<br>写导读和证据卡、核对原话",
+          "card": "结果：导读和证据卡，<br>存进「我的 · 稍后看」"
+        },
+        "en": {
+          "panel": "Paste a link: save it to 稍后看, or make the guide now",
+          "making": "Progress in three steps: read, write guide and card, check quotes",
+          "card": "The result: guide and evidence card, kept in 我的 · 稍后看"
         }
       }
     }

@@ -15,7 +15,7 @@
 
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // 分析 (owner, 2026-12-03): articles the reader had Signal analyse (paste a link), kept on this device.
-  const KINDS = [["articles", "文章"], ["videos", "视频"], ["events", "活动"], ["analyses", "稍后读"]];
+  const KINDS = [["articles", "文章"], ["videos", "视频"], ["events", "活动"], ["analyses", "稍后看"]];
   // The page opens on an overview (owner, 2026-12-03: four tabs straight away felt like a filing cabinet): a count of
   // each kind, then a short row of each, then what Signal is. "全部" goes to the full list of that kind.
   let kind = "home";
@@ -27,7 +27,7 @@
   const title = screen.querySelector(".page-title");
   title.insertAdjacentHTML("beforebegin", `<button class="icon-btn saved-back hidden" data-saved-home aria-label="回到我的"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`);
   const back = screen.querySelector("[data-saved-home]");
-  const TITLES = { articles: "收藏的文章", videos: "收藏的视频", events: "收藏的活动", analyses: "稍后读" };
+  const TITLES = { articles: "收藏的文章", videos: "收藏的视频", events: "收藏的活动", analyses: "稍后看" };
 
   const count = k => (k === "analyses" ? (window.SignalArticles?.recent?.() || []).length : window.SignalStore.list(k).length);
   function renderKinds() {
@@ -65,7 +65,7 @@
     </article>`;
   }
 
-  // 稍后读 (owner, 2026-12-06): analysed cards, and on the owner's devices links that are only saved, each with a
+  // 稍后看 (owner, 2026-12-06): analysed cards, and on the owner's devices links that are only saved, each with a
   // 生成导读 button (being made, or why it could not be).
   // The tile says the state (owner, 2026-12-06): green with AI once there is a guide, grey with a link while it is
   // only saved; violet is left to the 生成导读 button, the one thing to tap.
@@ -143,6 +143,9 @@
   const DEFAULTS = { articles: false, videos: false, later: true, events: true };
   const prefs = () => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(PREFS) || "{}") }; } catch { return { ...DEFAULTS }; } };
   const setPref = (k, v) => { const p = prefs(); p[k] = v; try { localStorage.setItem(PREFS, JSON.stringify(p)); } catch {} };
+  // The four parts' order (owner, 2026-12-07): dragged in settings. The count tiles stay on top, 关于 at the bottom.
+  const PARTS = ["articles", "videos", "later", "events"];
+  const order = () => { const o = (prefs().order || []).filter(k => PARTS.includes(k)); return [...new Set([...o, ...PARTS])]; };
   async function renderHome() {
     const show = prefs();
     const [arts, vids] = await Promise.all([
@@ -157,10 +160,10 @@
     const evs = (window.SignalEvents?.saved?.() || []);
     const upcoming = evs.filter(ev => new Date(ev.date) >= now);
     const ans = window.SignalArticles?.recent?.() || [];
-    // Two kinds of things (owner, 2026-12-06): 收藏, what you bookmarked in Signal, and 稍后读, what you brought in
+    // Two kinds of things (owner, 2026-12-06): 收藏, what you bookmarked in Signal, and 稍后看, what you brought in
     // from elsewhere. The count tiles are only for 收藏, and only once there is something to count. 我的 shows what
     // asks for something (owner, 2026-12-07): the tiles open the saved lists (no more strips of saved cards), then
-    // 稍后读, then the coming events.
+    // 稍后看, then the coming events.
     const tiles = [["articles", "文章", savedArts.length], ["videos", "视频", savedVids.length], ["events", "活动", evs.length]]
       .map(([id, label, n]) => `<button class="mh-tile" data-saved-kind="${id}"><b>${n}</b><span>${label}</span></button>`).join("");
     const W = ["日", "一", "二", "三", "四", "五", "六"];
@@ -177,17 +180,20 @@
         <b>${esc(v.title)}</b><small>${esc(v.publisher || "")}</small></button>`).join("");
     const anRows = ans.slice(0, 3).map(c => `<div class="mh-an-row"><button class="mh-an" data-saved-analysis="${esc(c.url)}">${tile(c, "mh-an__mark")}<span><b>${esc(c.title)}</b><small>${esc(c.platform || "")}${c.problem ? ` · 上次没能分析` : ""}</small></span></button>${c.saved ? guideBtn(c) : ""}</div>`).join("");
     const nothing = !savedArts.length && !savedVids.length && !evs.length;
-    home.innerHTML = `
-      ${nothing ? sec("", "收藏", 0, `<p class="mh-note">在文章、视频、活动上点书签，或者长按列表里的卡片，收藏会出现在这里。</p>`) : `<div class="mh-tiles mh-tiles--3">${tiles}</div>`}
-      ${window.SignalReview?.pending?.() ? window.SignalReview.section() : ""}
-      ${show.articles && savedArts.length ? sec("articles", "收藏的文章", savedArts.length, `<div class="mh-row">${artCards}</div>`) : ""}
-      ${show.videos && savedVids.length ? sec("videos", "收藏的视频", savedVids.length, `<div class="mh-row">${vidCards}</div>`) : ""}
-      ${!show.later ? "" : sec(ans.length ? "analyses" : "", `稍后读${window.SignalArticles?.synced?.() ? `<span class="mh-sync" title="已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章">已同步</span>` : ""}`, ans.length,
+    const parts = {
+      articles: show.articles && savedArts.length ? sec("articles", "收藏的文章", savedArts.length, `<div class="mh-row">${artCards}</div>`) : "",
+      videos: show.videos && savedVids.length ? sec("videos", "收藏的视频", savedVids.length, `<div class="mh-row">${vidCards}</div>`) : "",
+      later: !show.later ? "" : sec(ans.length ? "analyses" : "", `稍后看${window.SignalArticles?.synced?.() ? `<span class="mh-sync" title="已在你的设备之间同步，包括 Chrome 阅读清单里新加的文章">已同步</span>` : ""}`, ans.length,
         `${window.SignalArticles?.syncProblem?.() ? `<p class="mh-note mh-synced">同步没有连上：${esc(window.SignalArticles.syncProblem())}</p>` : ""}${anRows ? `<div class="mh-ans">${anRows}</div>` : `<p class="mh-note">在别处看到的文章存进来，想判断值不值得读时，Signal 帮你写导读和证据卡。<button class="mh-inline" data-save-guide>怎么从浏览器一键存<i class="chev" aria-hidden="true"></i></button></p>`}
         <div class="mh-actions">
           <button class="mh-cta mh-cta--soft" data-home-paste>${LINK_ICON.replace('width="18" height="18"', 'width="16" height="16"')}粘贴链接</button>
-        </div>`)}
-      ${show.events && upcoming.length ? sec("events", "接下来的活动", evs.length, `<div class="mh-evs">${evRows}</div>`) : ""}
+        </div>`),
+      events: show.events && upcoming.length ? sec("events", "接下来的活动", evs.length, `<div class="mh-evs">${evRows}</div>`) : "",
+    };
+    home.innerHTML = `
+      ${nothing ? sec("", "收藏", 0, `<p class="mh-note">在文章、视频、活动上点书签，或者长按列表里的卡片，收藏会出现在这里。</p>`) : `<div class="mh-tiles mh-tiles--3">${tiles}</div>`}
+      ${window.SignalReview?.pending?.() ? window.SignalReview.section() : ""}
+      ${order().map(k => parts[k]).join("")}
       ${window.SignalReview && !window.SignalReview.pending?.() ? window.SignalReview.section() : ""}
       <section class="mh-about">
         <h2>关于 Signal</h2>
@@ -215,7 +221,7 @@
           <div class="mh-savesheet__head"><button class="icon-btn mh-savesheet__back" data-save-back aria-label="返回" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>一键存进 Signal</b>
             <button class="icon-btn" data-save-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
           <p class="mh-savesheet__lead">${window.SignalArticles?.synced?.()
-            ? "在别处看到好文章，一下就存进「稍后读」，在你的设备之间同步；想读时再生成导读。"
+            ? "在别处看到好文章，一下就存进「稍后看」，在你的设备之间同步；想读时再生成导读。"
             : "在别处看到好文章，点一下就打开 Signal，生成导读和证据卡。不需要账号，只存在这台设备上。"}</p>
           <div class="seg mh-savesheet__tabs" role="tablist"><i class="seg__knob" aria-hidden="true"></i>
             <button role="tab" data-save-tab="pc">电脑</button><button role="tab" data-save-tab="ios">iPhone</button></div>
@@ -270,8 +276,59 @@
   // Settings (owner, 2026-12-07), behind the gear on 我的: what 我的 shows, the guide's language, which videos open
   // first. All kept on this device.
   let setSheet = null;
-  const swRow = (k, label, on) => `<label class="mh-set__row"><span>${label}</span><input type="checkbox" class="mh-switch" data-set-pref="${k}"${on ? " checked" : ""}></label>`;
   const segRow = (label, attr, a, b, second) => `<div class="mh-set__row"><span>${label}</span><div class="seg${second ? " is-second" : ""}" role="radiogroup"><i class="seg__knob" aria-hidden="true"></i><button type="button" role="radio" ${attr}="${a[0]}" aria-checked="${!second}">${a[1]}</button><button type="button" role="radio" ${attr}="${b[0]}" aria-checked="${second}">${b[1]}</button></div></div>`;
+  // 我的's parts, each with a grip to drag it up or down (owner, 2026-12-07). Only the grip drags, so the sheet still
+  // scrolls under a finger elsewhere; arrow keys on the grip move a part too.
+  const PART_LABELS = { articles: "收藏的文章", videos: "收藏的视频", later: "稍后看", events: "接下来的活动" };
+  const GRIP = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg>`;
+  const dragRow = (k, on) => `<div class="mh-set__row mh-set__row--part" data-part="${k}"><button type="button" class="mh-set__grip" data-set-grip aria-label="拖动调整「${PART_LABELS[k]}」的位置">${GRIP}</button><label class="mh-set__lab"><span>${PART_LABELS[k]}</span><input type="checkbox" class="mh-switch" data-set-pref="${k}"${on ? " checked" : ""}></label></div>`;
+  const saveOrder = group => { setPref("order", [...group.querySelectorAll("[data-part]")].map(r => r.dataset.part)); renderHome(); };
+  function dragParts(box) {
+    box.addEventListener("pointerdown", e => {
+      const grip = e.target.closest("[data-set-grip]");
+      if (!grip || e.button > 0) return;
+      e.preventDefault();
+      const row = grip.closest("[data-part]");
+      let startY = e.clientY, moved = false;
+      row.classList.add("is-dragging");
+      grip.setPointerCapture(e.pointerId);
+      const move = ev => {
+        let dy = ev.clientY - startY;
+        // Past half a neighbour, the neighbour moves to the other side (the dragged row stays put in the page, so it keeps
+        // the pointer); the offset is kept so the row stays under the finger.
+        for (;;) {
+          const prev = row.previousElementSibling, next = row.nextElementSibling;
+          if (next && dy > next.offsetHeight / 2) { const h = next.offsetHeight; row.before(next); startY += h; dy -= h; moved = true; }
+          else if (prev && dy < -prev.offsetHeight / 2) { const h = prev.offsetHeight; row.after(prev); startY -= h; dy += h; moved = true; }
+          else break;
+        }
+        row.style.transform = `translateY(${dy}px)`;
+      };
+      let done = false;
+      const end = () => {
+        if (done) return;
+        done = true;
+        grip.removeEventListener("pointermove", move);
+        row.classList.remove("is-dragging"); row.style.transform = "";
+        if (moved) saveOrder(row.parentElement);
+      };
+      grip.addEventListener("pointermove", move);
+      grip.addEventListener("pointerup", end, { once: true });
+      grip.addEventListener("pointercancel", end, { once: true });
+      grip.addEventListener("lostpointercapture", end, { once: true });
+    });
+    box.addEventListener("keydown", e => {
+      const grip = e.target.closest("[data-set-grip]");
+      if (!grip || !["ArrowUp", "ArrowDown"].includes(e.key)) return;
+      e.preventDefault();
+      const row = grip.closest("[data-part]");
+      const other = e.key === "ArrowUp" ? row.previousElementSibling : row.nextElementSibling;
+      if (!other) return;
+      e.key === "ArrowUp" ? other.before(row) : other.after(row);
+      grip.focus();
+      saveOrder(row.parentElement);
+    });
+  }
   function settingsHtml() {
     const p = prefs();
     let lang = "zh", tab = "";
@@ -279,8 +336,8 @@
     return `<div class="drawer__handle" aria-hidden="true"></div>
       <div class="mh-savesheet__head"><b>设置</b><button class="icon-btn" data-set-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <h3 class="mh-set__h">「我的」页面显示</h3>
-      <div class="mh-set__group">${swRow("articles", "收藏的文章", p.articles)}${swRow("videos", "收藏的视频", p.videos)}${swRow("later", "稍后读", p.later)}${swRow("events", "接下来的活动", p.events)}</div>
-      <p class="mh-set__note">关掉的部分，点顶部的数字卡或「全部」仍然能看到。</p>
+      <div class="mh-set__group" data-set-parts>${order().map(k => dragRow(k, p[k])).join("")}</div>
+      <p class="mh-set__note">按住左边的 ≡ 拖动，调整在「我的」里的顺序。关掉的部分，点顶部的数字卡或「全部」仍然能看到。</p>
       <h3 class="mh-set__h">阅读</h3>
       <div class="mh-set__group">${segRow("导读语言", "data-set-lang", ["zh", "中文"], ["en", "English"], lang === "en")}${segRow("视频页先打开", "data-set-vtab", ["latest", "最新"], ["picks", "精选"], tab === "picks")}</div>
       <p class="mh-set__note">设置只存在这台设备上。</p>`;
@@ -299,6 +356,7 @@
         const vt = e.target.closest("[data-set-vtab]");
         if (vt) { try { localStorage.setItem("signal.vtab.v1", vt.dataset.setVtab); } catch {} setSheet.box.innerHTML = settingsHtml(); }
       }));
+      dragParts(setSheet.box);
       setSheet.box.addEventListener("change", e => {
         const k = e.target.dataset?.setPref;
         if (k) { setPref(k, e.target.checked); renderHome(); }

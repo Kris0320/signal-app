@@ -604,7 +604,7 @@
   const guideStarted = new Map();   // url -> when its guide was asked for, so the page can come back to the same progress
   // Make the guide for a saved link (owner's devices), when asked. The card is kept on the server with the link.
   // Save a pasted link without analysing it (owner, 2026-12-07): like the extension's button, the link goes to
-  // 稍后读 and the guide is made when asked. The owner's devices keep it on the server (api/saved.js, synced);
+  // 稍后看 and the guide is made when asked. The owner's devices keep it on the server (api/saved.js, synced);
   // anyone else keeps it in this browser only. Nothing is sent to a model.
   async function saveLink(raw) {
     const url = String(raw || "").trim();
@@ -614,9 +614,9 @@
       paste.input.value = ""; paste.state.textContent = "";
       paste.box.classList.add("hidden"); paste.back.classList.add("hidden");
       dispatchEvent(new Event("signal:adhoc"));
-      notice("已存进「稍后读」", "去看看", () => document.querySelector('.nav-btn[data-nav="saved"]')?.click());
+      notice("已存进「稍后看」", "去看看", () => document.querySelector('.nav-btn[data-nav="saved"]')?.click());
     };
-    if (seen) { paste.state.textContent = "这篇已经在「稍后读」里了。"; return; }
+    if (seen) { paste.state.textContent = "这篇已经在「稍后看」里了。"; return; }
     if (syncOn) {
       try {
         const r = await syncFetch("POST", { url, source: "paste" });
@@ -640,14 +640,14 @@
       dispatchEvent(new Event("signal:adhoc"));
     });
   }
-  // A 最新 video in 稍后读 (owner, 2026-12-07): saved from its player, or kept once its guide was asked for. Stored
+  // A 最新 video in 稍后看 (owner, 2026-12-07): saved from its player, or kept once its guide was asked for. Stored
   // like any saved link (the owner's devices: api/saved.js, synced; others: this browser), opened in the video player.
   const ytId = u => (String(u || "").match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/) || [])[1] || "";
   const ytUrl = id => `https://www.youtube.com/watch?v=${id}`;
   async function saveVideo({ id, title, channel }, quiet = false) {
     const url = ytUrl(id);
     if (recentCards().some(c => c.url === url)) return true;
-    const said = () => { dispatchEvent(new Event("signal:adhoc")); if (!quiet) notice("已存进「稍后读」", "去看看", () => document.querySelector('.nav-btn[data-nav="saved"]')?.click()); };
+    const said = () => { dispatchEvent(new Event("signal:adhoc")); if (!quiet) notice("已存进「稍后看」", "去看看", () => document.querySelector('.nav-btn[data-nav="saved"]')?.click()); };
     if (syncOn) {
       try {
         const r = await syncFetch("POST", { url, title, source: "video" });
@@ -753,11 +753,11 @@
         <div class="paste__head"><b>添加一篇文章</b>
           <button class="icon-btn" data-paste-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
-        <p class="paste__hint">粘贴任意一篇文章的链接：先存进「我的 · 稍后读」，想读时再生成导读；也可以现在就生成，通常一分钟左右。导读用<span class="paste__langname">中文</span>写（可在「我的 · 设置」里改），由 AI 即时生成，不经人工审核。</p>
+        <p class="paste__hint">粘贴任意一篇文章的链接：先存进「我的 · 稍后看」，想读时再生成导读；也可以现在就生成，通常一分钟左右。导读用<span class="paste__langname">中文</span>写（可在「我的 · 设置」里改），由 AI 即时生成，不经人工审核。</p>
         <form class="paste__form" novalidate>
           <input id="paste-url" type="url" inputmode="url" enterkeyhint="go" placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false">
           <div class="paste__acts">
-            <button class="paste__save" type="button" data-paste-save>存进稍后读</button>
+            <button class="paste__save" type="button" data-paste-save>存进稍后看</button>
             <button class="paste__go" type="submit">生成导读</button>
           </div>
         </form>
@@ -783,7 +783,7 @@
     return paste;
   }
   function openPaste(opts = {}) {
-    const p = pasteEl();   // analysed links are listed under 我的 · 稍后读, not here (owner, 2026-12-07)
+    const p = pasteEl();   // analysed links are listed under 我的 · 稍后看, not here (owner, 2026-12-07)
     if (!opts.keep) p.state.textContent = "";
     p.showLang?.();
     p.back.classList.remove("hidden");
@@ -859,7 +859,7 @@
       }
       keepCard(json);
       gp.done();
-      paste.state.textContent = "完成，已保存到「我的 · 稍后读」。";
+      paste.state.textContent = "完成，已保存到「我的 · 稍后看」。";
       await new Promise(r => setTimeout(r, 700));   // let the finished steps be seen
       prog.classList.add("hidden");
       paste.input.value = "";
@@ -867,7 +867,7 @@
       pasteBusy = false;
       // Still watching the panel: open it. Gone elsewhere: say it is ready, and open it only when asked.
       if (panelOpen() && document.visibilityState === "visible") openCard({ ...json, fresh: true });
-      else guideReady({ ...json, fresh: true }, "导读已生成，在「稍后读」里");
+      else guideReady({ ...json, fresh: true }, "导读已生成，在「稍后看」里");
     } catch {
       gp.fail("网络出错，没能连上服务器");
       if (!panelOpen()) notice("网络出错，导读没有生成", "重试", () => { openPaste(); paste.input.value = url; });
@@ -1002,7 +1002,7 @@
     // Only right after a paste analysis (owner, 2026-12-06: anything else repeats what the page already says).
     const showKeep = a.adhoc && a.fresh;
     keepNote.classList.toggle("hidden", !showKeep);
-    keepNote.innerHTML = showKeep ? `已保存在<button type="button" data-open-analyses>「我的 · 稍后读」</button>，随时可以回来看。${syncOn ? "在你的设备之间同步。" : "只存在这台设备上。"}` : "";
+    keepNote.innerHTML = showKeep ? `已保存在<button type="button" data-open-analyses>「我的 · 稍后看」</button>，随时可以回来看。${syncOn ? "在你的设备之间同步。" : "只存在这台设备上。"}` : "";
     $("#article-who").textContent = a.publisher || "";
     $("#article-platform").textContent = a.platform || "";
     const months = a.published ? monthsAgo(a.published) : null;
@@ -2566,15 +2566,15 @@
     if (!data) data = await load();
     const seen = recentCards().find(c => c.url === url);
     if (seen && !seen.saved) { openCard(seen); return; }
-    if (syncOn) {   // the owner's devices: keep it in 稍后读; the guide is made when asked
-      if (seen) { toast("已经在「稍后读」里了"); return; }
+    if (syncOn) {   // the owner's devices: keep it in 稍后看; the guide is made when asked
+      if (seen) { toast("已经在「稍后看」里了"); return; }
       try {
         const r = await syncFetch("POST", { url, source: "button" });
         const j = await r.json().catch(() => ({}));
         if (!j.item) { toast(j.error || "没能存进来"); return; }
         synced = [j.item, ...synced.filter(x => x.id !== j.item.id)];
         dispatchEvent(new Event("signal:adhoc"));
-        notice("已存进「稍后读」", "去看看", () => document.querySelector('.nav-btn[data-nav="saved"]')?.click());
+        notice("已存进「稍后看」", "去看看", () => document.querySelector('.nav-btn[data-nav="saved"]')?.click());
       } catch { toast("网络出错，没能存进来"); }
       return;
     }

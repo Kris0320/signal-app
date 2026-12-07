@@ -405,7 +405,7 @@
 /* The seconds stay next to their step on wide screens (owner, 2026-12-07: they sat far right on iPad). */
 .vl-guide .gp__steps { max-width: 440px; }
 
-/* 最新 · save to 稍后读 beside the guide button; a row's guide state (owner, 2026-12-07) */
+/* 最新 · save to 稍后看 beside the guide button; a row's guide state (owner, 2026-12-07) */
 .vl-info .vl-acts { grid-area: act; display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .vl-info .vl-acts .vl-guide__go { margin-top: 0; }
 .vl-player .vl-save { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 19px; background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; }
