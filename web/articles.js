@@ -757,7 +757,7 @@
     host.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
     host.querySelector("[data-paste-save]").addEventListener("click", () => saveLink(paste.input.value));
     const showLang = () => {
-      host.querySelector(".paste__lang .seg").dataset.on = guideLang();
+      host.querySelector(".paste__lang .seg").classList.toggle("is-second", guideLang() === "en");
       host.querySelectorAll("[data-guide-lang]").forEach(b => { const on = b.dataset.guideLang === guideLang(); b.classList.toggle("is-on", on); b.setAttribute("aria-checked", String(on)); });
     };
     host.querySelector(".paste__lang").addEventListener("click", e => {
