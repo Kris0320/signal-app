@@ -470,6 +470,9 @@
   // The last 10 are kept on this device only.
   // ----------------------------------------------------------
   const ADHOC_STORE = "signal.adhoc.v1";
+  // The guide's language for pasted and saved links (owner, 2026-12-07): 中文 by default, English on request.
+  const LANG_STORE = "signal.guideLang.v1";
+  const guideLang = () => { try { return localStorage.getItem(LANG_STORE) === "en" ? "en" : "zh"; } catch { return "zh"; } };
   const localCards = () => { try { return JSON.parse(localStorage.getItem(ADHOC_STORE) || "[]"); } catch { return []; } };
   const ADHOC_MAX = 30;
 
@@ -558,15 +561,22 @@
     const tick = () => {
       if (!st.alive) return;
       if (!box.isConnected) return stop();
-      if (st.on === 1) li[1].querySelector("small").textContent = `${Math.round((Date.now() - t0) / 1000)} 秒`;
+      if (st.on !== 1) return;
+      const sec = Math.round((Date.now() - t0) / 1000);
+      li[1].querySelector("small").textContent = `${sec} 秒`;
+      const leave = box.querySelector(".gp__leave span:last-child");
+      if (leave && st.est) leave.textContent = sec > st.est[1] ? "比预计久一些，还在写；可以先离开，好了会提醒你" : `预计 ${st.est[0]}–${st.est[1]} 秒，可以先离开，好了会提醒你`;
     };
+    // A rough range from the article's length (owner, 2026-12-07: not a fixed "one minute"; the model and the
+    // article decide). Only shown once the length is known.
+    const estimate = words => { const r5 = n => Math.max(10, Math.round(n / 5) * 5), lo = r5(15 + words * 0.012); return [lo, r5(lo * 1.6)]; };
     const timer = setInterval(tick, 1000);
     const stop = () => { st.alive = false; clearInterval(timer); };
     set(0, "is-on", "");
     peekArticle(url).then(info => {
       if (!st.alive || st.on !== 0) return;
       set(0, "is-done", info ? `约 ${info.words.toLocaleString()} 词${info.sections ? ` · ${info.sections} 个小节` : ""}` : "");
-      st.on = 1; st.sections = info?.sections || 0;
+      st.on = 1; st.sections = info?.sections || 0; st.est = info ? estimate(info.words) : null;
       set(1, "is-on", "");
       li[1].querySelector(".gp__t").textContent = st.sections ? `正在为 ${st.sections} 个小节写导读` : "正在写导读和证据卡";
       tick();
@@ -582,7 +592,7 @@
   const plainError = e => (!e || /[A-Za-z]{6,}/.test(String(e).replace(/https?:\/\/\S+/g, "")) && !/[一-鿿]/.test(String(e)) ? "生成导读时出错了，稍后再试" : String(e));
   const savedBlock = a => `<div class="saved-noguide">
       <h3>还没有导读</h3>
-      <p>想先判断值不值得读，让 Signal 写一份中文导读，每句原话都能核对。约一分钟。</p>
+      <p>想先判断值不值得读，让 Signal 写一份导读，每句原话都能核对。通常一分钟左右，长文会久一些。</p>
       ${a.problem && a.state !== "pending" ? `<p class="saved-problem">${esc(/生成导读/.test(plainError(a.problem)) ? plainError(a.problem) : `没能生成导读：${plainError(a.problem)}`)}</p>` : ""}
       ${a.state === "pending" ? gpHtml(true) : `<button class="saved-guide" data-detail-guide>${a.problem ? "重试" : "生成导读"}</button>`}
     </div>`;
@@ -648,7 +658,7 @@
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(readKey() ? { "X-Signal-Key": readKey() } : {}) },
-        body: JSON.stringify({ url }),
+        body: JSON.stringify({ url, lang: guideLang() }),
       });
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
@@ -673,7 +683,7 @@
     guideStarted.set(url, Date.now());
     if (current?.saved && current.url === url) { current.state = "pending"; current.problem = ""; $("#article-evidence").innerHTML = savedBlock(current); showGuideProgress(url, guideStarted.get(url)); }
     try {
-      const r = await syncFetch("POST", { url, analyse: true });
+      const r = await syncFetch("POST", { url, analyse: true, lang: guideLang() });
       const j = await r.json().catch(() => ({}));
       const failed = { status: "error", error: j.error || `出错了（${r.status}）` };
       synced = synced.map(x => (j.item ? (x.id === j.item.id ? j.item : x) : (x.url === url ? { ...x, ...failed } : x)));
@@ -721,7 +731,7 @@
         <div class="paste__head"><b>添加一篇文章</b>
           <button class="icon-btn" data-paste-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
-        <p class="paste__hint">粘贴任意一篇文章的链接：先存进「我的 · 稍后读」，想读时再生成导读；也可以现在就生成，约一分钟。导读由 AI 即时生成，不经人工审核。</p>
+        <p class="paste__hint">粘贴任意一篇文章的链接：先存进「我的 · 稍后读」，想读时再生成导读；也可以现在就生成，通常一分钟左右。导读由 AI 即时生成，不经人工审核。</p>
         <form class="paste__form" novalidate>
           <input id="paste-url" type="url" inputmode="url" enterkeyhint="go" placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false">
           <div class="paste__acts">
@@ -729,6 +739,7 @@
             <button class="paste__go" type="submit">生成导读</button>
           </div>
         </form>
+        <div class="paste__lang" role="radiogroup" aria-label="导读语言"><span>导读语言</span><button type="button" role="radio" data-guide-lang="zh">中文</button><button type="button" role="radio" data-guide-lang="en">English</button></div>
         <p class="paste__more">在浏览器里看到好文章，也能一键存 · <button type="button" data-paste-setup>怎么设置<i class="chev" aria-hidden="true"></i></button></p>
         <div class="paste__gp hidden"></div>
         <p class="paste__state" aria-live="polite"></p>
@@ -745,6 +756,14 @@
     host.querySelector("[data-paste-setup]").addEventListener("click", () => { close(); window.SignalSaveGuide?.(() => openPaste({ keep: true })); });
     host.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
     host.querySelector("[data-paste-save]").addEventListener("click", () => saveLink(paste.input.value));
+    const showLang = () => host.querySelectorAll("[data-guide-lang]").forEach(b => { const on = b.dataset.guideLang === guideLang(); b.classList.toggle("is-on", on); b.setAttribute("aria-checked", String(on)); });
+    host.querySelector(".paste__lang").addEventListener("click", e => {
+      const b = e.target.closest("[data-guide-lang]");
+      if (!b) return;
+      try { localStorage.setItem(LANG_STORE, b.dataset.guideLang); } catch {}
+      showLang();
+    });
+    showLang();
     return paste;
   }
   function openPaste(opts = {}) {
@@ -811,7 +830,7 @@
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(readKey() ? { "X-Signal-Key": readKey() } : {}) },
-        body: JSON.stringify({ url }),
+        body: JSON.stringify({ url, lang: guideLang() }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -991,7 +1010,7 @@
     }
     open.classList.toggle("hidden", !!a.topic);   // a topic card has no single original: its sources are linked inside
     if (a.topic) showTopic(a);
-    detail.querySelector("[data-art-speak]")?.classList.toggle("hidden", !!a.saved);   // no guide to listen to yet
+    detail.querySelector("[data-art-speak]")?.classList.toggle("hidden", !!a.saved || a.lang === "en");   // no guide yet; the guide voice is Chinese
     updateDetailSave();
     detail.querySelector("[data-art-save-detail]").classList.toggle("hidden", !!a.adhoc);   // kept under 最近分析 instead
     listenLabel();

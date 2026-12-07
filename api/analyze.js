@@ -71,6 +71,13 @@ const SYSTEM = `你为 Signal 写证据卡。Signal 帮中文读者在花时间�
 - 出处只能取四个值之一：给了可查的出处 / 提到了但查不到 / 没给出处 / 不适用（作者自己的实验、演示或教程）。detail 用一句话说明依据。
 - 不判断作者或网站是不是官方、机构或品牌。`;
 
+// The guide's language (owner, 2026-12-07): Chinese by default; English on request, so a reader of English can
+// judge an article in any language the same way. The fixed labels (type, provenance) stay as they are.
+const LANG_NOTE = {
+  zh: "",
+  en: `\n\n这一次卡片用英文写（不是中文）：导读、分节导读的标题和内容、具体内容、推广信息的说明、出处的 detail、适合谁，都用英文。type 仍取那四个中文标签之一，出处的 value 仍取那四个中文值之一。关键原话照抄原文；zh 字段改写英文翻译，原话本身是英文时留空字符串。`,
+};
+
 // Claude: structured output, so the card always has the right shape.
 async function fromClaude(prompt) {
   const client = new Anthropic();
@@ -188,13 +195,14 @@ export default async function handler(req, res) {
   if (!holder && overLimit(req)) return send(res, 429, { error: `每台设备每天最多分析 ${DAILY} 篇，明天再来` });
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
-  const r = await analyseUrl(body?.url);
+  const r = await analyseUrl(body?.url, { lang: body?.lang });
   if (r.error) return send(res, r.status || 502, { error: r.error, ...(r.detail ? { detail: r.detail } : {}) });
   send(res, 200, r.card);
 }
 
 // The analysis itself, also used by api/saved.js (owner's saved links, 2026-12-06): { card } or { status, error }.
-export async function analyseUrl(rawUrl) {
+export async function analyseUrl(rawUrl, { lang = "zh" } = {}) {
+  if (!LANG_NOTE[lang]) lang = "zh";
   const u = await publicUrl(rawUrl);
   if (!u) return { status: 400, error: "这个链接打不开（只支持公开的网页地址）" };
 
@@ -209,7 +217,7 @@ export async function analyseUrl(rawUrl) {
   if (text.length < 400) return { status: 422, error: "页面里没有能读的正文（可能需要登录，或者是视频、图片页）" };
   if (text.length > MAX_CHARS) return { status: 413, error: "文章太长，暂时处理不了" };
 
-  const prompt = `为下面这篇文章写证据卡。\n\n标题：${page.title || ""}\n网址：${u.href}\n\n<article>\n${text}\n</article>`;
+  const prompt = `为下面这篇文章写证据卡。${LANG_NOTE[lang]}\n\n标题：${page.title || ""}\n网址：${u.href}\n\n<article>\n${text}\n</article>`;
   const made = process.env.ZHIPU_API_KEY ? await fromZhipu(prompt) : await fromClaude(prompt);
   if (made.error) return { status: made.status || 502, error: made.error, detail: made.detail };
   const card = made.card;
@@ -219,8 +227,9 @@ export async function analyseUrl(rawUrl) {
   const found = a => !!a && norm(a).length >= 8 && src.includes(norm(a));
   let dropped = 0;
   const mark = (t, a) => (found(a) ? `${t}{a:${a}}` : t);
-  const VERDICT = /值得一看|值得看|值得读|必看|必读|低质量|优质|推荐阅读|强烈推荐/;
-  const twoSentences = t => (String(t).match(/[^。！？]+[。！？]?/g) || [String(t)]).slice(0, 2).join("");
+  const VERDICT = /值得一看|值得看|值得读|必看|必读|低质量|优质|推荐阅读|强烈推荐|must[- ]read|worth (?:a )?read|high[- ]quality|low[- ]quality|highly recommend/i;
+  const twoSentences = t => (String(t).match(/(?:[^。！？.!?]|[.!?](?!\s|$))+(?:[。！？]|[.!?](?=\s|$))?\s*/g) || [String(t)]).slice(0, 2).join("").trim();
+  const en = lang === "en";
   const clean = list => list.filter(x => !VERDICT.test(JSON.stringify(x)));
   const keep = (list, test) => list.filter(x => (test(x) ? true : (dropped++, false)));
   const words = (text.match(/[A-Za-z0-9'’-]+/g) || []).length + (text.match(/[㐀-鿿]/g) || []).length / 2;
@@ -240,17 +249,23 @@ export async function analyseUrl(rawUrl) {
     summary: clean(card.summary).map(s => ({ text: s.text })),
     sections: clean(card.sections).slice(0, 10).map(s => ({ h: s.heading, text: mark(twoSentences(s.guide), s.anchor) })),
     content: keep(card.facts, f => found(f.anchor)).slice(0, 12).map(f => `${f.text}{a:${f.anchor}}（${f.section}）`),
-    quotes: keep(card.quotes, q => found(q.original)).slice(0, 4).map(q => `「${q.original}」（中文：${q.zh}）{a:${q.original.split(/\s+/).slice(0, 10).join(" ")}}`),
+    quotes: keep(card.quotes, q => found(q.original)).slice(0, 4).map(q => {
+      const tr = String(q.zh || "").trim(), a = `{a:${q.original.split(/\s+/).slice(0, 10).join(" ")}}`;
+      return en ? `「${q.original}」${tr && tr !== q.original ? `（English: ${tr}）` : ""}${a}` : `「${q.original}」（中文：${q.zh}）${a}`;
+    }),
     promotion: keep(card.promotion, p => found(p.anchor)).map(p => ({ kind: "promo", text: `${p.text}{a:${p.anchor}}` })),
     provenance: PROVENANCE.includes(card.provenance?.value) ? { value: card.provenance.value, detail: [card.provenance.detail] } : { value: "", detail: [] },
     audience: [card.audience],
     tools: card.tools,
     model: made.model,
+    ...(en ? { lang: "en" } : {}),
     notes: [
-      `这张卡片由 AI（${made.model}）即时生成，没有经过挑选和人工审核${dropped ? `；有 ${dropped} 条在原文里找不到原话，已删除` : ""}。原话后面括号里的中文是 AI 翻译。`,
+      en ? `This card was made on the spot by AI (${made.model}), not chosen or reviewed by a person${dropped ? `; ${dropped} item(s) whose words could not be found in the article were removed` : ""}. Text in brackets after a quote is an AI translation.`
+        : `这张卡片由 AI（${made.model}）即时生成，没有经过挑选和人工审核${dropped ? `；有 ${dropped} 条在原文里找不到原话，已删除` : ""}。原话后面括号里的中文是 AI 翻译。`,
     ],
   };
-  // The natural voice reads our own guide only with our signature on each passage (api/tts.js).
-  out.voice = guidePassages(out).map(voiceSig);
+  // The natural voice reads our own guide only with our signature on each passage (api/tts.js); its voice is
+  // Chinese, so an English guide is left to the device's own voice.
+  out.voice = en ? [] : guidePassages(out).map(voiceSig);
   return { card: out };
 }
