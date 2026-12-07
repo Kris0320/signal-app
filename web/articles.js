@@ -739,7 +739,7 @@
             <button class="paste__go" type="submit">生成导读</button>
           </div>
         </form>
-        <div class="paste__lang" role="radiogroup" aria-label="导读语言"><span>导读语言</span><button type="button" role="radio" data-guide-lang="zh">中文</button><button type="button" role="radio" data-guide-lang="en">English</button></div>
+        <div class="paste__lang"><span id="guide-lang-label">导读语言</span><div class="seg" role="radiogroup" aria-labelledby="guide-lang-label"><i class="seg__knob" aria-hidden="true"></i><button type="button" role="radio" data-guide-lang="zh">中文</button><button type="button" role="radio" data-guide-lang="en">English</button></div></div>
         <p class="paste__more">在浏览器里看到好文章，也能一键存 · <button type="button" data-paste-setup>怎么设置<i class="chev" aria-hidden="true"></i></button></p>
         <div class="paste__gp hidden"></div>
         <p class="paste__state" aria-live="polite"></p>
@@ -756,7 +756,10 @@
     host.querySelector("[data-paste-setup]").addEventListener("click", () => { close(); window.SignalSaveGuide?.(() => openPaste({ keep: true })); });
     host.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
     host.querySelector("[data-paste-save]").addEventListener("click", () => saveLink(paste.input.value));
-    const showLang = () => host.querySelectorAll("[data-guide-lang]").forEach(b => { const on = b.dataset.guideLang === guideLang(); b.classList.toggle("is-on", on); b.setAttribute("aria-checked", String(on)); });
+    const showLang = () => {
+      host.querySelector(".paste__lang .seg").classList.toggle("is-second", guideLang() === "en");
+      host.querySelectorAll("[data-guide-lang]").forEach(b => { const on = b.dataset.guideLang === guideLang(); b.classList.toggle("is-on", on); b.setAttribute("aria-checked", String(on)); });
+    };
     host.querySelector(".paste__lang").addEventListener("click", e => {
       const b = e.target.closest("[data-guide-lang]");
       if (!b) return;

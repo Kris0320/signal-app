@@ -190,7 +190,7 @@
           <div class="mh-savesheet__head"><button class="icon-btn mh-savesheet__back" data-save-back aria-label="返回" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>一键存进 Signal</b>
             <button class="icon-btn" data-save-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
           <p class="mh-savesheet__lead">在别处看到好文章，一下就能存进来，Signal 会生成导读和证据卡。不需要账号，卡片只存在这台设备上。</p>
-          <div class="mh-savesheet__tabs" role="tablist">
+          <div class="seg mh-savesheet__tabs" role="tablist"><i class="seg__knob" aria-hidden="true"></i>
             <button role="tab" data-save-tab="pc">电脑</button><button role="tab" data-save-tab="ios">iPhone</button></div>
           <div class="mh-savesheet__pane" data-save-pane="pc">
             ${window.SignalArticles?.synced?.() ? `<p><b>Chrome 插件（推荐）</b>：装好以后，在任何设备的 Chrome 上"添加到阅读清单"，文章就会自动存进来，在你每台设备上都能看到。<a href="https://github.com/Kris0320/signal-app/tree/main/extension" target="_blank" rel="noopener">安装方法</a></p><p>或者用书签：</p>` : ""}
@@ -212,7 +212,8 @@
         </aside>`);
       saveSheet = { box: device.querySelector(".mh-savesheet"), back: device.querySelector(".mh-savesheet").previousElementSibling };
       const tab = id => {
-        saveSheet.box.querySelectorAll("[data-save-tab]").forEach(b => b.classList.toggle("is-on", b.dataset.saveTab === id));
+        saveSheet.box.querySelectorAll("[data-save-tab]").forEach(b => { b.classList.toggle("is-on", b.dataset.saveTab === id); b.setAttribute("aria-selected", String(b.dataset.saveTab === id)); });
+        saveSheet.box.querySelector(".mh-savesheet__tabs").classList.toggle("is-second", id === "ios");
         saveSheet.box.querySelectorAll("[data-save-pane]").forEach(p => { p.hidden = p.dataset.savePane !== id; });
       };
       const close = () => { saveSheet.box.classList.add("hidden"); saveSheet.back.classList.add("hidden"); };

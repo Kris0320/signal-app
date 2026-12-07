@@ -822,9 +822,7 @@ span.tc-lead__mark { background: var(--surface-container-high); }
 .mh-savesheet__back { margin: 0 4px 0 -10px; }
 .mh-savesheet__back[hidden] { display: none; }
 .mh-savesheet__lead { margin: 4px 0 14px; }
-.mh-savesheet__tabs { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface-container); margin-bottom: 12px; }
-.mh-savesheet__tabs button { border: 0; background: none; font: inherit; font-size: 14px; padding: 5px 16px; border-radius: 999px; color: var(--on-surface-variant); cursor: pointer; }
-.mh-savesheet__tabs button.is-on { background: var(--surface); color: var(--on-surface); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.mh-savesheet__tabs { margin-bottom: 12px; }   /* a .seg (two-way switch) */
 .mh-savesheet__pane p { margin: 0 0 10px; }
 .mh-savesheet__pane ol { margin: 0 0 10px; padding-left: 20px; }
 .mh-savesheet__pane li { margin: 4px 0; }
@@ -912,10 +910,20 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 .mh-quiet { display: block; width: 100%; margin: 24px 0 0; padding: 12px 0; border: 0; border-top: 0.5px solid var(--outline-variant); background: none;
   font: inherit; font-size: 13.5px; color: var(--on-surface-variant); text-align: left; cursor: pointer; }
 .saved-faded { font-size: 13px; color: var(--outline); }
-.paste__lang { display: flex; align-items: center; gap: 6px; margin: 12px 2px 0; font-size: 13px; color: var(--on-surface-variant); }
-.paste__lang span { margin-right: 4px; }
-.paste__lang button { height: 28px; padding: 0 12px; border: 0; border-radius: 14px; background: var(--surface-container); color: var(--on-surface-variant); font: inherit; cursor: pointer; }
-.paste__lang button.is-on { background: var(--on-surface); color: var(--surface, #fff); font-weight: 600; }
+/* 导读语言 (owner, 2026-12-07): a segmented control, like iOS's, not two buttons: a grey track and a white knob
+   that slides to the choice. It is a setting, so it stays quieter than the panel's two action buttons. */
+.paste__lang { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 2px 0; font-size: 13px; color: var(--on-surface-variant); }
+.paste__lang > span { font-size: 15px; font-weight: 500; color: var(--on-surface); }   /* the setting's name, in body text */
+/* One two-way switch for the light pages (owner, 2026-12-07: 电脑 / iPhone and 中文 / English are the same control):
+   a pill track and a white pill knob that slides to the choice; the player sheet's dark one (.psheet__modes) has the
+   same shape. Add .is-second to the .seg to move the knob to the second option. */
+.seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: var(--surface-container); }
+.seg__knob { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--surface, #fff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.04); transition: transform 0.22s cubic-bezier(.3, .7, .4, 1); }
+.seg.is-second .seg__knob { transform: translateX(100%); }
+.seg button { position: relative; z-index: 1; min-width: 76px; height: 30px; padding: 0 14px; border: 0; background: none; font: inherit; font-size: 14px; color: var(--on-surface-variant); cursor: pointer; }
+.seg button.is-on { color: var(--on-surface); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .seg__knob { transition: none; } }
 .paste__more { margin: 10px 2px 0; font-size: 13px; color: var(--on-surface-variant); }
 .paste__more button { padding: 0; border: 0; background: none; font: inherit; color: var(--primary); cursor: pointer; }
 /* chevron (owner, 2026-12-06: the text › was small and thin): the standard chevron-right, in the text's colour */
