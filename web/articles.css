@@ -912,10 +912,16 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 .mh-quiet { display: block; width: 100%; margin: 24px 0 0; padding: 12px 0; border: 0; border-top: 0.5px solid var(--outline-variant); background: none;
   font: inherit; font-size: 13.5px; color: var(--on-surface-variant); text-align: left; cursor: pointer; }
 .saved-faded { font-size: 13px; color: var(--outline); }
-.paste__lang { display: flex; align-items: center; gap: 6px; margin: 12px 2px 0; font-size: 13px; color: var(--on-surface-variant); }
-.paste__lang span { margin-right: 4px; }
-.paste__lang button { height: 28px; padding: 0 12px; border: 0; border-radius: 14px; background: var(--surface-container); color: var(--on-surface-variant); font: inherit; cursor: pointer; }
-.paste__lang button.is-on { background: var(--on-surface); color: var(--surface, #fff); font-weight: 600; }
+/* 导读语言 (owner, 2026-12-07): a segmented control, like iOS's, not two buttons: a grey track and a white knob
+   that slides to the choice. It is a setting, so it stays quieter than the panel's two action buttons. */
+.paste__lang { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 2px 0; font-size: 13px; color: var(--on-surface-variant); }
+.seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 2px; border-radius: 9px; background: var(--surface-container-high); }
+.seg__knob { position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 7px; background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04); transition: transform 0.22s cubic-bezier(.3, .7, .4, 1); }
+.seg[data-on="en"] .seg__knob { transform: translateX(100%); }
+.seg button { position: relative; z-index: 1; min-width: 72px; height: 28px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 13px; color: var(--on-surface-variant); cursor: pointer; }
+.seg button.is-on { color: var(--on-surface); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .seg__knob { transition: none; } }
 .paste__more { margin: 10px 2px 0; font-size: 13px; color: var(--on-surface-variant); }
 .paste__more button { padding: 0; border: 0; background: none; font: inherit; color: var(--primary); cursor: pointer; }
 /* chevron (owner, 2026-12-06: the text › was small and thin): the standard chevron-right, in the text's colour */
