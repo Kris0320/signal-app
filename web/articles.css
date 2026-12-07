@@ -457,9 +457,15 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
           mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 78%, transparent 100%); }
 /* the bar near the screen edge (owner, 2026-12-06), the text where it was: reach 22 px into the side padding, pad it back */
 .psheet__text { margin-right: -22px; padding-right: 22px; }
-.psheet__text::-webkit-scrollbar { width: 4px; }
+/* Darker and quieter (owner, 2026-12-07, like NetEase Cloud Music's player): a thin dark translucent thumb, no track.
+   Chrome ignores the ::-webkit-scrollbar rules wherever scrollbar-width / scrollbar-color are set, so those are left
+   to browsers without them (Firefox). */
+.psheet__text { scrollbar-color: rgba(0, 0, 0, 0.3) transparent; }
+@supports selector(::-webkit-scrollbar) { .psheet__text { scrollbar-width: auto; scrollbar-color: auto; } }
+.psheet__text::-webkit-scrollbar { width: 6px; }
 .psheet__text::-webkit-scrollbar-track { background: transparent; }
-.psheet__text::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.28); border-radius: 4px; }
+.psheet__text::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.26); border-radius: 3px; }
+.psheet__text::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.4); }
 .psheet__text p { margin: 0 0 18px; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.38); cursor: pointer;
   transition: color 0.35s ease, font-size 0.35s ease; }
 .psheet__text p small { display: block; margin-bottom: 2px; font-size: 12px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.45); }
@@ -872,9 +878,10 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 
 /* Making a guide (owner, 2026-12-06): steps like an AI research tool's, shared by the paste panel and a saved link's page */
 .gp__steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 11px; }
-.gp__steps li { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 10px; font-size: 14px; color: var(--outline); }
+.gp__steps li { display: grid; grid-template-columns: 16px auto 1fr; align-items: center; gap: 10px; font-size: 14px; color: var(--outline); }
 .gp__steps li i { width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--outline-variant); }
-.gp__steps li small { font-size: 12.5px; color: var(--outline); font-variant-numeric: tabular-nums; text-align: right; }
+/* the time and the length follow the step's name, not a far-right column (owner, 2026-12-07: a gap on wide screens) */
+.gp__steps li small { font-size: 12.5px; color: var(--outline); font-variant-numeric: tabular-nums; text-align: left; }
 .gp__steps li.is-on { color: var(--on-surface); }
 /* The running step's ring: a stroke that fades along its tail (owner, 2026-12-07), cut from a conic gradient. */
 .gp__steps li.is-on i { border: 0; background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--primary) 15%, transparent) 60deg, var(--primary) 330deg, transparent 331deg);
