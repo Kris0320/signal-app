@@ -560,9 +560,22 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
 .paste__head { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 2px; font-size: 18px; }
 .paste__hint { margin: 0 0 14px; font-size: 13.5px; line-height: 1.6; color: var(--on-surface-variant); }
 .paste__form { display: flex; gap: 8px; }
+/* Two ways in (owner, 2026-12-07), on the field's row: save the link for later, or make the guide now. */
+.paste__acts { display: flex; gap: 6px; flex: none; }
+.paste__acts > button { white-space: nowrap; }
+/* Phones: the field on its own row and the two buttons under it, side by side; wide-screen dialogs (iPad, computer):
+   one row (owner, 2026-12-07: the field is never squeezed, and the buttons keep their full names). */
+.drawer.paste { container-type: inline-size; }
+@container (max-width: 480px) {
+  .drawer.paste .paste__form { flex-wrap: wrap; }
+  .drawer.paste .paste__form input { flex: 1 1 100%; }
+  .drawer.paste .paste__acts { flex: 1; }
+  .drawer.paste .paste__acts > button { flex: 1; }
+}
+.paste__save { height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: var(--primary-container, #EFEAFF); color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; }
 .paste__form input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: var(--surface-container);
   font: inherit; font-size: 16px; color: var(--on-surface); outline: none; }
-.paste__go { flex: none; height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--primary); color: #fff; font: inherit;
+.paste__go { flex: none; height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: var(--primary); color: #fff; font: inherit;
   font-size: 15px; font-weight: 600; cursor: pointer; }
 .paste__go:disabled { opacity: 0.5; }
 .paste__state { min-height: 1.6em; margin: 10px 2px 4px; font-size: 13.5px; color: var(--on-surface-variant); }
