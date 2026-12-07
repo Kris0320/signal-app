@@ -569,7 +569,7 @@
     };
     // A rough range from the article's length (owner, 2026-12-07: not a fixed "one minute"; the model and the
     // article decide). Only shown once the length is known.
-    const estimate = words => { const r5 = n => Math.max(10, Math.round(n / 5) * 5), lo = r5(15 + words * 0.012); return [lo, r5(lo * 1.6)]; };
+    const estimate = words => { const r5 = n => Math.max(10, Math.round(n / 5) * 5), lo = r5(30 + words * 0.02); return [lo, r5(lo * 1.6)]; };   // first live run: 700 words, 69 s (free model)
     const timer = setInterval(tick, 1000);
     const stop = () => { st.alive = false; clearInterval(timer); };
     set(0, "is-on", "");
