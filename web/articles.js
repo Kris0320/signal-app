@@ -789,11 +789,13 @@
       showLang();
     });
     showLang();
+    paste.showLang = showLang;   // also on each opening: settings may have changed it
     return paste;
   }
   function openPaste(opts = {}) {
     const p = pasteEl();   // analysed links are listed under 我的 · 稍后读, not here (owner, 2026-12-07)
     if (!opts.keep) p.state.textContent = "";
+    p.showLang?.();
     p.back.classList.remove("hidden");
     requestAnimationFrame(() => p.box.classList.remove("hidden"));
     setTimeout(() => p.input.focus(), 250);
