@@ -105,6 +105,30 @@ On iPad the list and the open article sit side by side, and the article can wide
 
 ![iPad landscape: the rail on the left, the list and the article side by side](assets/screenshots/board-ipad.jpg)
 
+## Milestones
+
+Each step started from a real problem met in use. The full record is in [docs/design/](docs/design/) and in each PR.
+
+| Date | What | Why |
+|---|---|---|
+| 2026-05 | A London events finder | Signal's predecessor; it became the Events tab |
+| Nov 30 | Hand-made evidence cards for Bilibili videos; the card rules (PRD) | To test whether seeing the evidence first helps people decide |
+| Dec 1 | Videos tab with YouTube playback and seeking; article cards | Evidence should jump to the exact second or sentence |
+| Dec 2 | Daily article cards made every morning, quotes checked word for word by a program | Too much for one person; a scheduled cloud run does it |
+| Dec 3 | Listening (natural voice), bilingual reading, paste a link | Spare minutes, the English barrier, judging articles you found yourself |
+| Dec 4 | Picture mode for videos; card pictures stored on the site | A friend in mainland China could not open YouTube; pictures took 10+ s |
+| Dec 5 | Owner review in the app; step-by-step progress | Not picking videos in a chat; waiting should be visible |
+| Dec 6 | Topic cards; 稍后读 (read later) and a Chrome extension | Sources disagree; good articles pile up in browser windows |
+| Dec 7 | Videos · 最新 and Gemini video guides; English guides on request | Breakfast still started on YouTube; a demo for English readers |
+
+**Next**
+
+- Prepare guides for 最新 videos ahead, so they open at once.
+- Video Q&A: suggested questions, answers split into "said in the video (with times)" and "AI addition".
+- Video evidence cards checked word for word against a machine transcript.
+- Package the card rules and the quote checker as a reusable skill, so other AI assistants can write cards by the same rules.
+- Watch 3 to 5 target readers use it (PRD §4).
+
 ## How I built it
 
 I built Signal with Claude Code, in small reviewed steps: I set the direction, judge the result on my phone, and decide when something is not right yet; the AI writes the code and investigates causes. [docs/design/](docs/design/) keeps the record of that work, including feedback quoted in full ([December 3](docs/design/2026-12-03-owner-feedback.md), [December 4 to 7](docs/design/2026-12-07-owner-feedback.md)) and a before-and-after redesign ([quality pass](docs/design/2026-12-03-quality-pass.md)). These documents are in Chinese.
