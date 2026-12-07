@@ -753,7 +753,7 @@
         <div class="paste__head"><b>添加一篇文章</b>
           <button class="icon-btn" data-paste-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
-        <p class="paste__hint">粘贴任意一篇文章的链接：先存进「我的 · 稍后读」，想读时再生成导读；也可以现在就生成，通常一分钟左右。导读由 AI 即时生成，不经人工审核。</p>
+        <p class="paste__hint">粘贴任意一篇文章的链接：先存进「我的 · 稍后读」，想读时再生成导读；也可以现在就生成，通常一分钟左右。导读用<span class="paste__langname">中文</span>写（可在「我的 · 设置」里改），由 AI 即时生成，不经人工审核。</p>
         <form class="paste__form" novalidate>
           <input id="paste-url" type="url" inputmode="url" enterkeyhint="go" placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false">
           <div class="paste__acts">
@@ -761,7 +761,6 @@
             <button class="paste__go" type="submit">生成导读</button>
           </div>
         </form>
-        <div class="paste__lang"><span id="guide-lang-label">导读语言</span><div class="seg" role="radiogroup" aria-labelledby="guide-lang-label"><i class="seg__knob" aria-hidden="true"></i><button type="button" role="radio" data-guide-lang="zh">中文</button><button type="button" role="radio" data-guide-lang="en">English</button></div></div>
         <p class="paste__more">在浏览器里看到好文章，也能一键存 · <button type="button" data-paste-setup>怎么设置<i class="chev" aria-hidden="true"></i></button></p>
         <div class="paste__gp hidden"></div>
         <p class="paste__state" aria-live="polite"></p>
@@ -778,16 +777,7 @@
     host.querySelector("[data-paste-setup]").addEventListener("click", () => { close(); window.SignalSaveGuide?.(() => openPaste({ keep: true })); });
     host.querySelector(".paste__form").addEventListener("submit", e => { e.preventDefault(); analyse(paste.input.value); });
     host.querySelector("[data-paste-save]").addEventListener("click", () => saveLink(paste.input.value));
-    const showLang = () => {
-      host.querySelector(".paste__lang .seg").classList.toggle("is-second", guideLang() === "en");
-      host.querySelectorAll("[data-guide-lang]").forEach(b => { const on = b.dataset.guideLang === guideLang(); b.classList.toggle("is-on", on); b.setAttribute("aria-checked", String(on)); });
-    };
-    host.querySelector(".paste__lang").addEventListener("click", e => {
-      const b = e.target.closest("[data-guide-lang]");
-      if (!b) return;
-      try { localStorage.setItem(LANG_STORE, b.dataset.guideLang); } catch {}
-      showLang();
-    });
+    const showLang = () => { host.querySelector(".paste__langname").textContent = guideLang() === "en" ? "英文" : "中文"; };
     showLang();
     paste.showLang = showLang;   // also on each opening: settings may have changed it
     return paste;

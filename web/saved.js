@@ -73,10 +73,18 @@
   // A YouTube video (owner, 2026-12-07): a play mark, green once its guide exists, grey until then.
   const PLAY_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8.5 6.4v11.2a1.2 1.2 0 0 0 1.8 1l9-5.6a1.2 1.2 0 0 0 0-2L10.3 5.4a1.2 1.2 0 0 0-1.8 1z"/></svg>`;   // rounded corners (owner, 2026-12-07: the sharp one looked harsh)
   const ytOf = u => (String(u || "").match(/youtube\.com\/watch\?v=([\w-]{11})/) || [])[1] || "";
+  // One rule for every row (owner, 2026-12-07): the mark says what it is (a page for an article, a play mark for a
+  // video), the colour says how far it got: grey saved, violet while its guide is being made, green with a guide;
+  // a guide that could not be made stays grey, with the reason in the row.
+  const DOC_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h4"/></svg>`;
   const tile = (c, cls) => {
     const v = ytOf(c.url);
-    if (v) return window.SignalVideos?.hasGuide?.(v) ? `<span class="${cls} is-done" aria-label="视频，已有导读">${PLAY_ICON}</span>` : `<span class="${cls} is-link" aria-label="视频">${PLAY_ICON}</span>`;
-    return c.saved ? `<span class="${cls} is-link" aria-label="只存了链接">${LINK_ICON}</span>` : `<span class="${cls} is-done" aria-label="已有导读">AI</span>`;
+    const busy = v ? window.SignalVideos?.guideBusy?.(v) : c.state === "pending";
+    const done = v ? window.SignalVideos?.hasGuide?.(v) : !c.saved;
+    const state = busy ? "is-busy" : done ? "is-done" : "is-link";
+    const what = v ? "视频" : "文章";
+    const how = busy ? "导读生成中" : done ? "已有导读" : c.problem ? "没能生成导读" : "还没有导读";
+    return `<span class="${cls} ${state}" aria-label="${what}，${how}">${v ? PLAY_ICON : DOC_ICON}</span>`;
   };
   // The list only shows what there is (owner, 2026-12-06): reading or making a guide happens on the item's page.
   const guideBtn = c => (ytOf(c.url) ? (window.SignalVideos?.guideBusy?.(ytOf(c.url)) ? `<span class="saved-guide is-busy">正在生成导读…</span>` : "")
@@ -306,6 +314,7 @@
     screen.classList.toggle("is-home", atHome);
     back.classList.toggle("hidden", atHome);
     title.textContent = atHome ? "我的" : TITLES[kind];
+    screen.querySelector("[data-mine-settings]")?.toggleAttribute("hidden", !atHome);   // settings belong to 我的 itself
     if (atHome) { renderHome(); return; }
     screen.classList.toggle("is-media", kind !== "events");
     screen.classList.toggle("is-empty-events", count("events") === 0);  // no grouping or clash card for nothing
