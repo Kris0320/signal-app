@@ -1,6 +1,6 @@
 // 存到 Signal (owner's decision, 2026-12-06; docs/plan-save-sync.md).
 //
-// Sends links to Signal's api/saved.js, which keeps them in 稍后读 on all the owner's devices (owner, 2026-12-06: saving
+// Sends links to Signal's api/saved.js, which keeps them in 稍后看 on all the owner's devices (owner, 2026-12-06: saving
 // only, with the title; the guide is made in Signal when the owner asks):
 // - every article newly added to Chrome's reading list (on any device: Chrome syncs the list to this computer);
 //   what was in the list before the extension was installed is left alone;

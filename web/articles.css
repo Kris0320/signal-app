@@ -837,7 +837,7 @@ span.tc-lead__mark { background: var(--surface-container-high); }
   .drawer.paste .drawer__handle, .drawer.mh-savesheet .drawer__handle { display: none; }
 }
 .mh-synced { margin-top: 6px; font-size: 12.5px; color: var(--outline); }
-/* 稍后读 (owner, 2026-12-06): a link that is only saved, with 生成导读 */
+/* 稍后看 (owner, 2026-12-06): a link that is only saved, with 生成导读 */
 .mh-an-row { display: flex; align-items: center; gap: 10px; }
 .mh-an-row > .mh-an { flex: 1; min-width: 0; }
 .saved-guide { flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 0; border-radius: 14px;
@@ -853,7 +853,7 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 .mh-an-row { border-bottom: 0.5px solid var(--outline-variant); }
 .mh-an-row:last-child { border-bottom: 0; }
 .mh-an-row > .mh-an { border-bottom: 0; }
-/* 我的 (owner, 2026-12-06): 收藏 tiles are three; 稍后读's actions are one soft violet button and a violet link */
+/* 我的 (owner, 2026-12-06): 收藏 tiles are three; 稍后看's actions are one soft violet button and a violet link */
 .mh-tiles--3 { grid-template-columns: repeat(3, 1fr); }
 .mh-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
 .mh-actions .mh-cta { margin-top: 0; }
@@ -932,7 +932,7 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px no-repeat; }
 .mh-review__open small .chev, .mh-quiet .chev { opacity: 0.8; }
 
-/* 稍后读 rows: deleting is in the long-press menu on touch screens; with a mouse the × shows on the row under it. */
+/* 稍后看 rows: deleting is in the long-press menu on touch screens; with a mouse the × shows on the row under it. */
 @media (hover: none) { .saved-analysis [data-analysis-drop] { display: none; } }
 @media (hover: hover) and (pointer: fine) {
   .saved-analysis [data-analysis-drop] { opacity: 0; transition: opacity .15s; }
@@ -957,10 +957,21 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 .mh-switch:checked { background: var(--primary); }
 .mh-switch:checked::after { transform: translateX(18px); }
 
-/* 稍后读 marks: violet while a guide is being made (the grey and green states are above) */
+/* 稍后看 marks: violet while a guide is being made (the grey and green states are above) */
 .saved-analysis__mark.is-busy, .mh-an__mark.is-busy { background: var(--primary-container, #EFEAFF); color: var(--primary); }
 .mh-gear[hidden] { display: none; }
 
-/* 稍后读 marks a size up (owner, 2026-12-07: 18 px looked too small) */
+/* 稍后看 marks a size up (owner, 2026-12-07: 18 px looked too small) */
 .saved-analysis__mark svg { width: 26px; height: 26px; }
 .mh-an__mark svg { width: 22px; height: 22px; }
+
+/* 我的's parts in settings: a grip to drag each one up or down (owner, 2026-12-07) */
+.mh-set__row--part { gap: 4px; margin: 0 -14px; padding: 0 14px 0 4px; background: var(--surface-container); position: relative; }
+.mh-set__group[data-set-parts] .mh-set__row--part:first-child { border-radius: 14px 14px 0 0; }
+.mh-set__group[data-set-parts] .mh-set__row--part:last-child { border-radius: 0 0 14px 14px; }
+.mh-set__grip { flex: none; display: grid; place-items: center; width: 40px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--on-surface-variant); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.mh-set__grip:focus-visible { outline: 2px solid var(--primary); outline-offset: -4px; border-radius: 10px; }
+.mh-set__lab { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; cursor: pointer; }
+.mh-set__row--part.is-dragging { z-index: 2; border-radius: 14px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); }
+.mh-set__row--part.is-dragging .mh-set__grip { cursor: grabbing; color: var(--primary); }
+.mh-set__row--part.is-dragging + .mh-set__row--part, .mh-set__row--part + .mh-set__row--part.is-dragging { border-top-color: transparent; }

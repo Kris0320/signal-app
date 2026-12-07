@@ -1258,7 +1258,7 @@
   }
   function openLatest(k) { const v = latest?.[k]; if (v) openVideo(v); }
   const BOOK = on => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></svg>`;
-  const laterBtn = id => { const on = !!window.SignalArticles?.hasVideo?.(id); return `<button class="vl-save${on ? " is-on" : ""}" data-vl-save aria-pressed="${on}" aria-label="${on ? "从稍后读移除" : "存进稍后读"}">${BOOK(on)}</button>`; };
+  const laterBtn = id => { const on = !!window.SignalArticles?.hasVideo?.(id); return `<button class="vl-save${on ? " is-on" : ""}" data-vl-save aria-pressed="${on}" aria-label="${on ? "从稍后看移除" : "存进稍后看"}">${BOOK(on)}</button>`; };
   function openVideo(v, fromSaved = false) {
     closeLatest();
     latestPlayer = document.createElement("div");
@@ -1278,7 +1278,7 @@
     f.onload = () => f.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), YT);
   }
   function closeLatest() { latestPlayer?.remove(); latestPlayer = null; }
-  // Opened from 我的 · 稍后读: the video's player, and back returns to 我的.
+  // Opened from 我的 · 稍后看: the video's player, and back returns to 我的.
   function openSaved({ id, title, channel }) {
     if (!screen.classList.contains("is-active")) document.querySelector('.nav-btn[data-nav="videos"]')?.click();
     if (!screen.classList.contains("is-latest")) setTab("latest", false);
@@ -1302,7 +1302,7 @@
     btn?.remove();
     const id = box.dataset.vlId, t0 = Date.now(), v = latestPlayer._v;
     busy.add(id);
-    // Asking for a guide keeps the video in 稍后读 (owner, 2026-12-07), so it can be found again.
+    // Asking for a guide keeps the video in 稍后看 (owner, 2026-12-07), so it can be found again.
     window.SignalArticles?.saveVideo?.({ id, title: v?.title, channel: v?.channel }, true).then(() => { const b = latestPlayer?.querySelector("[data-vl-save]"); if (b && latestPlayer.dataset.id === id) b.outerHTML = laterBtn(id); });
     refreshRows();
     box.innerHTML = `<div class="gp"><ol class="gp__steps">${GSTEPS.map(t => `<li><i></i><span class="gp__t">${t}</span><small></small></li>`).join("")}
@@ -1378,7 +1378,7 @@
     else { closeLatest(); if (data) { current = -1; requestAnimationFrame(settle); } }
   }
   $$("[data-vtab]").forEach(b => b.addEventListener("click", () => setTab(b.dataset.vtab)));
-  // For 我的 · 稍后读 (saved.js) and articles.js: a saved video's state, and opening it.
+  // For 我的 · 稍后看 (saved.js) and articles.js: a saved video's state, and opening it.
   Object.assign(window.SignalVideos, { hasGuide: id => doneIds().has(id), guideBusy: id => busy.has(id), openSaved });
   const startTab = () => { let t = null; try { t = localStorage.getItem(TAB_STORE); } catch {} if (t) return t; try { return CN_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "picks" : "latest"; } catch { return "picks"; } };
   const toast = $("#videos-toast");
