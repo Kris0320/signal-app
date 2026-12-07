@@ -76,7 +76,7 @@ The Chinese guide or the English original, read aloud in a natural voice (Google
 
 **稍后读 (read later)**: when you find a good article in your browser, one click saves it to Signal, to read on your phone. Only the link and title are kept; open one to read the original in Signal (with Chinese lines and read-aloud), or make a guide first to judge whether it is worth your time.
 
-<img src="assets/screenshots/board-later.en.jpg" width="100%" alt="Click Signal's extension in Chrome to save an article; 我的 · 稍后读 on the phone; open one: read the original or make a guide; the original in the drawer; the Chinese guide and evidence card">
+<img src="assets/screenshots/board-later-e7d4c64a.en.jpg" width="100%" alt="Click Signal's extension in Chrome to save an article; 我的 · 稍后读 on the phone; open one: read the original or make a guide; the original in the drawer; the Chinese guide and evidence card">
 
 - How to save: on a computer, install Signal's Chrome extension ([extension/](extension/)) and click its toolbar button; after that, anything added to Chrome's reading list on any device is saved too. Edge and other Chromium browsers can install the extension and use the button. Safari and other browsers use a bookmark or an iPhone shortcut.
 - 稍后读 syncs across your devices, so it needs a key. For now only I use it; if you would like to try it, ask me for a trial code.
@@ -95,7 +95,7 @@ AI events by country (China, UK, US), then city. London is fetched automatically
 
 An overview of saved articles, videos and events, and 稍后读. Saved items stay in your browser. A long press on any list card saves, unsaves or hides it; a swipe from the left edge goes back.
 
-<img src="assets/screenshots/board-mine-v4.en.jpg" width="100%" alt="At first: nothing saved yet; with saved items: counts on top, 稍后读 holds articles and videos; tap a count: the saved list">
+<img src="assets/screenshots/board-mine-2ca7ebad.en.jpg" width="100%" alt="At first: nothing saved yet; with saved items: counts on top, 稍后读 holds articles and videos; tap a count: the saved list">
 
 <a id="f8"></a>
 
@@ -130,17 +130,17 @@ Each model sits where it fits best; whatever it writes is never trusted as is.
 
 Each step started from a real problem met in use. The full record is in [docs/design/](docs/design/) and in each PR.
 
-| Date | What | Why |
-|---|---|---|
-| 2026-05 | A London events finder | Signal's predecessor; it became the Events tab |
-| Nov 30 | Hand-made evidence cards for Bilibili videos; the card rules (PRD) | To test whether seeing the evidence first helps people decide |
-| Dec 1 | Videos tab with YouTube playback and seeking; article cards | Evidence should jump to the exact second or sentence |
-| Dec 2 | Daily article cards made every morning, quotes checked word for word by a program | Too much for one person; a scheduled cloud run does it |
-| Dec 3 | Listening (natural voice), bilingual reading, paste a link | Spare minutes, the English barrier, judging articles you found yourself |
-| Dec 4 | Picture mode for videos; card pictures stored on the site | A friend in mainland China could not open YouTube; pictures took 10+ s |
-| Dec 5 | Owner review in the app; step-by-step progress | Not picking videos in a chat; waiting should be visible |
-| Dec 6 | Topic cards; 稍后读 (read later) and a Chrome extension | Sources disagree; good articles pile up in browser windows |
-| Dec 7 | Videos · 最新 and Gemini video guides; English guides on request | Breakfast still started on YouTube; a demo for English readers |
+| Date | What | Why | Record |
+|---|---|---|---|
+| 2026-05 | A London events finder, later the [Events tab](#f6) | Signal's predecessor | |
+| Nov 30 | Hand-made evidence cards for Bilibili videos; the card rules ([PRD](docs/prd.md)) | To test whether seeing the evidence first helps people decide | [Bilibili captions spike](docs/spikes/2026-11-30-bilibili-subtitles.md) |
+| Dec 1 | [Videos tab](#f4) with YouTube playback and seeking; [article cards](#f1) | Evidence should jump to the exact second or sentence | [YouTube spike](docs/spikes/2026-12-01-youtube.md) · [article spike](docs/spikes/2026-12-01-articles.md) |
+| Dec 2 | Daily article cards made every morning, quotes checked word for word by a program | Too much for one person; a scheduled cloud run does it | [Daily routine](docs/daily-routine.md) |
+| Dec 3 | [Listening](#f3) (natural voice), [bilingual reading](#f2), [paste a link](#f5) | Spare minutes, the English barrier, judging articles you found yourself | [A day of feedback](docs/design/2026-12-03-owner-feedback.md) · [quality pass](docs/design/2026-12-03-quality-pass.md) |
+| Dec 4 | [Picture mode for videos](#f4); [card pictures stored on the site](#f8) | A friend in mainland China could not open YouTube; pictures took 10+ s | [Four days of feedback](docs/design/2026-12-07-owner-feedback.md) |
+| Dec 5 | Owner review in the app; step-by-step progress | Not picking videos in a chat; waiting should be visible | [Four days of feedback](docs/design/2026-12-07-owner-feedback.md) |
+| Dec 6 | [Topic cards](#f1); [稍后读 (read later) and a Chrome extension](#f5) | Sources disagree; good articles pile up in browser windows | [Four days of feedback](docs/design/2026-12-07-owner-feedback.md) · [sync plan](docs/plan-save-sync.md) |
+| Dec 7 | [Videos · 最新 and Gemini video guides](#f4); English guides on request; [settings in 我的](#f7) | Breakfast still started on YouTube; a demo for English readers | [Which AI models](#which-ai-models-and-why) |
 
 **Next**
 
@@ -171,6 +171,10 @@ A working prototype. On cards generated automatically by AI, a program checks ea
 ---
 
 ## Developer notes
+
+### Updating the README boards
+
+The boards are made by a script: `npm run boards` (all) or `npm run boards -- board-mine` (one) shoots the local site with sample data, lays out a Chinese and an English board and points the READMEs at them. `npm run boards:check` lists boards whose pages changed since. Configuration: `scripts/readme/boards.json`.
 
 ### Running locally
 The page fetches JSON files, so it must be served over HTTP; opening `index.html` via `file://` fails.

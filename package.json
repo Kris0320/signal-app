@@ -9,7 +9,9 @@
   "scripts": {
     "fetch": "node scripts/fetch.mjs",
     "serve": "python3 -m http.server 8000",
-    "dev": "node scripts/dev-server.mjs"
+    "dev": "node scripts/dev-server.mjs",
+    "boards": "node scripts/readme/shoot.mjs",
+    "boards:check": "node scripts/readme/check.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
