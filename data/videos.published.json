@@ -1080,6 +1080,208 @@
       "notes": []
     },
     {
+      "n": "D20261208-1",
+      "issue": "2026-12-08",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://www.interconnects.ai/p/rsis-human-factors",
+      "cover": "https://substackcdn.com/image/fetch/$s_!nV0-!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F886d0791-66b0-4cd0-90e9-c9ebefa24843_3182x1790.png",
+      "title": "RSI's human factors",
+      "publisher": "Interconnects",
+      "platform": "Substack",
+      "length": "约 1100 词",
+      "published": "2026-12-07",
+      "summary": [
+        {
+          "text": "作者认为 AI 行业低估了人在构建领先模型中的作用，也低估了把大量人组织成有效团队的难度。",
+          "a": [
+            "The AI industry has a blindspot for how crucial humans are"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章又谈到个人的情绪、竞争和长时间工作如何推动 AI 进展，以及这种动机对安全的影响，并举 Anthropic 为例。",
+          "a": [
+            "individual emotions, status, and positioning drive people more than anything else"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（作者讨论人的因素如何影响前沿模型的研发和 AI 自我改进）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者说行业忽视了人和组织对训练领先模型的重要性，并以 Meta 重组、xAI 人员流动为例。{a:Meta was right to torch the pre-existing Llama org}"
+        },
+        {
+          "h": "中段",
+          "text": "作者说组织可能比个别明星研究员更重要，预测前沿实验室的未来时应更重视组织结构，并认为让自主 AI 智能体实现 RSI 式改进可能比设计高效的人类组织更难。{a:the organization can be more important than the best individuals}"
+        },
+        {
+          "h": "个人动机",
+          "text": "作者说竞争心理和长时间工作是 AI 进展的瓶颈，现在的模型仍需要专家来指引和纠正。{a:Nothing motivates someone to work hard like personal competition}"
+        },
+        {
+          "h": "安全",
+          "text": "作者说强烈的动机会削弱安全、判断力等特质，并据此认为 Anthropic 不如 OpenAI 和 Gemini 安全；他还担心竞争会妨碍放慢前沿的节奏。{a:Anthropic is less safe than OpenAI and Gemini}"
+        }
+      ],
+      "tools": [
+        "Llama",
+        "Muse",
+        "Claude Opus 6",
+        "Gemini"
+      ],
+      "content": [
+        "文中说，作者认为 Meta 重组原有的 Llama 团队是正确的。{a:Meta was right to torch the pre-existing Llama org}（开头）",
+        "文中说，xAI 是反例：多批人才流失而没有计划，会让组织停滞。{a:one too many batches of talent turnover without a plan}（开头）",
+        "文中说，作者的假设之一是更好的组织结构解释了顶尖中国实验室为何能在资源少得多的情况下跟上。{a:top Chinese labs can keep up in face of drastically fewer resources}（开头）",
+        "文中说，曾有共识认为 Jeff Dean、Noam Shazeer 等人离开后 Google 会完蛋，作者自己也一度这么想。{a:Google was doomed after the departure of Jeff Dean}（中段）",
+        "文中说，如果 Anthropic 继续获胜，作者会更看重其组织结构，而不是对 Claude Opus 6 的早期访问。{a:early access to Claude Opus 6}（中段）",
+        "文中说，作者认为在 12 个月后，AI 研究人员不会都闲下来。{a:these AI researchers will all have their feet up}（个人动机）",
+        "文中说，作者认为 Anthropic 是动机最强的实验室。{a:Anthropic is the most motivated lab}（安全）",
+        "文中说，作者预计竞争会妨碍在实践中放慢前沿的节奏。{a:stand in the way of pacing the frontier in practice}（安全）"
+      ],
+      "quotes": [
+        "「Nothing motivates someone to work hard like personal competition.」（中文：没有什么比个人竞争更能激励人努力工作。）{a:Nothing motivates someone to work hard like personal competition}",
+        "「The humans in the loop are still a crucial bottleneck.」（中文：循环中的人仍然是关键的瓶颈。）{a:The humans in the loop are still a crucial bottleneck}"
+      ],
+      "promotion": [
+        {
+          "text": "文章开头有订阅、书籍折扣和周边商品的提示：「give the gift of an Interconnects subscription」。{a:give the gift of an Interconnects subscription}",
+          "kind": "promo"
+        },
+        {
+          "text": "同一段还提到「my post-training book (which is 40% off for paid subs via our perks page)」。{a:40% off for paid subs via our perks page}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "没给出处",
+        "detail": [
+          "文中的判断来自作者自己的观察；提到 SemiAnalysis 的文章和 Dario 在 Twitter 上的回复，但没有给出可查的具体链接。"
+        ]
+      },
+      "audience": [
+        "关注 AI 实验室的组织、竞争和安全讨论的读者；需要知道 RSI（递归自我改进）等词的大致含义。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261208-2",
+      "issue": "2026-12-08",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "cover": "https://huggingface.co/blog/assets/harness-adapters-for-all/thumbnail.png",
+      "title": "Harness Adapters for All, Now!",
+      "publisher": "Hugging Face",
+      "platform": "Hugging Face 博客",
+      "length": "约 5000 词",
+      "published": "2026-12-07",
+      "summary": [
+        {
+          "text": "文章介绍“harness adapter”：加在语言模型上的一小组权重，用来帮助模型使用特定的工具框架（harness）。",
+          "a": [
+            "small sets of weights that you add to a language model"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者以 Inkling 2 Mini 为例，给出数据：在 Terminal-Bench 2.1 上，Pi 适配器的通过率为 70.8%，基础模型为 56.2%。",
+          "a": [
+            "solved 70.8% of the 89 tasks"
+          ],
+          "t": []
+        }
+      ],
+      "type": "实操演示（介绍训练“工具框架适配器”的做法、任务选择和训练中要观察的信号）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明社区正在训练适配器，让开放权重模型在常用工具里表现更好，并给出一个对比数字。{a:The community is training harness adapters}"
+        },
+        {
+          "h": "What the adapter learns",
+          "text": "说明训练时冻结基础权重、只训练一组 LoRA，训练流程包括沙箱运行、代理记录、验证器打分和 GRPO 更新。{a:trained a small set of extra weights, called a LoRA}"
+        },
+        {
+          "h": "Six harnesses for Inkling 2 Mini",
+          "text": "说明为六个工具框架训练了适配器，并给出 Pi 和 Hermes Agent 的评测结果。{a:we trained six Inkling 2 Mini adapters}"
+        },
+        {
+          "h": "Finding tasks worth training on",
+          "text": "说明选训练任务的关键是让同一任务的多次尝试有成有败，并介绍 UltraTerminal 任务集和按难度筛选的做法。{a:tasks split roughly into thirds for all pass, all mix, and all fail}"
+        },
+        {
+          "h": "What to watch out for during GRPO?",
+          "text": "列出训练中要观察的信号，如工具框架是否正常运行、每步的任务组数、截断率、无学习信号的组，以及环境和沙箱问题。{a:Limited truncation rate}"
+        },
+        {
+          "h": "Qwen4-35B-A3B at higher reasoning effort",
+          "text": "说明在更高推理强度下训练的适配器，四个明显减少了输出 token，但准确率估计常略低。{a:cut median output tokens by 35–59%}"
+        }
+      ],
+      "tools": [
+        "Inkling 2 Mini",
+        "Pi",
+        "Codex CLI",
+        "Hermes Agent",
+        "Oh My Pi",
+        "OpenCode",
+        "DeepSeek Harness",
+        "TRL",
+        "OpenEnv",
+        "UltraTerminal",
+        "Tasksmith",
+        "GLM-5.3",
+        "Qwen3.8-27B",
+        "Qwen4-35B-A3B",
+        "Terminal-Bench 2.1",
+        "SWE-bench Pro"
+      ],
+      "content": [
+        "文中说，Inkling 2 Mini 的 Pi 适配器在 Terminal-Bench 2.1 的 89 个任务中，三次尝试内至少成功一次的有 70.8%，基础模型为 56.2%。{a:solved 70.8% of the 89 tasks}（开头）",
+        "文中说，两者都在高推理强度下使用 Pi，每次尝试限时一小时。{a:one-hour limit per attempt}（开头）",
+        "文中说，训练时保留工具框架的循环，只训练一组称为 LoRA 的额外权重，基础权重保持冻结。{a:keeping the base weights frozen}（What the adapter learns）",
+        "文中说，在四小时限制下，基础模型追上了相近的通过率，但适配器用的输出 token 少 38%，工具调用少 22%。{a:38% fewer output tokens and 22% fewer tool calls}（Six harnesses for Inkling 2 Mini）",
+        "文中说，Hermes Agent 适配器在 50 个 SWE-bench Pro 困难任务中解决了 42 个，基础模型为 36 个。{a:the adapter solved 42 tasks in at least one of three tries}（Six harnesses for Inkling 2 Mini）",
+        "文中说，UltraTerminal 目前收录约 5000 个 Harbor 格式的任务。{a:catalogs ~5k tasks in Harbor format}（Finding tasks worth training on）",
+        "文中说，在 UltraTerminal Hard 的约 1000 个评分任务中，GLM-5.3 有 17.1% 的任务每次都失败，36.5% 每次都通过。{a:17.1% of scored tasks failed on every GLM-5.3 attempt}（Finding tasks worth training on）",
+        "文中说，筛选任务后，没有学习信号的 GRPO 组占比从未筛选时的 45.5% 到 53.4% 降到 23.2%。{a:down to 23.2%}（What to watch out for during GRPO?）",
+        "文中说，将 DeepSeek Harness 的 token 预算从 32k 提高到 65k，被截断的轨迹平均占比从 27.5% 降到 13.2%。{a:cut the average more than in half to 13.2%}（What to watch out for during GRPO?）",
+        "文中说，Qwen4-35B-A3B 的四个适配器在两者都解决的任务上，中位输出 token 减少 35–59%，准确率估计常略低，不确定性较大。{a:Accuracy estimates were often slightly lower, with wide uncertainty}（Qwen4-35B-A3B at higher reasoning effort）"
+      ],
+      "quotes": [
+        "「It’s common to try the same model in Pi and Codex CLI and get different results.」（中文：同一个模型在 Pi 和 Codex CLI 中试用，得到不同结果是常见的。）{a:try the same model in Pi and Codex CLI and get different results}",
+        "「environment bugs rarely fail loudly」（中文：环境里的错误很少会大声报错。）{a:environment bugs rarely fail loudly}"
+      ],
+      "promotion": [
+        {
+          "text": "文中提到「Tasksmith (our soon to be released RL data tool」，说明这是即将发布的工具。{a:our soon to be released RL data tool}",
+          "kind": "promo"
+        },
+        {
+          "text": "文中说 Qwen4 的适配器「We'll ship these adapters soon.」{a:ship these adapters soon}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "文章讲的是作者团队自己的训练实验和评测结果；文中也提到 SWE-smith、SWE-Gym 等已有数据来源，但未在本文给出链接核对。"
+        ]
+      },
+      "audience": [
+        "想训练或评测开放权重模型的工具使用能力的工程师和研究者；需要了解 LoRA、GRPO、强化学习等基础概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261207-1",
       "issue": "2026-12-07",
       "kind": "article",

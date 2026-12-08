@@ -59,25 +59,6 @@
       "image": "https://wimg.huodongxing.com/logo/202610/3882063218400/986125443346398_v2.jpg@!wmlogo"
     },
     {
-      "id": "hdx:5888395873300",
-      "city": "Hangzhou",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/5888395873300",
-      "title": "12.6 coffeechat：AI+私域社群运营，一个人，从0到500人的私域网络怎么搭？",
-      "desc": "活动行上的 AI 活动。",
-      "date": "2026-12-06T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "丁香中心T1幢7楼",
-      "area": "杭州",
-      "price": null,
-      "tags": [
-        "交流会"
-      ],
-      "format": "In person",
-      "image": "https://wimg.huodongxing.com/logo/202611/5888395873300/456169416574573_v2.jpg@!wmlogo"
-    },
-    {
       "id": "hdx:8887894429100",
       "city": "Hangzhou",
       "source": "HDX",
@@ -130,24 +111,6 @@
       "price": null,
       "tags": [
         "分享会"
-      ],
-      "format": "In person"
-    },
-    {
-      "id": "hdx:7885713545700",
-      "city": "Shanghai",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/7885713545700",
-      "title": "AI × SI 定向专题课：基于飞书 × OpenClaw × 模型的智能体构建",
-      "desc": "活动行上的 AI 活动。",
-      "date": "2026-12-06T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "闵行 黎康路398号 阡集・莘社区",
-      "area": "上海",
-      "price": null,
-      "tags": [
-        "课程"
       ],
       "format": "In person"
     },
