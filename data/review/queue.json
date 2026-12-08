@@ -1,4 +1,70 @@
 {
   "about": "Candidates for the owner to review in the app (我的 · 审核). Written by the daily run; decisions by api/review.js. See docs/daily-routine.md.",
-  "items": []
+  "items": [
+    {
+      "id": "yt:AnUH-wLTizU",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=AnUH-wLTizU",
+      "title": "I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind",
+      "channel": "AI Engineer",
+      "published": "2026-12-07",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-08",
+      "why": "讲者在会议上分享自己删减 agent harness 的做法和结果。",
+      "decision": null
+    },
+    {
+      "id": "yt:_uyN-ie7L9g",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=_uyN-ie7L9g",
+      "title": "Machine Trust — CJ Avilla, Anthropic",
+      "channel": "AI Engineer",
+      "published": "2026-12-06",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-08",
+      "why": "Anthropic 的讲者在会议上讲机器信任这一主题。",
+      "decision": null
+    },
+    {
+      "id": "yt:hUCn9ZnXujQ",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=hUCn9ZnXujQ",
+      "title": "Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM",
+      "channel": "AI Engineer",
+      "published": "2026-12-03",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-08",
+      "why": "讲者在会议上从空循环开始演示搭建编程 agent 的 harness。",
+      "decision": null
+    },
+    {
+      "id": "yt:XIuZWuY_MB0",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=XIuZWuY_MB0",
+      "title": "AI, jobs and the future of the economy",
+      "channel": "Google DeepMind",
+      "published": "2026-12-03",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-08",
+      "why": "Google DeepMind 频道发布的关于 AI、就业和经济的视频。",
+      "decision": null
+    },
+    {
+      "id": "yt:OMJP67YRNXc",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=OMJP67YRNXc",
+      "title": "CellGemma: Simulating how cells respond to drugs",
+      "channel": "Google DeepMind",
+      "published": "2026-12-01",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-08",
+      "why": "Google DeepMind 频道讲解 CellGemma 如何模拟细胞对药物的反应。",
+      "decision": null
+    }
+  ]
 }
