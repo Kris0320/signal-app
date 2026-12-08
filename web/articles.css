@@ -992,3 +992,18 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 .mh-set__row--part.is-dragging { z-index: 2; border-radius: 14px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); }
 .mh-set__row--part.is-dragging .mh-set__grip { cursor: grabbing; color: var(--primary); }
 .mh-set__row--part.is-dragging + .mh-set__row--part, .mh-set__row--part + .mh-set__row--part.is-dragging { border-top-color: transparent; }
+
+/* A guide just made (owner, 2026-12-08): the panel says it is ready, then the page's parts come in one by one,
+   and the AI 即时分析 tag glows once. Reduced motion: a fade only. */
+.paste__ready { display: inline-flex; align-items: center; gap: 5px; margin-right: 6px; font-weight: 600; color: var(--primary); }
+.paste__ready::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.detail-scroll.is-reveal > *:not(.art-evidence), .detail-scroll.is-reveal > .art-evidence > * {
+  animation: guide-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--ri, 0) * 70ms); }
+.detail-scroll.is-reveal .art-tag--adhoc { animation: guide-tag 1.4s ease 0.35s both; }
+@keyframes guide-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes guide-tag { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 40%, transparent); } 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .detail-scroll.is-reveal > *:not(.art-evidence), .detail-scroll.is-reveal > .art-evidence > * { animation-name: guide-fade; animation-duration: 0.3s; animation-delay: 0s; }
+  .detail-scroll.is-reveal .art-tag--adhoc { animation: none; }
+}
+@keyframes guide-fade { from { opacity: 0; } to { opacity: 1; } }
