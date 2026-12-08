@@ -200,6 +200,20 @@ export default async function handler(req, res) {
   send(res, 200, r.card);
 }
 
+// A date the model read from the text, kept only if the text really shows it (in a common written form): the page's
+// own metadata comes first, and a date that cannot be found is left out rather than guessed (owner, 2026-12-08).
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function dateInText(d, text) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ""));
+  if (!m) return false;
+  const [y, mo, day] = [m[1], +m[2], +m[3]], name = MONTHS[mo - 1], short = name?.slice(0, 3);
+  if (!name) return false;
+  const t = text.replace(/\s+/g, " ");
+  const th = day + (day % 10 === 1 && day !== 11 ? "st" : day % 10 === 2 && day !== 12 ? "nd" : day % 10 === 3 && day !== 13 ? "rd" : "th");
+  return [`${y}-${m[2]}-${m[3]}`, `${name} ${day}, ${y}`, `${day} ${name} ${y}`, `${short} ${day}, ${y}`, `${day} ${short} ${y}`,
+    `${th} ${name} ${y}`, `${name} ${th}, ${y}`, `${y}年${mo}月${day}日`].some(f => t.includes(f));
+}
+
 // The analysis itself, also used by api/saved.js (owner's saved links, 2026-12-06): { card } or { status, error }.
 export async function analyseUrl(rawUrl, { lang = "zh" } = {}) {
   if (!LANG_NOTE[lang]) lang = "zh";
@@ -243,7 +257,7 @@ export async function analyseUrl(rawUrl, { lang = "zh" } = {}) {
     title: page.title || host,
     publisher: page.site || host,
     platform: host,
-    published: /^\d{4}-\d{2}-\d{2}$/.test(card.published) ? card.published : "",
+    published: page.published || (dateInText(card.published, text) ? card.published : ""),
     length: `约 ${Math.round(words / 100) * 100 || Math.round(words)} 词`,
     type: /实操演示|测评对比|原理讲解|观点评论/.test(card.type || "") ? card.type : "",   // one of the four, or nothing
     summary: clean(card.summary).map(s => ({ text: s.text })),
