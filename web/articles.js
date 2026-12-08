@@ -583,9 +583,38 @@
     });
     return {
       done() { stop(); box.querySelector(".gp__leave")?.remove(); [0, 1, 2].forEach(k => set(k, "is-done")); li[1].querySelector(".gp__t").textContent = GP_STEPS[1]; li[1].querySelector("small").textContent = ""; },
+      // The same, one tick after another (owner, 2026-12-08: the jump to the result came too suddenly).
+      async finish() { stop(); await finishSteps(box); },
       fail(msg) { stop(); box.querySelector(".gp__leave")?.remove(); set(st.on, "is-fail", msg || "没能完成"); },
       stop,
     };
+  }
+  // Finishing a guide (owner, 2026-12-08: "刷一下跳到页面", nothing showed it had just been made): the steps tick one
+  // after another, a beat says it is ready, then the page opens and its parts come in one by one (reveal()).
+  const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function finishSteps(box) {
+    if (!box) return;
+    box.querySelector(".gp__leave")?.remove();
+    const li = [...box.querySelectorAll(".gp__steps li")];
+    if (li[1]) { li[1].querySelector(".gp__t").textContent = GP_STEPS[1]; li[1].querySelector("small").textContent = ""; }
+    for (const l of li) {
+      if (l.classList.contains("is-done")) continue;
+      l.className = "is-done";
+      await wait(calm() ? 0 : 170);
+    }
+  }
+  let revealNext = false;
+  function reveal() {
+    const root = $("#article-scroll");
+    const parts = [...root.children].flatMap(el => (el.id === "article-evidence" ? [...el.children] : [el]))
+      .filter(el => !el.classList.contains("hidden") && el.getClientRects().length);
+    parts.forEach((el, i) => el.style.setProperty("--ri", Math.min(i, 14)));
+    root.classList.remove("is-reveal");
+    void root.offsetWidth;   // restart the animation if it is already there
+    root.classList.add("is-reveal");
+    clearTimeout(reveal.t);
+    reveal.t = setTimeout(() => root.classList.remove("is-reveal"), 1800);
   }
   // On a saved link's page: no guide yet, and the button to make one.
   // A reason a reader can read: anything technical (English, codes) becomes a plain sentence.
@@ -685,7 +714,7 @@
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
         keepCard({ ...json, made: it.made });
-        if (watchingPage(url)) openCard(json);
+        if (watchingPage(url)) { await finishSteps($("#article-evidence .gp")); await wait(calm() ? 200 : 500); revealNext = true; openCard(json); }
         else guideReady(json);
         return;
       }
@@ -710,7 +739,7 @@
       const failed = { status: "error", error: j.error || `出错了（${r.status}）` };
       synced = synced.map(x => (j.item ? (x.id === j.item.id ? j.item : x) : (x.url === url ? { ...x, ...failed } : x)));
       if (j.item?.status === "done") {
-        if (watchingPage(url)) openCard(fromSync(j.item));   // still on its page: show the guide there
+        if (watchingPage(url)) { await finishSteps($("#article-evidence .gp")); await wait(calm() ? 200 : 500); revealNext = true; openCard(fromSync(j.item)); }   // still on its page: show the guide there
         else guideReady(fromSync(j.item));
       }
       else if (!(current?.saved && current.url === url)) toast(plainError(j.error || j.item?.error));
@@ -826,7 +855,7 @@
   }
   // A guide that finishes while the reader is elsewhere never takes over the screen (owner, 2026-12-07): a notice
   // offers 去阅读 or ✕, and stays a while. It opens by itself only on the page or panel the reader is still watching.
-  const guideReady = (card, text = "导读已生成") => notice(text, "去阅读", () => openCard(card), 20000, true);
+  const guideReady = (card, text = "导读已生成") => notice(text, "去阅读", () => { revealNext = true; openCard(card); }, 20000, true);
   const watchingPage = url => document.visibilityState === "visible" && detail.classList.contains("is-active") && current?.saved && current.url === url;
   async function analyse(raw) {
     const url = String(raw || "").trim();
@@ -858,15 +887,15 @@
         return;
       }
       keepCard(json);
-      gp.done();
-      paste.state.textContent = "完成，已保存到「我的 · 稍后看」。";
-      await new Promise(r => setTimeout(r, 700));   // let the finished steps be seen
+      await gp.finish();
+      paste.state.innerHTML = `<span class="paste__ready">导读已生成</span>${esc(json.title || "")}`;
+      await wait(calm() ? 400 : 1000);   // a beat to see it is done, and what
       prog.classList.add("hidden");
       paste.input.value = "";
       paste.state.textContent = "";
       pasteBusy = false;
       // Still watching the panel: open it. Gone elsewhere: say it is ready, and open it only when asked.
-      if (panelOpen() && document.visibilityState === "visible") openCard({ ...json, fresh: true });
+      if (panelOpen() && document.visibilityState === "visible") { revealNext = true; openCard({ ...json, fresh: true }); }
       else guideReady({ ...json, fresh: true }, "导读已生成，在「稍后看」里");
     } catch {
       gp.fail("网络出错，没能连上服务器");
@@ -1036,6 +1065,7 @@
     window.SignalPlayer?.rebind();
     $("#article-scroll").scrollTop = 0;
     showScreen("article");
+    if (revealNext) { revealNext = false; requestAnimationFrame(reveal); }
     // A hidden page ignores scrollTop, so coming from another tab the last article's position came back (found in
     // the README screenshots, 2026-12-04): reset again once it is showing.
     requestAnimationFrame(() => { $("#article-scroll").scrollTop = 0; });
