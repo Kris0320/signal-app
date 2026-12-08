@@ -40,7 +40,9 @@
       "captions": "unknown",
       "added": "2026-12-08",
       "why": "讲者在会议上从空循环开始演示搭建编程 agent 的 harness。",
-      "decision": null
+      "decision": "make",
+      "note": "",
+      "decided": "2026-12-08T22:36:14.530Z"
     },
     {
       "id": "yt:XIuZWuY_MB0",
