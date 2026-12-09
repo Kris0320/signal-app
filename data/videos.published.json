@@ -1080,6 +1080,183 @@
       "notes": []
     },
     {
+      "n": "D20261209-1",
+      "issue": "2026-12-09",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "cover": "https://images.ctfassets.net/kftzwdyauwt9/3CVU88rLjMFTtBOWozIHvQ/1b46d9532542cbe2c7d68a33cef7df8c/vulnerability-response-with-ai-social.png?w=1600&h=900&fit=fill",
+      "title": "Scaling a coordinated response to critical vulnerabilities",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 900 词",
+      "published": "2026-12-08",
+      "summary": [
+        {
+          "text": "文章说，作者团队用 Codex 和前沿模型，在补丁发布前协调各方追踪漏洞、判断客户的暴露范围并测试防护办法。",
+          "a": [
+            "trace vulnerabilities across products, determine where customers are exposed"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章以名为 NemesIIS 的漏洞为例：它涉及 Microsoft Exchange Server 和 SharePoint Server 共用的软件，两个产品受影响的条件不同。",
+          "a": [
+            "a chain of logic flaws in software shared by Microsoft Exchange Server and SharePoint Server"
+          ],
+          "t": []
+        }
+      ],
+      "type": "实操演示（以一个具体漏洞为例，说明用 Codex 判断漏洞影响范围的做法）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者说 AI 正帮助研究人员在用了几十年的软件里发现漏洞，收到漏洞报告后的工作很耗时，并表示希望 Codex 对收报告的工程师同样有用。{a:We want Codex to be as useful to the engineer receiving a vulnerability report}"
+        },
+        {
+          "h": "Understanding how far a vulnerability reaches",
+          "text": "作者以 Searchlight Cyber 研究员用 Codex 和 Daybreak 模型发现的 .NET 漏洞为例，说明如何用 Codex 分析两个产品的二进制文件，并比较各自的风险。{a:We used Codex to analyze the binaries for both products}"
+        },
+        {
+          "h": "A narrowing window for defenders",
+          "text": "作者预计这类发现会越来越多，攻击者也会用上这些能力；并回顾了 10 月 PHP 漏洞的协调过程。{a:gives defenders a narrowing window to get ahead}"
+        },
+        {
+          "h": "Putting more capable AI in the hands of defenders",
+          "text": "作者说已扩大 Daybreak 的开放范围，并通过 Patch the Planet 帮助开源维护者；还说衡量进展的重要标准之一是缩短从发现漏洞到修复上线的时间。{a:Daybreak access for trusted security researchers}"
+        }
+      ],
+      "tools": [
+        "Codex",
+        "Daybreak",
+        "Patch the Planet"
+      ],
+      "content": [
+        "文中说，Searchlight Cyber 的 Adam Kues 使用 Codex 和 OpenAI 的 Daybreak 模型，在 Windows 上的 .NET 中发现了一个严重漏洞。{a:discovered a serious vulnerability in .NET on Windows using Codex}（Understanding how far a vulnerability reaches）",
+        "文中说，这个漏洞名为 NemesIIS，是一串逻辑缺陷，存在于 Exchange Server 和 SharePoint Server 共用的软件中。{a:The vulnerability, known as NemesIIS}（Understanding how far a vulnerability reaches）",
+        "文中说，作者用 Codex 分析两个产品的二进制文件，并在自己拥有的系统上、受控的研究环境中独立验证了结论。{a:independently verified our findings in controlled research environments}（Understanding how far a vulnerability reaches）",
+        "文中说，在测试的 Exchange 服务器上，攻击者无需登录即可运行代码；在测试的 SharePoint 服务器上，需要一个有权添加或编辑网站内容的账号。{a:required an account with permission to add or edit site content}（Understanding how far a vulnerability reaches）",
+        "文中说，作者与 Searchlight Cyber 一起向 Microsoft 报告了结果，并通知了美国 CISA。{a:notified the U.S. Cybersecurity and Infrastructure Security Agency}（Understanding how far a vulnerability reaches）",
+        "文中说，在 Microsoft 开发补丁期间，作者还用 Codex 在实验室里设计并测试了临时防护办法。{a:design and test temporary protections in our lab}（Understanding how far a vulnerability reaches）",
+        "文中的更新说明称，Microsoft 发布了安全更新，表明该漏洞的影响范围超出 Exchange 和 SharePoint，组织应检查各处安装的 .NET Framework 受影响版本。{a:the vulnerability extends beyond Exchange and SharePoint}（Understanding how far a vulnerability reaches）",
+        "文中说，10 月 Calif 的研究人员用 OpenAI 的一个模型在 PHP 中发现了一个严重漏洞，作者协助协调了响应，并发布了一个帮助识别可能受影响的 PHP 版本的工具。{a:released a tool to help organizations identify potentially vulnerable versions of PHP}（A narrowing window for defenders）"
+      ],
+      "quotes": [
+        "「Attackers will increasingly have access to these capabilities, too.」（中文：攻击者也将越来越多地获得这些能力。）{a:Attackers will increasingly have access to these capabilities, too}",
+        "「We used Codex to analyze the binaries for both products and independently verified our findings in controlled research environments on systems we owned.」（中文：我们用 Codex 分析了两个产品的二进制文件，并在我们自己拥有的系统上、受控的研究环境中独立验证了结论。）{a:We used Codex to analyze the binaries for both products}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "文中给出 Searchlight Cyber 的研究页面、Microsoft 安全更新以及此前 PHP 漏洞文章的链接；但 NemesIIS 的技术细节文中没有展开。"
+        ]
+      },
+      "audience": [
+        "想了解 AI 如何用于软件漏洞研究与协调披露的读者；需要知道 RCE（远程代码执行）、补丁、二进制文件等词的大致含义。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261209-2",
+      "issue": "2026-12-09",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/ssh-post-quantum",
+      "cover": "https://huggingface.co/blog/assets/ssh-post-quantum/thumbnail.png",
+      "title": "Post-quantum SSH on the Hub",
+      "publisher": "Hugging Face",
+      "platform": "Hugging Face 博客",
+      "length": "约 1250 词",
+      "published": "2026-12-08",
+      "summary": [
+        {
+          "text": "文章通知，Hugging Face 将在 2026 年 12 月 9 日 09:00 UTC 更换 hf.co、ssh.hf.space 和 ssh.hf.jobs 的 SSH 主机密钥，新密钥包含后量子主机密钥。",
+          "a": [
+            "we will rotate the SSH host keys of hf.co"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章列出了受影响的人、需要在本机和 CI 中做的步骤，以及新旧密钥指纹；也说明用户可以选择使用后量子 SSH 密钥。",
+          "a": [
+            "You can optionally use post-quantum SSH keys on your account"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（通知 SSH 主机密钥轮换，并说明后量子 SSH 的用法）",
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明轮换的时间和对象，以及可选的后量子 SSH 密钥。{a:Each new set includes a post-quantum host key}"
+        },
+        {
+          "h": "Who is affected",
+          "text": "通过 SSH 连接 Hub 的人受影响，用 HTTPS 的人和令牌不受影响，并给出判断自己用哪种方式的方法。{a:Tokens and HTTPS access are not affected}"
+        },
+        {
+          "h": "What changes",
+          "text": "列出主机密钥更换、拒绝 SHA-1 的 RSA 签名、不再接受 DSA 密钥等变化，以及已上线的后量子密钥交换。{a:refuse RSA signatures with SHA-1}"
+        },
+        {
+          "h": "What you need to do",
+          "text": "说明本机和 CI 中如何清理并添加新的 known_hosts 条目，以及仍用 DSA 密钥时的替换办法。{a:Do not use ssh-keyscan to fill it}"
+        },
+        {
+          "h": "New host key fingerprints 与 known_hosts lines",
+          "text": "给出轮换前后各主机的密钥指纹和 known_hosts 条目。{a:To check the fingerprints of the entries in your known_hosts file}"
+        },
+        {
+          "h": "Why post-quantum SSH, and why now",
+          "text": "作者解释后量子密码的背景，并提到 Anthropic 和 OpenAI 12 月 5 日关于现有密码学弱点的公告。{a:store now, decrypt later}"
+        },
+        {
+          "h": "Check your key exchange 与 Try a post-quantum key",
+          "text": "给出检查密钥交换和生成后量子密钥的命令。{a:You need OpenSSH 10.6 or later}"
+        },
+        {
+          "h": "FAQ",
+          "text": "回答是否需要新密钥、是否必须用后量子密钥、看到主机标识变化警告怎么办，以及是否影响 HTTPS。{a:Do I have to use a post-quantum key?}"
+        }
+      ],
+      "tools": [
+        "OpenSSH",
+        "ssh-keygen",
+        "Git"
+      ],
+      "content": [
+        "文中说，受影响的是通过 SSH 连接 Hub 的人，包括用 Git over SSH，以及用 ssh、hf spaces ssh 和 hf jobs ssh 连接 Space 或 Job 的人。{a:You are affected if you connect to the Hub over SSH}（Who is affected）",
+        "文中说，12 月 9 日 09:00 UTC 起，三个端点拒绝带 SHA-1 的 RSA 签名（ssh-rsa）。{a:refuse RSA signatures with SHA-1}（What changes）",
+        "文中说，服务器提供混合后量子密钥交换 mlkem768x25519-sha256，自 12 月 3 日起已上线。{a:This is live since December 3, 2026}（What changes）",
+        "文中说，自 12 月 7 日起，用户可以在 SSH 密钥设置中添加 ssh-mldsa44-ed25519 密钥；DSA（ssh-dss）密钥不再被接受。{a:DSA (ssh-dss) keys are no longer accepted}（What changes）",
+        "文中说，轮换后第一次 git pull、git push 或 SSH 连接会因主机标识变化而中止，需要先安装官方密钥并用严格检查连接。{a:REMOTE HOST IDENTIFICATION HAS CHANGED}（What you need to do）",
+        "文中说，在 CI 中，轮换前应把新的 known_hosts 行加在旧行旁边，轮换后再移除旧行。{a:add the new known_hosts lines next to the old ones}（What you need to do）",
+        "文中说，ssh-keyscan 的输出没有经过认证，不要用它来填写 known_hosts。{a:its output is not authenticated}（What you need to do）",
+        "文中说，12 月 5 日 Anthropic 和 OpenAI 宣布其研究人员发现了现有互联网密码学中的一些弱点，两家公司把各自的迁移提前到 2027 年上半年。{a:bringing their own migrations forward to the first half of 2027}（Why post-quantum SSH, and why now）",
+        "文中说，ssh-mldsa44-ed25519 需要 OpenSSH 10.6 或更高版本才支持。{a:OpenSSH supports it from 10.6}（Why post-quantum SSH, and why now）"
+      ],
+      "quotes": [
+        "「The connection stays secure as long as either one holds, so it is never weaker than what you use today.」（中文：只要二者之一没有被攻破，连接就保持安全，所以它不会比你现在用的更弱。）{a:The connection stays secure as long as either one holds}",
+        "「Do not use ssh-keyscan to fill it: its output is not authenticated.」（中文：不要用 ssh-keyscan 来填写它：它的输出没有经过认证。）{a:Do not use ssh-keyscan to fill it}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "提到了但查不到",
+        "detail": [
+          "文中提到 Anthropic 和 OpenAI 12 月 5 日的公告并引用了其中一句话，但没有给出链接。"
+        ]
+      },
+      "audience": [
+        "通过 SSH 使用 Hugging Face Hub 的开发者和 CI 维护者；需要了解 SSH、known_hosts 和主机密钥的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261208-1",
       "issue": "2026-12-08",
       "kind": "article",
