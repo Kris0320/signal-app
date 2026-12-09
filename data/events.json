@@ -122,6 +122,23 @@
     "image": "data/images/23ca3ec2528c1c2a.jpg"
   },
   {
+    "id": "kcl:offer-holders-accommodation-at-kings",
+    "sourceEventId": "2de2b06e-a100-4e77-82eb-4ebfb04f2c82",
+    "title": "Offer Holders: Undergraduate accommodation at King's",
+    "desc": "Find out more about our undergraduate accommodation options",
+    "source": "KCL",
+    "date": "2027-01-12T12:00:00",
+    "durationMin": 60,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/offer-holders-accommodation-at-kings",
+    "image": "data/images/3ec4e86290e53e11.jpg"
+  },
+  {
     "id": "kcl:from-mobiles-to-meningitis-how-understanding-symptoms-has-supported-public-health-advice-copy-3",
     "sourceEventId": "54d9624d-bf3e-45f8-a29f-16271fa6b9fd",
     "title": "What big data can (and cannot) tell us about FND",
@@ -288,27 +305,6 @@
     "image": "data/images/375b42b40697692e.jpg"
   },
   {
-    "id": "kcl:air-and-space-careers-night-2027",
-    "sourceEventId": "9e6b808a-c28e-413a-9802-ab3f142f20b8",
-    "title": "Air and Space Careers Night 2027",
-    "desc": "Air and Space Careers Night 2027",
-    "source": "KCL",
-    "date": "2027-01-14T18:00:00",
-    "durationMin": 150,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "International",
-      "Technology & Science",
-      "Society"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/air-and-space-careers-night-2027",
-    "image": "data/images/14135aed29c55d96.png"
-  },
-  {
     "id": "ic:212561",
     "sourceEventId": "212561",
     "title": "Christmas Carol Service by Candlelight with Imperial College Chamber Choir",
@@ -414,93 +410,6 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217700/imperial-lates-staying-connected/",
     "image": "data/images/9411d9261728e19c.jpg"
-  },
-  {
-    "id": "ic:217552",
-    "sourceEventId": "217552",
-    "title": "ICB CDT Careers Day",
-    "desc": "Join us for the ICB CDT Careers Day , featuring an inspiring line-up of speakers from across academia, industry, consultancy, entrepreneurship and public policy.\n\nHear from ICB CDT alumni and professionals who have built careers in a diverse range of sectors, gain insights into their experiences and career journeys, and discover the wealth of opportunities available to our graduates.\n\nOur speakers include:\n\nDr Hannah Cooke : Applications Scientist, Portal Biotech, CDT 2020-2024\n\nDr Vincent Saverat : Physical Sciences and Digital Adviser, Parliamentary Office of Science and Technology, CDT 2020-2024\n\nDr Madelaine Chapman : Careers Consultant, Careers Service, Imperial College London\n\nDr John Simpson : CEO and Co-Founder, FreshCheck, CDT 2013-2017\n\nDr Karen Zhu : Senior Business Analyst,…",
-    "source": "IC",
-    "date": "2026-12-09T09:30:00+00:00",
-    "durationMin": 210,
-    "venue": "B.10, Molecular Sciences Research Hub (MSRH), White City Campus",
-    "area": "White City",
-    "price": 0,
-    "tags": [
-      "Careers",
-      "Chemistry",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217552/icb-cdt-careers-day/",
-    "image": "data/images/127bd110a071099f.jpg"
-  },
-  {
-    "id": "ic:216666",
-    "sourceEventId": "216666",
-    "title": "Modelling and controlling non-linear dynamics from data (without neural networks)",
-    "desc": "Abstract\n\nThe notion of data-driven modelling has been become practically synonymous with the use of increasingly complex neural network architectures to explore physical systems. This modelling approach promises to learn the system dynamics purely from observed trajectory data, returning an input-output relationship in the form of a convoluted network. This is to be contrasted with the conventional approach of applied science that seeks to understand the governing principles and derive a compact, interpretable representation of the core system behavior. Each approach claims benefits over the other, but systematic and fair in-situ comparisons on physical systems are rare.\n\nIn this talk, I discuss how data-driven modelling and control based on contemporary nonlinear dynamical systems…",
-    "source": "IC",
-    "date": "2026-12-09T11:00:00+00:00",
-    "durationMin": 60,
-    "venue": "640, City and Guilds Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216666/modelling-and-controlling-non-linear-dynamics-from-data/",
-    "image": "data/images/3fd0c174b47e6ac8.jpg"
-  },
-  {
-    "id": "ic:214957",
-    "sourceEventId": "214957",
-    "title": "Junior Analysis Seminar – Lisa Valentini (Cambridge)",
-    "desc": "Title\n\nAbstract\n\nPlease note that the seminar will take place in person in room 140 of Huxley Building .\n\nClick here to get to the Junior Analysis Seminar webpage .",
-    "source": "IC",
-    "date": "2026-12-09T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "140, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/214957/junior-analysis-seminar-lisa-valentini-cambridge/",
-    "image": "data/images/f307df66c1f6d553.jpg"
-  },
-  {
-    "id": "ic:217249",
-    "sourceEventId": "217249",
-    "title": "AIchemy’s Monthly Webinar Series – December 2026",
-    "desc": "This month’s talks:\n\nProf. Matthew Sigman – University of Utah\n\nTalk Title: Using Data Science and Machine Learning in Synthetic Chemistry\n\nThe optimization of catalytic reactions for organic synthesis can be challenging as the interplay between the catalyst structure, reaction conditions, and substrates involved is a complex multidimensional problem. In other words, it is difficult to ascertain the pattern within the noise to offer a complete picture of how to optimize and/or interpret why a certain set of conditions are required for a particular reaction. Therefore, we have aimed to develop several data science and machine learning tools that assist in designing the proper experiments to facilitate the analysis of structure function relationships while also providing platforms for…",
-    "source": "IC",
-    "date": "2026-12-09T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "Imperial College London",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Chemistry",
-      "Artificial intelligence",
-      "Research",
-      "Innovation"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217249/aichemys-monthly-webinar-series-december-2026/",
-    "image": "data/images/3cac7e5590544eb2.jpg"
   },
   {
     "id": "ic:217415",
@@ -633,7 +542,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213869/analysis-and-dynamics-seminar-10/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/5f47d88be043d445.jpg"
   },
   {
     "id": "ic:215387",
@@ -696,7 +605,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217593/algebra-colloquium-rowena-paget-kent/",
-    "image": "data/images/7cd9869c3f438571.jpg"
+    "image": "data/images/b4f3c036c0b69eb4.jpg"
   },
   {
     "id": "ic:215714",
@@ -741,6 +650,91 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/216875/junior-geometry-seminar-haoming-yang-2/",
     "image": "data/images/f0ee1dbe9a1d5f2b.jpg"
+  },
+  {
+    "id": "ic:213657",
+    "sourceEventId": "213657",
+    "title": "Prof. Anthony G. Evans Workshop on Ceramics",
+    "desc": "Join researchers from across the UK for two days of discussion on the latest developments in ceramics, their applications and the future direction of the field.\n\nThe Prof Anthony G. Evans Workshop on Ceramics will bring together experts from across the field to explore current advances in ceramics, with presentations spanning processing, properties and modelling. The workshop will provide an open forum for knowledge exchange, discussion of emerging areas of research and opportunities to develop new collaborations across the UK ceramics community.\n\nThe workshop forms part of the Royal School of Mines’ 175th anniversary celebrations. The Centre for Advanced Structural Ceramics (CASC) has been based at the Royal School of Mines since its establishment in 2008. The workshop is named in…",
+    "source": "IC",
+    "date": "2026-12-14T10:00:00+00:00",
+    "durationMin": 480,
+    "venue": "RSM G20, Royal School Of Mines, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "General",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/213657/prof-anthony-g-evans-workshop-on-ceramics/",
+    "image": "data/images/6036fd02be422ec5.jpg"
+  },
+  {
+    "id": "ic:217814",
+    "sourceEventId": "217814",
+    "title": "Christmas Biomathematics Symposium",
+    "desc": "You are warmly invited to our Christmas Biomathematics Symposium on Monday 14 December.\n\nThe programme will include two short research talks from members of the department, followed by a keynote lecture from Professor Peter Swain (University of Edinburgh). We will finish the afternoon with pizza and beers.\n\nProgramme\n\n2:00-2:25 pm\n\nCryptic mtDNA Mutations: Age-related Accumulation and Evolution in Mouse Brain Cells Alistair Green & Ferdinando Insalata (Jones group)\n\nAbstract: Mitochondrial dysfunction and genomic instability are key hallmarks of ageing, which can be linked through somatic mutations in mitochondrial DNA (mtDNA). In energy-intensive organs such as the brain, the dynamics of these mutations are of particular interest. The multicopy nature of mtDNA, coupled with the cellular…",
+    "source": "IC",
+    "date": "2026-12-14T14:00:00+00:00",
+    "durationMin": 120,
+    "venue": "Huxley 140, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Colloquium",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217814/christmas-biomathematics-symposium/",
+    "image": "data/images/cdec15043aac087d.jpg"
+  },
+  {
+    "id": "ic:216615",
+    "sourceEventId": "216615",
+    "title": "GM3 2026, the 23rd UK Travelling Workshop “Geomechanics from Micro to Macro”",
+    "desc": "Geomechanics from Micro to Macro – 15-16 December at Imperial College London\n\nThis year, Imperial Geotechnical Engineering is organising GM3 2026, the 23rd UK Travelling Workshop “Geomechanics from Micro to Macro” . The workshop will take place on 15-16 December 2026 at Imperial’s South Kensington Campus.\n\nThe workshop brings together researchers and practitioners who study how the properties and behaviour of geomaterials at the particle scale influence their response at the engineering scale. The programme will include invited and contributed talks, and we welcome students and staff from across engineering and related disciplines.\n\nRegister for GM3 2026 via the Imperial eStore\n\nThe registration deadline is Friday 4 December 2026 , and the fee is £155 per person , including lunch on both…",
+    "source": "IC",
+    "date": "2026-12-15T09:00:00+00:00",
+    "durationMin": 480,
+    "venue": "Room 201, Skempton Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Workshop",
+      "Civil engineering",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/216615/gm3-2026-the-23rd-uk-travelling-workshop-geomechanics-from-micro-to-macro/",
+    "image": "data/images/e34db1ab1fe969dd.jpg"
+  },
+  {
+    "id": "ic:216824",
+    "sourceEventId": "216824",
+    "title": "Online Information Session: MSc Programmes in Geotechnical and Geological Engineering",
+    "desc": "Find out more about our three MSc programmes:\n\nMSc Geotechnical Engineering\n\nMSc Geological Engineering\n\nMSc Geotechnical Engineering with Offshore Renewables\n\nAbout the session\n\nExplore our postgraduate courses in Geotechnical Engineering, Geotechnical Engineering with Offshore Renewables, and Geological Engineering. Learn about the application process, course content, specialisation options, teaching and assessment, research opportunities and career paths, with an opportunity to ask questions about studying at Imperial.\n\nThe session will take place online on December 15, from 10AM to 11:30AM UK (GMT) time.\n\nRegister for your free place by completing the registration form linked on this page. You will be sent a link to join the session closer to the time.\n\nThe contact details you…",
+    "source": "IC",
+    "date": "2026-12-15T10:00:00+00:00",
+    "durationMin": 90,
+    "venue": "Imperial College London",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Open days",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/216824/online-information-session-for-msc-geotechnics-msc-programmes/",
+    "image": "data/images/0f9ec39168a8fcfa.jpg"
   },
   {
     "id": "lse:ai-democracy",
@@ -923,6 +917,26 @@
     "image": "data/images/960956648beab7a5.jpg"
   },
   {
+    "id": "rs:2027-02-science-creativity-future-of-media",
+    "sourceEventId": "2027-02-science-creativity-future-of-media",
+    "title": "Transforming our future: Science, creativity and the future of media",
+    "desc": "On Thursday 25 February 2027, the Royal Society will hold a conference on science, creativity and the future of media",
+    "source": "RS",
+    "date": "2027-02-25T09:00:00+01:00",
+    "durationMin": 540,
+    "venue": "The Royal Society",
+    "area": "Mayfair",
+    "price": 0,
+    "tags": [
+      "Policy",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://royalsociety.org/science-events-and-lectures/2027/02/science-creativity-future-of-media/",
+    "image": "data/images/4f31bde51aba26b5.jpg"
+  },
+  {
     "id": "rs:2027-03-plasticity-after-visual-damage",
     "sourceEventId": "2027-03-plasticity-after-visual-damage",
     "title": "Plasticity after visual system damage",
@@ -1055,25 +1069,6 @@
     "match": 70,
     "url": "https://royalsociety.org/science-events-and-lectures/2027/05/ultrafine-particles/",
     "image": "data/images/5d41c711f267d68a.jpg"
-  },
-  {
-    "id": "rs:2026-12-see-christmas-differently",
-    "sourceEventId": "2026-12-see-christmas-differently",
-    "title": "See Christmas Differently",
-    "desc": "In this panel discussion, we gather some of the UK's brightest minds to see if they can See Christmas Differently.",
-    "source": "RS",
-    "date": "2026-12-08T18:30:00+01:00",
-    "durationMin": 60,
-    "venue": "The Royal Society",
-    "area": "Mayfair",
-    "price": 0,
-    "tags": [
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://royalsociety.org/science-events-and-lectures/2026/12/see-christmas-differently/",
-    "image": "data/images/b0e415b892e229de.jpg"
   },
   {
     "id": "rs:2027-01-attenborough-prize-lecture",
