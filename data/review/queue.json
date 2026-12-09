@@ -69,6 +69,71 @@
       "added": "2026-12-08",
       "why": "Google DeepMind 频道讲解 CellGemma 如何模拟细胞对药物的反应。",
       "decision": null
+    },
+    {
+      "id": "yt:8ySD9XA19_Y",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=8ySD9XA19_Y",
+      "title": "Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel",
+      "channel": "AI Engineer",
+      "published": "2026-12-08",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-09",
+      "why": "Vercel 的 Owen Kephart 讲解如何用 eve 和 Vercel 自己搭建智能体框架。",
+      "decision": null
+    },
+    {
+      "id": "yt:BLXKd0IUqM8",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=BLXKd0IUqM8",
+      "title": "One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry",
+      "channel": "AI Engineer",
+      "published": "2026-12-07",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-09",
+      "why": "Justin Poehnelt 讲用 ast-grep 做智能体代码迁移的一条规则和一次性技能。",
+      "decision": null
+    },
+    {
+      "id": "yt:u-Gy1PQ4dYw",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=u-Gy1PQ4dYw",
+      "title": "Inference Engineering for Coding Agents — Philip Kiely, Baseten",
+      "channel": "AI Engineer",
+      "published": "2026-12-06",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-09",
+      "why": "Baseten 的 Philip Kiely 讲面向编程智能体的推理工程。",
+      "decision": null
+    },
+    {
+      "id": "yt:1KedACPCONk",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=1KedACPCONk",
+      "title": "The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks",
+      "channel": "AI Engineer",
+      "published": "2026-12-08",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-09",
+      "why": "Databricks 的 Ankit Mathur 讲智能体基础设施如何为智能体劳动力重新设计。",
+      "decision": null
+    },
+    {
+      "id": "yt:ANkSdKFFHaA",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=ANkSdKFFHaA",
+      "title": "Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space",
+      "channel": "Cognitive Revolution",
+      "published": "2026-12-06",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-09",
+      "why": "TypeSafe AI 的 Diogo Almeida 讲 Jev 模型以及如何在单位成本下提高智能。",
+      "decision": null
     }
   ]
 }
