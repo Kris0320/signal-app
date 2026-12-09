@@ -164,6 +164,27 @@
     "image": "data/images/e3a98eeb80583fdb.png"
   },
   {
+    "id": "kcl:experiential-learning-at-kings-ideas-opportunities-and-action",
+    "sourceEventId": "b5f9b291-aa62-4ca8-bb9b-d14766ce75a3",
+    "title": "Experiential Learning at King's: Ideas, opportunities and action",
+    "desc": "Explore how Experiential Learning can become an integral part of education at King's.",
+    "source": "KCL",
+    "date": "2027-01-13T14:00:00",
+    "durationMin": 180,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Workshop",
+      "University",
+      "King’s Academy"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/experiential-learning-at-kings-ideas-opportunities-and-action",
+    "image": "data/images/8ef74f151196e4d2.png"
+  },
+  {
     "id": "kcl:the-legacy-of-the-peckham-experiment-at-100-years-pioneering-neighbourhood-health-and-wellbeing-past-present-and-future-copy",
     "sourceEventId": "eb667272-5ef7-4c88-a613-3929f90d393d",
     "title": "How young people talk about their mental health and why it matters",
@@ -288,27 +309,6 @@
     "image": "data/images/14135aed29c55d96.png"
   },
   {
-    "id": "kcl:the-florence-report-reconfiguring-europe-in-a-fractured-global-economy",
-    "sourceEventId": "015fa239-e3a4-438a-96f2-0b29d646a723",
-    "title": "The Florence Report: Reconfiguring Europe in a Fractured Global Economy",
-    "desc": "A JMCE School of Diplomacy Presentation and Panel Discussion",
-    "source": "KCL",
-    "date": "2027-01-15T17:00:00",
-    "durationMin": 90,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "International",
-      "Society",
-      "Faculty of Social Science & Public Policy"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/the-florence-report-reconfiguring-europe-in-a-fractured-global-economy",
-    "image": "data/images/c79e65ee256c2956.png"
-  },
-  {
     "id": "ic:212561",
     "sourceEventId": "212561",
     "title": "Christmas Carol Service by Candlelight with Imperial College Chamber Choir",
@@ -414,113 +414,6 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217700/imperial-lates-staying-connected/",
     "image": "data/images/9411d9261728e19c.jpg"
-  },
-  {
-    "id": "ic:217395",
-    "sourceEventId": "217395",
-    "title": "IDE Seminar Series – Dr Rory Gibb",
-    "desc": "Dr. Rory Gibb is an ecologist and epidemiologist whose research seeks to understand how changes in climate, ecological and social systems combine to drive infectious disease in people and animals. His work applies computational and data science approaches to study general principles of infection in complex social-ecological systems, to measure the impacts of climate and ecosystem change on wildlife populations and disease dynamics, and to identify critical system drivers for high-consequence infections — particularly mosquito-, tick- and rodent-borne viruses. He is motivated by applying fundamental insights about the relationship between ecological change and disease to improve human and ecosystem health, and has collaborated with national and international health research and policy…",
-    "source": "IC",
-    "date": "2026-12-08T12:30:00+00:00",
-    "durationMin": 60,
-    "venue": "202, School of Public Health, White City Campus",
-    "area": "White City",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Infectious diseases",
-      "MRC Centre for Global Infectious Disease Analysis",
-      "Modelling",
-      "Event"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217395/ide-seminar-series-dr-rory-gibb/",
-    "image": "data/images/01430e9e333a3bad.jpg"
-  },
-  {
-    "id": "ic:217756",
-    "sourceEventId": "217756",
-    "title": "Dynamical Systems Seminar – Ben Moseley (Imperial College London)",
-    "desc": "Speaker : Ben Moseley\n\nTitle : Efficient Finite Basis Physics-Informed Neural Networks\n\nAbstract : Physics-informed neural networks (PINNs) offer promising advantages over traditional numerical methods for solving PDEs, such as being mesh-free and naturally suited for inverse problems, yet they often struggle to converge and scale to more complex, multi-scale problems. A promising way to scale PINNs is to use domain decomposition; for instance, finite basis physics-informed neural networks (FBPINNs) replace the global PINN with multiple local networks whose sum approximates the PDE solution. Whilst this divide-and-conquer strategy achieves better convergence and accuracy than PINNs, FBPINNs are still relatively slow to train compared to numerical methods. In this talk, we show it is…",
-    "source": "IC",
-    "date": "2026-12-08T13:00:00+00:00",
-    "durationMin": 60,
-    "venue": "145, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217756/dynamical-systems-seminar-ben-moseley-imperial-college-london/",
-    "image": "data/images/263a03c01b826444.jpg"
-  },
-  {
-    "id": "ic:214002",
-    "sourceEventId": "214002",
-    "title": "Finance and Stochastics Seminar – Felix Hoefer",
-    "desc": "Speaker : Felix Hoefer\n\nTitle : Decentralized Bandit Learning in Markov Games\n\nAbstract : We consider general-sum Markov games within the framework of Markov perfect equilibria (MPE). While such games generally do not admit unique MPE, we show that uniqueness is remarkably recovered when the time steps are small. We then consider decentralized learning, where agents observe only the public state and their own rewards, without knowing the model or even that others exist. Agents estimate value functions and update their controls by gradient descent, using simultaneous perturbation stochastic approximation. Under strong monotonicity and small time steps, the algorithm converges almost surely to the unique MPE, and we establish an optimal rate of convergence.",
-    "source": "IC",
-    "date": "2026-12-08T14:00:00+00:00",
-    "durationMin": 60,
-    "venue": "140, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/214002/finance-and-stochastics-seminar-felix-hoefer/",
-    "image": "data/images/b86d11f01e230b11.jpg"
-  },
-  {
-    "id": "ic:216281",
-    "sourceEventId": "216281",
-    "title": "Astrophysics Weekly Seminar: Sid Gandhi – Directly-imaged companions across ages: Results from HD19467B and TWA27B",
-    "desc": "Great strides have recently been made understanding the atmospheres of directly imaged planets and brown dwarfs. These companions orbit at large orbital separations from their host, and provide an excellent populations of objects to contrast to the close-in transiting planets. Our understanding of these distant worlds has increased greatly thanks to the arrival of JWST, offering unparalleled observing capability in the infrared. In this talk, I will discuss the results from directly imaged observations of two objects at the extremes of age. The first target I will discuss is HD19467B, a >5Gyr old T-dwarf orbiting a G-type star 32pc away. We find that numerous species are prevalent in the atmosphere, most notably H2O, CO and CH4. We also constrain the isotope ratios which indicate a…",
-    "source": "IC",
-    "date": "2026-12-08T14:15:00+00:00",
-    "durationMin": 60,
-    "venue": "711C, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216281/astrophysics-weekly-seminar-ryan-macdonald/",
-    "image": "data/images/b86d11f01e230b11.jpg"
-  },
-  {
-    "id": "ic:217169",
-    "sourceEventId": "217169",
-    "title": "Stochastic Analysis Seminar – Sven Wang (Institute of Mathematics at EPFL)",
-    "desc": "Sven Wang\n\nTitle:\n\nLearning Nonlinear Operators between Hilbert Spaces\n\nAbstract",
-    "source": "IC",
-    "date": "2026-12-08T15:00:00+00:00",
-    "durationMin": 60,
-    "venue": "410, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217169/stochastic-analysis-seminar-sven-wang-institute-of-mathematics-at-epfl/",
-    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:217552",
@@ -696,7 +589,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217236/number-theory-seminar-alexei-skorobogatov/",
-    "image": "data/images/1a84b406c80838f1.jpg"
+    "image": "data/images/6a3c37ce4e152683.jpg"
   },
   {
     "id": "ic:216224",
@@ -740,7 +633,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213869/analysis-and-dynamics-seminar-10/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:215387",
@@ -783,6 +676,71 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213364/pdes-seminar-serena-federico-university-of-bologna/",
     "image": "data/images/030edec8db1523e2.jpg"
+  },
+  {
+    "id": "ic:217593",
+    "sourceEventId": "217593",
+    "title": "Algebra Colloquium – Rowena Paget (Kent)",
+    "desc": "Rowena Paget (Kent): tba\n\nMore details available on Algebra Colloquium website .",
+    "source": "IC",
+    "date": "2026-12-10T15:00:00+00:00",
+    "durationMin": 60,
+    "venue": "642, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Colloquium",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217593/algebra-colloquium-rowena-paget-kent/",
+    "image": "data/images/7cd9869c3f438571.jpg"
+  },
+  {
+    "id": "ic:215714",
+    "sourceEventId": "215714",
+    "title": "“Making the UK the best place in the world to pursue a clinical academic career” – PaeCH/Mohn Centre Christmas Lecture 2026",
+    "desc": "Welcome to the PaeCH / Mohn Centre Joint Christmas Lecture 2026\n\n“Making the UK the best place in the world to pursue a clinical academic career ” Professor Rosalind Smyth CBE\n\nProfessor Rosalind Smyth CBE is Professor of Child Health at the UCL Great Ormond Street Institute of Child Health, of the Faculty of Population Health Sciences and Honorary Consultant Respiratory Paediatrician at Great Ormond Street Hospital. From 2012-2022 she was Director of the UCL Great Ormond Street Institute of Child Health and also served as Non-Executive Director of Great Ormond Street Hospital NHS Foundation Trust. She was Vice-Dean (Research) in the Faculty of Population Health Sciences (2022-2026). She has been appointed Vice President (Clinical) of the UK’s Academy of Medical Sciences from 2023-2027.…",
+    "source": "IC",
+    "date": "2026-12-10T16:30:00+00:00",
+    "durationMin": 90,
+    "venue": "Lecture Theatre G34, Sir Alexander Fleming Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Lecture",
+      "PaeCH",
+      "Centre for Paediatrics and Child Health",
+      "Mohn Centre Networking",
+      "Mohn Centre for Childrens Health and Wellbeing"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/215714/making-the-uk-the-best-place-in-the-world-to-pursue-a-clinical-academic-career-paech-mohn-centre-christmas-lecture-2026/",
+    "image": "data/images/7b584464d9b07141.jpg"
+  },
+  {
+    "id": "ic:216875",
+    "sourceEventId": "216875",
+    "title": "Junior Geometry Seminar – Haoming Yang",
+    "desc": "Title: Du Val Singularities\n\nSpeaker: Haoming Yang\n\nAbstract: Du Val singularities are just surface canonical singularities, which are the easiest to study from birational geometry point of view. In the first part of this talk, we will talk about various characterizations of Du Val singularities, especially towards the fact that they can be classified by Dynkin diagrams of type ADE regarding the configuration of (-2)-curves of their minimal resolution. In the second part of the talk, we will discuss the construction of Du Val singularities from the corresponding semi-simple Lie algebras via Springer resolution and Slodowy slices.\n\nSome snacks will be provided before and after the talk.\n\nGo to the seminar main page.\n\nSubscribe to the mailing list.",
+    "source": "IC",
+    "date": "2026-12-11T17:30:00+00:00",
+    "durationMin": 60,
+    "venue": "Room 140, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/216875/junior-geometry-seminar-haoming-yang-2/",
+    "image": "data/images/f0ee1dbe9a1d5f2b.jpg"
   },
   {
     "id": "lse:ai-democracy",
@@ -1140,7 +1098,7 @@
   {
     "id": "rs:2027-02-ferrier-prize-lecture",
     "sourceEventId": "2027-02-ferrier-prize-lecture",
-    "title": "Ferrier Prize Lecture delivered by Professor Kenneth Harris",
+    "title": "Ferrier Prize Lecture: Neuroscience in the age of AI",
     "desc": "Join us for the Ferrier Prize Lecture delivered by Professor Kenneth Harris",
     "source": "RS",
     "date": "2027-02-03T18:30:00+01:00",
@@ -1149,10 +1107,11 @@
     "area": "Mayfair",
     "price": 0,
     "tags": [
+      "AI",
       "Open to all"
     ],
     "format": "In person + online",
-    "match": 70,
+    "match": 76,
     "url": "https://royalsociety.org/science-events-and-lectures/2027/02/ferrier-prize-lecture/",
     "image": "data/images/9d472a12f0d0251b.jpg"
   },
