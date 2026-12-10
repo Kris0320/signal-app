@@ -92,7 +92,7 @@
 .screen--videos .vp__end { display: block; width: 100%; text-align: center; font-size: 12.5px; color: var(--v-muted); padding: 16px 0 4px; }
 .vp__type { font-size: 12px; color: var(--v-muted); }
 .vp__type span { margin-left: 6px; opacity: 0.7; }
-.vp__summary { font-size: 15px; line-height: 1.75; color: var(--v-text); margin: 6px 0 4px; }
+.vp__summary { font-size: 16px; line-height: 1.7; color: var(--v-text); margin: 6px 0 4px; }
 .vpanel h3 { font-size: 13px; font-weight: 600; color: var(--v-muted); margin: 16px 0 4px; letter-spacing: 0.02em; }
 .vp__ai { font-weight: 400; font-size: 11px; color: #6E6E78; margin-left: 4px; }
 .vpanel p { margin: 6px 0; }
@@ -137,7 +137,7 @@
 .vp__segments > li { margin: 14px 0; }
 .vp__segments > li > .vts { margin-right: 6px; }
 .vp__segments > li > p { margin: 4px 0 0; }
-.vp__facts { margin: 6px 0 0; padding-left: 16px; font-size: 14px; color: var(--v-muted); }
+.vp__facts { margin: 6px 0 0; padding-left: 16px; font-size: 15px; color: var(--v-muted); }
 .vp__facts li { margin: 4px 0; list-style: disc; }
 
 /* iPad landscape and wider (1024 px+): watching on the left, the evidence card always open beside it. The left side

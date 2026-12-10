@@ -20,7 +20,7 @@
 
 /* Detail page */
 .screen--article .detail-title { font-family: var(--font-sans), "PingFang SC", sans-serif; font-weight: 600; font-size: 22px; line-height: 1.35; }
-.screen--article .detail-desc { color: var(--on-surface); font-size: 15.5px; line-height: 1.7; padding-bottom: 8px; }
+.screen--article .detail-desc { color: var(--on-surface); font-size: 16px; line-height: 1.7; padding-bottom: 8px; }
 .art-tag--promo { background: var(--tag-coral); color: var(--tag-coral-on); }
 .art-old { margin: 0 24px 12px; font-size: 12.5px; color: var(--tag-amber-on); background: var(--tag-amber); padding: 6px 10px; border-radius: 8px; }
 .screen--article .primary-btn { text-decoration: none; }
@@ -68,7 +68,7 @@
    Body 15px dark for everything the reader reads (summary, evidence items, quotes);
    section headings the same 15px but semibold, so they mark structure without shrinking;
    12.5px grey only for labels the reader does not need to read closely (AI labels, the footer). */
-.screen--article .art-evidence { font-size: 15px; line-height: 1.75; }
+.screen--article .art-evidence { font-size: 16px; line-height: 1.7; }
 .screen--article .art-evidence h3 { font-size: 15px; font-weight: 600; color: var(--on-surface); margin: 22px 0 6px; letter-spacing: 0; }
 .screen--article .art-evidence .vp__ai,
 .screen--article .art-evidence .vp__type { font-size: 12.5px; color: var(--on-surface-variant); }
@@ -239,7 +239,7 @@
    promotion behind the tag at the top. */
 .screen--article .vp__sections > li { margin: 14px 0; }
 .screen--article .vp__sections > li > p { margin: 2px 0 0; }
-.screen--article .vp__facts { margin: 6px 0 0; padding-left: 16px; font-size: 14px; color: var(--on-surface-variant); }
+.screen--article .vp__facts { margin: 6px 0 0; padding-left: 16px; font-size: 15px; color: var(--on-surface-variant); }
 .screen--article .vp__facts li { margin: 4px 0; list-style: disc; }
 .screen--article .vp__prov { margin: 16px 0 0; font-size: 14px; }
 .screen--article .vp__prov > span { display: block; font-size: 13px; font-weight: 600; color: var(--on-surface-variant); margin-bottom: 2px; }
