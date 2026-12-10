@@ -101,6 +101,23 @@
     "image": "data/images/407004b88fbff890.png"
   },
   {
+    "id": "kcl:offer-holders-accommodation-at-kings",
+    "sourceEventId": "2de2b06e-a100-4e77-82eb-4ebfb04f2c82",
+    "title": "Offer Holders: Undergraduate accommodation at King's",
+    "desc": "Find out more about our undergraduate accommodation options",
+    "source": "KCL",
+    "date": "2027-01-12T12:00:00",
+    "durationMin": 60,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/offer-holders-accommodation-at-kings",
+    "image": "data/images/3ec4e86290e53e11.jpg"
+  },
+  {
     "id": "kcl:compassionate-leadership-copy",
     "sourceEventId": "3c0b5578-be81-46b5-9b4a-776bfaf4bb50",
     "title": "Compassionate Leadership and Team-working",
@@ -120,23 +137,6 @@
     "match": 70,
     "url": "https://www.kcl.ac.uk/events/compassionate-leadership-copy",
     "image": "data/images/23ca3ec2528c1c2a.jpg"
-  },
-  {
-    "id": "kcl:offer-holders-accommodation-at-kings",
-    "sourceEventId": "2de2b06e-a100-4e77-82eb-4ebfb04f2c82",
-    "title": "Offer Holders: Undergraduate accommodation at King's",
-    "desc": "Find out more about our undergraduate accommodation options",
-    "source": "KCL",
-    "date": "2027-01-12T12:00:00",
-    "durationMin": 60,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/offer-holders-accommodation-at-kings",
-    "image": "data/images/3ec4e86290e53e11.jpg"
   },
   {
     "id": "kcl:from-mobiles-to-meningitis-how-understanding-symptoms-has-supported-public-health-advice-copy-3",
@@ -305,47 +305,6 @@
     "image": "data/images/375b42b40697692e.jpg"
   },
   {
-    "id": "ic:212285",
-    "sourceEventId": "212285",
-    "title": "Targeting the biological response to hypoxia to improve radiotherapy response",
-    "desc": "Hypoxia is a major contributor to resistance to radiotherapy in cancer treatment. In this seminar, Ester Hammond will explore how the biological response to low oxygen levels promotes radiation resistance through several key cellular pathways, including stabilisation of HIF transcription factors, replication stress-induced DNA damage responses, and the unfolded protein response.\n\nThe talk will examine how the underlying mechanisms driving these signalling pathways present opportunities to reduce tumour adaptation to hypoxia and enhance radiosensitivity. Dr Hammond will also discuss recent research highlighting the important role of DNA:RNA hybrids, known as R-loops, in the biological response to hypoxia and their potential implications for improving radiotherapy outcomes.",
-    "source": "IC",
-    "date": "2026-12-10T15:00:00+00:00",
-    "durationMin": 60,
-    "venue": "The IRDB Seminar Room, Ground floor, The IRDB Building, Institute Of Reproductive and Developmental Biology (IRDB), Hammersmith Campus",
-    "area": "Hammersmith",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/212285/targeting-the-biological-response-to-hypoxia-to-improve-radiotherapy-response/",
-    "image": "data/images/b1e09ae2c3b7ccb6.jpg"
-  },
-  {
-    "id": "ic:216931",
-    "sourceEventId": "216931",
-    "title": "The Bioengineering Christmas Seminar 2026",
-    "desc": "Join us at the Bioengineering Christmas Seminar to celebrate science and the end of the year!\n\nThis year, Dr Stefaan Verbruggen, Lecturer in Medical Technology, will conclude our Department Seminar Series for 2026.\n\nExpect engaging, entertaining research insights during the seminar, along with an opportunity to network over festive food and drinks after the event.\n\nAll staff, students, and external visitors are warmly invited.\n\nPLEASE NOTE : This event is in person only.\n\nGuest speaker : Dr Stefaan Verbruggen, Lecturer in Medical Technology at Queen Mary University of London\n\nTalk title : Predictive in vitro and in silico modelling of mechanical microenvironments\n\nAbstract : Understanding how mechanical microenvironments regulate cell behaviour is critical for advancing orthopaedic…",
-    "source": "IC",
-    "date": "2026-12-11T15:00:00+00:00",
-    "durationMin": 60,
-    "venue": "G16, Sir Alexander Fleming Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Institutional Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216931/the-bioengineering-christmas-seminar-2026/",
-    "image": "data/images/6dce13c3cde0537c.jpg"
-  },
-  {
     "id": "ic:217700",
     "sourceEventId": "217700",
     "title": "Imperial Lates: Staying Connected",
@@ -369,88 +328,69 @@
     "image": "data/images/9411d9261728e19c.jpg"
   },
   {
-    "id": "ic:213869",
-    "sourceEventId": "213869",
-    "title": "Analysis and Dynamics seminar: Timothée Bénard (Université Sorbonne Paris Nord)",
-    "desc": "Speaker: Timothée Bénard (Université Sorbonne Paris Nord)\n\nTitle: TBA\n\nAbstract: TBA",
+    "id": "ic:216931",
+    "sourceEventId": "216931",
+    "title": "The Bioengineering Christmas Seminar 2026",
+    "desc": "Join us at the Bioengineering Christmas Seminar to celebrate science and the end of the year!\n\nThis year, Dr Stefaan Verbruggen, Lecturer in Medical Technology, will conclude our Department Seminar Series for 2026.\n\nExpect engaging, entertaining research insights during the seminar, along with an opportunity to network over festive food and drinks after the event.\n\nAll staff, students, and external visitors are warmly invited.\n\nPLEASE NOTE : This event is in person only.\n\nGuest speaker : Dr Stefaan Verbruggen, Lecturer in Medical Technology at Queen Mary University of London\n\nTalk title : Predictive in vitro and in silico modelling of mechanical microenvironments\n\nAbstract : Understanding how mechanical microenvironments regulate cell behaviour is critical for advancing orthopaedic…",
     "source": "IC",
-    "date": "2026-12-10T13:00:00+00:00",
+    "date": "2026-12-11T15:00:00+00:00",
     "durationMin": 60,
-    "venue": "410, Huxley Building, South Kensington Campus",
+    "venue": "G16, Sir Alexander Fleming Building, South Kensington Campus",
     "area": "South Kensington",
     "price": 0,
     "tags": [
       "Seminar",
-      "Event",
+      "Institutional Event",
       "Open to all"
     ],
     "format": "In person",
     "match": 72,
-    "url": "https://www.imperial.ac.uk/events/213869/analysis-and-dynamics-seminar-10/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "url": "https://www.imperial.ac.uk/events/216931/the-bioengineering-christmas-seminar-2026/",
+    "image": "data/images/6dce13c3cde0537c.jpg"
   },
   {
-    "id": "ic:215387",
-    "sourceEventId": "215387",
-    "title": "Teaching seminar: Dr Abigail Agyemang (Imperial College London)",
-    "desc": "Speaker: Dr Abigail Agyemang (Imperial College London)\n\nTalk title: Understanding mathematics anxiety in English state-educated secondary school children: A mixed-methods investigation of quantitative predictors, qualitative experiences, and the role of artificial intelligence\n\nAbstract: Mathematics or Maths anxiety (MA) refers to feelings of worry, tension, or fear associated with learning, engaging with, or completing mathematical tasks. Evidence suggests that typically, MA is stronger in women and girls compared to men and boys despite similar academic performance and may be higher for adolescents from lower socioeconomic-status (SES) backgrounds. However, comparatively little is known about the predictors and lived experiences of MA among these populations in secondary school…",
+    "id": "ic:217837",
+    "sourceEventId": "217837",
+    "title": "New Impossibilities: Human–AI Co-Creation in Filmmaking and Beyond",
+    "desc": "New Impossibilities: Human–AI Co-Creation in Filmmaking and Beyond builds on the creative projects and interdisciplinary collaborations developed through the FUTURE CIVILIZATION Network ( https://ai-creative-study.click/ ) — A Global Community of Creators Exploring Science × Art × AI .\n\nDrawing on these creative works as a starting point for dialogue, the symposium brings together researchers and creative practitioners from diverse disciplines to explore emerging approaches, opportunities, and challenges in human–AI co-creation, with a particular focus on filmmaking and its intersections with art, design, science, and technology.\n\nThrough guest talks, panel discussions, AI film screenings, and networking opportunities, the event aims to bridge academic research and creative industry…",
     "source": "IC",
-    "date": "2026-12-10T13:00:00+00:00",
-    "durationMin": 60,
-    "venue": "341, Huxley Building, South Kensington Campus",
+    "date": "2027-01-08T12:30:00+00:00",
+    "durationMin": 240,
+    "venue": "Dyson Library, Dyson Building of Design Engineering, South Kensington Campus",
     "area": "South Kensington",
     "price": 0,
     "tags": [
-      "Seminar",
-      "Event",
+      "Conference",
+      "Artificial intelligence",
       "Open to all"
     ],
     "format": "In person",
     "match": 72,
-    "url": "https://www.imperial.ac.uk/events/215387/teaching-seminar-dr-abigail-agyemang-imperial-college-london/",
-    "image": "data/images/5378b299790f4be0.jpg"
+    "url": "https://www.imperial.ac.uk/events/217837/new-impossibilities-human-ai-co-creation-in-filmmaking-and-beyond/",
+    "image": "data/images/bead4b2854c0db53.jpg"
   },
   {
-    "id": "ic:213364",
-    "sourceEventId": "213364",
-    "title": "PDEs Seminar – Serena Federico (University of Bologna)",
-    "desc": "Title: Microlocal and global smoothing effect for variable-coefficient ZK-type operators\n\nAbstract: In this talk, we will discuss the validity of two types of microlocal smoothing effect for a class of ZK-type operators with variable coefficients. The first type of smoothing effect is microlocal dispersive. It provides a gain of weighted Sobolev regularity in space averaged in time for the homogeneous solution with respect to the initial datum. The second type of smoothing effect is purely microlocal and is valid at fixed time. Under certain moment conditions on the initial datum, we establish that the solution belongs to local Sobolev spaces at each positive time. As a consequence of the purely microlocal result, under suitable assumptions on the initial datum we also obtain a global…",
+    "id": "ic:216671",
+    "sourceEventId": "216671",
+    "title": "The healthiest generation of children ever?",
+    "desc": "Could we make today’s children the healthiest generation ever? Professor Dougal Hargreaves, Professor of Paediatrics and Population Health, explores what ’s holding us back and how we can build a healthier future for every child.\n\nPlease register to attend in person. A live stream link for online attendance is available here.\n\nWe look forward to seeing you on Wednesday 13 January!\n\nImperial Inaugurals are term-time lectures that celebrate our newest professors, recognising their academic journey and showcasing their research.\n\nAbstract\n\nThe Government’s ambition for children and young people is to create ‘the healthiest generation ever ’. Yet research continues to show that many health outcomes for children and young people are worse in the UK than comparable countries, and often worse…",
     "source": "IC",
-    "date": "2026-12-10T14:00:00+00:00",
+    "date": "2027-01-13T17:30:00+00:00",
     "durationMin": 60,
-    "venue": "Huxley 130, Huxley Building, South Kensington Campus",
+    "venue": "Lecture theatre 200, City and Guilds Building, South Kensington Campus",
     "area": "South Kensington",
     "price": 0,
     "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
+      "Lecture",
+      "Institutional Event",
+      "Imperial Inaugurals",
+      "School of Public Health",
+      "Mohn Centre for Childrens Health and Wellbeing"
     ],
     "format": "In person",
     "match": 72,
-    "url": "https://www.imperial.ac.uk/events/213364/pdes-seminar-serena-federico-university-of-bologna/",
-    "image": "data/images/030edec8db1523e2.jpg"
-  },
-  {
-    "id": "ic:217593",
-    "sourceEventId": "217593",
-    "title": "Algebra Colloquium – Rowena Paget (Kent)",
-    "desc": "Rowena Paget (Kent): tba\n\nMore details available on Algebra Colloquium website .",
-    "source": "IC",
-    "date": "2026-12-10T15:00:00+00:00",
-    "durationMin": 60,
-    "venue": "642, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Colloquium",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217593/algebra-colloquium-rowena-paget-kent/",
-    "image": "data/images/6a3c37ce4e152683.jpg"
+    "url": "https://www.imperial.ac.uk/events/216671/the-healthiest-generation-of-children-ever/",
+    "image": "data/images/e9a1554898228965.jpg"
   },
   {
     "id": "ic:215714",
@@ -536,7 +476,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217814/christmas-biomathematics-symposium/",
-    "image": "data/images/5378b299790f4be0.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:216615",
@@ -666,7 +606,28 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217147/shining-new-light-on-highly-symmetric-molecules/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/5f47d88be043d445.jpg"
+  },
+  {
+    "id": "ic:217966",
+    "sourceEventId": "217966",
+    "title": "Imperial Grand Rounds: ‘Can we make patients fit for major surgery? From prehabilitation to better outcomes’ – Mr Krishna Moorthy, Clinical Associate Prof in Upper Gastrointestinal Surgery",
+    "desc": "The Imperial Grand Round series brings together academics and clinicians across the University and our NHS partners to explore and showcase how engagement with patients and treating clinical cases leads to scientific research which can benefit patients and populations.\n\nChair:\n\nProfessor Karim Meeran\n\nSpeaker details:\n\n12.30 to 13.30\n\nThis is an internal only event . On-campus venues and online streaming details for this session can be found on the FoM Staff Round webpage (requires log-in): https://www.imperial.ac.uk/medicine/fom-staff/staff-rounds/",
+    "source": "IC",
+    "date": "2027-01-06T12:30:00+00:00",
+    "durationMin": 60,
+    "venue": "Online",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "Online",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217966/06-january-2027/",
+    "image": "data/images/29226a33d2e41291.jpg"
   },
   {
     "id": "ic:212794",
@@ -692,28 +653,6 @@
     "image": "data/images/19b786b3b8754621.jpg"
   },
   {
-    "id": "ic:217837",
-    "sourceEventId": "217837",
-    "title": "New Impossibilities: Human–AI Co-Creation in Filmmaking and Beyond",
-    "desc": "New Impossibilities: Human–AI Co-Creation in Filmmaking and Beyond builds on the creative projects and interdisciplinary collaborations developed through the FUTURE CIVILIZATION Network ( https://ai-creative-study.click/ ) — A Global Community of Creators Exploring Science × Art × AI .\n\nDrawing on these creative works as a starting point for dialogue, the symposium brings together researchers and creative practitioners from diverse disciplines to explore emerging approaches, opportunities, and challenges in human–AI co-creation, with a particular focus on filmmaking and its intersections with art, design, science, and technology.\n\nThrough guest talks, panel discussions, AI film screenings, and networking opportunities, the event aims to bridge academic research and creative industry…",
-    "source": "IC",
-    "date": "2027-01-08T12:30:00+00:00",
-    "durationMin": 240,
-    "venue": "Dyson Library, Dyson Building of Design Engineering, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Conference",
-      "Artificial intelligence",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217837/new-impossibilities-human-ai-co-creation-in-filmmaking-and-beyond/",
-    "image": "data/images/bead4b2854c0db53.jpg"
-  },
-  {
     "id": "ic:214879",
     "sourceEventId": "214879",
     "title": "Online Information Session for MSc Geo-Energy with Machine Learning & Data Science",
@@ -735,6 +674,96 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/214879/online-information-session-for-msc-geo-energy-with-machine-learning-data-science-4/",
     "image": "data/images/217417d515ec2e5b.jpg"
+  },
+  {
+    "id": "ic:217021",
+    "sourceEventId": "217021",
+    "title": "Networks and Roots",
+    "desc": "A mixed media exhibition by Imperial Colleges Art Club Society",
+    "source": "IC",
+    "date": "2027-01-13T09:00:00+00:00",
+    "durationMin": 480,
+    "venue": "Blyth Gallery, level 5, Sherfield Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Exhibition",
+      "Art exhibition",
+      "Student clubs and societies",
+      "Student experience",
+      "Students"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217021/networks-and-roots/",
+    "image": "data/images/2e27b4c3fcc38ab6.jpg"
+  },
+  {
+    "id": "ic:214881",
+    "sourceEventId": "214881",
+    "title": "Online Information Session for MSc READY",
+    "desc": "Register to attend an online information session about the MSc in Renewable Energy with AI and Data Science: Geology and Geophysics with course director Dr Rebecca Bell and teaching fellow Dr Simon Warder, in the Department of Earth Science and Engineering at Imperial College London.\n\nAbout the session\n\nThe session will take place online 12:30 – 13:30 UK time (GMT) on Wednesday 13th January.\n\nRegister for your free place now by completing the MS Forms linked in this page. You will be sent a link to join the session closer to the time.\n\nThe contact details you provide will only be used to contact you regarding this event.\n\nAbout the MSc in Renewable Energy with AI and Data Science: Geology and Geophysics\n\nGain the expert skills needed in geology, near-surface geophysics and computation,…",
+    "source": "IC",
+    "date": "2027-01-13T12:30:00+00:00",
+    "durationMin": 60,
+    "venue": "Imperial College London",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Open days",
+      "Data analysis",
+      "Artificial intelligence",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/214881/online-information-session-for-msc-ready-3/",
+    "image": "data/images/f820e25d6d9e0f33.jpg"
+  },
+  {
+    "id": "ic:210469",
+    "sourceEventId": "210469",
+    "title": "Open Themed Art Class [5]",
+    "desc": "This art class is open to everyone working and studying at Imperial College.\n\nIt is free and open to all levels and abilities, so whether you are an absolute beginner or an experienced artist you will find the tutor has something special to offer you. Come and explore.\n\nPlease feel free to join and leave at any point during the session.\n\nThese sessions are responsive to you , providing an invaluable opportunity for you to create whatever you like with free materials and mentoring support with professional artist Mindy Lee.\n\nSpaces are limited to 10 per session\n\nTickets will be released 8 days in advance of the class. Please book a ticket from your COLLEGE EMAIL ADDRESS only. Tickets booked from external emails will be deleted. Please cancel your ticket if you can no longer attend.\n\nHow…",
+    "source": "IC",
+    "date": "2027-01-13T13:00:00+00:00",
+    "durationMin": 120,
+    "venue": "Blyth Art Studio, Room RODH 319, LEVEL 3, Roderic Hill, Roderic Hill Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Workshop",
+      "Arts",
+      "Education",
+      "Student experience",
+      "Staff experience"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/210469/open-themed-art-class-5-6/",
+    "image": "data/images/44b52abaaff5d460.jpg"
+  },
+  {
+    "id": "ic:213750",
+    "sourceEventId": "213750",
+    "title": "Control and Optimisation seminar – Brendan Ames (Southampton)",
+    "desc": "Title\n\nTBA\n\nAbstract\n\nTBA\n\nBio\n\nTBA",
+    "source": "IC",
+    "date": "2027-01-13T14:00:00+00:00",
+    "durationMin": 60,
+    "venue": "410, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "lse:ai-democracy",
@@ -1109,6 +1138,25 @@
     "match": 76,
     "url": "https://royalsociety.org/science-events-and-lectures/2027/02/ferrier-prize-lecture/",
     "image": "data/images/9d472a12f0d0251b.jpg"
+  },
+  {
+    "id": "rs:2027-02-wilkins-bernal-medawar-prize-lecture",
+    "sourceEventId": "2027-02-wilkins-bernal-medawar-prize-lecture",
+    "title": "Wilkins-Bernal-Medawar Prize Lecture: Science as it might have been",
+    "desc": "Wilkins-Bernal-Medawar Prize Lecture: Science as it might have been",
+    "source": "RS",
+    "date": "2027-02-17T18:30:00+01:00",
+    "durationMin": 60,
+    "venue": "The Royal Society",
+    "area": "Mayfair",
+    "price": 0,
+    "tags": [
+      "Open to all"
+    ],
+    "format": "In person + online",
+    "match": 70,
+    "url": "https://royalsociety.org/science-events-and-lectures/2027/02/wilkins-bernal-medawar-prize-lecture/",
+    "image": "data/images/4da23637355c004d.png"
   },
   {
     "id": "rs:2027-03-africa-prize-lecture",
