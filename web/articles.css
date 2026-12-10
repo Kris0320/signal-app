@@ -442,7 +442,7 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 
 /* iPad: reading sizes for the guide and its facts (the phone sizes looked small at reading width) */
 @media (min-width: 768px) {
-  .screen--article .vp__sections > li > b { font-size: 16px; }
+  .screen--article .vp__sections > li > b { font-size: 16.5px; }
   .screen--article .vp__sections > li > p { font-size: 16.5px; line-height: 1.7; }
   .screen--article .vp__facts { font-size: 15px; line-height: 1.65; }
   .screen--article .art-evidence h3 { font-size: 14px; }
