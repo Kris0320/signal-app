@@ -132,7 +132,7 @@
 .screen--videos .vsave { flex: 0 0 auto; margin-left: auto; width: 32px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--v-muted); }
 .screen--videos .vsave.is-saved { color: var(--v-accent); }
 .vp__sections li { margin: 10px 0; }
-.vp__sections li > b { display: block; font-size: 14px; }  /* the section heading as the original writes it */
+.vp__sections li > b { display: block; font-size: 16px; font-weight: 600; line-height: 1.45; }  /* the section heading as the original writes it */
 .vp__segments { list-style: none; padding-left: 0; }
 .vp__segments > li { margin: 14px 0; }
 .vp__segments > li > .vts { margin-right: 6px; }
