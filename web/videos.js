@@ -1244,7 +1244,15 @@
   // channel's name instead: no network needed. The first picture that fails or hangs (img-timeout.js) switches the
   // rest of the list to tiles, so no one waits five seconds per row.
   let ytPicsDown = false;
-  window.SignalYtDown = () => { if (ytPicsDown) return; ytPicsDown = true; latestBox.querySelectorAll(".vl-pic img").forEach(i => window.SignalVlTile(i)); };
+  // And say why, at the top of the list (owner, 2026-12-10: friends in mainland China saw only coloured channel tiles
+  // and could not tell it was their network): what does not work here, and where to go instead.
+  const offlineNote = () => `<div class="vl-offline" role="status"><b>当前网络打不开 YouTube</b><span>「最新」的封面和播放都来自 YouTube，所以这里只显示频道名，视频也播放不了。「精选」里的视频不依赖 YouTube，可以看图、听中文导读。</span><button type="button" data-vl-to-picks>去看精选</button></div>`;
+  window.SignalYtDown = () => {
+    if (ytPicsDown) return;
+    ytPicsDown = true;
+    latestBox.querySelectorAll(".vl-pic img").forEach(i => window.SignalVlTile(i));
+    if (!latestBox.querySelector(".vl-offline")) latestBox.insertAdjacentHTML("afterbegin", offlineNote());
+  };
   const TILE_TONES = ["#2A2440", "#1F3340", "#3A2A30", "#22362C", "#38321F", "#2B2B3A"];
   const tone = s => TILE_TONES[[...String(s)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % TILE_TONES.length];
   window.SignalVlTile = img => { const p = img.parentElement; if (!p) return; p.classList.add("is-tile"); img.remove(); };
@@ -1266,7 +1274,7 @@
         if (!latest) { latestBox.innerHTML = `<p class="vl-empty">暂时取不到最新视频，稍后再试。</p>`; return; }
       }
     }
-    latestBox.innerHTML = `<div class="vl-list">${latest.map(latestRow).join("")}</div><p class="vl-foot">来自 ${new Set(latest.map(v => v.channel)).size} 个一手 AI 频道，最近三周。证据卡之后可以按需生成。</p>`;
+    latestBox.innerHTML = `${ytPicsDown ? offlineNote() : ""}<div class="vl-list">${latest.map(latestRow).join("")}</div><p class="vl-foot">来自 ${new Set(latest.map(v => v.channel)).size} 个一手 AI 频道，最近三周。证据卡之后可以按需生成。</p>`;
   }
   function openLatest(k) { const v = latest?.[k]; if (v) openVideo(v); }
   const BOOK = on => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></svg>`;
@@ -1372,6 +1380,7 @@
       if (back) document.querySelector('.nav-btn[data-nav="saved"]')?.click();
       return;
     }
+    if (e.target.closest("[data-vl-to-picks]")) { setTab("picks"); return; }
     const sv = e.target.closest("[data-vl-save]");
     if (sv && latestPlayer) {
       const v = latestPlayer._v;
