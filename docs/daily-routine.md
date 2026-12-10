@@ -12,9 +12,9 @@ These are the instructions the scheduled run follows. They are kept in the repo 
 
 ## 1. Collect candidates
 
-- Sources: `scripts/daily/sources.json` (RSS/Atom feeds, plus two Anthropic list pages to read as HTML).
-- Fetch each with `curl -sL -A "Mozilla/5.0"`. Keep items published in the last 48 hours.
-- Drop anything whose URL is already in `data/videos.published.json` or in any `content/daily/*.md`.
+- Run `node scripts/daily/collect.mjs`. It reads every source in `scripts/daily/sources.json` (RSS/Atom feeds and the Anthropic list pages), keeps items published in the last 48 hours, and drops anything already in `data/videos.published.json` or any `content/daily/*.md`. **Do not write your own feed parser**: on 2026-12-10 an improvised one lost the dates of most items and the run reported "nothing new" while 20+ items were there.
+- If it ends with a "Problems" list, a source could not be read: try that source once more by hand and name it in the final report. Never report "nothing new" for a source that could not be read.
+- Anthropic list pages also link to topic pages (Announcements, Product, Policy…); those are not articles, skip them.
 
 ## 2. Choose up to 3
 

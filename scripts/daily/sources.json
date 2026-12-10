@@ -45,7 +45,8 @@
     },
     {
       "name": "Anthropic engineering",
-      "url": "https://www.anthropic.com/engineering"
+      "url": "https://www.anthropic.com/engineering",
+      "links": "https://www.anthropic.com/research/"
     }
   ]
 }
