@@ -199,6 +199,71 @@
       "added": "2026-12-10",
       "why": "演讲者本人谈判断力在 AI 工作中的角色。",
       "decision": null
+    },
+    {
+      "id": "yt:NDv2pe5dN9w",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=NDv2pe5dN9w",
+      "title": "How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI",
+      "channel": "No Priors",
+      "published": "2026-12-10",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-10",
+      "why": "Cognition 的 CEO 在访谈中谈自己公司做智能体产品的经历。",
+      "decision": null
+    },
+    {
+      "id": "yt:OU0iA4Xo3Xw",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=OU0iA4Xo3Xw",
+      "title": "Stop Prompting, Start Delegating — Ross Cefalu & Dex Horthy, Factory",
+      "channel": "AI Engineer",
+      "published": "2026-12-04",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-10",
+      "why": "两位来自 Factory 的讲者在会议上讲如何把任务委托给编程智能体。",
+      "decision": null
+    },
+    {
+      "id": "yt:G1vNAkHrKIQ",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=G1vNAkHrKIQ",
+      "title": "AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind",
+      "channel": "AI Engineer",
+      "published": "2026-12-09",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-10",
+      "why": "Google DeepMind 的讲者在会议上讲 Gemini 音频与 Live API 的用法。",
+      "decision": null
+    },
+    {
+      "id": "yt:gcRK-asE0B0",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=gcRK-asE0B0",
+      "title": "No Second Run: Self-Improvement for Costly AI Training | Paper Club",
+      "channel": "Latent Space",
+      "published": "2026-12-05",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-10",
+      "why": "Paper Club 上讲解一篇关于在昂贵的 AI 训练中做自我改进的论文。",
+      "decision": null
+    },
+    {
+      "id": "yt:QMtY2ZVLyUY",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=QMtY2ZVLyUY",
+      "title": "Agent Shapes: From Long-Horizon to Open-Ended — Yacine Mahdid, @deeplearningexplained",
+      "channel": "AI Engineer",
+      "published": "2026-12-05",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-10",
+      "why": "讲者在会议上讲长时程到开放式智能体的不同形态。",
+      "decision": null
     }
   ]
 }
