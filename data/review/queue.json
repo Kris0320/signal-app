@@ -134,6 +134,71 @@
       "added": "2026-12-09",
       "why": "TypeSafe AI 的 Diogo Almeida 讲 Jev 模型以及如何在单位成本下提高智能。",
       "decision": null
+    },
+    {
+      "id": "yt:3fdXzARBH3s",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=3fdXzARBH3s",
+      "title": "How 1 photo can teach a robot a brand-new task",
+      "channel": "Google DeepMind",
+      "published": "2026-12-04",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-10",
+      "why": "研究团队自己介绍一项用一张照片教机器人新任务的工作。",
+      "decision": null
+    },
+    {
+      "id": "yt:mBu_db35RcI",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=mBu_db35RcI",
+      "title": "The two ways we could lose control to AI - Ege Erdil",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-05",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-10",
+      "why": "访谈中受访者本人讲他对人类失去对 AI 控制的两种路径的看法。",
+      "decision": null
+    },
+    {
+      "id": "yt:8y9S9nh60zQ",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=8y9S9nh60zQ",
+      "title": "AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind",
+      "channel": "AI Engineer",
+      "published": "2026-12-09",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-10",
+      "why": "做这个产品的工程师亲自讲 Gemini 托管智能体的用法。",
+      "decision": null
+    },
+    {
+      "id": "yt:GURwzKssTnk",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=GURwzKssTnk",
+      "title": "AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind",
+      "channel": "AI Engineer",
+      "published": "2026-12-09",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-10",
+      "why": "做事的工程师讲如何从终端走向远程智能体。",
+      "decision": null
+    },
+    {
+      "id": "yt:JNcLmpm7Gds",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=JNcLmpm7Gds",
+      "title": "Judgement Is the Last Job — Ishaan Dey, Google DeepMind",
+      "channel": "AI Engineer",
+      "published": "2026-12-05",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-10",
+      "why": "演讲者本人谈判断力在 AI 工作中的角色。",
+      "decision": null
     }
   ]
 }
