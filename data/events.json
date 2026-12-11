@@ -328,27 +328,6 @@
     "image": "data/images/9411d9261728e19c.jpg"
   },
   {
-    "id": "ic:216931",
-    "sourceEventId": "216931",
-    "title": "The Bioengineering Christmas Seminar 2026",
-    "desc": "Join us at the Bioengineering Christmas Seminar to celebrate science and the end of the year!\n\nThis year, Dr Stefaan Verbruggen, Lecturer in Medical Technology, will conclude our Department Seminar Series for 2026.\n\nExpect engaging, entertaining research insights during the seminar, along with an opportunity to network over festive food and drinks after the event.\n\nAll staff, students, and external visitors are warmly invited.\n\nPLEASE NOTE : This event is in person only.\n\nGuest speaker : Dr Stefaan Verbruggen, Lecturer in Medical Technology at Queen Mary University of London\n\nTalk title : Predictive in vitro and in silico modelling of mechanical microenvironments\n\nAbstract : Understanding how mechanical microenvironments regulate cell behaviour is critical for advancing orthopaedic…",
-    "source": "IC",
-    "date": "2026-12-11T15:00:00+00:00",
-    "durationMin": 60,
-    "venue": "G16, Sir Alexander Fleming Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Institutional Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216931/the-bioengineering-christmas-seminar-2026/",
-    "image": "data/images/6dce13c3cde0537c.jpg"
-  },
-  {
     "id": "ic:217837",
     "sourceEventId": "217837",
     "title": "New Impossibilities: Human–AI Co-Creation in Filmmaking and Beyond",
@@ -474,7 +453,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217814/christmas-biomathematics-symposium/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:216615",
@@ -604,7 +583,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217147/shining-new-light-on-highly-symmetric-molecules/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:217966",
@@ -649,6 +628,28 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/212794/lunchtime-concert-victoria-string-quartet/",
     "image": "data/images/19b786b3b8754621.jpg"
+  },
+  {
+    "id": "ic:218029",
+    "sourceEventId": "218029",
+    "title": "CCE Seminar: Learning from practically-based higher education – building bridges between HE and employment",
+    "desc": "We are delighted to invite you to a Centre for Chemistry Education Seminar: Learning from practically-based higher education – building bridges between HE and employment, delivered by Kat Emms and Andrea Laczik from the Edge Foundation .\n\nThis seminar will draw on recent research such as Building Bridges Between Higher Education and Employment , which draws out learning from practically-based higher education, including ways in which HE institutions develop approaches and strategies to enable students to engage with industries and learn alongside industry professionals. Research on new higher education institutions, which have come to the fore over the last decade, will also be discussed to demonstrate how these non-traditional cross-curricular approaches to HE delivery are attempting to…",
+    "source": "IC",
+    "date": "2027-01-12T11:00:00+00:00",
+    "durationMin": 60,
+    "venue": "261, floor 2, Chemistry, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Education",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/218029/cce-seminar-learning-from-practically-based-higher-education-building-bridges-between-he-and-employment/",
+    "image": "data/images/1523f90ecf282664.jpg"
   },
   {
     "id": "ic:214879",
@@ -761,7 +762,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "lse:ai-democracy",
@@ -830,7 +831,7 @@
     "title": "Gazing Back at the Gaze",
     "desc": "Join us for an afternoon exploring how the ‘colonial gaze’ and ‘medical gaze’ intersect, looking at photographs taken in China from our collection.",
     "source": "WC",
-    "date": "2026-12-10T12:00:00+00:00",
+    "date": "2026-12-12T12:00:00+00:00",
     "durationMin": 210,
     "venue": "Viewing Room",
     "area": "Euston",
