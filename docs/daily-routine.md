@@ -72,6 +72,9 @@ All cards for the day go in `content/daily/YYYY-MM-DD.md`, ids `D<YYYYMMDD>-<n>`
 **提到的工具**
 - <tool or model names, as written>
 
+**名词解释**（AI 补充的背景，不来自原文）
+- <term exactly as written above>：<one or two plain Chinese sentences: what it is, an analogy if it helps>
+
 **注意**：原话后面括号里的中文是 AI 翻译。
 ```
 
@@ -84,6 +87,7 @@ Rules (from the PRD; these are the ones that matter most):
 - **Promotion** is a fact field; list prompts and the author's own product claims as quotes; never write "paid" or "advert". The site's standard subscribe, share or app buttons are not promotion.
 - **Provenance** takes exactly one of the four values.
 - Leave out the `[封面](…)` part if there is no og:image.
+- **Term explanations** (owner's decision, 2026-12-11): the one place a card may say something the source does not. Pick 3 to 8 words from your own guide, section guide or facts that a reader who builds software or designs products may not know (technical terms, abbreviations, hardware, methods); skip names of people and companies and everyday words. Write each term exactly as the card uses it (the page underlines it there and opens the explanation on tap, marked as AI background). One or two plain sentences, at most about 80 characters, no anchor, no judgement words. `check-card.mjs` checks each term appears in the card.
 
 ## 5. Check
 

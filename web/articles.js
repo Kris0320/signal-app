@@ -1003,6 +1003,74 @@
   // ----------------------------------------------------------
   // Detail, laid out like an event's detail page
   // ----------------------------------------------------------
+  // ----------------------------------------------------------
+  // Term explanations (owner, 2026-12-11): a card may list words a reader may not know, with a one- or two-sentence
+  // explanation written by AI. Each term is underlined where the card first uses it; tapping it opens a small panel
+  // at the bottom, marked as AI background, not from the source, so it never mixes with the evidence.
+  // ----------------------------------------------------------
+  const TERM_SCOPE = ["#article-summary", "#article-evidence"];
+  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  function markTerms(a) {
+    const terms = (a.terms || []).filter(t => t.term && t.explain).sort((x, y) => y.term.length - x.term.length);
+    if (!terms.length) return;
+    const left = new Map(terms.map(t => [t.term.toLowerCase(), t]));
+    // Latin terms must stand as whole words; Chinese ones match anywhere.
+    const pattern = terms.map(t => /^[\w]/.test(t.term) ? `(?<![\\w])${reEsc(t.term)}(?![\\w])` : reEsc(t.term)).join("|");
+    const re = new RegExp(pattern, "i");
+    for (const sel of TERM_SCOPE) {
+      const root = $(sel);
+      if (!root) continue;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => n.parentElement.closest("a, button, .term, h3, .vsrc, .vts, blockquote") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      for (let node of nodes) {
+        let m;
+        while (left.size && node && (m = node.data.match(re))) {
+          const t = left.get(m[0].toLowerCase());
+          if (!t) { node = node.splitText(m.index + m[0].length); continue; }   // already marked once
+          left.delete(m[0].toLowerCase());
+          const word = node.splitText(m.index);
+          node = word.splitText(m[0].length);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "term";
+          b.dataset.term = t.term;
+          b.textContent = word.data;
+          word.replaceWith(b);
+        }
+      }
+    }
+  }
+  function termPanel() {
+    let pop = $("#term-pop");
+    if (!pop) {
+      detail.insertAdjacentHTML("beforeend", `<div class="term-pop hidden" id="term-pop" role="dialog" aria-live="polite"><div class="term-pop__head"><b></b><button type="button" class="term-pop__x" aria-label="关闭">×</button></div><p class="term-pop__text"></p><p class="term-pop__note">AI 补充的背景知识，不来自原文</p></div>`);
+      pop = $("#term-pop");
+    }
+    return pop;
+  }
+  function showTerm(btn) {
+    const t = (current?.terms || []).find(x => x.term === btn.dataset.term);
+    if (!t) return;
+    const pop = termPanel();
+    pop.querySelector("b").textContent = t.term;
+    pop.querySelector(".term-pop__text").textContent = t.explain;
+    pop.classList.remove("hidden");
+    detail.querySelectorAll(".term.is-on").forEach(x => x.classList.remove("is-on"));
+    btn.classList.add("is-on");
+  }
+  function hideTerm() {
+    $("#term-pop")?.classList.add("hidden");
+    detail.querySelectorAll(".term.is-on").forEach(x => x.classList.remove("is-on"));
+  }
+  detail.addEventListener("click", e => {
+    const btn = e.target.closest(".term");
+    if (btn) { e.preventDefault(); e.stopPropagation(); btn.classList.contains("is-on") ? hideTerm() : showTerm(btn); return; }
+    if (!e.target.closest("#term-pop") || e.target.closest(".term-pop__x")) hideTerm();
+  }, true);
+
   function openArticle(i) {
     const a = data.articles[i];
     if (!a) return;
@@ -1042,6 +1110,8 @@
     old.classList.toggle("hidden", !(months > 12));
     $("#article-summary").textContent = (a.summary || []).map(s => s.text).join("");
     $("#article-evidence").innerHTML = a.saved ? savedBlock(a) : window.SignalEvidence ? window.SignalEvidence.evidenceHtml(a) : "";
+    hideTerm();
+    markTerms(a);
     if (a.saved && a.state === "pending") showGuideProgress(a.url, guideStarted.get(a.url) || Date.now());
     const open = $("#article-open");
     closeReader(true);

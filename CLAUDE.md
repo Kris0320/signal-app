@@ -25,6 +25,7 @@ PRD v1.4 in [`docs/prd.md`](docs/prd.md). The final aim (§1.1, owner, 2026-12-0
 - **Summary** is a guide of two or three sentences: only what the card's timestamped entries support (keep those timestamps in the data), no judgement words such as "worth watching".
 - **Section guide** (分节导读, AI 概括): one or two sentences per section of the original, in our own words, each with an anchor into that section. It summarises; it never translates the text (translation is the author's right, PRD §6.4).
 - **Publisher** is the account name only; never infer whether it is official, an institution or a brand.
+- **Term explanations** (名词解释, owner, 2026-12-11): 3 to 8 terms from the card a software or design reader may not know, each with one or two plain sentences by AI. The one place a card says something the source does not, so it stays apart: the page underlines the term where the card uses it and shows the explanation on tap, marked "AI 补充的背景知识，不来自原文"; no anchor, never inside the guide or facts. No people, companies or everyday words.
 - No scores, stars, rankings, or words like "low quality".
 - Cards are meant to be published only after human review. Exception (owner's decision, 2026-12-02): the current hand-made cards are published unreviewed so the public site matches the local preview.
 

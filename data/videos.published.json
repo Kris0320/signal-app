@@ -1145,6 +1145,32 @@
         "ChatGPT",
         "Codex"
       ],
+      "terms": [
+        {
+          "term": "瓦时",
+          "explain": "电能的单位，1 瓦的电器用 1 小时耗的电。手机充满一次电大约要十几瓦时。"
+        },
+        {
+          "term": "中位数",
+          "explain": "把所有数从小到大排好后正中间的那个。它代表“一般情况”，不容易被少数极端值拉高。"
+        },
+        {
+          "term": "第 90 百分位",
+          "explain": "把所有数排好后，有 90% 比它小的那个数，用来看“偏重的情况”有多重。"
+        },
+        {
+          "term": "推理容量",
+          "explain": "用来运行已训练好的模型、回答用户请求的算力规模。“推理”指模型被使用时的计算，和训练相对。"
+        },
+        {
+          "term": "预训练",
+          "explain": "大模型最早、最耗资源的训练阶段，用海量文本让模型学会语言和知识，之后才做针对性调整。"
+        },
+        {
+          "term": "水正",
+          "explain": "一个设施补回或节约的水，多于它自己消耗的水。"
+        }
+      ],
       "content": [
         "文中说，作者估算 2026 年 7 月 ChatGPT 和 Codex 一次查询的用电中位数为 0.33 瓦时，平均数为 2.9 瓦时。{a:Median: 0.33 watt-hours}（What we found）",
         "文中说，数据中心消耗的水，中位数为 0.002 毫升，平均数为 0.97 毫升。{a:Median: 0.002 milliliters}（What we found）",
@@ -1250,6 +1276,36 @@
         "Qwen3-Reranker-0.6B",
         "gte-reranker-modernbert-base",
         "LongMemEval"
+      ],
+      "terms": [
+        {
+          "term": "记忆工具",
+          "explain": "帮 AI 智能体保存并查找过去对话内容的工具，让它在新会话里还“记得”之前说过、做过的事。"
+        },
+        {
+          "term": "基准",
+          "explain": "一套固定的题目和评分方法，用来公平比较不同工具或方法。"
+        },
+        {
+          "term": "BM25",
+          "explain": "一种经典的关键词搜索打分方法，按查询词在文中出现的次数和稀有程度排序，搜索引擎常用。"
+        },
+        {
+          "term": "重排序",
+          "explain": "先用快的方法捞出一批候选，再用更精细（通常更慢）的模型重新排一遍，把最相关的放到前面。"
+        },
+        {
+          "term": "hit@1",
+          "explain": "搜索结果第一条就是正确答案的比例；hit@5 就是前 5 条里有正确答案的比例。"
+        },
+        {
+          "term": "MRR",
+          "explain": "平均倒数排名。正确答案排第 1 记 1 分、排第 2 记 1/2 分，依此类推再取平均；越高说明答案越靠前。"
+        },
+        {
+          "term": "混合搜索",
+          "explain": "把关键词搜索和按意思搜索（向量搜索）结合起来，各取所长。"
+        }
       ],
       "content": [
         "文中说，recall-eval 数据集包含 676 个问题，分布在英文、中文和葡萄牙文的六组数据中。{a:The recall-eval dataset holds 676 questions across six sets}（Six sets of coding-agent and chat transcripts in three languages）",
@@ -1365,6 +1421,36 @@
         "gpt-oss-120b",
         "watsonx.ai",
         "CUGA Studio"
+      ],
+      "terms": [
+        {
+          "term": "智能体",
+          "explain": "能自己规划步骤、调用工具去完成任务的 AI 程序，而不只是一问一答。"
+        },
+        {
+          "term": "webhook",
+          "explain": "一个系统在某件事发生时，主动通知另一个系统的方式，像“有情况就打电话给你”。"
+        },
+        {
+          "term": "轮询",
+          "explain": "每隔一段时间主动去检查一次有没有变化，像“隔一会儿自己去看看”，和 webhook 相反。"
+        },
+        {
+          "term": "CRON",
+          "explain": "按固定时间表自动运行任务的方式，比如“每天早上 8 点跑一次”。"
+        },
+        {
+          "term": "YAML",
+          "explain": "一种写配置的文本格式，用缩进表示层级，人和程序都容易读。"
+        },
+        {
+          "term": "单点登录",
+          "explain": "登录一次就能进入公司里的多个系统，不用每个系统分别输入账号密码。"
+        },
+        {
+          "term": "子智能体",
+          "explain": "由主智能体分派任务、只负责其中一部分工作的智能体。"
+        }
       ],
       "content": [
         "文中说，CUGA（Configurable Generalist Agent）是 IBM 的开源智能体框架，会制定计划、运行工具和代码并检查每一步。{a:an open-source agent harness from IBM}（CUGA in brief）",

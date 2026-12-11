@@ -30,7 +30,7 @@ const PUBLISHED = path.join(ROOT, "data/videos.published.json");
 const SECTIONS = {
   "基本信息": "info", "类型": "type", "提到的工具": "tools", "提到的工具和概念": "tools",
   "具体内容": "content", "关键原话": "quotes", "推广信息": "promotion", "出处": "provenance", "适合谁": "audience",
-  "导读": "summary", "注意": "note", "形式": "form", "全文翻译": "translation", "分节导读": "sections", "分段导读": "segments",  // article cards keep the guide summary and notes inside the card
+  "导读": "summary", "注意": "note", "形式": "form", "全文翻译": "translation", "分节导读": "sections", "分段导读": "segments", "名词解释": "terms",  // article cards keep the guide summary and notes inside the card
 };
 const PROVENANCE = ["给了可查的出处", "提到了但查不到", "没给出处", "不适用"];
 const NO_ADS = /无广|不含任何商业推广|无任何商业推广|不是广告|没有对任何一方的商业偏好/;
@@ -195,6 +195,12 @@ function toArticle(card) {
       return { h: i > 0 ? e.slice(0, i) : "", text: i > 0 ? e.slice(i + 1) : e };
     }) } : {}),
     tools: (f.tools || []).map(text).flatMap(s => s.split("、")),
+    // Term explanations (owner, 2026-12-11): background the reader may lack, written by AI, not from the source;
+    // the page marks each term where the card uses it and shows the explanation apart from the evidence.
+    ...(f.terms ? { terms: f.terms.map(text).map(e => {
+      const i = e.indexOf("：");
+      return i > 0 ? { term: e.slice(0, i).trim(), explain: e.slice(i + 1).trim() } : null;
+    }).filter(Boolean) } : {}),
     content: (f.content || []).map(e => (typeof e === "string" ? e : { p: e.p })),
     quotes: (f.quotes || []).map(text),
     promotion: (f.promotion || []).flatMap(e => {
