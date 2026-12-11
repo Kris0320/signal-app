@@ -264,6 +264,45 @@
       "added": "2026-12-10",
       "why": "讲者在会议上讲长时程到开放式智能体的不同形态。",
       "decision": null
+    },
+    {
+      "id": "yt:4P4T9fvAsmA",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=4P4T9fvAsmA",
+      "title": "What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa",
+      "channel": "AI Engineer",
+      "published": "2026-12-10",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-11",
+      "why": "AI Engineer 大会上 Exa 的演讲，题目是智能体搜索的最新趋势。",
+      "decision": null
+    },
+    {
+      "id": "yt:c3Zw3I_aowU",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=c3Zw3I_aowU",
+      "title": "Building a Safe Software Factory — Andrew Finch, Sonar",
+      "channel": "AI Engineer",
+      "published": "2026-12-10",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-11",
+      "why": "AI Engineer 大会上 Sonar 的演讲，题目是构建安全的软件工厂。",
+      "decision": null
+    },
+    {
+      "id": "yt:xs5EmF0Wg_g",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=xs5EmF0Wg_g",
+      "title": "How Sierra used Codex to test 100+ pull requests",
+      "channel": "OpenAI",
+      "published": "2026-12-08",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-11",
+      "why": "OpenAI 频道的客户案例，讲 Sierra 如何用 Codex 测试 100 多个合并请求。",
+      "decision": null
     }
   ]
 }
