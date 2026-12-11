@@ -1250,6 +1250,12 @@
   // And say why, at the top of the list (owner, 2026-12-10: friends in mainland China saw only coloured channel tiles
   // and could not tell it was their network): what does not work here, and where to go instead.
   const offlineNote = () => `<div class="vl-offline" role="status"><b>当前网络打不开 YouTube</b><span>「最新」的封面和播放都来自 YouTube，所以这里只显示频道名，视频也播放不了。「精选」里的视频不依赖 YouTube，可以看图、听中文导读。</span><button type="button" data-vl-to-picks>去看精选</button></div>`;
+  // One picture that fails or is slow is not a blocked network (owner, 2026-12-11: the notice showed on a network that
+  // plays YouTube fine; a new video may have no picture yet, and a phone on a slow line can pass the 5 s timeout).
+  // Only when two pictures fail and none has loaded is the whole list switched to tiles with the notice.
+  let ytLoaded = 0, ytFailed = 0;
+  window.SignalYtOk = () => { ytLoaded++; };
+  window.SignalYtFail = () => { ytFailed++; if (!ytLoaded && ytFailed >= 2) window.SignalYtDown(); };
   window.SignalYtDown = () => {
     if (ytPicsDown) return;
     ytPicsDown = true;
@@ -1259,7 +1265,7 @@
   const TILE_TONES = ["#2A2440", "#1F3340", "#3A2A30", "#22362C", "#38321F", "#2B2B3A"];
   const tone = s => TILE_TONES[[...String(s)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % TILE_TONES.length];
   window.SignalVlTile = img => { const p = img.parentElement; if (!p) return; p.classList.add("is-tile"); img.remove(); };
-  const latestPic = v => `<span class="vl-pic${ytPicsDown ? " is-tile" : ""}" style="--tone:${tone(v.channel)}"><span class="vl-pic__name">${esc(v.channel)}</span>${ytPicsDown ? "" : `<img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy" onerror="window.SignalVlTile(this);window.SignalYtDown()">`}</span>`;
+  const latestPic = v => `<span class="vl-pic${ytPicsDown ? " is-tile" : ""}" style="--tone:${tone(v.channel)}"><span class="vl-pic__name">${esc(v.channel)}</span>${ytPicsDown ? "" : `<img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy" onload="window.SignalYtOk()" onerror="window.SignalVlTile(this);window.SignalYtFail()">`}</span>`;
   const latestRow = (v, k) => `<button class="vl-item" data-vl="${k}">
       ${latestPic(v)}
       <span class="vl-text"><b>${esc(v.title)}</b><small>${esc(v.channel)} · ${esc(sinceText(v.published))}</small>${badge(v.id)}</span>
