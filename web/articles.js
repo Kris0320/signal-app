@@ -1003,88 +1003,8 @@
   // ----------------------------------------------------------
   // Detail, laid out like an event's detail page
   // ----------------------------------------------------------
-  // ----------------------------------------------------------
-  // Term explanations (owner, 2026-12-11): a card may list words a reader may not know, with a one- or two-sentence
-  // explanation written by AI. Each term is underlined where the card first uses it; tapping it opens a small panel
-  // at the bottom, marked as AI background, not from the source, so it never mixes with the evidence.
-  // ----------------------------------------------------------
-  const TERM_SCOPE = ["#article-summary", "#article-evidence"];
-  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  function markTerms(a) {
-    const terms = (a.terms || []).filter(t => t.term && t.explain).sort((x, y) => y.term.length - x.term.length);
-    if (!terms.length) return;
-    const left = new Map(terms.map(t => [t.term.toLowerCase(), t]));
-    // Latin terms must stand as whole words; Chinese ones match anywhere.
-    const pattern = terms.map(t => /^[\w]/.test(t.term) ? `(?<![\\w])${reEsc(t.term)}(?![\\w])` : reEsc(t.term)).join("|");
-    const re = new RegExp(pattern, "i");
-    for (const sel of TERM_SCOPE) {
-      const root = $(sel);
-      if (!root) continue;
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-        acceptNode: n => n.parentElement.closest("a, button, .term, h3, .vsrc, .vts, blockquote") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
-      });
-      const nodes = [];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      for (let node of nodes) {
-        let m;
-        while (left.size && node && (m = node.data.match(re))) {
-          const t = left.get(m[0].toLowerCase());
-          if (!t) { node = node.splitText(m.index + m[0].length); continue; }   // already marked once
-          left.delete(m[0].toLowerCase());
-          const word = node.splitText(m.index);
-          node = word.splitText(m[0].length);
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "term";
-          b.dataset.term = t.term;
-          b.textContent = word.data;
-          word.replaceWith(b);
-        }
-      }
-    }
-  }
-  function termPanel() {
-    let pop = $("#term-pop");
-    if (!pop) {
-      detail.insertAdjacentHTML("beforeend", `<div class="term-pop hidden" id="term-pop" role="dialog" aria-live="polite"><div class="term-pop__head"><b></b><button type="button" class="term-pop__x" aria-label="关闭">×</button></div><p class="term-pop__text"></p><p class="term-pop__note">AI 补充的背景知识，不来自原文</p></div>`);
-      pop = $("#term-pop");
-    }
-    return pop;
-  }
-  function showTerm(btn) {
-    const t = (current?.terms || []).find(x => x.term === btn.dataset.term);
-    if (!t) return;
-    const pop = termPanel();
-    pop.querySelector("b").textContent = t.term;
-    pop.querySelector(".term-pop__text").textContent = t.explain;
-    pop.classList.remove("hidden");
-    // Next to the word: below it, or above when there is no room before the bottom of the page or the listening bar.
-    const page = detail.getBoundingClientRect(), w0 = btn.getClientRects()[0] || btn.getBoundingClientRect();
-    const bar = document.querySelector(".pmini:not(.hidden)")?.getBoundingClientRect();
-    const floor = Math.min(page.bottom, bar && bar.height && bar.top < page.bottom ? bar.top : page.bottom) - 8;
-    const width = Math.min(page.width - 24, 360);
-    const mid = w0.left + w0.width / 2;
-    const left = Math.max(page.left + 12, Math.min(mid - width / 2, page.right - 12 - width));
-    pop.style.width = `${width}px`;
-    pop.style.left = `${Math.round(left - page.left)}px`;
-    pop.style.setProperty("--arrow", `${Math.round(Math.max(18, Math.min(width - 18, mid - left)))}px`);
-    const h = pop.offsetHeight, below = w0.bottom + 10;
-    const above = below + h > floor && w0.top - 10 - h > page.top + 8;
-    pop.classList.toggle("is-above", above);
-    pop.style.top = `${Math.round((above ? w0.top - 10 - h : below) - page.top)}px`;
-    detail.querySelectorAll(".term.is-on").forEach(x => x.classList.remove("is-on"));
-    btn.classList.add("is-on");
-  }
-  document.getElementById("article-scroll")?.addEventListener("scroll", () => hideTerm(), { passive: true });
-  function hideTerm() {
-    $("#term-pop")?.classList.add("hidden");
-    detail.querySelectorAll(".term.is-on").forEach(x => x.classList.remove("is-on"));
-  }
-  detail.addEventListener("click", e => {
-    const btn = e.target.closest(".term");
-    if (btn) { e.preventDefault(); e.stopPropagation(); btn.classList.contains("is-on") ? hideTerm() : showTerm(btn); return; }
-    if (!e.target.closest("#term-pop") || e.target.closest(".term-pop__x")) hideTerm();
-  }, true);
+  // Term explanations (名词解释): shared with the video cards, in terms.js.
+  window.SignalTerms?.bind(detail);
 
   function openArticle(i) {
     const a = data.articles[i];
@@ -1125,8 +1045,8 @@
     old.classList.toggle("hidden", !(months > 12));
     $("#article-summary").textContent = (a.summary || []).map(s => s.text).join("");
     $("#article-evidence").innerHTML = a.saved ? savedBlock(a) : window.SignalEvidence ? window.SignalEvidence.evidenceHtml(a) : "";
-    hideTerm();
-    markTerms(a);
+    window.SignalTerms?.hide(detail);
+    window.SignalTerms?.mark([$("#article-summary"), $("#article-evidence")], a.terms);
     if (a.saved && a.state === "pending") showGuideProgress(a.url, guideStarted.get(a.url) || Date.now());
     const open = $("#article-open");
     closeReader(true);

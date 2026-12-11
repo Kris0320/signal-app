@@ -219,6 +219,9 @@
       return;
     }
     feed.innerHTML = vids.map(item).join("");
+    // Term explanations (terms.js): each video card underlines its own terms.
+    window.SignalTerms?.bind(feed.closest(".screen"));
+    feed.querySelectorAll(".vitem").forEach(el => window.SignalTerms?.mark([el.querySelector(".vlede"), el.querySelector(".vpanel")], vids[+el.dataset.i]?.terms));
     host.el = null; host.frame = null; host.ready = false; host.i = -1;
     bind();
     current = -1;

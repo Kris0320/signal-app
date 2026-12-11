@@ -107,6 +107,13 @@ function summaries() {
   return out;
 }
 
+// Term explanations (owner, 2026-12-11): background the reader may lack, written by AI, not from the source;
+// the page marks each term where the card uses it and shows the explanation apart from the evidence.
+const termsOf = (f, text) => (f.terms ? { terms: f.terms.map(text).map(e => {
+  const i = e.indexOf("：");
+  return i > 0 ? { term: e.slice(0, i).trim(), explain: e.slice(i + 1).trim() } : null;
+}).filter(Boolean) } : {});
+
 function toVideo(card, sums) {
   const f = card.fields;
   const info = (f.info || [""])[0];
@@ -144,6 +151,7 @@ function toVideo(card, sums) {
     }),
     provenance: { value, detail: [prov[0] && value ? prov[0].slice(value.length).replace(/^[。：:\s]+/, "") : prov[0], ...prov.slice(1)].filter(Boolean) },
     audience: (f.audience || []).map(text),
+    ...termsOf(f, text),
     notes: [...card.notes, ...(f.note || []).map(text).map(n => `注意：${n}`)],
   };
 }
@@ -197,10 +205,7 @@ function toArticle(card) {
     tools: (f.tools || []).map(text).flatMap(s => s.split("、")),
     // Term explanations (owner, 2026-12-11): background the reader may lack, written by AI, not from the source;
     // the page marks each term where the card uses it and shows the explanation apart from the evidence.
-    ...(f.terms ? { terms: f.terms.map(text).map(e => {
-      const i = e.indexOf("：");
-      return i > 0 ? { term: e.slice(0, i).trim(), explain: e.slice(i + 1).trim() } : null;
-    }).filter(Boolean) } : {}),
+    ...termsOf(f, text),
     content: (f.content || []).map(e => (typeof e === "string" ? e : { p: e.p })),
     quotes: (f.quotes || []).map(text),
     promotion: (f.promotion || []).flatMap(e => {
