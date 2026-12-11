@@ -23,7 +23,7 @@ for (const field of ["基本信息", "形式", "类型", "导读", "分节导读
   if (!new RegExp(`\\*\\*${field}\\*\\*`).test(part)) problems.push(`missing field ${field}`);
 }
 // Domains (owner, 2026-12-11): one or two from the fixed list (same list in scripts/videos/export-m0-cards.mjs).
-const DOMAINS = ["模型研究", "智能体与编程", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];
+const DOMAINS = ["模型研究", "AI 编程与智能体", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];
 const dom = (part.match(/^\*\*领域\*\*[^：\n]*：(.+)$/m) || [])[1];
 if (!dom) problems.push("missing field 领域");
 else {

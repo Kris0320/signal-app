@@ -35,7 +35,7 @@ const SECTIONS = {
 const PROVENANCE = ["给了可查的出处", "提到了但查不到", "没给出处", "不适用"];
 // Domains (owner, 2026-12-11): what an item is about, one or two per card, for the list's filter. Fixed list; a
 // description, never a verdict. Keep in step with api/analyze.js and scripts/daily/check-card.mjs.
-const DOMAINS = ["模型研究", "智能体与编程", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];
+const DOMAINS = ["模型研究", "AI 编程与智能体", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];
 const NO_ADS = /无广|不含任何商业推广|无任何商业推广|不是广告|没有对任何一方的商业偏好/;
 
 // Bilibili and YouTube timestamp links become {t:seconds}; the "原视频" link is dropped; [corrections] and **bold** stay.

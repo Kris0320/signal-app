@@ -42,7 +42,7 @@ const plainText = html => {
 };
 
 const PROVENANCE = ["给了可查的出处", "提到了但查不到", "没给出处", "不适用"];
-const DOMAINS = ["模型研究", "智能体与编程", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];  // same list as the daily cards
+const DOMAINS = ["模型研究", "AI 编程与智能体", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];  // same list as the daily cards
 const Card = z.object({
   type: z.string().describe("实操演示 / 测评对比 / 原理讲解 / 观点评论 之一，可在括号里加一句简短说明"),
   domains: z.array(z.string()).describe(`领域：从 ${DOMAINS.join(" / ")} 里选一到两个，主要的放前面`),

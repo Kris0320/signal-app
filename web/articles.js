@@ -28,8 +28,11 @@
   const platform = name => PLATFORMS[name] || { short: (name || "文章").slice(0, 3), cls: "src-art-other" };
   const FORMAT_TILES = { post: { short: "帖子", cls: "src-art-post" }, blog: { short: "长文", cls: "src-art-blog" }  /* not 博客: it reads and sounds like 播客 */, podcast: { short: "播客", cls: "src-art-pod" }, topic: { short: "综述", cls: "src-art-topic" } };
   const tile = a => FORMAT_TILES[a.format] || platform(a.platform);
-  const DOMAINS = ["模型研究", "智能体与编程", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];   // same list as the cards
-  const FILTERS = [["all", "全部"], ["post", "帖子"], ["blog", "长文"], ["podcast", "播客"], ["topic", "综述"]];   // 中文文章 dropped with the Chinese articles (owner, 2026-12-06)
+  const DOMAINS = ["模型研究", "AI 编程与智能体", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];   // same list as the cards
+  // Formats (帖子 / 长文 / 播客) are no longer filters (owner, 2026-12-11: almost everything is 长文, and readers pick
+  // by subject); each card still shows its format. Domains follow 综述 with short, everyday names.
+  const FILTERS = [["all", "全部"], ["topic", "综述"]];
+  const DOMAIN_SHORT = { "模型研究": "模型", "AI 编程与智能体": "AI 编程", "产品与设计": "产品设计", "硬件与算力": "硬件", "机器人": "机器人", "商业与行业": "商业", "政策与安全": "安全" };   // 中文文章 dropped with the Chinese articles (owner, 2026-12-06)
   const OPEN_LABEL = { post: "在 X 上看原帖", podcast: "去节目页", blog: "读原文", article: "读原文" };
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
@@ -942,11 +945,11 @@
   function renderList() {
     const arts = data.articles;
     const fmt = a => a.format || "article";
-    // Domains (owner, 2026-12-11): after the formats, only those some item has, in the fixed order.
+    // Domains (owner, 2026-12-11): after 综述, only those some item has, in the fixed order.
     const doms = DOMAINS.filter(d => arts.some(a => !a.adhoc && (a.domains || []).includes(d)));
     $("#articles-chips").innerHTML = FILTERS.filter(([id]) => id === "all" || arts.some(a => fmt(a) === id))
       .map(([id, label]) => chip(id, label, filter === id)).join("")
-      + (doms.length ? `<span class="chip-sep" aria-hidden="true"></span>` + doms.map(d => chip(`d:${d}`, d, filter === `d:${d}`)).join("") : "");
+      + doms.map(d => chip(`d:${d}`, DOMAIN_SHORT[d] || d, filter === `d:${d}`)).join("");
     const pass = a => filter === "all" || (filter.startsWith("d:") ? (a.domains || []).includes(filter.slice(2)) : fmt(a) === filter);
     const hiddenId = a => "article:" + idOf(a);
     const hidden = arts.filter(a => window.SignalStore.has("hidden", hiddenId(a)));
