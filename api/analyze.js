@@ -56,6 +56,7 @@ const Card = z.object({
   }),
   audience: z.string().describe("适合谁，以及需要什么背景"),
   tools: z.array(z.string()).describe("文中提到的工具或模型名，照原文写法；没有就是空数组"),
+  terms: z.array(z.object({ term: z.string(), explain: z.string() })).describe("名词解释：卡片里出现、普通读者可能不懂的名词，3 到 8 个"),
 });
 
 const SYSTEM = `你为 Signal 写证据卡。Signal 帮中文读者在花时间读一篇英文（或中文）文章之前，先知道它讲了什么、有什么证据。卡片全部用中文写，原话保持原文语言。
@@ -69,13 +70,14 @@ const SYSTEM = `你为 Signal 写证据卡。Signal 帮中文读者在花时间�
 - 关键原话：1 到 4 句，从原文逐字照抄完整的句子，zh 是你的中文翻译。
 - 推广信息是事实字段：注册、购买、折扣、关注、加群等引导，以及作者用"我们"介绍自家产品的话，照原话列出；网站标准的订阅、分享按钮不算。不要写"付费""广告"这类推断。
 - 出处只能取四个值之一：给了可查的出处 / 提到了但查不到 / 没给出处 / 不适用（作者自己的实验、演示或教程）。detail 用一句话说明依据。
-- 不判断作者或网站是不是官方、机构或品牌。`;
+- 不判断作者或网站是不是官方、机构或品牌。
+- 名词解释（唯一可以写原文以外内容的地方，页面会单独标明"AI 补充的背景，不来自原文"）：挑 3 到 8 个在你写的导读、分节导读或具体内容里出现、一个做软件或设计的普通读者可能不懂的名词（技术术语、缩写、硬件、方法名）。term 必须和卡片里的写法完全一致；explain 用一到两句大白话说它是什么，必要时加一个类比，不超过 80 字。不解释人名、公司名和常见词。`;
 
 // The guide's language (owner, 2026-12-07): Chinese by default; English on request, so a reader of English can
 // judge an article in any language the same way. The fixed labels (type, provenance) stay as they are.
 const LANG_NOTE = {
   zh: "",
-  en: `\n\n这一次卡片用英文写（不是中文）：导读、分节导读的标题和内容、具体内容、推广信息的说明、出处的 detail、适合谁，都用英文。type 仍取那四个中文标签之一，出处的 value 仍取那四个中文值之一。关键原话照抄原文；zh 字段改写英文翻译，原话本身是英文时留空字符串。`,
+  en: `\n\n这一次卡片用英文写（不是中文）：导读、分节导读的标题和内容、具体内容、推广信息的说明、出处的 detail、适合谁、名词解释的 explain，都用英文。type 仍取那四个中文标签之一，出处的 value 仍取那四个中文值之一。关键原话照抄原文；zh 字段改写英文翻译，原话本身是英文时留空字符串。`,
 };
 
 // Claude: structured output, so the card always has the right shape.
@@ -111,7 +113,8 @@ const SHAPE = `只输出一个 JSON 对象，不要任何别的文字，不要�
  "facts": [{"text": "...", "anchor": "...", "section": "..."}],
  "quotes": [{"original": "...", "zh": "..."}],
  "provenance": {"value": "给了可查的出处 / 提到了但查不到 / 没给出处 / 不适用 四选一", "detail": "..."},
- "audience": "...", "tools": ["..."]}`;
+ "audience": "...", "tools": ["..."],
+ "terms": [{"term": "...", "explain": "..."}]}`;
 const firstJson = t => {
   const s = String(t || "").replace(/^```(?:json)?\s*|\s*```$/g, "");
   const i = s.indexOf("{"), j = s.lastIndexOf("}");
@@ -119,7 +122,7 @@ const firstJson = t => {
   try { return JSON.parse(s.slice(i, j + 1)); } catch { return null; }
 };
 const Loose = Card.extend({ provenance: z.object({ value: z.string(), detail: z.string() }) })
-  .partial({ promotion: true, tools: true, quotes: true, published: true, type: true, audience: true });
+  .partial({ promotion: true, tools: true, quotes: true, published: true, type: true, audience: true, terms: true });
 async function fromZhipu(prompt) {
   let last = null;
   for (const model of ZHIPU_MODELS) {
@@ -173,7 +176,7 @@ async function fromZhipuModel(prompt, model) {
     const parsed = Loose.safeParse(firstJson(reply));
     if (parsed.success) {
       const c = parsed.data;
-      return { model: `智谱 ${model}`, card: { promotion: [], tools: [], quotes: [], published: "", type: "", audience: "", ...c } };
+      return { model: `智谱 ${model}`, card: { promotion: [], tools: [], quotes: [], published: "", type: "", audience: "", terms: [], ...c } };
     }
     badShape++;   // an answer, but not a card: ask once more with the same options
   }
@@ -271,6 +274,9 @@ export async function analyseUrl(rawUrl, { lang = "zh" } = {}) {
     provenance: PROVENANCE.includes(card.provenance?.value) ? { value: card.provenance.value, detail: [card.provenance.detail] } : { value: "", detail: [] },
     audience: [card.audience],
     tools: card.tools,
+    // Background for words the reader may not know: AI's own, never from the article; the page keeps it apart.
+    terms: (card.terms || []).filter(t => t && String(t.term || "").trim() && String(t.explain || "").trim())
+      .slice(0, 8).map(t => ({ term: String(t.term).trim().slice(0, 40), explain: String(t.explain).trim().slice(0, 200) })),
     model: made.model,
     ...(en ? { lang: "en" } : {}),
     notes: [

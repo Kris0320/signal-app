@@ -37,6 +37,19 @@ for (const a of anchors) if (!source.includes(norm(a))) problems.push(`anchor no
 for (const m of part.matchAll(/「([^」]*[A-Za-z][^」]*)」/g)) {
   if (!source.includes(norm(m[1]))) problems.push(`quote not in source: ${m[1].slice(0, 70)}`);
 }
+// Term explanations (owner, 2026-12-11): optional; each term must be written exactly as the card above uses it, so the
+// page can underline it there. They are AI background, never facts, so they carry no anchor.
+const [above, termsPart] = part.split(/\*\*名词解释\*\*[^\n]*\n/);
+if (termsPart) {
+  const terms = termsPart.split(/\n\s*\n/)[0].split("\n").filter(l => l.startsWith("- "));
+  if (terms.length > 8) problems.push(`${terms.length} terms; at most 8`);
+  for (const l of terms) {
+    const m = l.match(/^- ([^：]+)：(.+)$/);
+    if (!m) { problems.push(`term entry not "term：explanation": ${l.slice(0, 40)}`); continue; }
+    if (!above.toLowerCase().includes(m[1].trim().toLowerCase())) problems.push(`term not used in the card: ${m[1]}`);
+    if (/\{a:/.test(m[2])) problems.push(`term explanation with an anchor (it is not from the source): ${m[1]}`);
+  }
+}
 if (/值得一看|值得看|必看|低质量|优质|推荐阅读/.test(part)) problems.push("judgement words (PRD §6: no verdicts on the card)");
 
 if (problems.length) {
