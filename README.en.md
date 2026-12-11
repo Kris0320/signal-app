@@ -1,4 +1,4 @@
-# Signal
+# <img src="assets/icons/logo-128.png" width="40" alt="" align="top"> Signal
 
 [中文](README.md) | **English**
 

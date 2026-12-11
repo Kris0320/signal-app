@@ -2,7 +2,7 @@
 
 https://github.com/user-attachments/assets/c9a2b2ae-a133-4417-82dd-a21d34057b3c
 
-# Signal
+# <img src="assets/icons/logo-128.png" width="40" alt="" align="top"> Signal
 
 **中文** | [English](README.en.md)
 
