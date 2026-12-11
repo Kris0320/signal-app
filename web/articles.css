@@ -1026,3 +1026,8 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 /* Domains (owner, 2026-12-11): a thin divider between the format chips and the domain chips; a plain tag on the article */
 .chip-sep { flex: 0 0 auto; align-self: center; width: 1px; height: 18px; margin: 0 4px; background: var(--outline-variant, rgba(0,0,0,.12)); }
 .art-tag--domain { background: var(--surface-container); color: var(--on-surface-variant); }
+
+/* Any word: a small 解释 button under the selection; the answer opens in the same panel */
+.term-ask { position: absolute; z-index: 31; height: 32px; padding: 0 14px; border: 0; border-radius: 16px; background: var(--on-surface); color: var(--surface); font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); cursor: pointer; -webkit-user-select: none; user-select: none; }
+.term-ask.hidden { display: none; }
+.term-pop__text.is-waiting { color: var(--on-surface-variant); }
