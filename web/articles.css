@@ -1009,8 +1009,8 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 @keyframes guide-fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* Term explanations: a dotted underline where the card first uses a term; the panel opens next to the word */
-.screen--article .term { all: unset; cursor: pointer; text-decoration: underline dotted; text-decoration-color: var(--primary); text-underline-offset: 3px; text-decoration-thickness: 1.5px; border-radius: 3px; -webkit-tap-highlight-color: transparent; }
-.screen--article .term.is-on { background: var(--primary-container); }
+.term { all: unset; cursor: pointer; text-decoration: underline dotted; text-decoration-color: var(--primary); text-underline-offset: 3px; text-decoration-thickness: 1.5px; border-radius: 3px; -webkit-tap-highlight-color: transparent; }
+.term.is-on { background: var(--primary-container); }
 .term-pop { position: absolute; z-index: 30; box-sizing: border-box; padding: 12px 14px 10px; border-radius: 14px; background: var(--surface); color: var(--on-surface); border: 1px solid var(--outline-variant, rgba(0,0,0,.08)); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); animation: term-in 0.16s ease-out; }
 .term-pop::before { content: ""; position: absolute; top: -6px; left: calc(var(--arrow, 50%) - 6px); width: 12px; height: 12px; background: inherit; border: inherit; border-right: 0; border-bottom: 0; transform: rotate(45deg); }
 .term-pop.is-above::before { top: auto; bottom: -6px; transform: rotate(225deg); }
