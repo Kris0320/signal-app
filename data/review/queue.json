@@ -9,12 +9,13 @@
       "channel": "AI Engineer",
       "published": "2026-12-07",
       "duration": null,
-      "captions": "unknown",
+      "captions": "auto",
       "added": "2026-12-08",
       "why": "讲者在会议上分享自己删减 agent harness 的做法和结果。",
       "decision": "make",
       "note": "",
-      "decided": "2026-12-08T22:36:07.806Z"
+      "decided": "2026-12-08T22:36:07.806Z",
+      "done": "2026-12-11"
     },
     {
       "id": "yt:_uyN-ie7L9g",
@@ -37,12 +38,13 @@
       "channel": "AI Engineer",
       "published": "2026-12-03",
       "duration": null,
-      "captions": "unknown",
+      "captions": "auto",
       "added": "2026-12-08",
       "why": "讲者在会议上从空循环开始演示搭建编程 agent 的 harness。",
       "decision": "make",
       "note": "",
-      "decided": "2026-12-08T22:36:14.530Z"
+      "decided": "2026-12-08T22:36:14.530Z",
+      "done": "2026-12-11"
     },
     {
       "id": "yt:XIuZWuY_MB0",

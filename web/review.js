@@ -51,7 +51,7 @@
     const pic = x.thumb || (id ? window.SignalThumb?.(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`) || `https://i.ytimg.com/vi/${id}/mqdefault.jpg` : "");
     const meta = [x.channel, x.duration, x.published ? `${x.published} 发布` : "", CAPS[x.captions] || ""].filter(Boolean).map(esc).join(" · ");
     const status = x.done ? `已做成卡片 ${esc(x.done)}`
-      : x.decision === "make" ? "已选：做卡，下一次每日任务会做"
+      : x.decision === "make" ? "已选：做卡（视频卡要在负责人电脑上读字幕，跟 Claude 说一声）"
       : x.decision === "skip" ? "已跳过" : "";
     return `<article class="rv-item" data-rv-id="${esc(x.id)}">
       ${pic ? `<a class="rv-item__pic" href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></a>` : ""}
