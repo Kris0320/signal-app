@@ -393,27 +393,25 @@
     "image": "data/images/e9a1554898228965.jpg"
   },
   {
-    "id": "ic:215714",
-    "sourceEventId": "215714",
-    "title": "“Making the UK the best place in the world to pursue a clinical academic career” – PaeCH/Mohn Centre Christmas Lecture 2026",
-    "desc": "Welcome to the PaeCH / Mohn Centre Joint Christmas Lecture 2026\n\n“Making the UK the best place in the world to pursue a clinical academic career ” Professor Rosalind Smyth CBE\n\nProfessor Rosalind Smyth CBE is Professor of Child Health at the UCL Great Ormond Street Institute of Child Health, of the Faculty of Population Health Sciences and Honorary Consultant Respiratory Paediatrician at Great Ormond Street Hospital. From 2012-2022 she was Director of the UCL Great Ormond Street Institute of Child Health and also served as Non-Executive Director of Great Ormond Street Hospital NHS Foundation Trust. She was Vice-Dean (Research) in the Faculty of Population Health Sciences (2022-2026). She has been appointed Vice President (Clinical) of the UK’s Academy of Medical Sciences from 2023-2027.…",
+    "id": "ic:218000",
+    "sourceEventId": "218000",
+    "title": "CPE Christmas Symposium and Party",
+    "desc": "CPE Christmas Symposium and Party 2026\n\nJoin us for the CPE Christmas Symposium and Party 2026 on Friday, 11 December, at Imperial College London!\n\nThe annual CPE Christmas Symposium brings together researchers, academics and industry colleagues to celebrate the achievements of the Centre for Processable Electronics (CPE) and explore exciting developments in processable and functional electronic materials and devices.\n\nThis year’s symposium will feature four distinguished speakers presenting their latest research across organic semiconductor light-emitting devices, large-area electronics, organic transistors and chiral optoelectronic materials.\n\nSymposium Programme\n\nDate: Friday, 11 December 2026 Time: 14:30–17:30 Venue: CAGB 500, City and Guilds Building, Imperial College London…",
     "source": "IC",
-    "date": "2026-12-10T16:30:00+00:00",
-    "durationMin": 90,
-    "venue": "Lecture Theatre G34, Sir Alexander Fleming Building, South Kensington Campus",
+    "date": "2026-12-11T14:30:00+00:00",
+    "durationMin": 330,
+    "venue": "CAGB 500, City and Guilds Building, South Kensington Campus",
     "area": "South Kensington",
     "price": 0,
     "tags": [
-      "Lecture",
-      "PaeCH",
-      "Centre for Paediatrics and Child Health",
-      "Mohn Centre Networking",
-      "Mohn Centre for Childrens Health and Wellbeing"
+      "Seminar",
+      "Event",
+      "Open to all"
     ],
     "format": "In person",
     "match": 72,
-    "url": "https://www.imperial.ac.uk/events/215714/making-the-uk-the-best-place-in-the-world-to-pursue-a-clinical-academic-career-paech-mohn-centre-christmas-lecture-2026/",
-    "image": "data/images/7b584464d9b07141.jpg"
+    "url": "https://www.imperial.ac.uk/events/218000/cpe-christmas-symposium-and-party-2/",
+    "image": "data/images/5f47d88be043d445.jpg"
   },
   {
     "id": "ic:216875",
@@ -476,7 +474,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217814/christmas-biomathematics-symposium/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "ic:216615",
@@ -606,7 +604,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217147/shining-new-light-on-highly-symmetric-molecules/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:217966",
