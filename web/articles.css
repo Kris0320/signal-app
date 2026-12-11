@@ -655,6 +655,8 @@ body:has(.press-menu) .pmini { opacity: 0; pointer-events: none; transform: tran
 .mh-about { margin-top: 28px; padding: 16px; border-radius: 16px; background: var(--surface-container); }
 .mh-about p { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--on-surface-variant); }   /* one size for every line (owner, 2026-12-06) */
 .mh-about a { color: inherit; }
+.mh-about h2 { display: flex; align-items: center; gap: 10px; }
+.mh-about__logo { width: 28px; height: 28px; flex: none; }   /* the app icon (owner, 2026-12-11) */
 
 /* Listening bar, minimised (articles.js "Minimised"): its round cover, half off the right edge, with the ring */
 .pmini { touch-action: pan-y; }

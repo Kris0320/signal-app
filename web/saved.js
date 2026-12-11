@@ -198,7 +198,7 @@
       ${order().map(k => parts[k]).join("")}
       ${window.SignalReview && !window.SignalReview.pending?.() ? window.SignalReview.section() : ""}
       <section class="mh-about">
-        <h2>关于 Signal</h2>
+        <h2><img class="mh-about__logo" src="assets/icons/logo-128.png" alt="" width="28" height="28">关于 Signal</h2>
         <p>每天挑几篇前沿 AI 内容，配中文导读和证据卡，每条事实和原话都能点回原文核对。不打分，结论留给你。</p>
         <p>图片和引文归原作者所有。需要撤下的，请<a href="https://github.com/Kris0320/signal-app/issues/new?template=takedown.yml" target="_blank" rel="noopener">提交撤下请求</a>。</p>
         ${window.SignalArticles?.hasKey?.() ? `<p>全文阅读：已开启</p>` : ""}
