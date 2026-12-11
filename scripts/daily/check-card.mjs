@@ -22,6 +22,15 @@ const problems = [];
 for (const field of ["基本信息", "形式", "类型", "导读", "分节导读", "推广信息", "具体内容", "关键原话", "出处", "适合谁"]) {
   if (!new RegExp(`\\*\\*${field}\\*\\*`).test(part)) problems.push(`missing field ${field}`);
 }
+// Domains (owner, 2026-12-11): one or two from the fixed list (same list in scripts/videos/export-m0-cards.mjs).
+const DOMAINS = ["模型研究", "智能体与编程", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];
+const dom = (part.match(/^\*\*领域\*\*[^：\n]*：(.+)$/m) || [])[1];
+if (!dom) problems.push("missing field 领域");
+else {
+  const ds = dom.split(/[、,，]\s*/).map(x => x.trim()).filter(Boolean);
+  if (!ds.length || ds.length > 2) problems.push("领域 needs one or two values");
+  for (const d of ds) if (!DOMAINS.includes(d)) problems.push(`领域 not in the list: ${d}`);
+}
 if (!/\[原文\]\(https?:/.test(part)) problems.push("no [原文](url) link in 基本信息");
 // Section guide: each entry is "heading：Chinese sentences{a:phrase}", at most two sentences, one anchor.
 const guide = (part.split(/\*\*分节导读\*\*[^\n]*\n/)[1] || "").split(/\n\s*\n/)[0].split("\n").filter(l => l.startsWith("- "));

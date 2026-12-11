@@ -30,9 +30,12 @@ const PUBLISHED = path.join(ROOT, "data/videos.published.json");
 const SECTIONS = {
   "基本信息": "info", "类型": "type", "提到的工具": "tools", "提到的工具和概念": "tools",
   "具体内容": "content", "关键原话": "quotes", "推广信息": "promotion", "出处": "provenance", "适合谁": "audience",
-  "导读": "summary", "注意": "note", "形式": "form", "全文翻译": "translation", "分节导读": "sections", "分段导读": "segments", "名词解释": "terms",  // article cards keep the guide summary and notes inside the card
+  "导读": "summary", "注意": "note", "形式": "form", "全文翻译": "translation", "分节导读": "sections", "分段导读": "segments", "名词解释": "terms", "领域": "domains",  // article cards keep the guide summary and notes inside the card
 };
 const PROVENANCE = ["给了可查的出处", "提到了但查不到", "没给出处", "不适用"];
+// Domains (owner, 2026-12-11): what an item is about, one or two per card, for the list's filter. Fixed list; a
+// description, never a verdict. Keep in step with api/analyze.js and scripts/daily/check-card.mjs.
+const DOMAINS = ["模型研究", "智能体与编程", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];
 const NO_ADS = /无广|不含任何商业推广|无任何商业推广|不是广告|没有对任何一方的商业偏好/;
 
 // Bilibili and YouTube timestamp links become {t:seconds}; the "原视频" link is dropped; [corrections] and **bold** stay.
@@ -197,6 +200,7 @@ function toArticle(card) {
       t: [...s.matchAll(/\{t:(\d+)\}/g)].map(m => Number(m[1])),
     })),
     type: text((f.type || [""])[0]),
+    ...(f.domains ? { domains: text(f.domains[0]).split(/[、,，]\s*/).map(x => x.trim()).filter(x => DOMAINS.includes(x)).slice(0, 2) } : {}),
     // Section guide: one or two sentences per section of the original, in our own words, each with an anchor.
     ...(f.sections ? { sections: f.sections.map(text).map(e => {
       const i = e.indexOf("：");

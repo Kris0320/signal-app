@@ -46,6 +46,8 @@ All cards for the day go in `content/daily/YYYY-MM-DD.md`, ids `D<YYYYMMDD>-<n>`
 
 **类型**（AI 建议）：<实操演示 / 测评对比 / 原理讲解 / 观点评论>（<optional short note>）
 
+**领域**（AI 建议）：<one or two of: 模型研究 / 智能体与编程 / 产品与设计 / 硬件与算力 / 机器人 / 商业与行业 / 政策与安全, joined with 、>
+
 **导读**
 - <sentence 1 in Chinese>{a:<verbatim phrase>}
 - <sentence 2 in Chinese>{a:<verbatim phrase>}
@@ -87,6 +89,7 @@ Rules (from the PRD; these are the ones that matter most):
 - **Promotion** is a fact field; list prompts and the author's own product claims as quotes; never write "paid" or "advert". The site's standard subscribe, share or app buttons are not promotion.
 - **Provenance** takes exactly one of the four values.
 - Leave out the `[封面](…)` part if there is no og:image.
+- **Domains** (owner's decision, 2026-12-11): one or two values from the fixed list, the main one first, saying what the item is about (models and research; agents and coding; products and design; hardware, chips, data centres and energy; robots; business and industry; policy, safety and security). A description, never a verdict. Readers filter the Articles list by it.
 - **Term explanations** (owner's decision, 2026-12-11): the one place a card may say something the source does not. Pick 3 to 8 words from your own guide, section guide or facts that a reader who builds software or designs products may not know (technical terms, abbreviations, hardware, methods); skip names of people and companies and everyday words. Write each term exactly as the card uses it (the page underlines it there and opens the explanation on tap, marked as AI background). One or two plain sentences, at most about 80 characters, no anchor, no judgement words. `check-card.mjs` checks each term appears in the card.
 
 ## 5. Check

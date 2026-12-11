@@ -1022,3 +1022,7 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 .term-pop__note { margin: 0; font-size: 12px; color: var(--on-surface-variant); }
 @keyframes term-in { from { opacity: 0; transform: scale(0.97); } }
 @media (prefers-reduced-motion: reduce) { .term-pop { animation: none; } }
+
+/* Domains (owner, 2026-12-11): a thin divider between the format chips and the domain chips; a plain tag on the article */
+.chip-sep { flex: 0 0 auto; align-self: center; width: 1px; height: 18px; margin: 0 4px; background: var(--outline-variant, rgba(0,0,0,.12)); }
+.art-tag--domain { background: var(--surface-container); color: var(--on-surface-variant); }

@@ -42,8 +42,10 @@ const plainText = html => {
 };
 
 const PROVENANCE = ["给了可查的出处", "提到了但查不到", "没给出处", "不适用"];
+const DOMAINS = ["模型研究", "智能体与编程", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];  // same list as the daily cards
 const Card = z.object({
   type: z.string().describe("实操演示 / 测评对比 / 原理讲解 / 观点评论 之一，可在括号里加一句简短说明"),
+  domains: z.array(z.string()).describe(`领域：从 ${DOMAINS.join(" / ")} 里选一到两个，主要的放前面`),
   published: z.string().describe("文中写明的发布日期 YYYY-MM-DD；没写就留空字符串"),
   summary: z.array(z.object({ text: z.string(), anchor: z.string() })).describe("导读：2 到 3 句中文"),
   sections: z.array(z.object({ heading: z.string(), guide: z.string(), anchor: z.string() })).describe("分节导读：原文每一节一条，按顺序"),
@@ -71,6 +73,7 @@ const SYSTEM = `你为 Signal 写证据卡。Signal 帮中文读者在花时间�
 - 推广信息是事实字段：注册、购买、折扣、关注、加群等引导，以及作者用"我们"介绍自家产品的话，照原话列出；网站标准的订阅、分享按钮不算。不要写"付费""广告"这类推断。
 - 出处只能取四个值之一：给了可查的出处 / 提到了但查不到 / 没给出处 / 不适用（作者自己的实验、演示或教程）。detail 用一句话说明依据。
 - 不判断作者或网站是不是官方、机构或品牌。
+- 领域：只描述文章讲的是什么方面，从固定列表里选一到两个，不评价好坏。
 - 名词解释（唯一可以写原文以外内容的地方，页面会单独标明"AI 补充的背景，不来自原文"）：挑 3 到 8 个在你写的导读、分节导读或具体内容里出现、一个做软件或设计的普通读者可能不懂的名词（技术术语、缩写、硬件、方法名）。term 必须和卡片里的写法完全一致；explain 用一到两句大白话说它是什么，必要时加一个类比，不超过 80 字。不解释人名、公司名和常见词。`;
 
 // The guide's language (owner, 2026-12-07): Chinese by default; English on request, so a reader of English can
@@ -106,7 +109,7 @@ async function fromClaude(prompt) {
 // Zhipu's free GLM model: it cannot be held to a JSON format (only newer, paid models can), so the reply is asked to
 // be JSON, read leniently, checked against the same schema, and asked for once more if it does not fit.
 const SHAPE = `只输出一个 JSON 对象，不要任何别的文字，不要用代码块。字段：
-{"type": "...", "published": "YYYY-MM-DD 或空字符串",
+{"type": "...", "domains": ["领域，一到两个"], "published": "YYYY-MM-DD 或空字符串",
  "summary": [{"text": "...", "anchor": "..."}],
  "sections": [{"heading": "...", "guide": "...", "anchor": "..."}],
  "promotion": [{"text": "...", "anchor": "..."}],
@@ -122,7 +125,7 @@ const firstJson = t => {
   try { return JSON.parse(s.slice(i, j + 1)); } catch { return null; }
 };
 const Loose = Card.extend({ provenance: z.object({ value: z.string(), detail: z.string() }) })
-  .partial({ promotion: true, tools: true, quotes: true, published: true, type: true, audience: true, terms: true });
+  .partial({ promotion: true, tools: true, quotes: true, published: true, type: true, audience: true, terms: true, domains: true });
 async function fromZhipu(prompt) {
   let last = null;
   for (const model of ZHIPU_MODELS) {
@@ -176,7 +179,7 @@ async function fromZhipuModel(prompt, model) {
     const parsed = Loose.safeParse(firstJson(reply));
     if (parsed.success) {
       const c = parsed.data;
-      return { model: `智谱 ${model}`, card: { promotion: [], tools: [], quotes: [], published: "", type: "", audience: "", terms: [], ...c } };
+      return { model: `智谱 ${model}`, card: { promotion: [], tools: [], quotes: [], published: "", type: "", audience: "", terms: [], domains: [], ...c } };
     }
     badShape++;   // an answer, but not a card: ask once more with the same options
   }
@@ -263,6 +266,7 @@ export async function analyseUrl(rawUrl, { lang = "zh" } = {}) {
     published: page.published || (dateInText(card.published, text) ? card.published : ""),
     length: `约 ${Math.round(words / 100) * 100 || Math.round(words)} 词`,
     type: /实操演示|测评对比|原理讲解|观点评论/.test(card.type || "") ? card.type : "",   // one of the four, or nothing
+    domains: (card.domains || []).filter(d => DOMAINS.includes(d)).slice(0, 2),
     summary: clean(card.summary).map(s => ({ text: s.text })),
     sections: clean(card.sections).slice(0, 10).map(s => ({ h: s.heading, text: mark(twoSentences(s.guide), s.anchor) })),
     content: keep(card.facts, f => found(f.anchor)).slice(0, 12).map(f => `${f.text}{a:${f.anchor}}（${f.section}）`),
