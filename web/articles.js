@@ -1059,7 +1059,7 @@
     pop.querySelector(".term-pop__text").textContent = t.explain;
     pop.classList.remove("hidden");
     // Sit above the listening bar when it is showing (it floats over the bottom of the page).
-    const bar = document.querySelector(".pmini:not(.hidden):not(.is-min)");
+    const bar = document.querySelector(".pmini:not(.hidden)");
     const page = detail.getBoundingClientRect();
     const r = bar?.getBoundingClientRect();
     pop.style.bottom = r && r.height && r.top < page.bottom ? `${Math.round(page.bottom - r.top + 8)}px` : "";
