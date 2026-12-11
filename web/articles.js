@@ -1058,14 +1058,24 @@
     pop.querySelector("b").textContent = t.term;
     pop.querySelector(".term-pop__text").textContent = t.explain;
     pop.classList.remove("hidden");
-    // Sit above the listening bar when it is showing (it floats over the bottom of the page).
-    const bar = document.querySelector(".pmini:not(.hidden)");
-    const page = detail.getBoundingClientRect();
-    const r = bar?.getBoundingClientRect();
-    pop.style.bottom = r && r.height && r.top < page.bottom ? `${Math.round(page.bottom - r.top + 8)}px` : "";
+    // Next to the word: below it, or above when there is no room before the bottom of the page or the listening bar.
+    const page = detail.getBoundingClientRect(), w0 = btn.getClientRects()[0] || btn.getBoundingClientRect();
+    const bar = document.querySelector(".pmini:not(.hidden)")?.getBoundingClientRect();
+    const floor = Math.min(page.bottom, bar && bar.height && bar.top < page.bottom ? bar.top : page.bottom) - 8;
+    const width = Math.min(page.width - 24, 360);
+    const mid = w0.left + w0.width / 2;
+    const left = Math.max(page.left + 12, Math.min(mid - width / 2, page.right - 12 - width));
+    pop.style.width = `${width}px`;
+    pop.style.left = `${Math.round(left - page.left)}px`;
+    pop.style.setProperty("--arrow", `${Math.round(Math.max(18, Math.min(width - 18, mid - left)))}px`);
+    const h = pop.offsetHeight, below = w0.bottom + 10;
+    const above = below + h > floor && w0.top - 10 - h > page.top + 8;
+    pop.classList.toggle("is-above", above);
+    pop.style.top = `${Math.round((above ? w0.top - 10 - h : below) - page.top)}px`;
     detail.querySelectorAll(".term.is-on").forEach(x => x.classList.remove("is-on"));
     btn.classList.add("is-on");
   }
+  document.getElementById("article-scroll")?.addEventListener("scroll", () => hideTerm(), { passive: true });
   function hideTerm() {
     $("#term-pop")?.classList.add("hidden");
     detail.querySelectorAll(".term.is-on").forEach(x => x.classList.remove("is-on"));
