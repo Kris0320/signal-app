@@ -28,6 +28,7 @@
   const platform = name => PLATFORMS[name] || { short: (name || "文章").slice(0, 3), cls: "src-art-other" };
   const FORMAT_TILES = { post: { short: "帖子", cls: "src-art-post" }, blog: { short: "长文", cls: "src-art-blog" }  /* not 博客: it reads and sounds like 播客 */, podcast: { short: "播客", cls: "src-art-pod" }, topic: { short: "综述", cls: "src-art-topic" } };
   const tile = a => FORMAT_TILES[a.format] || platform(a.platform);
+  const DOMAINS = ["模型研究", "智能体与编程", "产品与设计", "硬件与算力", "机器人", "商业与行业", "政策与安全"];   // same list as the cards
   const FILTERS = [["all", "全部"], ["post", "帖子"], ["blog", "长文"], ["podcast", "播客"], ["topic", "综述"]];   // 中文文章 dropped with the Chinese articles (owner, 2026-12-06)
   const OPEN_LABEL = { post: "在 X 上看原帖", podcast: "去节目页", blog: "读原文", article: "读原文" };
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -941,11 +942,15 @@
   function renderList() {
     const arts = data.articles;
     const fmt = a => a.format || "article";
+    // Domains (owner, 2026-12-11): after the formats, only those some item has, in the fixed order.
+    const doms = DOMAINS.filter(d => arts.some(a => !a.adhoc && (a.domains || []).includes(d)));
     $("#articles-chips").innerHTML = FILTERS.filter(([id]) => id === "all" || arts.some(a => fmt(a) === id))
-      .map(([id, label]) => chip(id, label, filter === id)).join("");
+      .map(([id, label]) => chip(id, label, filter === id)).join("")
+      + (doms.length ? `<span class="chip-sep" aria-hidden="true"></span>` + doms.map(d => chip(`d:${d}`, d, filter === `d:${d}`)).join("") : "");
+    const pass = a => filter === "all" || (filter.startsWith("d:") ? (a.domains || []).includes(filter.slice(2)) : fmt(a) === filter);
     const hiddenId = a => "article:" + idOf(a);
     const hidden = arts.filter(a => window.SignalStore.has("hidden", hiddenId(a)));
-    const shown = arts.map((a, i) => [a, i]).filter(([a]) => !a.adhoc && (filter === "all" || fmt(a) === filter) && !hidden.includes(a)
+    const shown = arts.map((a, i) => [a, i]).filter(([a]) => !a.adhoc && pass(a) && !hidden.includes(a)
       && (!query || query.split(/\s+/).every(w => hay(a).includes(w))));
     // The newest item with a good picture leads; the rest follow in order. Search results are a plain list.
     // A topic card made today and reviewed leads instead (owner, 2026-12-06: content first; a topic is the day's hot
@@ -1021,6 +1026,7 @@
       a.format && a.format !== "article" && !a.saved ? `<span class="tag tag--source ${p.cls}">${esc(p.short)}</span>` : "",  // say what it is (unknown for a saved link)
       a.saved ? "" : `<span class="tag${a.format && a.format !== "article" ? "" : ` tag--source ${p.cls}`}">${esc(a.platform || "文章")}</span>`,
       a.adhoc && !a.saved ? `<span class="tag art-tag--adhoc">AI 即时分析</span>` : "",
+      ...(a.domains || []).map(d => `<span class="tag art-tag--domain">${esc(d)}</span>`),
       promo ? `<button class="tag art-tag--promo" data-art-promo aria-expanded="false">推广 ${promo}<svg class="tag__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : "",
     ].join("");
     // Promotion is a fact field (PRD §6) but rarely matters to a reader: it opens from the tag instead of a section.
