@@ -45,7 +45,7 @@ const inline = s => s
   .replace(/\(?\[(\d+):(\d\d)\]\(https:\/\/www\.youtube\.com\/watch\?v=[\w-]+&t=(\d+)s\)\)?/g, "{t:$3}")
   .trim();
 
-const seconds = mmss => { const [m, s] = mmss.split(":").map(Number); return m * 60 + s; };
+const seconds = t => t.split(":").map(Number).reduce((a, n) => a * 60 + n, 0);  // m:ss or h:mm:ss
 const views = s => { const m = s.match(/([\d.]+)\s*(万)?\s*播放/); return m ? Math.round(parseFloat(m[1]) * (m[2] ? 10000 : 1)) : null; };
 
 function tableRows(rows) {
@@ -267,6 +267,7 @@ const wanted = process.argv.slice(2).map(Number);
 const sums = summaries();
 const yts = existsSync(YOUTUBE)  // YouTube first (PRD v1.1), then the Bilibili cards kept for usability tests
   ? readFileSync(YOUTUBE, "utf8").split(/\n(?=## Y\d+\. )/).slice(1).map(parseCard).map(c => ({ n: c.n, ...toVideo(c, sums) }))
+    .sort((a, b) => String(b.published).localeCompare(String(a.published)))  // newest picks first (owner, 2026-12-11)
   : [];
 const vids = md.split(/\n(?=## \d+\. )/).slice(1).map(parseCard)
   .filter(c => !wanted.length || wanted.includes(c.n))

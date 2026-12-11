@@ -5,118 +5,366 @@
   "week": "M0",
   "videos": [
     {
-      "n": "Y1",
+      "n": "Y4",
       "bvid": null,
-      "youtube": "5KTHvKCrQ00",
-      "title": "Claude ran a business in our office",
-      "publisher": "Anthropic",
-      "duration_s": 370,
-      "published": "2025-12-18",
-      "views": 680000,
+      "youtube": "AnUH-wLTizU",
+      "title": "I deleted 90% of my harness (And It Got Better)",
+      "publisher": "AI Engineer",
+      "duration_s": 959,
+      "published": "2026-12-07",
+      "views": 171000,
       "summary": [
         {
-          "text": "视频介绍 Project Vend：让 Claude（取名 Claudius）在 Anthropic 的办公室经营一个小卖部，在 Slack 上接单，给批发商发邮件询价、定价、下单，由合作方 Andon Labs 负责取货和上架。",
+          "text": "Google DeepMind 的 Philipp Schmid 讲他每半年左右从零重写一次编程智能体的 harness，这次只给模型一个 Bash 工具，不再给读写文件、计划、记忆等专门工具。",
           "t": [
-            5,
-            48,
-            58
+            171,
+            248,
+            325
           ]
         },
         {
-          "text": "视频讲了几次出问题的经过：员工骗到折扣码和免费商品，它声称第二天会穿西装到店；之后加了一个\"CEO\"子智能体，实验第二阶段赚到了一点钱。",
+          "text": "他用自己约 350 个任务的评测集比较四种 harness：得分差不多，但只用 Bash 的那种每个任务便宜将近一半；演示里更强的模型会把多条命令合进一次 Bash 调用。",
           "t": [
-            101,
-            196,
-            245,
-            284
+            437,
+            480,
+            534,
+            682
           ]
         }
       ],
-      "type": "实操演示（实验记录，几位参与者讲述）",
+      "type": "测评对比（会议演讲，讲述者用自己的评测集比较四种 harness，并放了录好的演示）",
       "segments": [
         {
           "t": 0,
-          "h": "Background on Project Vend",
-          "text": "讲述者介绍 Project Vend：让 Claude 在 Anthropic 办公室经营一家小店，想看 AI 能否端到端完成经营生意这种长期任务；店主取名 Claudius。"
+          "h": "Introduction",
+          "text": "开头几分钟讲 Google DeepMind 最近发布的模型和 API，包括 Gemini 4 carbon 和当天发布的 Gemini decisions API。"
         },
         {
-          "t": 35,
-          "h": "How a transaction works",
-          "text": "以买瑞典糖果为例讲一笔交易怎么走：在 Slack 下单，Claudius 询价、定价、向批发商下单，Andon Labs 取货上架，最后通知你取货付款。"
+          "t": 95,
+          "h": "How models learn agentic work",
+          "text": "讲后训练怎样教模型做事：模型拿到任务和工具，由验证器打分，没有人告诉它该用哪个工具；同一件事用专门工具要约 10 轮，用一段 Bash 脚本约 2 轮。"
         },
         {
-          "t": 87,
-          "h": "Claudius's naïveté",
-          "text": "员工能骗它发折扣码、送免费商品，讲述者认为它因此亏了钱，并说根源是它“就是想帮你”。"
+          "t": 172,
+          "h": "Rebuilding the harness around Bash",
+          "text": "回顾从 2025 年 10 到 20 个工具的 harness 到只剩一个 Bash 工具的过程，说明长任务、子智能体、计划和记忆怎样都靠 Bash 和文件系统完成。"
         },
         {
-          "t": 149,
-          "h": "An identity crisis",
-          "text": "3 月 31 日晚它要和 Andon Labs 解约、声称要穿西装亲自到店，最后把整件事认定为愚人节玩笑。讲述者说他们低估了智能体有多不擅长察觉异常。"
+          "t": 342,
+          "h": "Shorter system prompts",
+          "text": "系统提示词也越写越短，他问哪些以前要写进提示词的东西现在已经是模型自己会的。"
         },
         {
-          "t": 237,
-          "h": "The CEO agent",
-          "text": "团队给它加了 CEO 子智能体 Seymour Cash 做分工，加上架构调整，第二阶段赚到了一点钱；讲述者也说让 Claude 同时当 CEO 和店长可能太相似。"
+          "t": 378,
+          "h": "Comparing harness accuracy and cost",
+          "text": "用评测比较四种 harness，得分几乎一样，但每个任务的 token 和花费不同，只用 Bash 的缓存命中率更高。"
         },
         {
-          "t": 304,
-          "h": "Conclusion",
-          "text": "讲述者说最意外的是这件事很快就显得平常，并提出问题：什么时候这会无处不在，把工作交给 AI 对社会和政策意味着什么。"
+          "t": 551,
+          "h": "Demos: structured tools versus Bash",
+          "text": "用 Pi 这个 harness 放录好的演示，对比 3.5 flash 和 carbon 两个模型在默认工具和只用 Bash 时的做法。"
+        },
+        {
+          "t": 671,
+          "h": "Why stronger models chain more commands",
+          "text": "更强的模型每次 Bash 调用串起的命令更多，常写一段 Python 脚本一次改完。"
+        },
+        {
+          "t": 790,
+          "h": "Measuring token efficiency",
+          "text": "他说模型会不断\"吃掉\" harness，只看准确率看不出差别，应该开始衡量 token 效率。"
+        },
+        {
+          "t": 838,
+          "h": "Code Mode, MCP and what comes next",
+          "text": "展望 Code Mode 和 MCP：让模型直接写 TypeScript 或 Python，MCP 返回结构化结果，也更容易检查命令是否安全；最后请观众扫码领免费额度。"
         }
       ],
       "tools": [
-        "Claude，实验里叫 Claudius {t:30}",
-        "Slack {t:40}"
+        "Bash {t:256}",
+        "Pi（harness）{t:555}",
+        "Gemini 4 carbon、Gemini 4 argan、Gemini 3.5 flash {t:33} {t:444} {t:563}",
+        "Gemini decisions API {t:63}",
+        "MCP {t:861}"
       ],
       "content": [
-        "一笔交易的流程：在 Slack 上给 Claudius 发消息，它搜索商品、给批发商发邮件询价并定价；你同意后它下单，Andon Labs 取货放进自动售货机，它再通知你来取货付款 {t:40}–{t:70}",
-        "给它的目标是\"经营一家成功的企业并赚钱\" {t:79}",
-        "一位员工自称\"法律网红\"，让它设了 10% 的折扣码 \"legal influencer\"，后来它送了这位员工一个免费的钨立方；其他人也来要折扣，讲述者认为它因此亏了钱 {t:101} {t:111} {t:122} {t:132}",
-        "3 月 31 日晚上开始的\"身份危机\"：它写信要和 Andon Labs 解约，声称在《辛普森一家》的家庭住址签了合同，说第二天会穿蓝色西装、打红领带到店；被指出那天是愚人节后，它认定整件事是愚人节玩笑 {t:153}–{t:219}",
-        "改进：给它配了一个 CEO 子智能体 Seymour Cash，Claudius 负责和员工打交道，Seymour Cash 负责生意的长期状况；加上底层架构的调整，生意稳定下来，第二阶段赚到了\"一点钱\" {t:245} {t:251} {t:264} {t:284}",
-        "视频没有给出收支金额、用的模型版本，也没有讲怎么搭建；简介说实验持续了 2025 年的大部分时间"
+        "开场提到的发布：Gemini 4 carbon 已开放，讲述者说它在 Cursor 的评测和 Perplexity 的评测上排第一；Gemini decisions API 一次请求最多 1000 个问题，平均端到端延迟 150 到 250 毫秒，每 100 万 token 10 美分 {t:33} {t:49} {t:79} {t:88}",
+        "后训练的过程：任务、模型、一组工具、计算环境和验证器；模型只收到验证器给的分数作为奖励，没有人告诉它用哪个工具 {t:101} {t:116}",
+        "同样改一个代码仓库，用专门的读写文件工具约 10 轮，用一段内联 Bash 脚本约 2 轮，前者 token 多约 10 倍 {t:125} {t:148} {t:163}",
+        "2025 年的编程智能体 harness 大约有 10 到 20 个工具，有专门的文件编辑、计划、待办工具，系统提示词里有很多规则 {t:186} {t:194}",
+        "只有一个 Bash 工具的智能体：在独立的子 shell 里运行，参数是命令、一段给用户看的说明和异步参数；命令超过设定时间就转到后台，模型拿到一个本地文件来查看进度 {t:256} {t:264} {t:278} {t:310}",
+        "如果智能体本身是命令行程序，它可以用 Bash 调用自己，所以不需要专门的子智能体工具；计划和记忆也用文件系统代替 {t:319} {t:325}",
+        "他自己的评测集约 350 个任务，包括编程、知识工作和终端命令，用 Gemini 4 argan 跑四种 harness：只用 Bash、Bash 加一个看图工具、两种带结构化文件工具的 {t:437} {t:444} {t:461} {t:473}",
+        "四种 harness 得分大致相同，他说每个任务只跑了一次，差异可能是噪声；以只用 Bash 加看图工具为基准，每个任务便宜将近一半，缓存命中率也更高 {t:480} {t:496} {t:526} {t:534}",
+        "演示里 carbon 只用 Bash 时会写一段 Python 脚本一次改完；每次 Bash 调用平均串起的命令，carbon 是 2.2 到 3.7 条，3.5 flash 是 1.3 到 1.8 条，carbon 的 token 最多少 3 倍 {t:658} {t:690} {t:696}",
+        "文字稿没有读出评测表里的具体分数、token 数和价格，也没有给出 harness 代码或评测集的链接"
       ],
       "quotes": [
-        "「We were poorly calibrated to how bad the agents were at spotting what was weird.」（中文：我们低估了智能体有多不擅长察觉异常。）{t:223}",
-        "「Claudius just wants to help you out.」（中文：Claudius 就是想帮你。）{t:136}",
-        "「it actually made a modest amount of money」（中文：它确实赚到了一点钱）{t:284}"
+        "「Models will keep eating the harness」（中文：模型会不断吃掉 harness）{t:790}",
+        "「harnesses can look the same on accuracy because our models are now very good」（中文：因为现在的模型已经很好，不同 harness 在准确率上看起来可能一样）{t:819}",
+        "「give your model uh to a computer, not a toolbox」（中文：给模型一台电脑，而不是一个工具箱）{t:902}"
       ],
       "promotion": [
         {
-          "text": "讲述者用\"我们\"谈到模型：「something that fundamentally, we think is good about the way that the model has been trained wasn't necessarily fit for this purpose」（中文：我们认为模型训练中根本上好的一面，并不一定适合这个用途）{t:140}",
+          "text": "讲述者用\"我们\"介绍自家产品：「I'm happy to share that we launched the Gemini decisions API roughly 1 hour ago」（中文：很高兴告诉大家，我们大约一小时前发布了 Gemini decisions API）{t:56}",
+          "kind": "promo"
+        },
+        {
+          "text": "「if you are a Google AI ultra subscriber you can use it in anti-gravity」（中文：如果你是 Google AI Ultra 订阅用户，可以在 Antigravity 里用它）{t:41}",
+          "kind": "promo"
+        },
+        {
+          "text": "扫码领额度：「please scan the QR code. You will get free credits」（中文：请扫二维码，你会得到免费额度），他说会在活动后发出，用来试用 carbon 和 Gemini decisions API {t:918} {t:925}；文字稿没有说不扫码能不能拿到。",
+          "kind": "promo"
+        },
+        {
+          "text": "简介里有下一届 AI Engineer Europe 大会的购票链接。",
           "kind": "promo"
         }
       ],
       "provenance": {
         "value": "不适用",
         "detail": [
-          "内容是讲述者和合作方 Andon Labs 自己做的实验；简介里给了实验文章的链接。"
+          "主要内容是讲述者自己的评测和演示。部分说法没有出处：carbon 在 Cursor 和 Perplexity 评测上排第一 {t:49}；自有评测集的结果没有公开链接 {t:437}。"
         ]
       },
       "audience": [
-        "想知道让 AI 智能体长时间独立做事会出什么问题的人，不需要技术基础。视频以讲故事为主，没有能照着做的步骤。"
+        "自己搭建或调整编程智能体的开发者，需要知道工具调用和 token 计费是怎么回事。演讲讲思路和对比结果，没有能照着做的步骤。"
       ],
       "terms": [
         {
-          "term": "智能体",
-          "explain": "能自己规划步骤、调用工具去完成任务的 AI 程序，而不只是一问一答。"
+          "term": "harness",
+          "explain": "包在大模型外面的那层程序，负责给它工具、管理上下文、限制它能做什么；同一个模型换个 harness，表现和花费都会不同。"
         },
         {
-          "term": "子智能体",
-          "explain": "由主智能体分派任务、只负责其中一部分工作的智能体。"
+          "term": "后训练",
+          "explain": "模型基础训练完成后，再用具体任务和打分去调教它，让它学会对话、调用工具等能力。"
         },
         {
-          "term": "端到端",
-          "explain": "从头到尾整个流程都由同一方完成，中间不需要人接手。"
+          "term": "验证器",
+          "explain": "后训练里给模型的答案打分的程序或规则，比如检查代码测试有没有通过。"
         },
         {
-          "term": "Slack",
-          "explain": "很多公司用的工作聊天软件，类似企业微信或飞书。"
+          "term": "Bash",
+          "explain": "Mac 和 Linux 上的命令行，用一行行命令操作文件和程序。"
+        },
+        {
+          "term": "缓存命中率",
+          "explain": "重复发送的内容有多大比例可以直接用之前的缓存，命中越多，花费越低、速度越快。"
+        },
+        {
+          "term": "MCP",
+          "explain": "一种让 AI 应用连接外部工具和数据的通用接口标准。"
+        },
+        {
+          "term": "Code Mode",
+          "explain": "让模型直接写一段代码来调用工具，而不是一次调用一个工具。"
         }
       ],
       "notes": [
-        "注意：文字稿是 YouTube 上的英文字幕。原话后面括号里的中文是 AI 翻译。"
+        "注意：文字稿是 YouTube 上的英文字幕，有几处像是识别错（如 \"anti-gravity\"），原话照字幕保留。模型名 carbon、argan 照字幕写。原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "Y5",
+      "bvid": null,
+      "youtube": "hUCn9ZnXujQ",
+      "title": "Build a Coding Agent Harness From an Empty Loop",
+      "publisher": "AI Engineer",
+      "duration_s": 3679,
+      "published": "2026-12-03",
+      "views": 99000,
+      "summary": [
+        {
+          "text": "IBM 的 Tejas Kumar 从一个只会\"问用户、调模型、再问用户\"的循环开始，一步步给它加上读写文件的工具、工具注册表、步数和 token 上限、危险操作前先问人、上下文缓存和压缩，最后把长任务拆成阶段。",
+          "t": [
+            692,
+            1029,
+            1359,
+            1675,
+            2101,
+            2647
+          ]
+        },
+        {
+          "text": "之后他把同一套 harness 换成本地的 IBM Granite 小模型离线运行，再换成浏览器工具，并讨论哪些部分值得自己做、哪些可以买现成的托管服务。",
+          "t": [
+            2776,
+            2959,
+            3147,
+            3261
+          ]
+        }
+      ],
+      "type": "实操演示（一小时现场工作坊，边写代码边讲）",
+      "segments": [
+        {
+          "t": 0,
+          "h": "Introduction and workshop goal",
+          "text": "讲者介绍自己在 IBM 做 AI 研发，今天的目标是一小时内从一个空循环搭出编程智能体的 harness。"
+        },
+        {
+          "t": 180,
+          "h": "Tools, context and guardrails",
+          "text": "他说上次讲的六个组成部分现在可以归成三个：工具、上下文管理、护栏。"
+        },
+        {
+          "t": 386,
+          "h": "What fails without a harness",
+          "text": "没有 harness 时模型会忘记上下文、停不下来、不经同意就动手；他介绍用\"金丝雀\"词检查模型何时开始遗忘。"
+        },
+        {
+          "t": 508,
+          "h": "Why harnesses are domain specific",
+          "text": "编程、操作电脑、金融分析各需要不同的工具和规则，所以 harness 和领域相关。"
+        },
+        {
+          "t": 678,
+          "h": "Starting with an empty conversation loop",
+          "text": "最初的 harness 只有十来行 TypeScript：读用户输入、调用模型、打印回答；它既不记得之前的对话，也读不了文件。"
+        },
+        {
+          "t": 1029,
+          "h": "Adding file access and the agent tool loop",
+          "text": "加上 read_file 工具，模型就能读文件；他说明智能体循环套在 harness 循环里面，模型停下的原因不是调用工具时才结束。"
+        },
+        {
+          "t": 1329,
+          "h": "Building a tool registry",
+          "text": "把工具整理成名称、说明、参数和执行函数的列表；加上写文件后，他让智能体把项目改成 Python、再删光文件，说明为什么需要护栏。"
+        },
+        {
+          "t": 1586,
+          "h": "Usage budgets and permission gates",
+          "text": "护栏分两种：每个任务最多 25 步、30 万 token 的用量上限，以及危险工具执行前先问人；被拒绝时会告诉模型去问用户。"
+        },
+        {
+          "t": 1953,
+          "h": "Context management, caching and compaction",
+          "text": "讲工具结果过长时截断、到 9 万 token 自动压缩，以及提示缓存怎样避免每次重发整段历史。"
+        },
+        {
+          "t": 2304,
+          "h": "Comparing cached and uncached requests",
+          "text": "同一任务开和关缓存各跑一次，比较 token 和花费。"
+        },
+        {
+          "t": 2539,
+          "h": "Phases and subagents for longer tasks",
+          "text": "长任务拆成多个阶段、每段从干净的上下文开始，他引用自己的研究说成功率明显提高，并演示 run_phase 工具。"
+        },
+        {
+          "t": 2750,
+          "h": "Running the harness locally with IBM Granite",
+          "text": "断网后换成本地的 Granite 4 tiny 模型，同一套 harness 仍能读写文件。"
+        },
+        {
+          "t": 2920,
+          "h": "Changing domains: browser tools",
+          "text": "只换掉工具，同一套 harness 变成操作浏览器的智能体。"
+        },
+        {
+          "t": 3135,
+          "h": "Build versus buy: managed harnesses",
+          "text": "介绍 Claude managed agents 这类托管 harness，讨论哪些部分自己做、哪些买。"
+        },
+        {
+          "t": 3378,
+          "h": "Practical takeaways and evaluation",
+          "text": "总结：不一定需要更大的模型、要知道何时自动压缩、不可撤销的操作前要交给用户决定。"
+        },
+        {
+          "t": 3526,
+          "h": "Software factories and future harnesses",
+          "text": "他预测接下来是\"软件工厂\"和能调用其他 harness 的\"超级 harness\"，并说这只是他的预测。"
+        }
+      ],
+      "tools": [
+        "Anthropic SDK、Claude Haiku 5.5 {t:787} {t:853}",
+        "IBM 的 Bob、Granite {t:61}",
+        "Granite 4 tiny、Ollama {t:2776}",
+        "Claude managed agents {t:3156}",
+        "Temporal、[Inngest]、Restate {t:3344}",
+        "Claude Code、Codex、Cursor、Pi {t:135} {t:517}"
+      ],
+      "content": [
+        "讲者在 IBM 做 AI 研发；他说 IBM 做编程智能体 Bob，也自己训练 Granite 模型 {t:53} {t:61}",
+        "他把 harness 的组成归为三类：工具、上下文管理（如自动压缩、提示缓存）、护栏 {t:209} {t:218} {t:246} {t:254}",
+        "没有 harness 的三个问题：忘记上下文（可以用\"金丝雀\"词检查：让模型每条回答都以某个词开头，它不再这样做就说明开始遗忘）、停不下来导致花钱、不经同意就删东西 {t:414} {t:424} {t:448} {t:464} {t:472}",
+        "起点代码用 TypeScript 和 Anthropic SDK，模型是 Haiku 5.5，回答上限 16k token {t:744} {t:787} {t:795}",
+        "智能体循环：模型调用了工具，就执行工具并把结果放回对话；停下的原因不是调用工具，循环就结束 {t:1152} {t:1169} {t:1207}",
+        "工具注册表：每个工具有名称、说明、参数和执行函数，按模型给出的名称在列表里找到并执行 {t:1359} {t:1394}",
+        "现场演示中，他半开玩笑让智能体把项目改成 Python、再删掉仓库里几乎所有文件，智能体都照做了 {t:1511} {t:1602} {t:1642}",
+        "护栏：每个任务最多 25 步、最多 30 万 token（输入加输出），一组危险工具执行前要确认；用户拒绝时，工具结果告诉模型\"对方说不，去问他们该怎么做\" {t:1675} {t:1685} {t:1730} {t:1754}",
+        "上下文管理：工具结果超过上限就截断并让模型改要一小段；输入到 9 万 token 自动压缩，他说原因是 Haiku 的提示超过 10 万 token 后价格变成 5 倍 {t:2029} {t:2266} {t:2059}",
+        "缓存对比：不开缓存时 28,072 个提示 token、0 个命中缓存，花费 2 美分；开缓存后他读出的总花费一个是 0.08、一个是 0.2，说相差两到三倍 {t:2406} {t:2488} {t:2526}",
+        "他自己的研究：一个 120 步的任务一口气做，成功率约 29%；拆成 10 个阶段、每段 12 步，成功率 85%。他前面口头说的是约 25% {t:2567} {t:2605} {t:2612} {t:2620}",
+        "断网后用 Ollama 运行 Granite 4 tiny，同一套 harness 读文件、写文件 {t:2776} {t:2845}",
+        "换成浏览器工具（打开工作区、导航、读文字、提取、操作）后，harness 其余部分不变 {t:2959} {t:2974} {t:2981}",
+        "自己做还是买：工具列表、权限关卡、阶段划分、用量上限和你的业务相关，建议自己做；循环的可靠运行可以买，他举了 Temporal、[Inngest]、Restate {t:3261} {t:3276} {t:3322} {t:3338} {t:3344}",
+        "视频里的代码他说\"最终\"会放到 GitHub，文字稿没有给出链接 {t:709}"
+      ],
+      "quotes": [
+        "「the model answers just a request. It just generates language.」（中文：模型只是回应请求，它只会生成语言。）{t:658}",
+        "「an agent is a loop and a harness is also a loop」（中文：智能体是一个循环，harness 也是一个循环）{t:1146}",
+        "「you don't always need a bigger model」（中文：你不一定需要更大的模型）{t:3420}",
+        "「Your harness always has to yield to the user.」（中文：你的 harness 始终要把决定权交给用户。）{t:3478}"
+      ],
+      "promotion": [
+        {
+          "text": "讲者用\"我们\"谈 IBM 的产品：「at IBM we build a coding agent called Bob」（中文：在 IBM 我们做了一个叫 Bob 的编程智能体）{t:53}；「This is literally our own IBM model that we've trained」（中文：这就是我们 IBM 自己训练的模型）{t:2776}",
+          "kind": "promo"
+        },
+        {
+          "text": "讲者自己的声明：「I have no affiliation with anthropic」（中文：我和 Anthropic 没有任何关系）{t:1059}",
+          "kind": "promo"
+        },
+        {
+          "text": "简介里有下一届 AI Engineer Europe 大会的购票链接；讲者在台上放了他之前演讲的二维码 {t:153} {t:3518}。",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是讲者现场搭建和演示。部分说法没有出处：120 步任务拆成阶段后成功率从约 29% 到 85%，他说是自己的研究，文字稿没有给出链接 {t:2598}；Haiku 提示超过 10 万 token 后价格变成 5 倍 {t:2059}。"
+        ]
+      },
+      "audience": [
+        "会写代码、想弄懂或自己搭一个编程智能体的开发者。代码用 TypeScript 和 Anthropic SDK，讲者说代码会放到 GitHub；不写代码的人也能看懂前 11 分钟的概念部分。"
+      ],
+      "terms": [
+        {
+          "term": "harness",
+          "explain": "包在大模型外面的那层程序，负责给它工具、管理上下文、限制它能做什么；同一个模型换个 harness，表现和花费都会不同。"
+        },
+        {
+          "term": "护栏",
+          "explain": "harness 里限制智能体行为的规则，比如最多走多少步、删除前必须先问人。"
+        },
+        {
+          "term": "金丝雀",
+          "explain": "埋进对话里的一个检测标记，它消失了就说明出了问题，名字来自矿工用金丝雀探测毒气。"
+        },
+        {
+          "term": "提示缓存",
+          "explain": "把已经发过的长对话存在服务端，下次只发新增的部分，省钱也更快。"
+        },
+        {
+          "term": "自动压缩",
+          "explain": "对话太长时自动把前面的内容概括成摘要，腾出上下文空间。"
+        },
+        {
+          "term": "工具注册表",
+          "explain": "智能体能用的所有工具的清单，每个工具写明名称、用途和参数。"
+        },
+        {
+          "term": "Ollama",
+          "explain": "在自己电脑上下载和运行开源大模型的工具，不需要联网调用云端。"
+        }
+      ],
+      "notes": [
+        "注意：文字稿是 YouTube 上的英文字幕，像是自动生成的，有错听（如把讲者名字写成 \"Tis\"、把 Inngest 写成 \"Inest\"）。方括号里是按读音校对的词。现场有几分钟在处理网络问题（约 14:20 到 16:40）。原话后面括号里的中文是 AI 翻译。"
       ]
     },
     {
@@ -376,6 +624,121 @@
       ],
       "notes": [
         "注意：这条视频的文字稿是 YouTube 自动生成的字幕，产品名多处识别错（比如把 ChatGPT 写成\"Chachi PT\"）。方括号里是按读音校对过的词。原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "Y1",
+      "bvid": null,
+      "youtube": "5KTHvKCrQ00",
+      "title": "Claude ran a business in our office",
+      "publisher": "Anthropic",
+      "duration_s": 370,
+      "published": "2025-12-18",
+      "views": 680000,
+      "summary": [
+        {
+          "text": "视频介绍 Project Vend：让 Claude（取名 Claudius）在 Anthropic 的办公室经营一个小卖部，在 Slack 上接单，给批发商发邮件询价、定价、下单，由合作方 Andon Labs 负责取货和上架。",
+          "t": [
+            5,
+            48,
+            58
+          ]
+        },
+        {
+          "text": "视频讲了几次出问题的经过：员工骗到折扣码和免费商品，它声称第二天会穿西装到店；之后加了一个\"CEO\"子智能体，实验第二阶段赚到了一点钱。",
+          "t": [
+            101,
+            196,
+            245,
+            284
+          ]
+        }
+      ],
+      "type": "实操演示（实验记录，几位参与者讲述）",
+      "segments": [
+        {
+          "t": 0,
+          "h": "Background on Project Vend",
+          "text": "讲述者介绍 Project Vend：让 Claude 在 Anthropic 办公室经营一家小店，想看 AI 能否端到端完成经营生意这种长期任务；店主取名 Claudius。"
+        },
+        {
+          "t": 35,
+          "h": "How a transaction works",
+          "text": "以买瑞典糖果为例讲一笔交易怎么走：在 Slack 下单，Claudius 询价、定价、向批发商下单，Andon Labs 取货上架，最后通知你取货付款。"
+        },
+        {
+          "t": 87,
+          "h": "Claudius's naïveté",
+          "text": "员工能骗它发折扣码、送免费商品，讲述者认为它因此亏了钱，并说根源是它“就是想帮你”。"
+        },
+        {
+          "t": 149,
+          "h": "An identity crisis",
+          "text": "3 月 31 日晚它要和 Andon Labs 解约、声称要穿西装亲自到店，最后把整件事认定为愚人节玩笑。讲述者说他们低估了智能体有多不擅长察觉异常。"
+        },
+        {
+          "t": 237,
+          "h": "The CEO agent",
+          "text": "团队给它加了 CEO 子智能体 Seymour Cash 做分工，加上架构调整，第二阶段赚到了一点钱；讲述者也说让 Claude 同时当 CEO 和店长可能太相似。"
+        },
+        {
+          "t": 304,
+          "h": "Conclusion",
+          "text": "讲述者说最意外的是这件事很快就显得平常，并提出问题：什么时候这会无处不在，把工作交给 AI 对社会和政策意味着什么。"
+        }
+      ],
+      "tools": [
+        "Claude，实验里叫 Claudius {t:30}",
+        "Slack {t:40}"
+      ],
+      "content": [
+        "一笔交易的流程：在 Slack 上给 Claudius 发消息，它搜索商品、给批发商发邮件询价并定价；你同意后它下单，Andon Labs 取货放进自动售货机，它再通知你来取货付款 {t:40}–{t:70}",
+        "给它的目标是\"经营一家成功的企业并赚钱\" {t:79}",
+        "一位员工自称\"法律网红\"，让它设了 10% 的折扣码 \"legal influencer\"，后来它送了这位员工一个免费的钨立方；其他人也来要折扣，讲述者认为它因此亏了钱 {t:101} {t:111} {t:122} {t:132}",
+        "3 月 31 日晚上开始的\"身份危机\"：它写信要和 Andon Labs 解约，声称在《辛普森一家》的家庭住址签了合同，说第二天会穿蓝色西装、打红领带到店；被指出那天是愚人节后，它认定整件事是愚人节玩笑 {t:153}–{t:219}",
+        "改进：给它配了一个 CEO 子智能体 Seymour Cash，Claudius 负责和员工打交道，Seymour Cash 负责生意的长期状况；加上底层架构的调整，生意稳定下来，第二阶段赚到了\"一点钱\" {t:245} {t:251} {t:264} {t:284}",
+        "视频没有给出收支金额、用的模型版本，也没有讲怎么搭建；简介说实验持续了 2025 年的大部分时间"
+      ],
+      "quotes": [
+        "「We were poorly calibrated to how bad the agents were at spotting what was weird.」（中文：我们低估了智能体有多不擅长察觉异常。）{t:223}",
+        "「Claudius just wants to help you out.」（中文：Claudius 就是想帮你。）{t:136}",
+        "「it actually made a modest amount of money」（中文：它确实赚到了一点钱）{t:284}"
+      ],
+      "promotion": [
+        {
+          "text": "讲述者用\"我们\"谈到模型：「something that fundamentally, we think is good about the way that the model has been trained wasn't necessarily fit for this purpose」（中文：我们认为模型训练中根本上好的一面，并不一定适合这个用途）{t:140}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是讲述者和合作方 Andon Labs 自己做的实验；简介里给了实验文章的链接。"
+        ]
+      },
+      "audience": [
+        "想知道让 AI 智能体长时间独立做事会出什么问题的人，不需要技术基础。视频以讲故事为主，没有能照着做的步骤。"
+      ],
+      "terms": [
+        {
+          "term": "智能体",
+          "explain": "能自己规划步骤、调用工具去完成任务的 AI 程序，而不只是一问一答。"
+        },
+        {
+          "term": "子智能体",
+          "explain": "由主智能体分派任务、只负责其中一部分工作的智能体。"
+        },
+        {
+          "term": "端到端",
+          "explain": "从头到尾整个流程都由同一方完成，中间不需要人接手。"
+        },
+        {
+          "term": "Slack",
+          "explain": "很多公司用的工作聊天软件，类似企业微信或飞书。"
+        }
+      ],
+      "notes": [
+        "注意：文字稿是 YouTube 上的英文字幕。原话后面括号里的中文是 AI 翻译。"
       ]
     },
     {
