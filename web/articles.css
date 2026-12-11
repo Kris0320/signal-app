@@ -1023,6 +1023,5 @@ div.saved-problem { font-size: 13px; line-height: 1.4; }
 @keyframes term-in { from { opacity: 0; transform: scale(0.97); } }
 @media (prefers-reduced-motion: reduce) { .term-pop { animation: none; } }
 
-/* Domains (owner, 2026-12-11): a thin divider between the format chips and the domain chips; a plain tag on the article */
-.chip-sep { flex: 0 0 auto; align-self: center; width: 1px; height: 18px; margin: 0 4px; background: var(--outline-variant, rgba(0,0,0,.12)); }
+/* Domains (owner, 2026-12-11): a plain tag on the article */
 .art-tag--domain { background: var(--surface-container); color: var(--on-surface-variant); }
