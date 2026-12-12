@@ -305,6 +305,71 @@
       "added": "2026-12-11",
       "why": "OpenAI 频道的客户案例，讲 Sierra 如何用 Codex 测试 100 多个合并请求。",
       "decision": null
+    },
+    {
+      "id": "yt:660frlJUsBM",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=660frlJUsBM",
+      "title": "Why a messy table is harder for a robot than a backflip",
+      "channel": "Google DeepMind",
+      "published": "2026-12-11",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-12",
+      "why": "该频道自己发布的视频，讲机器人在杂乱桌面上操作的难点。",
+      "decision": null
+    },
+    {
+      "id": "yt:-ZQHi-OiED0",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=-ZQHi-OiED0",
+      "title": "Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer",
+      "channel": "AI Engineer",
+      "published": "2026-12-11",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-12",
+      "why": "AI Engineer 大会上的一场演讲，由讲者本人讲述他做的事。",
+      "decision": null
+    },
+    {
+      "id": "yt:zuZvZBu6YiA",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=zuZvZBu6YiA",
+      "title": "Would it really be that bad if AI replaced us? - Ege Erdil",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-11",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-12",
+      "why": "对研究者 Ege Erdil 的访谈，讨论 AI 取代人类这一问题。",
+      "decision": null
+    },
+    {
+      "id": "yt:QGT3zR8XKfg",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=QGT3zR8XKfg",
+      "title": "The Fix for the AI Race: Make Losing Less Scary",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-10",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-12",
+      "why": "Dwarkesh Patel 频道的一期访谈，围绕如何缓解 AI 竞赛的压力。",
+      "decision": null
+    },
+    {
+      "id": "yt:q89YH3uDUY8",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=q89YH3uDUY8",
+      "title": "The Programming Language That Verified the Riemann Proof - Adam Marblestone",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-05",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-12",
+      "why": "对 Adam Marblestone 的访谈，谈到用某种编程语言验证黎曼猜想证明。",
+      "decision": null
     }
   ]
 }
