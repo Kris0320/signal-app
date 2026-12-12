@@ -328,27 +328,6 @@
     "image": "data/images/9411d9261728e19c.jpg"
   },
   {
-    "id": "ic:217837",
-    "sourceEventId": "217837",
-    "title": "New Impossibilities: Human–AI Co-Creation in Filmmaking and Beyond",
-    "desc": "New Impossibilities: Human–AI Co-Creation in Filmmaking and Beyond builds on the creative projects and interdisciplinary collaborations developed through the FUTURE CIVILIZATION Network ( https://ai-creative-study.click/ ) — A Global Community of Creators Exploring Science × Art × AI .\n\nDrawing on these creative works as a starting point for dialogue, the symposium brings together researchers and creative practitioners from diverse disciplines to explore emerging approaches, opportunities, and challenges in human–AI co-creation, with a particular focus on filmmaking and its intersections with art, design, science, and technology.\n\nThrough guest talks, panel discussions, AI film screenings, and networking opportunities, the event aims to bridge academic research and creative industry…",
-    "source": "IC",
-    "date": "2027-01-08T12:30:00+00:00",
-    "durationMin": 240,
-    "venue": "Dyson Library, Dyson Building of Design Engineering, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Conference",
-      "Artificial intelligence",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217837/new-impossibilities-human-ai-co-creation-in-filmmaking-and-beyond/",
-    "image": "data/images/bead4b2854c0db53.jpg"
-  },
-  {
     "id": "ic:216671",
     "sourceEventId": "216671",
     "title": "The healthiest generation of children ever?",
@@ -372,46 +351,72 @@
     "image": "data/images/e9a1554898228965.jpg"
   },
   {
-    "id": "ic:218000",
-    "sourceEventId": "218000",
-    "title": "CPE Christmas Symposium and Party",
-    "desc": "CPE Christmas Symposium and Party 2026\n\nJoin us for the CPE Christmas Symposium and Party 2026 on Friday, 11 December, at Imperial College London!\n\nThe annual CPE Christmas Symposium brings together researchers, academics and industry colleagues to celebrate the achievements of the Centre for Processable Electronics (CPE) and explore exciting developments in processable and functional electronic materials and devices.\n\nThis year’s symposium will feature four distinguished speakers presenting their latest research across organic semiconductor light-emitting devices, large-area electronics, organic transistors and chiral optoelectronic materials.\n\nSymposium Programme\n\nDate: Friday, 11 December 2026 Time: 14:30–17:30 Venue: CAGB 500, City and Guilds Building, Imperial College London…",
+    "id": "ic:216673",
+    "sourceEventId": "216673",
+    "title": "The enduring mystery of capital",
+    "desc": "Discover what it takes for small businesses to thrive in some of the world’s poorest economies. Professor Simon Quinn, Professor of Economics, explores why many entrepreneurs struggle to grow their businesses and how access to finance could help boost incomes and tackle poverty.\n\nPlease register to attend in person. A live stream link for online attendance is available here.\n\nWe look forward to seeing you on Wednesday 20 January!\n\nImperial Inaugurals are term-time lectures that celebrate our newest professors, recognising their academic journey and showcasing their research.\n\nAbstract\n\nIn the cities of many poor economies, most workers are self-employed. They run workshops and market stalls, rickshaws and fishing boats – and typically they do so with limited capital and with almost no…",
     "source": "IC",
-    "date": "2026-12-11T14:30:00+00:00",
-    "durationMin": 330,
-    "venue": "CAGB 500, City and Guilds Building, South Kensington Campus",
+    "date": "2027-01-20T17:30:00+00:00",
+    "durationMin": 60,
+    "venue": "Lecture theatre 200, City and Guilds Building, South Kensington Campus",
     "area": "South Kensington",
     "price": 0,
     "tags": [
-      "Seminar",
-      "Event",
+      "Lecture",
+      "Institutional Event",
+      "Imperial Inaugurals",
       "Open to all"
     ],
     "format": "In person",
     "match": 72,
-    "url": "https://www.imperial.ac.uk/events/218000/cpe-christmas-symposium-and-party-2/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "url": "https://www.imperial.ac.uk/events/216673/the-enduring-mystery-of-capital/",
+    "image": "data/images/79a5c09065d349a3.jpg"
   },
   {
-    "id": "ic:216875",
-    "sourceEventId": "216875",
-    "title": "Junior Geometry Seminar – Haoming Yang",
-    "desc": "Title: Du Val Singularities\n\nSpeaker: Haoming Yang\n\nAbstract: Du Val singularities are just surface canonical singularities, which are the easiest to study from birational geometry point of view. In the first part of this talk, we will talk about various characterizations of Du Val singularities, especially towards the fact that they can be classified by Dynkin diagrams of type ADE regarding the configuration of (-2)-curves of their minimal resolution. In the second part of the talk, we will discuss the construction of Du Val singularities from the corresponding semi-simple Lie algebras via Springer resolution and Slodowy slices.\n\nSome snacks will be provided before and after the talk.\n\nGo to the seminar main page.\n\nSubscribe to the mailing list.",
+    "id": "ic:217325",
+    "sourceEventId": "217325",
+    "title": "Mohn Mingle – Growing Up in a Digital World: Exploring Health, Wellbeing & Screen Use",
+    "desc": "Welcome to the first Mohn Mingle of January 2027.\n\nThis series of informal gatherings aims to bring together academics from all levels and backgrounds to collaboratively discuss ideas and explore ways to improve the health and wellbeing of children and young people in urban environments.\n\nWe are delighted to welcome:\n\nDaniela Rodrigues , a researcher in Biological Anthropology at the University of Coimbra, Portugal, presenting “ ScreenHealth” ( https://screenhealth.uc.pt/ ) , a longitudinal cohort study investigating screen media use trajectories and their associations with children’s health and development, including obesity and mental health outcomes.\n\nNicole Curtis , a research associate at Imperial College, presenting “ Digital wellbeing: SCAMP research with young people for young…",
     "source": "IC",
-    "date": "2026-12-11T17:30:00+00:00",
+    "date": "2027-01-26T15:00:00+00:00",
     "durationMin": 60,
-    "venue": "Room 140, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
+    "venue": "Room 107 - 1st Floor, School of Public Health, White City Campus",
+    "area": "White City",
     "price": 0,
     "tags": [
       "Seminar",
-      "Event",
+      "Epidemiology",
+      "Mohn Centre for Childrens Health and Wellbeing",
+      "Centre for Paediatrics and Child Health",
       "Open to all"
     ],
     "format": "In person",
     "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216875/junior-geometry-seminar-haoming-yang-2/",
-    "image": "data/images/f0ee1dbe9a1d5f2b.jpg"
+    "url": "https://www.imperial.ac.uk/events/217325/mohn-mingle-growing-up-in-a-digital-world-exploring-health-wellbeing-screen-use/",
+    "image": "data/images/8917452e8a6fa100.jpg"
+  },
+  {
+    "id": "ic:217853",
+    "sourceEventId": "217853",
+    "title": "Friday Forum – Science, Memory and Innovation",
+    "desc": "Science seems always to be looking into the future, into a better world where humanity at last realises the full value of the science taking place in its midst. But in finding our way forward as scientists, does the past have a role to play? Can we learn, as we set about our scientific work, from the history of our subject? Do the memories we have of the recent past, and of colleagues who influenced us, inform our daily practice? And how can STEM institutions, and museums, best act as living repositories of science both past and future?\n\nAt Imperial we rightly value impact, where the societal benefits of our work are worked on and debated from the start. We also know that the ethical aspects of our work loom ever larger, in a society where – to an extent – the trust in institutions seems…",
+    "source": "IC",
+    "date": "2027-01-29T12:00:00+00:00",
+    "durationMin": 120,
+    "venue": "Room 122, Sir Alexander Fleming Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Symposium",
+      "Science",
+      "Science communication",
+      "human behaviour",
+      "Human-Like Computing"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217853/friday-forum-science-memory-and-innovation/",
+    "image": "data/images/a31f0467b783a296.jpg"
   },
   {
     "id": "ic:213657",
@@ -453,7 +458,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217814/christmas-biomathematics-symposium/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/5f47d88be043d445.jpg"
   },
   {
     "id": "ic:216615",
@@ -583,7 +588,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217147/shining-new-light-on-highly-symmetric-molecules/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:217966",
@@ -628,6 +633,28 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/212794/lunchtime-concert-victoria-string-quartet/",
     "image": "data/images/19b786b3b8754621.jpg"
+  },
+  {
+    "id": "ic:217837",
+    "sourceEventId": "217837",
+    "title": "New Impossibilities: Human–AI Co-Creation in Filmmaking and Beyond",
+    "desc": "New Impossibilities: Human–AI Co-Creation in Filmmaking and Beyond builds on the creative projects and interdisciplinary collaborations developed through the FUTURE CIVILIZATION Network ( https://ai-creative-study.click/ ) — A Global Community of Creators Exploring Science × Art × AI .\n\nDrawing on these creative works as a starting point for dialogue, the symposium brings together researchers and creative practitioners from diverse disciplines to explore emerging approaches, opportunities, and challenges in human–AI co-creation, with a particular focus on filmmaking and its intersections with art, design, science, and technology.\n\nThrough guest talks, panel discussions, AI film screenings, and networking opportunities, the event aims to bridge academic research and creative industry…",
+    "source": "IC",
+    "date": "2027-01-08T12:30:00+00:00",
+    "durationMin": 240,
+    "venue": "Dyson Library, Dyson Building of Design Engineering, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Conference",
+      "Artificial intelligence",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217837/new-impossibilities-human-ai-co-creation-in-filmmaking-and-beyond/",
+    "image": "data/images/bead4b2854c0db53.jpg"
   },
   {
     "id": "ic:218029",
@@ -762,7 +789,51 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
+  },
+  {
+    "id": "ic:213935",
+    "sourceEventId": "213935",
+    "title": "STING 27 (Statistical Inference on Networks and Graphs) Workshop",
+    "desc": "Please note: Free attendance to Imperial and NeST-affiliated attendees.\n\nPlease go to the workshop website to pay for tickets: https://sites.google.com/view/sting2027/home",
+    "source": "IC",
+    "date": "2027-01-14T09:00:00+00:00",
+    "durationMin": 480,
+    "venue": "Council Room, 170 Queens Gate, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Workshop",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/213935/sting-27-statistical-inference-on-networks-and-graphs-workshop/",
+    "image": "data/images/7ab324983e7022e0.jpg"
+  },
+  {
+    "id": "ic:212797",
+    "sourceEventId": "212797",
+    "title": "Lunchtime Concert – Astatine Trio",
+    "desc": "Astatine Trio\n\nHaydn Trio in A major Hob XV:35 Beethoven Piano Trio in E flat Op 70 No 2",
+    "source": "IC",
+    "date": "2027-01-14T13:00:00+00:00",
+    "durationMin": 45,
+    "venue": "Holy Trinity Church, Prince Consort Road London, SW7 2BA, Holy Trinity Church, Off campus",
+    "area": "Off",
+    "price": 0,
+    "tags": [
+      "Social",
+      "Concerts",
+      "Arts",
+      "Creative",
+      "Event"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/212797/astatine-trio/",
+    "image": "data/images/5d0d502026fec5a1.jpg"
   },
   {
     "id": "lse:ai-democracy",
