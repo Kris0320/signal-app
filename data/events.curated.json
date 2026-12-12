@@ -115,25 +115,6 @@
       "format": "In person"
     },
     {
-      "id": "luma:xnwkdjz5",
-      "city": "NewYork",
-      "source": "LUMA",
-      "url": "https://luma.com/xnwkdjz5",
-      "title": "dev/ai/nyc",
-      "desc": "Fireside chat with NYU professor Charlton D. McIlwain on AI, race, and who gets to build the future. Hosted by Automattic Events.",
-      "date": "2026-12-10T17:30:00",
-      "timeKnown": true,
-      "durationMin": 150,
-      "venue": "166 Crosby St, 11th floor",
-      "area": "Manhattan",
-      "price": 0,
-      "tags": [
-        "Talk"
-      ],
-      "format": "In person",
-      "image": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/0u/4edb8448-6543-4e31-b5fc-8139f35b88dd.png"
-    },
-    {
       "id": "luma:lww8gmtp",
       "city": "NewYork",
       "source": "LUMA",
@@ -170,63 +151,6 @@
       ],
       "format": "In person",
       "image": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/lv/4e4e2a6c-032d-400b-98bc-20b5a4e8d846.png"
-    },
-    {
-      "id": "luma:jrphacta",
-      "city": "SiliconValley",
-      "source": "LUMA",
-      "url": "https://luma.com/jrphacta",
-      "title": "Agent37: Agent Builder Demo Night",
-      "desc": "Early-stage founders building AI agents; ten founders pitch what they are building. Hosted by YC founders.",
-      "date": "2026-12-10T17:00:00",
-      "timeKnown": true,
-      "durationMin": 180,
-      "venue": "San Francisco",
-      "area": "San Francisco",
-      "price": 0,
-      "tags": [
-        "Demo night"
-      ],
-      "format": "In person",
-      "image": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/u5/62cad581-063e-46ee-b743-377ecf09ab08.png"
-    },
-    {
-      "id": "luma:hv2l9g51",
-      "city": "SiliconValley",
-      "source": "LUMA",
-      "url": "https://luma.com/hv2l9g51",
-      "title": "VentureBeat AI Impact Series - The Context Layer: Where Inference Gets Won or Lost in 2027",
-      "desc": "VentureBeat evening session on inference cost and the context layer.",
-      "date": "2026-12-10T17:00:00",
-      "timeKnown": true,
-      "durationMin": 180,
-      "venue": "Menlo Park, CA",
-      "area": "Menlo Park",
-      "price": 0,
-      "tags": [
-        "Talk"
-      ],
-      "format": "In person",
-      "image": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/43/d5da122a-778c-4f3f-966b-e020c91f9fc1.png"
-    },
-    {
-      "id": "luma:ryonl5pn",
-      "city": "SiliconValley",
-      "source": "LUMA",
-      "url": "https://luma.com/ryonl5pn",
-      "title": "Devin Community Meetup",
-      "desc": "Live demos, building with Devin, pizza and meeting other developers.",
-      "date": "2026-12-10T18:30:00",
-      "timeKnown": true,
-      "durationMin": 150,
-      "venue": "San Francisco, CA",
-      "area": "San Francisco",
-      "price": 0,
-      "tags": [
-        "Meetup"
-      ],
-      "format": "In person",
-      "image": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/ph/499d81f4-9c5e-4a21-ad46-7d6ce31ff4d9.png"
     }
   ]
 }

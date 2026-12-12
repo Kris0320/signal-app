@@ -1731,6 +1731,372 @@
       "notes": []
     },
     {
+      "n": "D20261212-1",
+      "issue": "2026-12-12",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "cover": "https://images.ctfassets.net/kftzwdyauwt9/5OH75rfTFeORS6gHNTNelA/4082d4baf7c39f79525de0e9857f0970/Mozilla_SEO.png?w=1600&h=900&fit=fill",
+      "title": "How Mozilla used GPT‑6 Cyber to find 146 Firefox bugs",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 900 词",
+      "published": "2026-12-11",
+      "summary": [
+        {
+          "text": "文章介绍 Mozilla 围绕 GPT‑6 Cyber 搭建的智能体流程：约三周的测试中发现 146 个 Firefox 漏洞，其中 17 个为高危。",
+          "a": [
+            "146 bugs, 17 of which were high-severity"
+          ],
+          "t": []
+        },
+        {
+          "text": "流程里每个目标由独立虚拟机中的智能体检查，发现必须通过确定性检查，再由第二个智能体核实，最后由浏览器工程师评估补丁并经另一位工程师审查。",
+          "a": [
+            "Each target goes to an agent in its own virtual machine"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章还写到 Mozilla 用同一方法做“变体扫描”，并引用 Mozilla 工程师的话说，今年发现和修复的漏洞数量约为 2025 年的八倍。",
+          "a": [
+            "roughly eight times as many bugs as in 2025"
+          ],
+          "t": []
+        }
+      ],
+      "type": "实操演示（Mozilla 如何搭建用 AI 查找 Firefox 漏洞的流程）",
+      "domains": [
+        "政策与安全",
+        "AI 编程与智能体"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "概述结果：约三周、146 个漏洞、其中 17 个高危，并说明 Mozilla 搭建了智能体流程，验证后的发现交给工程团队审查。{a:Mozilla used GPT‑6 Cyber to identify new vulnerabilities in Firefox}"
+        },
+        {
+          "h": "Finding and verifying vulnerabilities with GPT‑6 Cyber",
+          "text": "说明流程如何选目标、让智能体在虚拟机里提出并验证假设，再经两道检查和人工评审；Mozilla 还把评审意见用来改进后续运行，并提到 Pwn2Own 前修复的漏洞。{a:Between those two gates, we actually have an extremely low false positive rate}"
+        },
+        {
+          "h": "Architectural hardening and variant scanning",
+          "text": "说明该模型帮助重新评估已知问题的严重程度，并用变体扫描在代码库里寻找与已知漏洞相似的模式；下一步是改进补丁并扩展提交扫描。{a:198 targets derived from high-severity bugs fixed in 2023}"
+        }
+      ],
+      "tools": [
+        "GPT‑6 Cyber",
+        "Codex SDK",
+        "Daybreak",
+        "Codex",
+        "Bugzilla",
+        "Slack"
+      ],
+      "terms": [
+        {
+          "term": "模糊测试",
+          "explain": "用大量随机或变形的输入反复冲击程序，看它会不会崩溃，从而发现漏洞的方法。"
+        },
+        {
+          "term": "虚拟机",
+          "explain": "在一台电脑里模拟出来的独立电脑环境，里面的操作不会影响外面。"
+        },
+        {
+          "term": "回归测试",
+          "explain": "改动代码后，重新跑一遍原有测试，确认没把以前正常的功能弄坏。"
+        },
+        {
+          "term": "变体扫描",
+          "explain": "拿已知漏洞的特征，到代码库里找相似写法，看是否还有同类问题。"
+        },
+        {
+          "term": "误报",
+          "explain": "把没有问题的东西错报成有问题。"
+        }
+      ],
+      "content": [
+        "文中说，Mozilla 在约三周的当前 Firefox 代码测试中报告发现 146 个漏洞，其中 17 个为高危。{a:146 bugs, 17 of which were high-severity}（开头）",
+        "文中说，该流程用一个围绕 Codex SDK 的轻量 Python 封装做编排，并结合代码扫描、提交扫描和与已知漏洞相关的模式搜索。{a:a thin Python wrapper around the Codex SDK providing orchestration}（Finding and verifying vulnerabilities with GPT‑6 Cyber）",
+        "文中说，每个目标交给一个在独立虚拟机中的智能体，可访问 Firefox 源代码和 Mozilla 的模糊测试工具。{a:Each target goes to an agent in its own virtual machine}（Finding and verifying vulnerabilities with GPT‑6 Cyber）",
+        "文中说，发现必须通过确定性检查，例如生成能让 Firefox 崩溃的测试用例；第二个智能体再核实其有效性，包括第一个智能体是否改动了代码来制造崩溃。{a:A finding must pass a deterministic check, such as producing a test case that crashes Firefox}（Finding and verifying vulnerabilities with GPT‑6 Cyber）",
+        "文中说，浏览器工程师评估证据和补丁，修改后提交另一位工程师审查，审查也包括代码规范和回归测试。{a:submits the fix for another engineer’s review}（Finding and verifying vulnerabilities with GPT‑6 Cyber）",
+        "文中引用 Mozilla 工程师的话说，现在发现的漏洞数量约为 2025 年的八倍，修复的数量也约为八倍。{a:roughly eight times as many bugs as in 2025}（Finding and verifying vulnerabilities with GPT‑6 Cyber）",
+        "文中说，在 2026 年 Pwn2Own 之前，OpenAI 的网络安全团队报告的漏洞已被 Mozilla 修复；据 Mozilla 工程师说，没有参赛者成功攻破 Firefox。{a:no competitor successfully compromised Firefox at the event}（Finding and verifying vulnerabilities with GPT‑6 Cyber）",
+        "文中说，一次变体扫描用了 198 个来自 2023 年已修复高危漏洞的目标，发现 14 个新漏洞，其中三个为高危。{a:198 targets derived from high-severity bugs fixed in 2023}（Architectural hardening and variant scanning）"
+      ],
+      "quotes": [
+        "「Between those two gates, we actually have an extremely low false positive rate」（中文：在这两道关卡之间，我们的误报率实际上极低。）{a:Between those two gates, we actually have an extremely low false positive rate}",
+        "「We’re finding roughly eight times as many bugs as in 2025.」（中文：我们发现的漏洞数量大约是 2025 年的八倍。）{a:We’re finding roughly eight times as many bugs as in 2025}",
+        "「We’re working toward a future where browser security bugs are tremendously hard to find」（中文：我们正朝着浏览器安全漏洞极难被发现的未来努力。）{a:browser security bugs are tremendously hard to find}"
+      ],
+      "promotion": [
+        {
+          "text": "页面底部称：“More than 1 million businesses around the world are achieving meaningful results with OpenAI.”{a:More than 1 million businesses around the world are achieving meaningful results with OpenAI}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "提到了但查不到",
+        "detail": [
+          "文中提到 Mozilla 在 10 月报告过漏洞数量的变化，但没有给出报告的链接；其余数字来自 Mozilla 工程师的转述。"
+        ]
+      },
+      "audience": [
+        "关心 AI 如何用于软件安全测试、想了解人机分工的读者；需要知道漏洞、模糊测试和代码审查的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261212-2",
+      "issue": "2026-12-12",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "cover": "https://huggingface.co/blog/assets/training-swarms-part-2/thumbnail.png",
+      "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+      "publisher": "Hugging Face Blog",
+      "platform": "Hugging Face 博客",
+      "length": "约 2900 词",
+      "published": "2026-12-11",
+      "summary": [
+        {
+          "text": "文章讨论多个智能体互相交流是否值得多花的算力：在相同的生成词元预算下，比较单个智能体、四个独立智能体投票、以及先在公共留言板上分享线索再投票的团队。",
+          "a": [
+            "Give four copies up to 1,024 tokens each"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者在笔记本上用一个四比特 Qwen3-4B 模型跑了 60 道 HiddenBench 题；线索分散时，可见留言板比独立投票多答对 10 题。",
+          "a": [
+            "the visible board beat the vote by 10 questions at the larger cap"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章也说明了对比方法：把留言板藏起来的对照实验，把分数从 29 降到 17。",
+          "a": [
+            "Hiding the board reduced the score from 29 to 17"
+          ],
+          "t": []
+        }
+      ],
+      "type": "实操演示（在笔记本上对比单个智能体、独立投票和互相交流的小团队）",
+      "domains": [
+        "AI 编程与智能体",
+        "模型研究"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "本篇是系列第二部分，要回答智能体互相交流是真的有帮助，还是只是多花了算力。{a:does it help, or did we only spend more compute}"
+        },
+        {
+          "h": "What do we expect from a multi-agent system?",
+          "text": "作者说明期望团队通过分享线索答得更好，或通过并行更快，但节省的时间要大于协调的开销。{a:the time saved has to outweigh the time spent coordinating}"
+        },
+        {
+          "h": "What’s the baseline for a swarm?",
+          "text": "介绍同等预算的评测阶梯，把单个智能体、独立投票和有留言板的团队放在相同词元预算下比较，并解释 pass@n 等指标。{a:Serial solo gives one agent the entire budget}"
+        },
+        {
+          "h": "How can agents communicate?",
+          "text": "用 HiddenBench 说明几种沟通方式的结果，转发事实的做法得分最高，普通留言板得分较低。{a:They scored 95.9%}"
+        },
+        {
+          "h": "What changes when one agent can solve the problem?",
+          "text": "说明当所有智能体看到相同信息时，交流的帮助变小；也引用 DocSweep 和 Avalon-M1 的例子说明分工和速度。{a:The organisation reached the same score in about ten minutes}"
+        },
+        {
+          "h": "Practical: Swarm on a laptop",
+          "text": "给出在笔记本上运行实验的步骤：安装工具、下载脚本、跑一道题、查看留言板、跑完整 60 题并重画图表。{a:uv run exercise.py --quick}"
+        },
+        {
+          "h": "How the comparison works",
+          "text": "说明实验设置：同一个模型、60 道留出的测试题、同样的答案顺序、团队成员各有一次转发线索的机会，并设有隐藏留言板的对照。{a:We also ran a hidden-board control}"
+        },
+        {
+          "h": "What did communication achieve?",
+          "text": "给出结果：线索分散和线索共享两种情况下，可见留言板都多答对题目。{a:Yet the team solved 29 questions at either cap}"
+        },
+        {
+          "h": "Conclusion",
+          "text": "作者总结只在 HiddenBench 上得到该结论，并计划下一步测试在团队对话上训练能否改进协作。{a:Sharing can bring in a missing fact}"
+        }
+      ],
+      "tools": [
+        "uv",
+        "llama.cpp",
+        "Hugging Face CLI",
+        "Qwen3-4B-Instruct-2507",
+        "HiddenBench",
+        "DocSweep"
+      ],
+      "terms": [
+        {
+          "term": "词元",
+          "explain": "模型处理文字的最小单位，一个词或词的一部分，算力预算常按它计。"
+        },
+        {
+          "term": "独立投票",
+          "explain": "几个智能体各自作答、互不交流，取出现最多的答案作为最终答案。"
+        },
+        {
+          "term": "pass@n",
+          "explain": "n 次独立尝试里只要有一次答对就算成功的比例。"
+        },
+        {
+          "term": "四比特",
+          "explain": "把模型参数压缩成每个只占 4 位的格式，换取更小的体积和更快的运行。"
+        }
+      ],
+      "content": [
+        "文中说，实验设计对比三种花同样词元预算的方式：单个智能体用全部额度、四个智能体各用 1,024 词元后取多数答案、以及先在留言板交流再投票的团队。{a:Give four copies up to 1,024 tokens each}（What’s the baseline for a swarm?）",
+        "文中说，在 HiddenBench 上，普通留言板得分 36.9%，转发事实的协议得分 95.9%，给单个智能体全部事实、同等预算时得分 94.2%。{a:For another point of comparison, a single agent given all the facts at equal budget scored 94.2%}（How can agents communicate?）",
+        "文中说，实验用一个四比特 Qwen3-4B-Instruct-2507 模型，保留 HiddenBench 第 1 到 5 题用于开发，其余 60 题用于配对测试。{a:We used one four-bit Qwen3-4B-Instruct-2507 model}（How the comparison works）",
+        "文中说，在 64 GB 的 M3 Max 上，跑完整 60 题大约用了 40 分钟，不含初次下载。{a:This took about 40 minutes on our 64 GB M3 Max}（Practical: Swarm on a laptop）",
+        "文中说，线索分散时，可见留言板在较大词元上限下比投票多答对 10 题，找回 15 题、失去 5 题。{a:It recovered 15 that the vote missed and lost five that the vote got right}（What did communication achieve?）",
+        "文中说，线索共享时，团队答对 29 题，比独立投票多 11 题；隐藏留言板后得分从 29 降到 17。{a:Hiding the board reduced the score from 29 to 17}（What did communication achieve?）",
+        "文中说，所有 7,200 次模型调用都完成，3,120 个最终答案都是有效选项。{a:All 7,200 model calls completed}（What did communication achieve?）",
+        "文中说，Avalon-M1 初步报告中，同一道 AIME 2026 题，普通单个智能体约五分钟、得分较低，串行单个智能体约 32 分钟，组织式团队约十分钟达到相同得分。{a:Serial solo took about 32 minutes with the organisation’s token budget}（What changes when one agent can solve the problem?）"
+      ],
+      "quotes": [
+        "「That leaves the question this series keeps asking: when agents communicate, does it help, or did we only spend more compute?」（中文：这留下了本系列一直在问的问题：智能体交流时，是真的有帮助，还是我们只是多花了算力？）{a:when agents communicate, does it help, or did we only spend more compute}",
+        "「In practice, the time saved has to outweigh the time spent coordinating.」（中文：在实践中，节省的时间必须超过协调所花的时间。）{a:the time saved has to outweigh the time spent coordinating}",
+        "「On HiddenBench, a facts-only board helped four agents beat independent voting at the same generation cap, even when everyone started with the same clues.」（中文：在 HiddenBench 上，只放事实的留言板让四个智能体在相同的生成上限下胜过独立投票，即使大家一开始拿到的线索相同。）{a:a facts-only board helped four agents beat independent voting at the same generation cap}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "文中引用了 He 等人的论文和图表、General Reasoning 的 Avalon-M1 初步报告，并给出脚本和结果所在的公开 Hugging Face 存储。"
+        ]
+      },
+      "audience": [
+        "想了解多智能体协作是否值得花算力、愿意在本机跑实验的读者；需要熟悉词元、准确率和投票等基本概念，并会用终端命令行。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261212-3",
+      "issue": "2026-12-12",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "title": "Easing power grid congestion",
+      "publisher": "Google DeepMind",
+      "platform": "Google DeepMind 博客",
+      "length": "约 900 词",
+      "published": "2026-12-11",
+      "summary": [
+        {
+          "text": "文章介绍两个新的机器学习模型 CANOS-PST 和 CANOS-Switch，用来在毫秒级找到缓解电网拥堵的方案。",
+          "a": [
+            "relieve power grid congestion in milliseconds"
+          ],
+          "t": []
+        },
+        {
+          "text": "模型把图神经网络和可微分的潮流求解器结合起来，预测相移变压器设置或变电站开关的开合。",
+          "a": [
+            "pairing a graph neural network and an embedded differentiable power flow solver"
+          ],
+          "t": []
+        },
+        {
+          "text": "在合成网络的模拟中，CANOS-PST 把总线路过载减少 31%，CANOS-Switch 减少 21%；文章同时说明要上线运行还需要专家评估和离线测试。",
+          "a": [
+            "it must be evaluated by domain experts with rigorous offline testing"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（介绍两个缓解电网拥堵的机器学习模型及其模拟测试结果）",
+      "domains": [
+        "模型研究",
+        "硬件与算力"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "介绍两个模型的用途：帮助电网运营商在比传统工具短得多的时间内缓解输电拥堵。{a:in a fraction of the time traditional tools take}"
+        },
+        {
+          "h": "开头之后的背景段",
+          "text": "解释什么是拥堵，列出美国和欧洲的拥堵成本，并说明传统方法要么调整发电计划、花费高，要么太慢。{a:U.S. grid congestion costs exceeded $17 billion}"
+        },
+        {
+          "h": "Tackling energy grid congestion",
+          "text": "说明两种策略（功率流控制和拓扑优化）以及对应的硬件，介绍模型的输入、输出和测试结果。{a:CANOS-PST cut total line overloads by 31%}"
+        },
+        {
+          "h": "Partnering for real-world impact",
+          "text": "说明短期和长期的可能用途，以及离实际上线还需要做的工作，并表示希望与运营商和研究者合作。{a:There is still significant work to move from research to live grid operations}"
+        }
+      ],
+      "tools": [
+        "CANOS-PST",
+        "CANOS-Switch",
+        "CANOS"
+      ],
+      "terms": [
+        {
+          "term": "拥堵",
+          "explain": "电网里某条输电线路要传的电量超过它能承受的上限，导致必须调整发电。"
+        },
+        {
+          "term": "相移变压器",
+          "explain": "一种能调节电流流向、把电量引到负载较轻线路上的电网设备。"
+        },
+        {
+          "term": "拓扑优化",
+          "explain": "通过开合开关改变电网的连接方式，让电流绕开瓶颈。"
+        },
+        {
+          "term": "图神经网络",
+          "explain": "专门处理由节点和连线构成的数据的神经网络，适合电网这类结构。"
+        },
+        {
+          "term": "潮流求解器",
+          "explain": "计算电网中电力如何在各条线路上流动的程序。"
+        },
+        {
+          "term": "数量级",
+          "explain": "以 10 倍为单位的数量差距，快两个数量级即快约一百倍。"
+        }
+      ],
+      "content": [
+        "文中说，2025 年美国电网拥堵成本超过 170 亿美元，欧洲 2024 年的拥堵管理成本估计为 89 亿欧元。{a:European congestion management reached an estimated €8.9 billion in 2024}（开头之后的背景段）",
+        "文中说，两个模型分别控制相移变压器和变电站内的开关，对应功率流控制和拓扑优化两种策略。{a:phase-shifting transformers (PSTs) for power flow control}（Tackling energy grid congestion）",
+        "文中说，模型以电网快照为输入，输出物理上有效的控制设置。{a:They then predict physically valid grid control settings}（Tackling energy grid congestion）",
+        "文中说，在有 29 个相移变压器、超过一千个变电站的合成网络上，CANOS-PST 把总线路过载减少 31%，与传统优化器相当，但快 2 到 3 个数量级。{a:matching a traditional optimizer but 2–3 orders of magnitude faster}（Tackling energy grid congestion）",
+        "文中说，在有 15 个开关的类似网络上，CANOS-Switch 减少过载 21%，快速近似求解器为 10%，较慢的精确优化器为 20%。{a:more than double a fast approximate solver (10%)}（Tackling energy grid congestion）",
+        "文中说，两个模型目前分别控制相移变压器和开关，而真实控制室会协调多种设备。{a:real control rooms coordinate multiple types of equipment together}（Partnering for real-world impact）",
+        "文中说，这两个模型在部署到控制室之前，必须经过领域专家评估以及与实际运行的对比。{a:it must be evaluated by domain experts with rigorous offline testing}（Partnering for real-world impact）"
+      ],
+      "quotes": [
+        "「our models find routing options in milliseconds—orders of magnitude faster than conventional methods and without relying on costly generation changes」（中文：我们的模型在毫秒内找到路由方案，比传统方法快几个数量级，且不依赖代价高昂的发电调整。）{a:our models find routing options in milliseconds}",
+        "「There is still significant work to move from research to live grid operations.」（中文：从研究走向实际电网运行，仍有大量工作要做。）{a:There is still significant work to move from research to live grid operations}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "文中附有 CANOS-PST 和 CANOS-Switch 两篇论文的链接入口，并说明测试使用的数据来自 ARPA-E Grid Optimization Competition 和模拟美国输电网的合成数据集。"
+        ]
+      },
+      "audience": [
+        "想了解机器学习如何用于电力系统优化的读者；需要一点电网、优化和神经网络的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261211-1",
       "issue": "2026-12-11",
       "kind": "article",
