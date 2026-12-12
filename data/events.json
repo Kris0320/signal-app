@@ -458,7 +458,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217814/christmas-biomathematics-symposium/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:216615",
@@ -789,7 +789,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
-    "image": "data/images/5378b299790f4be0.jpg"
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "ic:213935",
@@ -895,27 +895,6 @@
     "match": 74,
     "url": "https://www.lse.ac.uk/events/women-health",
     "image": null
-  },
-  {
-    "id": "wc:gazing-back-at-the-gaze",
-    "sourceEventId": "gazing-back-at-the-gaze",
-    "title": "Gazing Back at the Gaze",
-    "desc": "Join us for an afternoon exploring how the ‘colonial gaze’ and ‘medical gaze’ intersect, looking at photographs taken in China from our collection.",
-    "source": "WC",
-    "date": "2026-12-12T12:00:00+00:00",
-    "durationMin": 210,
-    "venue": "Viewing Room",
-    "area": "Euston",
-    "price": 0,
-    "tags": [
-      "Session",
-      "Healthcare",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 78,
-    "url": "https://wellcomecollection.org/events/gazing-back-at-the-gaze",
-    "image": "data/images/0170d39b82f9cd55.avif"
   },
   {
     "id": "wc:schools-workshops-on-tenderness-and-rage",
