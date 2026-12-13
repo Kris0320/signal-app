@@ -32,7 +32,7 @@ const send = (res, status, body) => {
 const norm = s => String(s || "").replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\*/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 const plainText = html => {
   const { document } = parseHTML(`<div id="x">${html}</div>`);
-  return [...document.getElementById("x").querySelectorAll("h1, h2, h3, h4, p, li, blockquote, figcaption, pre, td")]
+  return [...document.getElementById("x").querySelectorAll("h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, pre, td")]
     .filter(el => !((el.tagName === "LI" || el.tagName === "BLOCKQUOTE") && el.querySelector("p")))
     .map(el => {
       const t = (el.textContent || "").replace(/\s+/g, " ").trim();
