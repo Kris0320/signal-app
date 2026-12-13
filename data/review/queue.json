@@ -370,6 +370,71 @@
       "added": "2026-12-12",
       "why": "对 Adam Marblestone 的访谈，谈到用某种编程语言验证黎曼猜想证明。",
       "decision": null
+    },
+    {
+      "id": "yt:DGDYHz6j2-8",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=DGDYHz6j2-8",
+      "title": "Audio and Video Understanding in GPT-6.3 Astra",
+      "channel": "OpenAI",
+      "published": "2026-12-11",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-13",
+      "why": "OpenAI 自己介绍 GPT-6.3 Astra 的音频和视频理解能力。",
+      "decision": null
+    },
+    {
+      "id": "yt:K-7ml6dpVJo",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=K-7ml6dpVJo",
+      "title": "How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI",
+      "channel": "No Priors",
+      "published": "2026-12-12",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-13",
+      "why": "对 Cognition 首席执行官 Scott Wu 的访谈，谈 Devin 的增长和智能体。",
+      "decision": null
+    },
+    {
+      "id": "yt:Kn5fBEr_EQI",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=Kn5fBEr_EQI",
+      "title": "Weight-Space Programming: Can LLMs Edit Neural Networks? | Paper Club",
+      "channel": "Latent Space",
+      "published": "2026-12-12",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-13",
+      "why": "Paper Club 讨论权重空间编程：能否用大语言模型编辑神经网络。",
+      "decision": null
+    },
+    {
+      "id": "yt:PEkRWqhBbl4",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=PEkRWqhBbl4",
+      "title": "Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory",
+      "channel": "AI Engineer",
+      "published": "2026-12-12",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-13",
+      "why": "Factory 的 Luke Alvoeiro 在 AI Engineer 上讲智能体自主性的演讲。",
+      "decision": null
+    },
+    {
+      "id": "yt:UexsaUJzmjg",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=UexsaUJzmjg",
+      "title": "What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio",
+      "channel": "AI Engineer",
+      "published": "2026-12-12",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-13",
+      "why": "Composio 的 Karan Vaidya 在 AI Engineer 上讲用智能体群运行公司的演讲。",
+      "decision": null
     }
   ]
 }
