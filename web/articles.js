@@ -1364,9 +1364,12 @@
         <div class="reader__grab">
           <div class="drawer__handle"></div>
           <div class="reader__head">
-            <span class="reader__site"></span>
+            <a class="reader__addr" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h8"/></svg>
+              <span class="reader__url"><b></b><span></span></span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
             <button class="icon-btn reader__speak" data-reader-speak aria-label="朗读原文"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
-            <a class="reader__orig" target="_blank" rel="noopener">原网站打开</a>
             <button class="icon-btn" data-reader-close aria-label="关闭">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
@@ -1380,8 +1383,7 @@
     reader = {
       box: detail.querySelector("[data-reader-sheet]"),
       back: detail.querySelector("[data-reader-backdrop]"),
-      site: detail.querySelector(".reader__site"),
-      orig: detail.querySelector(".reader__orig"),
+      addr: detail.querySelector(".reader__addr"),
       state: detail.querySelector(".reader__state"),
       doc: detail.querySelector(".reader__doc"),
       scroll: detail.querySelector(".reader__body"),
@@ -1503,6 +1505,7 @@
     .miss { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #EFEDF1; font-size: 14px; line-height: 1.6; color: #46464F; }
     .more { position: relative; margin: -150px 0 0; padding: 160px 0 8px; text-align: center;
             background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 130px); }
+    .more.more--end { margin: 28px 0 0; padding: 0 0 8px; background: none; }   /* the whole text: no fade */
     .more__tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #EFEAFF; color: #6A3DFF; font-size: 12px; font-weight: 600; }
     .more__title { margin: 12px 0 4px; font-size: 20px; font-weight: 700; color: #111114; }
     .more__sub { max-width: 30em; margin: 0 auto 18px; font-size: 14px; line-height: 1.6; color: #6B6B73; }
@@ -1513,7 +1516,7 @@
     const src = new DOMParser().parseFromString(body.html, "text/html").body;  // inert: nothing loads or runs
     const doc = document.createElement("div");
     doc.className = "doc";
-    doc.innerHTML = `<p class="note">${body.access === "full" ? "全文" : "节选"}由 Signal 打开时临时获取，以原网站为准。</p>
+    doc.innerHTML = `<p class="note">阅读模式 · ${body.access === "full" ? "全文" : "节选"}由 Signal 打开时临时获取，以原网站为准。</p>
       <div class="miss" hidden></div>
       <h1>${esc(body.title || a.title)}</h1>${body.byline ? `<p class="by">${esc(body.byline)}</p>` : ""}`;
     dropRepeatedTitle(src, body.title || a.title);
@@ -1524,6 +1527,7 @@
       <p class="more__title">后面还有${a.length ? `（全文${esc(a.length.replace(/^约?\s*/, "约 "))}）` : ""}</p>
       <p class="more__sub">Signal 是开发者自用的阅读工具，自己使用时可以读完全文。作为公开演示，访客只能看到开头这部分，完整内容请到原网站阅读。</p>
       <a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">继续在原网站阅读${EXT}</a></div>`);
+    else doc.insertAdjacentHTML("beforeend", `<div class="more more--end"><a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">在原网站打开${EXT}</a></div>`);
     r.root.innerHTML = `<style>${READER_CSS}</style>`;
     r.root.append(doc);
     r.shown = { a, access: body.access };
@@ -1588,14 +1592,19 @@
   async function openReader(a, phrase) {
     const r = readerEl();
     if (r.shown?.a === a && !r.box.classList.contains("hidden")) { showPassage(phrase); return; }
-    r.site.textContent = a.publisher || a.platform || "";
-    r.orig.href = a.url;
+    // Address bar (owner, 2026-12-13): where the text comes from; a tap opens the original page. The lines icon and the
+    // note under it say this is Signal's reader view, not the site itself, so no padlock.
+    const u = new URL(a.url);
+    r.addr.href = a.url;
+    r.addr.setAttribute("aria-label", `原网址 ${u.hostname}，点开原网站`);
+    r.addr.querySelector("b").textContent = u.hostname.replace(/^www\./, "");
+    r.addr.querySelector(".reader__url span").textContent = u.pathname.replace(/\/$/, "");
     r.doc.classList.add("hidden");
     r.state.classList.remove("hidden");
     r.state.textContent = "正在获取原文…";
     requestAnimationFrame(() => { r.box.classList.remove("hidden"); setReaderHeight(readerH, false); });
     const { body, error } = await getBody(a);
-    if (error) { r.state.textContent = `${error}。可以点右上角去原网站看。`; return; }
+    if (error) { r.state.textContent = `${error}。可以点上面的网址去原网站看。`; return; }
     if (current !== a && current !== a.parent) return;  // the reader moved on while this loaded (a.parent: a topic's source)
     renderDoc(a, body);
     r.state.classList.add("hidden");

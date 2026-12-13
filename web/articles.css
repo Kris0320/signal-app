@@ -226,11 +226,14 @@
   flex-direction: column;
   overflow: hidden;
 }
-.reader__grab { padding: 6px 12px 0 20px; touch-action: none; cursor: grab; flex: none; }
-.reader__head { display: flex; align-items: center; gap: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--surface-container-high); }
-.reader__site { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: var(--on-surface-variant);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.reader__orig { font-size: 14px; color: var(--primary); text-decoration: none; white-space: nowrap; }
+.reader__grab { padding: 6px 10px 0 12px; touch-action: none; cursor: grab; flex: none; }
+.reader__head { display: flex; align-items: center; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--surface-container-high); }
+/* Address bar (owner, 2026-12-13): the original's address; a tap opens it */
+.reader__addr { flex: 1; min-width: 0; height: 38px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-radius: 19px;
+  background: var(--surface-container); color: var(--on-surface-variant); font-size: 14px; text-decoration: none; }
+.reader__addr svg { flex: none; }
+.reader__url { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reader__url b { font-weight: 600; color: var(--on-surface); }
 .reader__body { flex: 1; min-height: 0; position: relative; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 .reader__state { padding: 32px 24px; font-size: 15px; line-height: 1.6; color: var(--on-surface-variant); text-align: center; }
 #article-open[data-reader="1"] svg { display: none; }  /* opens in the drawer, not a new page */

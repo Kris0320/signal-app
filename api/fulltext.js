@@ -6,6 +6,8 @@
 // into the repo and responses are not cached by shared caches. Only article URLs on a published card are served,
 // so this cannot be used as an open proxy.
 //
+// Trial (owner, 2026-12-13): with SIGNAL_OPEN_READING=1 on the server, visitors get the whole text too. Off by default.
+//
 // Sources of a published topic card (data/topics.published.json, "drawer": true) are served the same way.
 //
 // GET /api/fulltext?url=<article url>   optional header: X-Signal-Key: <key>
@@ -36,7 +38,7 @@ export default async function handler(req, res) {
   }
   const article = await extract(url);
   if (article.error) return send(res, article.status, { error: article.error });
-  const full = own || key === "full";
+  const full = own || key === "full" || process.env.SIGNAL_OPEN_READING === "1";
   send(res, 200, {
     url,
     title: article.title,
