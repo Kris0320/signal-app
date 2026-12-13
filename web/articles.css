@@ -226,12 +226,12 @@
   flex-direction: column;
   overflow: hidden;
 }
-.reader__grab { padding: 6px 10px 0 12px; touch-action: none; cursor: grab; flex: none; }
+.reader__grab { padding: 6px 10px 0; touch-action: none; cursor: grab; flex: none; }
 .reader__head { display: flex; align-items: center; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--surface-container-high); }
 /* Address bar (owner, 2026-12-13): the original's address; a tap opens it */
 .reader__addr { flex: 1; min-width: 0; height: 38px; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 19px;
   background: var(--surface-container); color: var(--on-surface-variant); font-size: 14px; text-decoration: none; }
-.reader__addr svg { flex: none; }
+.reader__addr svg { flex: none; color: var(--on-surface); transform: translateY(1px); }   /* as tall as the lowercase letters, with their stroke */
 .reader__url { min-width: 0; font-size: 16px; font-weight: 500; color: var(--on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .reader__bar { flex: none; height: 2px; margin-top: -2px; position: relative; z-index: 1; background: var(--primary); transform-origin: 0 50%; opacity: 0; }   /* loading, articles.js startLoading */
 .reader__wait { margin: 0 0 22px; font-size: 14px; text-align: left; }
@@ -271,7 +271,8 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
    full player. Dark surfaces, a large cover and big controls, in the manner of a music app. */
 /* The passage being read turns violet, like the current line of a lyrics page: no box, nothing moves. */
 .screen--article .is-reading, .screen--article .is-reading * { color: #4F2FE0 !important; transition: color 0.3s ease; }
-.reader__speak { width: 36px; height: 36px; color: var(--primary); }
+.reader__speak { color: var(--primary); }
+.reader__head .icon-btn { flex: none; width: 40px; height: 40px; }   /* one on each side, the same size: the address stays in the middle */
 .device.is-listening #articles-scroll, .device.is-listening .saved-scroll, .device.is-listening .feed-scroll { padding-bottom: 76px; }
 .device.is-listening #article-scroll { padding-bottom: 84px; }
 .device.is-listening .reader__body { padding-bottom: 72px; }
