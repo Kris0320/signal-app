@@ -1731,6 +1731,270 @@
       "notes": []
     },
     {
+      "n": "D20261213-1",
+      "issue": "2026-12-13",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "cover": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg",
+      "title": "Introducing GPT‑6.3 Astra",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 2400 词",
+      "published": "2026-12-11",
+      "summary": [
+        {
+          "text": "文章介绍 OpenAI 的新旗舰模型 GPT-6.3 Astra，并给出它与另外几个模型在多项基准上的得分和每任务成本对比。",
+          "a": [
+            "our new flagship model for your hardest work"
+          ],
+          "t": []
+        },
+        {
+          "text": "新增的能力包括直接处理声音和视频，以及在 Codex 和 Responses API 中的持久模式，可以让模型对单个请求连续工作数小时。",
+          "a": [
+            "GPT‑6.3 Astra can process sound directly as tokens"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中还说明了 ChatGPT 付费档位的用量提高 3 倍、API 速度提高 25%，以及安全评估的做法。",
+          "a": [
+            "increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（发布方自己的模型介绍，含基准测试表和客户引语）",
+      "domains": [
+        "模型研究",
+        "AI 编程与智能体"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "宣布新旗舰模型，称它在编程、视觉设计和专业工作上设定新前沿，并附一张基准得分与每任务成本的对比表。{a:On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon}"
+        },
+        {
+          "h": "Software and hardware engineering",
+          "text": "讲前端设计偏好测试、代码迁移基准的得分，以及 AMD 和 Datadog 工程师的评价。{a:Across 855 website prompts}"
+        },
+        {
+          "h": "Physical engineering",
+          "text": "说明模型在机械、电气和仿真任务上的改进，如把 3D 模型转成 2D 工程图、布置电路板。{a:laying out complex circuit boards}"
+        },
+        {
+          "h": "Visual and audio intelligence",
+          "text": "说明模型把声音当作 token 直接处理，并用网球视频的例子展示它如何结合声音与动作还原球的三维轨迹。{a:process sound directly as tokens}"
+        },
+        {
+          "h": "Creating and communicating with video",
+          "text": "说明模型在创建和编辑视频与动画上的改进。{a:follow a storyboard more closely}"
+        },
+        {
+          "h": "Professional work",
+          "text": "说明模型在长项目、跨文档信息、投行与金融建模上的表现，并提到由它驱动的 Astra for Law。{a:It will also power Astra for Law}"
+        },
+        {
+          "h": "Persistent mode",
+          "text": "介绍持久模式，并给出数学研究问题和内核生成基准上的得分。{a:work independently for hours, sometimes for more than a day}"
+        },
+        {
+          "h": "Safety and alignment",
+          "text": "说明扩展了安全评估，并写明在 Preparedness Framework 下的等级。{a:Our safety checks review transcripts of audio and video uploads}"
+        }
+      ],
+      "tools": [
+        "GPT-6.3 Astra",
+        "GPT-6.2 Astra",
+        "Codex",
+        "Responses API",
+        "Astra for Law",
+        "Claude Opus 5.5",
+        "Claude Fable 5.2",
+        "Gemini 4 Neon"
+      ],
+      "terms": [
+        {
+          "term": "基准",
+          "explain": "用一组固定题目给模型打分的测试，方便比较不同模型。"
+        },
+        {
+          "term": "token",
+          "explain": "模型处理文字、图像或声音时使用的最小单位。"
+        },
+        {
+          "term": "Responses API",
+          "explain": "开发者用代码调用 OpenAI 模型的接口之一。"
+        },
+        {
+          "term": "持久模式",
+          "explain": "让模型在一次请求上花更长时间反复尝试和改进的运行方式。"
+        },
+        {
+          "term": "内核",
+          "explain": "在芯片上直接运行的底层计算程序，写得好坏决定速度。"
+        },
+        {
+          "term": "代码迁移",
+          "explain": "把一个程序改写成另一种编程语言或平台，功能保持不变。"
+        }
+      ],
+      "content": [
+        "文中说，在 Terminal-Bench 4.1 上 GPT-6.3 Astra 的得分高于 Gemini 4 Neon 和 Claude Fable 5.2，每任务成本是 Fable 的十分之一。{a:at one-tenth of Fable’s cost per task}（开头）",
+        "文中的表格里，Terminal-Bench 4.1 一栏 GPT-6.3 Astra 为 67.3%、每任务 $4.40，Claude Fable 5.2 为 65.8%、$49.98。{a:Terminal-Bench 4.1}（开头）",
+        "文中说，在 API 里标准和快速两种模式的服务速度提高 25%，是目前最快的前沿模型。{a:increasing the speeds at which we serve both standard and fast modes by 25%}（开头）",
+        "文中说，在 855 个网站提示上，评审者在接近五分之四的对比中更喜欢 GPT-6.3 Astra 做的网站，对比对象是 GPT-6.2 Astra。{a:in nearly four out of five comparisons}（Software and hardware engineering）",
+        "文中说，GPT-6.3 Astra 在 Vals AI Code Migration 基准上得到 89.6%，该基准衡量模型把程序改写成另一种语言而不改变其行为的能力。{a:sets a new high of 89.6% on the Vals AI Code Migration}（Software and hardware engineering）",
+        "文中说，此前的模型靠转写语音或提取视频帧来分析录音，而 GPT-6.3 Astra 可以把声音直接当作 token 处理。{a:much as it does text and images}（Visual and audio intelligence）",
+        "文中说，模型可以把视频帧一起编码，比逐帧处理用的 token 更少，并能决定对一小段视频用更高帧率重看。{a:uses fewer tokens than processing each frame individually}（Visual and audio intelligence）",
+        "文中说，Fin 的发音测试里，模型的音频感知在 215 个片段中有 204 个与人的判断一致。{a:matched human judgments on 204 of 215 clips}（Visual and audio intelligence）",
+        "文中说，持久模式让模型在单个请求上花比通常更多的时间，可以独立工作数小时。{a:Persistent mode gives Astra more time to work on a single request}（Persistent mode）",
+        "文中说，给每个问题最长 24 小时时，持久模式在一组困难数学研究问题上得分 78.5%，最高努力档为 67.3%。{a:scored 78.5% on a set of difficult mathematical research problems}（Persistent mode）",
+        "文中说，在 KernelGen 1P 基准上持久模式得分 76.5%，最高努力档为 60.8%。{a:it scored 76.5%, up from 60.8% at max effort}（Persistent mode）",
+        "文中说，安全检查会审查音频和视频上传的转写文本以及选出的视频帧，针对生物和网络安全风险。{a:selected video frames for biological and cyber-specific risks}（Safety and alignment）"
+      ],
+      "quotes": [
+        "「And for the first time, Astra can perceive motion and sound directly.」（中文：而且这是第一次，Astra 可以直接感知动作和声音。）{a:Astra can perceive motion and sound directly}",
+        "「It can work independently for hours, sometimes for more than a day, questioning its assumptions and using what it learns from each attempt to improve the next.」（中文：它可以独立工作数小时，有时超过一天，质疑自己的假设，并用每次尝试学到的东西改进下一次。）{a:questioning its assumptions and using what it learns from each attempt}"
+      ],
+      "promotion": [
+        {
+          "text": "页面上有「Try GPT‑6.3 Astra」的入口，并说明 ChatGPT Plus、Pro 和 Business 用户的用量提高 3 倍。{a:Try GPT‑6.3 Astra}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "这是发布方介绍自家模型的文章，基准成绩来自文中表格；文中给出部分基准的外部链接，但没有给出内部评测（如 Data Science (internal)）的方法。"
+        ]
+      },
+      "audience": [
+        "想了解 OpenAI 新模型能力和对比数据的读者；读基准表需要一点对编程智能体和模型评测的了解。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261213-2",
+      "issue": "2026-12-13",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://www.interconnects.ai/p/advice-for-new-people-in-ml",
+      "cover": "https://substackcdn.com/image/fetch/$s_!KqKB!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7a5fb258-1c3e-401e-a072-5353219cb9c5_3182x1790.png",
+      "title": "Advice for new people in ML",
+      "publisher": "Interconnects (Nathan Lambert)",
+      "platform": "Substack",
+      "length": "约 2200 词",
+      "published": "2026-12-11",
+      "summary": [
+        {
+          "text": "作者为 NeurIPS 2026 的 New in ML 工作坊写下给机器学习新人的建议，核心是公开地做事、让自己被看到。",
+          "a": [
+            "revolves around building in public"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章列出一组具体做法，如在窄领域深入学习、写有价值的冷邮件、做开源贡献，并说明这些建议因人而异，不一定适用于所有人。",
+          "a": [
+            "The best emails give something to the recipient"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者还写了他招人时看重的四条标准，并讨论 AI 智能体如何改变获得关注的方式。",
+          "a": [
+            "AI agents are changing the calculus of getting noticed"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（作者为 NeurIPS 2026 新手工作坊写的职业建议）",
+      "domains": [
+        "商业与行业"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明文章来自 NeurIPS 2026 新手工作坊的邀请，并提到他向一些导师型人物征集了建议。{a:New in ML workshop at NeurIPS 2026}"
+        },
+        {
+          "h": "中段·关于建议的提醒",
+          "text": "提醒新人容易过度相信前辈，说明建议因人而异，作者自己也不清楚成功的真正原因。{a:people are very bad at actually knowing what caused their success}"
+        },
+        {
+          "h": "中段·被看见的难点",
+          "text": "说明这套做法的瓶颈在于人的因素，以及 AI 让冷邮件更难、但让好作品更容易被看到。{a:AI agents are changing the calculus of getting noticed}"
+        },
+        {
+          "h": "中段·成长建议清单",
+          "text": "列出八条建议，包括窄领域学习、找同伴、写冷邮件、公开地做事和重视传播。{a:Build in public.}"
+        },
+        {
+          "h": "结尾·AI 带来的变化与招人标准",
+          "text": "总结 LLM 带来的几点变化，并列出作者喜欢雇用的人的四个特点。{a:Never sends slop to someone.}"
+        }
+      ],
+      "tools": [
+        "Pangram",
+        "X"
+      ],
+      "terms": [
+        {
+          "term": "NeurIPS",
+          "explain": "机器学习领域最大的学术会议之一。"
+        },
+        {
+          "term": "开源",
+          "explain": "把代码公开，让别人可以使用和贡献。"
+        },
+        {
+          "term": "冷邮件",
+          "explain": "写给不认识的人的第一封邮件。"
+        }
+      ],
+      "content": [
+        "文中说，作者受邀在 NeurIPS 2026 的 New in ML 工作坊演讲，该工作坊面向第一次参加机器学习会议的人。{a:attending their first ML conference}（开头）",
+        "文中说，作者向一批做导师工作的人征集了建议，并做了一个建议页面。{a:crowdsourced advice from a set of people}（开头）",
+        "文中说，作者平时每周收到数百封邮件，其中高质量的人写邮件大约每周 1 封，他每封都回。{a:I always reply.}（被看见的难点）",
+        "文中说，作者属于把被标为 AI 生成的邮件全部丢掉的那一类，用的工具是 Pangram。{a:throw out everything tagged as AI via Pangram}（被看见的难点）",
+        "文中说，一名博士生发布的关于权重空间编程的博客文章在 X 上获得了 1000 万次浏览。{a:getting 10 million views on X}（被看见的难点）",
+        "文中说，开源贡献能让人接触到相关的人，但不是捷径，第一次有意义的贡献需要很长时间。{a:they are not a cheat code}（成长建议清单）",
+        "文中说，冷邮件开始见效或代码开始被合并之后，仍可能需要 6 到 12 个月才能被注意到并得到机会。{a:it may still take 6-12 months to get noticed}（成长建议清单）",
+        "文中说，作者建议博士生大约在第二年末开始建立自己的线上品牌。{a:around the end of their second year}（成长建议清单）",
+        "文中说，作者招人时看重四点：从不发敷衍的东西、在自己领域是出色的沟通者、完全了解自己的实验栈、很少满足于「够好」。{a:Rarely settles for good enough.}（结尾）"
+      ],
+      "quotes": [
+        "「Good work doesn’t give you the right to being noticed, but it gives you drastically better odds.」（中文：好的工作不会让你有权被看到，但会大大提高你的机会。）{a:Good work doesn’t give you the right to being noticed}",
+        "「The goal isn’t to copy me, but to find your own playbook.」（中文：目标不是复制我，而是找到你自己的做法。）{a:The goal isn’t to copy me, but to find your own playbook}"
+      ],
+      "promotion": [
+        {
+          "text": "文中请读者订阅作者的 YouTube 频道。{a:please subscribe!}",
+          "kind": "promo"
+        },
+        {
+          "text": "页面上有订阅 Interconnects 的邀请，称其为读者支持的出版物。{a:reader-supported publication}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "这是作者基于自己经历的个人建议，没有引用数据来源。"
+        ]
+      },
+      "audience": [
+        "刚进入机器学习研究或相关工作的新人，或想了解这个行业如何招人的读者；不需要技术背景。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261212-1",
       "issue": "2026-12-12",
       "kind": "article",
