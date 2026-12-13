@@ -3,13 +3,12 @@
 // aid, not something Signal publishes: made on request, marked as AI translation, never stored on the server.
 //
 // The page never sends text. It names an article and passages, and the server rebuilds them as the reading drawer
-// shows them (published cards: the opening for visitors, the whole text with a read key; pasted articles: the whole
-// text, in reader mode), so this cannot be used to translate arbitrary text. A daily limit per address.
+// shows them (the whole text; the opening where readsAll in lib/article.js says so), so this cannot be used to translate arbitrary text. A daily limit per address.
 //
 // GET /api/translate?url=<article>&k=<first passage>&n=<how many, up to 4>[&own=1]   optional header X-Signal-Key
 // -> { k, t: [Chinese, ...] }
 
-import { readable, access, extract, excerpt, originalPassages, publicUrl, dailyLimit, ZHIPU_MODELS, zhipuThinks } from "../lib/article.js";
+import { readable, access, readsAll, extract, excerpt, originalPassages, publicUrl, dailyLimit, ZHIPU_MODELS, zhipuThinks } from "../lib/article.js";
 
 const send = (res, status, body) => {
   res.statusCode = status;
@@ -60,7 +59,7 @@ export default async function handler(req, res) {
   const url = q.get("url") || "", k = Number(q.get("k")), n = Math.min(4, Math.max(1, Number(q.get("n")) || 1));
   if (!Number.isInteger(k) || k < 0) return send(res, 400, { error: "bad passage" });
   let full;
-  if (readable(url)) full = access(req.headers["x-signal-key"]) === "full";
+  if (readable(url)) full = readsAll(url, req.headers["x-signal-key"]);
   else {
     if (q.get("own") !== "1" || !(await publicUrl(url))) return send(res, 404, { error: "not an article" });
     full = true;   // a pasted article, read in reader mode

@@ -1322,8 +1322,9 @@
   // Reading drawer (owner's decision, 2026-12-02)
   // ----------------------------------------------------------
   // A blog post or article opens in a bottom drawer instead of leaving Signal. The body is fetched live by
-  // api/fulltext.js and never stored. Visitors get the opening (about 500 words) and a link to continue on the
-  // original site; a key (the owner's, or a guest key with an end date for interviewers) gets the whole text.
+  // api/fulltext.js and never stored. Everyone gets the whole text (owner, 2026-12-13), under the original's address. The server
+  // can go back to the opening for visitors (lib/article.js readsAll); then a key (the owner's, or a guest key with an
+  // end date for interviewers) gets the whole text. The key also opens the owner's own parts (稍后看, 审核).
   // A key is saved once per device by opening the site with #readkey=<key>; #readkey=off removes it.
   const KEY_STORE = "signal.readkey.v1";
   const readKey = () => { try { return localStorage.getItem(KEY_STORE) || ""; } catch { return ""; } };
@@ -1351,7 +1352,7 @@
       toast(k.trim() ? "已开启全文阅读" : "已关闭全文阅读");
     });
   }
-  // Everyone reads in the drawer: visitors get the opening (about 500 words), a key gets the whole text.
+  // Everyone reads in the drawer.
   function canRead(a) { return !!a.url && (a.format === "blog" || a.format === "article"); }   // pasted ones too (reader mode)
 
   const fetched = new Map();  // url → body, for this visit only
@@ -1364,24 +1365,28 @@
         <div class="reader__grab">
           <div class="drawer__handle"></div>
           <div class="reader__head">
-            <span class="reader__site"></span>
+            <a class="reader__addr" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h8"/></svg>
+              <span class="reader__url"><b></b><span></span></span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
             <button class="icon-btn reader__speak" data-reader-speak aria-label="朗读原文"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
-            <a class="reader__orig" target="_blank" rel="noopener">原网站打开</a>
             <button class="icon-btn" data-reader-close aria-label="关闭">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
           </div>
         </div>
+        <div class="reader__bar" aria-hidden="true"></div>
         <div class="reader__body">
-          <div class="reader__state"></div>
+          <div class="reader__state" role="status"></div>
           <div class="reader__doc hidden"></div>
         </div>
       </div>`);
     reader = {
       box: detail.querySelector("[data-reader-sheet]"),
       back: detail.querySelector("[data-reader-backdrop]"),
-      site: detail.querySelector(".reader__site"),
-      orig: detail.querySelector(".reader__orig"),
+      addr: detail.querySelector(".reader__addr"),
+      bar: detail.querySelector(".reader__bar"),
       state: detail.querySelector(".reader__state"),
       doc: detail.querySelector(".reader__doc"),
       scroll: detail.querySelector(".reader__body"),
@@ -1503,6 +1508,7 @@
     .miss { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #EFEDF1; font-size: 14px; line-height: 1.6; color: #46464F; }
     .more { position: relative; margin: -150px 0 0; padding: 160px 0 8px; text-align: center;
             background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 130px); }
+    .more.more--end { margin: 28px 0 0; padding: 0 0 8px; background: none; }   /* the whole text: no fade */
     .more__tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #EFEAFF; color: #6A3DFF; font-size: 12px; font-weight: 600; }
     .more__title { margin: 12px 0 4px; font-size: 20px; font-weight: 700; color: #111114; }
     .more__sub { max-width: 30em; margin: 0 auto 18px; font-size: 14px; line-height: 1.6; color: #6B6B73; }
@@ -1513,7 +1519,7 @@
     const src = new DOMParser().parseFromString(body.html, "text/html").body;  // inert: nothing loads or runs
     const doc = document.createElement("div");
     doc.className = "doc";
-    doc.innerHTML = `<p class="note">${body.access === "full" ? "全文" : "节选"}由 Signal 打开时临时获取，以原网站为准。</p>
+    doc.innerHTML = `<p class="note">阅读模式 · ${body.access === "full" ? "全文" : "节选"}由 Signal 打开时临时获取，以原网站为准。</p>
       <div class="miss" hidden></div>
       <h1>${esc(body.title || a.title)}</h1>${body.byline ? `<p class="by">${esc(body.byline)}</p>` : ""}`;
     dropRepeatedTitle(src, body.title || a.title);
@@ -1522,8 +1528,9 @@
     const EXT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M7 17L17 7M9 7h8v8"/></svg>';
     if (body.access !== "full") doc.insertAdjacentHTML("beforeend", `<div class="more"><span class="more__tag">开头部分</span>
       <p class="more__title">后面还有${a.length ? `（全文${esc(a.length.replace(/^约?\s*/, "约 "))}）` : ""}</p>
-      <p class="more__sub">Signal 是开发者自用的阅读工具，自己使用时可以读完全文。作为公开演示，访客只能看到开头这部分，完整内容请到原网站阅读。</p>
+      <p class="more__sub">这篇在 Signal 里只显示开头部分，完整内容请到原网站阅读。</p>
       <a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">继续在原网站阅读${EXT}</a></div>`);
+    else doc.insertAdjacentHTML("beforeend", `<div class="more more--end"><a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">在原网站打开${EXT}</a></div>`);
     r.root.innerHTML = `<style>${READER_CSS}</style>`;
     r.root.append(doc);
     r.shown = { a, access: body.access };
@@ -1571,8 +1578,8 @@
       // that changed (2026-12-03: a guest key went missing from Vercel and every guest device lost its key).
       if (key && json.key === "expired") {
         try { localStorage.removeItem(KEY_STORE); } catch {}
-        toast("阅读链接已过期，现在显示开头部分");
-      } else if (key && json.key === "bad") toast("阅读钥匙没有被认出，现在显示开头部分");
+        if (json.access !== "full") toast("阅读链接已过期，现在显示开头部分");
+      } else if (key && json.key === "bad" && json.access !== "full") toast("阅读钥匙没有被认出，现在显示开头部分");
       if (!res.ok) {
         const why = { "source unreachable": "原网站连不上", "no readable body": "页面里没有能读的正文", "not a published article": "这篇不在卡片里", "not configured": "服务器还没设置阅读钥匙", "today's reading limit": "今天读得有点多，明天再来" }[json.error]
           || (/^source answered (\d+)/.test(json.error || "") ? `原网站返回 ${json.error.match(/\d+/)[0]}` : `错误 ${res.status}`);
@@ -1585,21 +1592,54 @@
     }
   }
 
+  // While the original is fetched (owner, 2026-12-13: a blank wait, then the text flashed in): a thin bar under the
+  // address runs ahead and slows down, as in WeChat's browser, over grey lines where the text will be; the text then
+  // fades in. The server reports no progress, so the bar is a sign of waiting, not a measure. Returns how to end it.
+  let endLoading = () => {};
+  function startLoading(host) {
+    const r = reader, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    endLoading();
+    r.state.innerHTML = `<p class="reader__wait">正在打开 ${esc(host)}…</p><div class="reader__skel" aria-hidden="true">${[72, 46, 0, 100, 94, 98, 61, 0, 97, 100, 88, 34].map(w => `<b style="width:${w}%"></b>`).join("")}</div>`;
+    const slow = setTimeout(() => { const p = r.state.querySelector(".reader__wait"); if (p) p.textContent = "原网站有点慢，还在等它…"; }, 5000);
+    r.bar.getAnimations().forEach(x => x.cancel());
+    r.bar.style.opacity = 1;
+    const run = r.bar.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(0.9)" }], { duration: still ? 1 : 10000, easing: "cubic-bezier(0.05, 0.75, 0.2, 1)", fill: "forwards" });
+    endLoading = () => {
+      endLoading = () => {};
+      clearTimeout(slow);
+      const at = getComputedStyle(r.bar).transform;
+      run.cancel();
+      r.bar.style.opacity = 0;
+      r.bar.animate([{ transform: at, opacity: 1 }, { transform: "scaleX(1)", opacity: 1, offset: 0.6 }, { transform: "scaleX(1)", opacity: 0 }], { duration: still ? 1 : 350, easing: "ease-out" });
+    };
+  }
+
+  let opening = 0;
   async function openReader(a, phrase) {
     const r = readerEl();
     if (r.shown?.a === a && !r.box.classList.contains("hidden")) { showPassage(phrase); return; }
-    r.site.textContent = a.publisher || a.platform || "";
-    r.orig.href = a.url;
+    // Address bar (owner, 2026-12-13): where the text comes from; a tap opens the original page. The lines icon and the
+    // note under it say this is Signal's reader view, not the site itself, so no padlock.
+    const u = new URL(a.url);
+    r.addr.href = a.url;
+    r.addr.setAttribute("aria-label", `原网址 ${u.hostname}，点开原网站`);
+    r.addr.querySelector("b").textContent = u.hostname.replace(/^www\./, "");
+    r.addr.querySelector(".reader__url span").textContent = u.pathname.replace(/\/$/, "");
     r.doc.classList.add("hidden");
     r.state.classList.remove("hidden");
-    r.state.textContent = "正在获取原文…";
+    const turn = ++opening;
+    r.scroll.scrollTop = 0;
+    startLoading(u.hostname.replace(/^www\./, ""));
     requestAnimationFrame(() => { r.box.classList.remove("hidden"); setReaderHeight(readerH, false); });
     const { body, error } = await getBody(a);
-    if (error) { r.state.textContent = `${error}。可以点右上角去原网站看。`; return; }
+    if (turn !== opening) return;   // another original was opened while this one loaded
+    endLoading();
+    if (error) { r.state.textContent = `${error}。可以点上面的网址去原网站看。`; return; }
     if (current !== a && current !== a.parent) return;  // the reader moved on while this loaded (a.parent: a topic's source)
     renderDoc(a, body);
     r.state.classList.add("hidden");
     r.doc.classList.remove("hidden");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) r.doc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
     showPassage(phrase);
     window.SignalPlayer?.rebind();
   }
