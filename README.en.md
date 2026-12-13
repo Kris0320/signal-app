@@ -44,7 +44,9 @@ Posts (X), long-form articles and podcasts; two or three new cards every morning
 
 ### 2. Read the original side by side
 
-Tap any "原文↗" and the original opens in a drawer at the bottom, scrolled to that passage and highlighted, without leaving Signal (the same for each article source of a topic card). The drawer stays at any height: the Chinese guide above, the English original below. The original's address sits at the top of the drawer, and a tap opens the site itself; the text is fetched live when opened and never stored.
+Tap any "原文↗" and the original opens in a drawer at the bottom, scrolled to that passage and highlighted, without leaving Signal (the same for each article source of a topic card). The drawer stays at any height: the Chinese guide above, the English original below. The original's address sits at the top of the drawer, and a tap opens the site itself; the text is fetched live when opened and never stored. With 译 in the top bar, each passage gets a Chinese line under it (AI translation).
+
+To follow up on something in the guide, long-press a section of it: that section and its sources are copied, ready to paste into your own AI with a question.
 
 <img src="assets/screenshots/board-reader.en.jpg" width="100%" alt="At the quoted passage, highlighted; Half height: guide and original side by side; End of the excerpt: continue on the original site">
 
@@ -142,7 +144,7 @@ Each step started from a real problem met in use. The full record is in [docs/de
 | Dec 6 | [Topic cards](#f1); [稍后看 (for later) and a Chrome extension](#f5) | Sources disagree; good articles pile up in browser windows | [Four days of feedback](docs/design/2026-12-07-owner-feedback.md) · [sync plan](docs/plan-save-sync.md) |
 | Dec 7 | [Videos · 最新 and Gemini video guides](#f4); English guides on request; [settings in 我的](#f7) | Breakfast still started on YouTube; a demo for English readers | [Which AI models](#which-ai-models-and-why) |
 | Dec 11 | [Term explanations and a domain filter](#f1) | Jargon is the second barrier in English AI content; more cards need sorting by interest | [Dec 11 feedback](docs/design/2026-12-11-owner-feedback.md) |
-| Dec 13 | [The whole original for everyone](#f2), under its own address; every quote rechecked, missing text restored | WeChat opens an article in full at a tap; one quote "could not be found" in the text | [Dec 13 feedback](docs/design/2026-12-13-owner-feedback.md) |
+| Dec 13 | [The whole original for everyone](#f2), under its own address; every quote rechecked, missing text restored; 译 in the drawer too; long-press a section to ask your own AI | WeChat opens an article in full at a tap; one quote "could not be found" in the text | [Dec 13 feedback](docs/design/2026-12-13-owner-feedback.md) |
 
 **Next**
 

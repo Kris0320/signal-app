@@ -249,6 +249,16 @@
    promotion behind the tag at the top. */
 .screen--article .vp__sections > li { margin: 14px 0; }
 .screen--article .vp__sections > li > p { margin: 2px 0 0; }
+/* 问 AI: a long press on a section opens the menu; the button itself only shows under a mouse or keyboard focus. */
+.ask-hint { float: right; font-size: 12.5px; font-weight: 400; color: var(--outline); }
+.ask-ai { float: right; margin: 1px 0 0 12px; padding: 2px 10px; border: 0; border-radius: 999px; background: var(--surface-container); color: var(--primary); font: inherit; font-size: 12.5px; font-weight: 500; line-height: 1.6; cursor: pointer; opacity: 0; transition: opacity 0.15s ease; }
+.vp__sections > li:hover > .ask-ai, .ask-ai:focus-visible { opacity: 1; }
+@media (hover: none) {
+  .ask-ai:not(:focus-visible) { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .vp__sections > li[data-section] { position: relative; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+}
+html.is-holding, html.is-holding * { -webkit-user-select: none !important; user-select: none !important; }
+@media (hover: hover) { .ask-hint { display: none; } }
 .screen--article .vp__facts { margin: 6px 0 0; padding-left: 16px; font-size: 15px; color: var(--on-surface-variant); }
 .screen--article .vp__facts li { margin: 4px 0; list-style: disc; }
 .screen--article .vp__prov { margin: 16px 0 0; font-size: 14px; }
@@ -272,7 +282,15 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 /* The passage being read turns violet, like the current line of a lyrics page: no box, nothing moves. */
 .screen--article .is-reading, .screen--article .is-reading * { color: #4F2FE0 !important; transition: color 0.3s ease; }
 .reader__speak { color: var(--primary); }
-.reader__head .icon-btn { flex: none; width: 40px; height: 40px; }   /* one on each side, the same size: the address stays in the middle */
+.reader__head .icon-btn { flex: none; width: 40px; height: 40px; }
+/* 译 sits with the other reading aid on the left; as much room is left before ✕, so the address stays in the middle */
+.reader__tr span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 17px; font-weight: 500; line-height: 1; color: var(--primary); }
+.reader__head .reader__tr, .reader__head .reader__tr:hover, .reader__head .reader__tr:active { background: none; }
+.reader__tr.is-on span { background: var(--primary); color: #fff; }
+.reader__tr:not(.hidden) ~ [data-reader-close] { margin-left: 46px; }
+.reader__hint { position: absolute; z-index: 2; top: 66px; left: 14px; padding: 9px 14px; border: 0; border-radius: 12px; background: #1F1A2E; color: #fff; font: inherit; font-size: 14px; box-shadow: 0 8px 24px rgba(20, 20, 30, 0.22); cursor: pointer; }
+.reader__hint.hidden { display: none; }
+.reader__hint::before { content: ""; position: absolute; top: -5px; left: 56px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); }
 .device.is-listening #articles-scroll, .device.is-listening .saved-scroll, .device.is-listening .feed-scroll { padding-bottom: 76px; }
 .device.is-listening #article-scroll { padding-bottom: 84px; }
 .device.is-listening .reader__body { padding-bottom: 72px; }
