@@ -1366,9 +1366,8 @@
           <div class="drawer__handle"></div>
           <div class="reader__head">
             <a class="reader__addr" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h8"/></svg>
-              <span class="reader__url"><b></b><span></span></span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              <span class="reader__url"></span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </a>
             <button class="icon-btn reader__speak" data-reader-speak aria-label="朗读原文"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
             <button class="icon-btn" data-reader-close aria-label="关闭">
@@ -1621,13 +1620,13 @@
   async function openReader(a, phrase) {
     const r = readerEl();
     if (r.shown?.a === a && !r.box.classList.contains("hidden")) { showPassage(phrase); return; }
-    // Address bar (owner, 2026-12-13): where the text comes from; a tap opens the original page. The lines icon and the
-    // note under it say this is Signal's reader view, not the site itself, so no padlock.
+    // Address bar (owner, 2026-12-13): where the text comes from; a tap opens the original page. Only the domain,
+    // as phone browsers show it (owner, the same day: an icon in front looked like a button, the path said nothing).
+    // The note under it says this is a reader view, not the site itself, so no padlock.
     const u = new URL(a.url);
     r.addr.href = a.url;
     r.addr.setAttribute("aria-label", `原网址 ${u.hostname}，点开原网站`);
-    r.addr.querySelector("b").textContent = u.hostname.replace(/^www\./, "");
-    r.addr.querySelector(".reader__url span").textContent = u.pathname.replace(/\/$/, "");
+    r.addr.querySelector(".reader__url").textContent = u.hostname.replace(/^www\./, "");
     r.doc.classList.add("hidden");
     r.state.classList.remove("hidden");
     const turn = ++opening;
