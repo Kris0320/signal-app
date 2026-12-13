@@ -1469,7 +1469,9 @@
     if (n.nodeType !== 1 || DROP.has(n.tagName)) return null;
     const kids = [...n.childNodes].map(c => cleanNode(c, base)).filter(Boolean);
     if (!KEEP.has(n.tagName)) { const f = document.createDocumentFragment(); f.append(...kids); return f; }
-    const el = document.createElement(n.tagName.toLowerCase());
+    // A whole paragraph set as a small heading (Substack's lead text) reads as a paragraph.
+    const lead = /^H[56]$/.test(n.tagName) && n.textContent.trim().length > 120;
+    const el = document.createElement(lead ? "p" : n.tagName.toLowerCase());
     for (const name of ATTRS[n.tagName] || []) {
       let v = n.getAttribute(name);
       if (v == null) continue;
@@ -1491,7 +1493,8 @@
     .note { font-size: 12px; color: #76767F; margin: 0 0 12px; }
     h1 { font-size: 24px; line-height: 1.35; margin: 0 0 6px; }
     .by { font-size: 14px; color: #46464F; margin: 0 0 20px; }
-    h2, h3, h4 { line-height: 1.4; margin: 1.6em 0 0.5em; }
+    h2, h3, h4, h5, h6 { line-height: 1.4; margin: 1.6em 0 0.5em; }
+    h5, h6 { font-size: 1em; }
     img, figure { max-width: 100%; height: auto; }
     /* a hairline around content pictures, so a white one keeps its edge on the white page (owner, 2026-12-06);
        not on small inline icons */
@@ -1547,7 +1550,7 @@
     miss.hidden = true;
     if (!phrase) { r.scroll.scrollTop = 0; return; }
     const want = normText(phrase);
-    const hits = [...doc.querySelectorAll("p, li, h2, h3, h4, blockquote, figcaption, td, pre")]
+    const hits = [...doc.querySelectorAll("p, li, h1, h2, h3, h4, h5, h6, blockquote, figcaption, td, pre")]
       .filter(el => !el.closest(".note, .miss, .more") && normText(el.textContent).includes(want));
     const el = hits.sort((x, y) => x.textContent.length - y.textContent.length)[0];  // the tightest block
     if (el) {
@@ -1683,7 +1686,7 @@
     else (a.content || []).filter(e => typeof e === "string").forEach(e => out.push({ text: strip(e) }));
     return out.filter(p => p.text);
   }
-  const BLOCKS = "h1, h2, h3, h4, p, li:not(:has(p)), blockquote:not(:has(p)), figcaption";
+  const BLOCKS = "h1, h2, h3, h4, h5, h6, p, li:not(:has(p)), blockquote:not(:has(p)), figcaption";
   const blocksOf = root => [...root.querySelectorAll(BLOCKS)].filter(el => !el.closest(".note, .miss, .more") && !el.classList.contains("by") && el.textContent.trim());
   function originalPassages(a, body) {
     const doc = new DOMParser().parseFromString(body.html, "text/html").body;
