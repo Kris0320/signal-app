@@ -1376,8 +1376,9 @@
             </button>
           </div>
         </div>
+        <div class="reader__bar" aria-hidden="true"></div>
         <div class="reader__body">
-          <div class="reader__state"></div>
+          <div class="reader__state" role="status"></div>
           <div class="reader__doc hidden"></div>
         </div>
       </div>`);
@@ -1385,6 +1386,7 @@
       box: detail.querySelector("[data-reader-sheet]"),
       back: detail.querySelector("[data-reader-backdrop]"),
       addr: detail.querySelector(".reader__addr"),
+      bar: detail.querySelector(".reader__bar"),
       state: detail.querySelector(".reader__state"),
       doc: detail.querySelector(".reader__doc"),
       scroll: detail.querySelector(".reader__body"),
@@ -1590,6 +1592,29 @@
     }
   }
 
+  // While the original is fetched (owner, 2026-12-13: a blank wait, then the text flashed in): a thin bar under the
+  // address runs ahead and slows down, as in WeChat's browser, over grey lines where the text will be; the text then
+  // fades in. The server reports no progress, so the bar is a sign of waiting, not a measure. Returns how to end it.
+  let endLoading = () => {};
+  function startLoading(host) {
+    const r = reader, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    endLoading();
+    r.state.innerHTML = `<p class="reader__wait">正在打开 ${esc(host)}…</p><div class="reader__skel" aria-hidden="true">${[72, 46, 0, 100, 94, 98, 61, 0, 97, 100, 88, 34].map(w => `<b style="width:${w}%"></b>`).join("")}</div>`;
+    const slow = setTimeout(() => { const p = r.state.querySelector(".reader__wait"); if (p) p.textContent = "原网站有点慢，还在等它…"; }, 5000);
+    r.bar.getAnimations().forEach(x => x.cancel());
+    r.bar.style.opacity = 1;
+    const run = r.bar.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(0.9)" }], { duration: still ? 1 : 10000, easing: "cubic-bezier(0.05, 0.75, 0.2, 1)", fill: "forwards" });
+    endLoading = () => {
+      endLoading = () => {};
+      clearTimeout(slow);
+      const at = getComputedStyle(r.bar).transform;
+      run.cancel();
+      r.bar.style.opacity = 0;
+      r.bar.animate([{ transform: at, opacity: 1 }, { transform: "scaleX(1)", opacity: 1, offset: 0.6 }, { transform: "scaleX(1)", opacity: 0 }], { duration: still ? 1 : 350, easing: "ease-out" });
+    };
+  }
+
+  let opening = 0;
   async function openReader(a, phrase) {
     const r = readerEl();
     if (r.shown?.a === a && !r.box.classList.contains("hidden")) { showPassage(phrase); return; }
@@ -1602,14 +1627,19 @@
     r.addr.querySelector(".reader__url span").textContent = u.pathname.replace(/\/$/, "");
     r.doc.classList.add("hidden");
     r.state.classList.remove("hidden");
-    r.state.textContent = "正在获取原文…";
+    const turn = ++opening;
+    r.scroll.scrollTop = 0;
+    startLoading(u.hostname.replace(/^www\./, ""));
     requestAnimationFrame(() => { r.box.classList.remove("hidden"); setReaderHeight(readerH, false); });
     const { body, error } = await getBody(a);
+    if (turn !== opening) return;   // another original was opened while this one loaded
+    endLoading();
     if (error) { r.state.textContent = `${error}。可以点上面的网址去原网站看。`; return; }
     if (current !== a && current !== a.parent) return;  // the reader moved on while this loaded (a.parent: a topic's source)
     renderDoc(a, body);
     r.state.classList.add("hidden");
     r.doc.classList.remove("hidden");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) r.doc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
     showPassage(phrase);
     window.SignalPlayer?.rebind();
   }
