@@ -34,6 +34,7 @@ async function passagesOf(url, full) {
 
 const PROMPT = `把下面编号的英文段落逐段翻译成简体中文，供读者对照原文阅读。
 要求：忠实、通顺，不增不减；人名、产品名、模型名、代码和网址保留原文；每段单独翻译，不合并、不拆分。
+固定译法：token 译为"词元"，不译"代币"或"令牌"（加密货币和登录凭证除外）；agent 译为"智能体"；swarm 译为"智能体群"；benchmark 译为"基准测试"；open weights 译为"开放权重"。
 只输出一个 JSON 对象，不要任何别的文字。对象只有一个键 "t"，它的值是一个字符串数组：数组的第 i 个元素是第 i 段英文的中文翻译全文。数组长度和段落数相同，顺序一致。
 
 示例：输入
@@ -65,6 +66,10 @@ function productsIn(card, text) {
 }
 const missing = (wanted, zh) => wanted.filter(w => !plain(zh).includes(plain(w)));
 const putBack = (wanted, zh) => missing(wanted, zh).reduce((t, w) => (RENDERED[w] ? t.replace(RENDERED[w], w) : t), zh);
+
+// token in an article about AI is 词元, as in our own guides; the free models often write 代币 whatever they are told.
+const isCoin = p => /crypto|blockchain|bitcoin|ethereum|\bcoins?\b|\bNFT/i.test(p);
+const terms = (p, zh) => (/\btokens?\b/i.test(p) && !isCoin(p) ? zh.replace(/代币/g, "词元") : zh);
 
 const firstJson = t => {
   const s = String(t || "");
@@ -127,7 +132,7 @@ export default async function handler(req, res) {
       // has (owner, 2026-12-03: a title came back as an unrelated sentence); names are kept in English.
       const real = Array.isArray(t) && t.length === chunk.length && t.every((x, i) => typeof x === "string" && x && !/^第\s*\d+\s*段(译文)?$/.test(x) && keepsNames(chunk[i], x));
       if (real) {
-        const fixed = t.map((x, i) => putBack(wanted[i], x)), lost = fixed.reduce((sum, x, i) => sum + missing(wanted[i], x).length, 0);
+        const fixed = t.map((x, i) => terms(chunk[i], putBack(wanted[i], x))), lost = fixed.reduce((sum, x, i) => sum + missing(wanted[i], x).length, 0);
         const second = !!best;
         if (!best || lost < best.lost) best = { t: fixed, model, lost };
         if (!best.lost || second) return done();

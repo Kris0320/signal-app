@@ -1056,6 +1056,7 @@
     $("#article-evidence").innerHTML = a.saved ? savedBlock(a) : window.SignalEvidence ? window.SignalEvidence.evidenceHtml(a) : "";
     window.SignalTerms?.hide(detail);
     window.SignalTerms?.mark([$("#article-summary"), $("#article-evidence")], a.terms);
+    addAskButtons(a);
     if (a.saved && a.state === "pending") showGuideProgress(a.url, guideStarted.get(a.url) || Date.now());
     const open = $("#article-open");
     closeReader(true);
@@ -1083,6 +1084,95 @@
     // A hidden page ignores scrollTop, so coming from another tab the last article's position came back (found in
     // the README screenshots, 2026-12-04): reset again once it is showing.
     requestAnimationFrame(() => { $("#article-scroll").scrollTop = 0; });
+  }
+
+  // ----------------------------------------------------------
+  // 问 AI (owner, 2026-12-13): a section raises a question the article does not answer, and the reader's own AI can.
+  // One tap copies that section's guide, its facts with the original words, and the link, ready to paste; the
+  // reader only adds the question. Signal runs no chat and sends nothing anywhere.
+  // ----------------------------------------------------------
+  function addAskButtons(a) {
+    if (a.saved || a.topic || !a.sections?.length) return;
+    const ol = $("#article-evidence").querySelector(".vp__sections");
+    if (!ol) return;
+    // A button on every section was noisy (owner, 2026-12-13): on a phone a section is long-pressed, like a card in
+    // the lists, and one line by the heading says so. With a mouse or keyboard the button shows on the section in use.
+    ol.previousElementSibling?.insertAdjacentHTML("beforeend", `<span class="ask-hint">长按一节可问 AI</span>`);
+    [...ol.children].forEach((li, k) => {
+      const name = a.sections[k]?.h || `第 ${k + 1} 节`;
+      li.dataset.section = k;
+      li.insertAdjacentHTML("afterbegin", `<button type="button" class="ask-ai" data-ask="${k}" aria-label="复制「${esc(name)}」这一节，去问 AI">问 AI</button>`);
+    });
+  }
+  window.SignalPress?.attach($("#article-evidence"), {
+    selector: ".vp__sections > li[data-section]",
+    actions: () => [{ id: "ask", label: "复制这一节，去问 AI", icon: "ask" }],
+    onAction: li => askAi(+li.dataset.section),
+  });
+  // iOS answers a hold on unselectable text by selecting the rest of the page: nothing is selectable while a finger is
+  // on a section, and the rest of the page stays selectable otherwise.
+  {
+    const root = document.documentElement;
+    let t = null;
+    $("#article-evidence").addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" || !e.target.closest(".vp__sections > li[data-section]")) return;
+      clearTimeout(t);
+      root.classList.add("is-holding");
+    });
+    const release = () => { clearTimeout(t); t = setTimeout(() => root.classList.remove("is-holding"), 400); };
+    addEventListener("pointerup", release);
+    addEventListener("pointercancel", release);
+  }
+  function askText(a, k) {
+    const sec = a.sections[k];
+    const inSection = /（§?([^）]+)）\s*$/, same = h => (h || "").trim().toLowerCase();
+    const withOriginal = t => {   // our Chinese, then the original words it rests on
+      const words = [...String(t).matchAll(/\{a:([^}]*)\}/g)].map(m => `“${m[1]}”`).join(" ");
+      return strip(t) + (words ? `（原文：${words}）` : "");
+    };
+    const facts = (a.content || []).filter(f => typeof f === "string" && same(f.match(inSection)?.[1]) === same(sec.h));
+    return [
+      "我在读一篇文章的中文导读（AI 概括，不是全文），想就其中一节继续了解。",
+      "",
+      `文章：${a.title}`,
+      `来源：${[a.publisher, a.published ? `${a.published} 发布` : ""].filter(Boolean).join("，")}`,
+      `原文：${a.url}`,
+      "",
+      `我读到的这一节：${sec.h || `第 ${k + 1} 节`}`,
+      withOriginal(sec.text),
+      ...facts.map(f => `- ${withOriginal(f)}`),
+      "",
+      "请联网查证并附上来源，分清哪些来自这篇文章，哪些是你补充的。",
+      "",
+      "我想问：",
+    ].join("\n");
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* older in-app browsers: the old way */ }
+    const box = document.createElement("textarea");
+    box.value = text;
+    box.readOnly = true;
+    box.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.body.appendChild(box);
+    box.select();
+    box.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+    box.remove();
+    return ok;
+  }
+  detail.addEventListener("click", e => {
+    const b = e.target.closest("[data-ask]");
+    if (b) askAi(+b.dataset.ask);
+  });
+  async function askAi(k) {
+    if (!current?.sections?.[k]) return;
+    if (!await copyText(askText(current, k))) { toast("没能复制，请再试一次"); return; }
+    // Claude does not open in mainland China, so readers there only get the first half (same time zones as videos.js).
+    let cn = false;
+    try { cn = /^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar)|PRC)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch { /* unknown */ }
+    if (cn) notice("这一节已复制，粘贴到你常用的 AI，再写上问题", "知道了", () => {});
+    else notice("这一节已复制，粘贴到你常用的 AI，再写上问题", "打开 Claude", () => window.open("https://claude.ai/new", "_blank", "noopener"));
   }
 
   // ----------------------------------------------------------
@@ -1366,6 +1456,7 @@
           <div class="drawer__handle"></div>
           <div class="reader__head">
             <button class="icon-btn reader__speak" data-reader-speak aria-label="朗读原文"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+            <button type="button" class="icon-btn reader__tr" data-reader-tr aria-pressed="false" aria-label="在英文下面显示中文（AI 翻译）"><span>译</span></button>
             <a class="reader__addr" target="_blank" rel="noopener">
               <span class="reader__url"></span>
               <svg viewBox="5 5 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
@@ -1380,6 +1471,7 @@
           <div class="reader__state" role="status"></div>
           <div class="reader__doc hidden"></div>
         </div>
+        <button type="button" class="reader__hint hidden" data-reader-tr>看不懂英文？点这里显示中文</button>
       </div>`);
     reader = {
       box: detail.querySelector("[data-reader-sheet]"),
@@ -1389,8 +1481,19 @@
       state: detail.querySelector(".reader__state"),
       doc: detail.querySelector(".reader__doc"),
       scroll: detail.querySelector(".reader__body"),
+      tr: detail.querySelector(".reader__tr"),
+      hint: detail.querySelector(".reader__hint"),
     };
     reader.root = reader.doc.attachShadow({ mode: "open" });  // the article's text, styled apart from the app
+    // A picture that loads above the marked sentence would push it off the screen (Safari does not keep the place):
+    // the sentence stays put until the reader scrolls.
+    reader.hold = null;
+    reader.root.addEventListener("load", () => centreHold(), true);
+    ["touchmove", "wheel", "keydown"].forEach(t => reader.scroll.addEventListener(t, () => { reader.hold = null; }, { passive: true }));
+    let trTick = null;
+    reader.scroll.addEventListener("scroll", () => {
+      if (!trTick) trTick = setTimeout(() => { trTick = null; drawerTr(); }, 200);
+    }, { passive: true });
     reader.back.addEventListener("click", () => closeReader());
     detail.querySelector("[data-reader-close]").addEventListener("click", () => closeReader());
     // Drag the top bar to any height and the drawer stays there (owner's request, 2026-12-03), so the guide above
@@ -1452,6 +1555,7 @@
     if (!reader) return;
     reader.box.classList.add("hidden");
     reader.back.classList.add("hidden");
+    reader.hint.classList.add("hidden");
     reader.box.style.height = readerH ? `${readerH}px` : "";
     const sc = detail.querySelector(".detail-scroll");
     if (sc) sc.style.paddingBottom = "";
@@ -1508,6 +1612,13 @@
     .hit { background: #FFF1B8; border-radius: 6px; box-shadow: 0 0 0 6px #FFF1B8; transition: background 1.2s ease, box-shadow 1.2s ease; }
     .hit.fade { background: #FFF8DB; box-shadow: 0 0 0 6px #FFF8DB; }
     .miss { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #EFEDF1; font-size: 14px; line-height: 1.6; color: #46464F; }
+    /* Bilingual reading (译): the Chinese line under each passage */
+    .zh { display: none; margin: 6px 0 0; font-size: 15px; font-weight: 400; font-style: normal; line-height: 1.7; color: #6B6B73; }
+    .tr-on .zh { display: block; }
+    h1 .zh { font-size: 17px; }
+    figcaption .zh { font-size: 13px; }
+    .zh--wait { color: #9A9AA3; }
+    .zh--first::before { content: "AI 翻译"; display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 6px; background: #EFEDF1; font-size: 11px; line-height: 18px; vertical-align: 1px; }
     .more { position: relative; margin: -150px 0 0; padding: 160px 0 8px; text-align: center;
             background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 130px); }
     .more.more--end { margin: 28px 0 0; padding: 0 0 8px; background: none; }   /* the whole text: no fade */
@@ -1535,17 +1646,26 @@
     else doc.insertAdjacentHTML("beforeend", `<div class="more more--end"><a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">在原网站打开${EXT}</a></div>`);
     r.root.innerHTML = `<style>${READER_CSS}</style>`;
     r.root.append(doc);
-    r.shown = { a, access: body.access };
+    // The blocks in the server's order (passage 0 is the title), kept from before any Chinese line is added.
+    const els = blocksOf(doc), text = els.map(el => el.textContent).join("");
+    r.shown = { a, access: body.access, els, english: (text.match(/[一-鿿]/g) || []).length < text.length * 0.1 };
   }
 
   // Scroll to the passage an anchor phrase points at and mark it. Matching ignores case, spacing and curly quotes,
   // as check-card.mjs does.
   const normText = s => s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim().toLowerCase();
+  function centreHold() {
+    const r = reader;
+    if (!r.hold?.isConnected) return;
+    const s = r.scroll.getBoundingClientRect(), e = r.hold.getBoundingClientRect();
+    r.scroll.scrollTop += e.top - s.top - Math.max(16, (s.height - e.height) / 2);
+  }
   function showPassage(phrase) {
     const r = reader;
     const doc = r.root.querySelector(".doc");
     const miss = r.root.querySelector(".miss");
     r.root.querySelectorAll(".hit").forEach(el => el.classList.remove("hit", "fade"));
+    r.hold = null;
     miss.hidden = true;
     if (!phrase) { r.scroll.scrollTop = 0; return; }
     const want = normText(phrase);
@@ -1555,10 +1675,8 @@
     if (el) {
       el.classList.add("hit");
       // Only the drawer scrolls: scrollIntoView also moved the page underneath, pushing its top bar out of view.
-      requestAnimationFrame(() => {
-        const s = r.scroll.getBoundingClientRect(), e = el.getBoundingClientRect();
-        r.scroll.scrollTop += e.top - s.top - Math.max(16, (s.height - e.height) / 2);
-      });
+      r.hold = el;
+      requestAnimationFrame(centreHold);
       setTimeout(() => el.classList.add("fade"), 1600);
       return;
     }
@@ -1619,7 +1737,7 @@
   let opening = 0;
   async function openReader(a, phrase) {
     const r = readerEl();
-    if (r.shown?.a === a && !r.box.classList.contains("hidden")) { showPassage(phrase); return; }
+    if (r.shown?.a === a && !r.box.classList.contains("hidden")) { showPassage(phrase); drawerTr(); return; }
     // Address bar (owner, 2026-12-13): where the text comes from; a tap opens the original page. Only the domain,
     // as phone browsers show it (owner, the same day: an icon in front looked like a button, the path said nothing).
     // The note under it says this is a reader view, not the site itself, so no padlock.
@@ -1628,6 +1746,9 @@
     r.addr.setAttribute("aria-label", `原网址 ${u.hostname}，点开原网站`);
     r.addr.querySelector(".reader__url").textContent = u.hostname.replace(/^www\./, "");
     r.doc.classList.add("hidden");
+    r.tr.classList.remove("hidden");   // hidden again below if the original turns out to be Chinese
+    r.tr.classList.toggle("is-on", trOn);
+    r.hint.classList.add("hidden");
     r.state.classList.remove("hidden");
     const turn = ++opening;
     r.scroll.scrollTop = 0;
@@ -1644,6 +1765,76 @@
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) r.doc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
     showPassage(phrase);
     window.SignalPlayer?.rebind();
+    r.tr.classList.toggle("hidden", !r.shown.english);
+    if (r.shown.english && !trOn) trHint();
+    requestAnimationFrame(() => requestAnimationFrame(drawerTr));   // after showPassage has scrolled to its sentence
+  }
+
+  // 译 in the drawer (owner, 2026-12-13: a reader who follows 原文↗ to check a sentence may not read English). The
+  // same switch, cache and api/translate.js as in the player: a Chinese line under each passage, the sentence the
+  // reader came for first, then what is on screen and a little further. One request at a time.
+  let trFlying = false, trStop = "";
+  function setTr(on) {
+    trOn = on;
+    trStop = "";
+    try { localStorage.setItem("signal.tr.v1", on ? "1" : "0"); localStorage.setItem("signal.trHint.v1", "1"); } catch {}
+    textFor = null;   // the player's text view is rebuilt with or without the Chinese lines
+    drawerTr();
+  }
+  function trHint() {   // once per device
+    try { if (localStorage.getItem("signal.trHint.v1")) return; localStorage.setItem("signal.trHint.v1", "1"); } catch { return; }
+    const h = reader.hint;
+    h.classList.remove("hidden");
+    clearTimeout(h._t);
+    h._t = setTimeout(() => h.classList.add("hidden"), 8000);
+  }
+  // Lines added above what the reader is looking at must not push it down.
+  function keepPlace(change) {
+    const r = reader, top = r.scroll.getBoundingClientRect().top;
+    const at = r.hold || r.shown.els.find(el => el.getBoundingClientRect().bottom > top + 8);
+    const before = at?.getBoundingClientRect().top;
+    change();
+    const moved = at ? at.getBoundingClientRect().top - before : 0;
+    if (Math.abs(moved) > 1) r.scroll.scrollTop += moved;
+  }
+  function drawerTr() {
+    const r = reader;
+    r?.tr.classList.toggle("is-on", trOn);
+    r?.tr.setAttribute("aria-pressed", String(trOn));
+    if (!r?.shown?.english || r.box.classList.contains("hidden")) return;
+    const { a, els } = r.shown, doc = r.root.querySelector(".doc");
+    if (!doc || r.doc.classList.contains("hidden")) return;
+    if (trOn) r.hint.classList.add("hidden");
+    if (doc.classList.contains("tr-on") !== trOn) keepPlace(() => doc.classList.toggle("tr-on", trOn));
+    if (!trOn) return;
+    // A list item holding a smaller list already carries the smaller one's words: one line for both.
+    const inner = el => !!el.parentElement.closest("li") && els.includes(el.parentElement.closest("li"));
+    const line = (k, text, wait) => {
+      let z = els[k].querySelector(":scope > .zh");
+      if (!z) { z = document.createElement("span"); z.className = "zh"; z.lang = "zh-CN"; els[k].append(z); }
+      z.textContent = text;
+      z.classList.toggle("zh--wait", !!wait);
+      if (!wait && !doc.querySelector(".zh--first")) z.classList.add("zh--first");
+    };
+    const need = k => !inner(els[k]) && !trCache.has(`${a.url}|${k}`);
+    keepPlace(() => els.forEach((el, k) => {
+      const zh = trCache.get(`${a.url}|${k}`), z = el.querySelector(":scope > .zh");
+      if (zh && !inner(el) && (!z || z.classList.contains("zh--wait"))) line(k, zh);
+    }));
+    if (trFlying || trStop) return;
+    const view = r.scroll.getBoundingClientRect();
+    const near = els.map((el, k) => ({ k, b: el.getBoundingClientRect() })).filter(x => x.b.bottom > view.top && x.b.top < view.bottom + view.height * 0.7 && need(x.k)).map(x => x.k);
+    const hit = els.findIndex(el => el.matches(".hit") || el.querySelector(".hit"));
+    const from = near.includes(hit) ? hit : near[0];
+    if (from == null) return;
+    let n = 1;
+    while (n < 4 && from + n < els.length && need(from + n)) n++;
+    keepPlace(() => { for (let k = from; k < from + n; k++) line(k, "正在翻译…", true); });
+    trFlying = true;
+    askTr(a, from, n).catch(status => {
+      trStop = status === 429 ? "今天的翻译用完了，或者翻译正忙，稍后再点「译」试试" : "没能翻译，稍后再点「译」试试";
+      if (r.shown?.a === a) for (let k = from; k < from + n; k++) { if (k === from) line(k, trStop, true); else els[k].querySelector(":scope > .zh")?.remove(); }
+    }).finally(() => { trFlying = false; drawerTr(); });
   }
 
   // ----------------------------------------------------------
@@ -2089,9 +2280,7 @@
     if (act === "fwd15") E.jump(15);
     if (act === "rate") E.setRate(RATES[(RATES.indexOf(E.rate) + 1) % RATES.length]);
     if (act === "tr") {
-      trOn = !trOn;
-      try { localStorage.setItem("signal.tr.v1", trOn ? "1" : "0"); } catch {}
-      textFor = null;   // rebuild the text view with or without the Chinese lines
+      setTr(!trOn);
     }
     if (act === "bg") bgPicker(sheet.querySelector(".psheet__bgpick").classList.contains("hidden"));
     if (act === "scene") {
@@ -2271,28 +2460,36 @@
   let trOn = (() => { try { return localStorage.getItem("signal.tr.v1") === "1"; } catch { return false; } })();
   const trCache = new Map(), trBusy = new Set();
   let trFailed = false;
+  // Translate passages i … i + n - 1 of an article into the cache, and fill them in wherever they are showing.
+  async function askTr(article, i, n) {
+    const url = article.url, key = readKey();
+    for (let j = i; j < i + n; j++) trBusy.add(`${url}|${j}`);
+    try {
+      const r = await fetch(`/api/translate?url=${encodeURIComponent(url)}&k=${i}&n=${n}${article.adhoc ? "&own=1" : ""}`, { headers: key ? { "X-Signal-Key": key } : {} });
+      if (!r.ok) throw r.status;
+      const { t } = await r.json();
+      t.forEach((zh, d) => {
+        trCache.set(`${url}|${i + d}`, zh);
+        const span = E.meta?.article?.url === url && E.meta.kind === "en" && sheet?.querySelector(`[data-zh="${i + d}"]`);
+        if (span) span.textContent = zh;
+      });
+      return t;
+    } finally { for (let j = i; j < i + n; j++) trBusy.delete(`${url}|${j}`); }
+  }
   function ensureTr(m, from) {
     const url = m.article.url, last = Math.min(m.passages.length - 1, from + 7);
     let i = Math.max(0, from);
     while (i <= last && (trCache.has(`${url}|${i}`) || trBusy.has(`${url}|${i}`))) i++;
     if (i > last || trFailed) return;
     const n = Math.min(4, last - i + 1);
-    for (let j = i; j < i + n; j++) trBusy.add(`${url}|${j}`);
-    const key = readKey();
-    fetch(`/api/translate?url=${encodeURIComponent(url)}&k=${i}&n=${n}${m.article.adhoc ? "&own=1" : ""}`, { headers: key ? { "X-Signal-Key": key } : {} })
-      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(({ t }) => {
-        t.forEach((zh, d) => {
-          trCache.set(`${url}|${i + d}`, zh);
-          const span = sheet.querySelector(`[data-zh="${i + d}"]`);
-          if (span) span.textContent = zh;
-        });
+    askTr(m.article, i, n)
+      .then(t => {
         const box = sheet.querySelector(".psheet__text"), now = box.querySelector(".is-now");
         if (now && +now.dataset.k >= i && +now.dataset.k < i + t.length) placeNow(box, now);
         if (E.meta?.article?.url === url && trOn) { lastK = -1; render(); ensureTr(E.meta, from); }
+        drawerTr();
       })
-      .catch(() => { trFailed = true; toast("翻译暂时不可用，稍后再试"); setTimeout(() => { trFailed = false; }, 60000); })
-      .finally(() => { for (let j = i; j < i + n; j++) trBusy.delete(`${url}|${j}`); });
+      .catch(() => { trFailed = true; toast("翻译暂时不可用，稍后再试"); setTimeout(() => { trFailed = false; }, 60000); });
   }
 
   // The listen button on the article page: the guide's rough length, or the state while it is this guide playing.
@@ -2389,6 +2586,7 @@
     });
     // In the drawer: listen to the original, from the passage shown.
     detail.addEventListener("click", e => {
+      if (e.target.closest("[data-reader-tr]")) { setTr(!trOn || !!trStop); render(); return; }   // after a failure, a tap tries again
       if (!e.target.closest("[data-reader-speak]")) return;
       const a = reader?.shown?.a || current;   // what the drawer shows: on a topic card, one of its sources
       const m = E.meta;

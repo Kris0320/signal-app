@@ -15,6 +15,7 @@ window.SignalPress = (() => {
     save: '<path d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v15.1a.6.6 0 0 1-.93.5L12 16.9l-5.57 3.7a.6.6 0 0 1-.93-.5V5A1.5 1.5 0 0 1 7 3.5z"/>',
     saved: '<path fill="currentColor" d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v15.1a.6.6 0 0 1-.93.5L12 16.9l-5.57 3.7a.6.6 0 0 1-.93-.5V5A1.5 1.5 0 0 1 7 3.5z"/>',
     remove: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>',
+    ask: '<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-2.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M9.5 10h6M9.5 13h4"/>',
     hide: '<path d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4l16 16"/>',
   };
   let menu = null, back = null, lifted = null, holding = false, suppressUntil = 0;
@@ -53,7 +54,7 @@ window.SignalPress = (() => {
     const vw = window.innerWidth, pad = 12, gap = 8;
     const head = document.querySelector(".screen.is-active .topbar, .screen.is-active header")?.getBoundingClientRect().bottom || 0;
     const above = r.top - gap - m.height >= Math.max(pad, head);
-    const top = above ? r.top - gap - m.height : r.bottom + gap;
+    const top = above ? r.top - gap - m.height : Math.min(r.bottom + gap, window.innerHeight - m.height - pad);   // a long section may end off screen
     const left = Math.max(pad, Math.min(vw - m.width - pad, r.right - m.width));
     menu.style.transformOrigin = above ? "bottom right" : "top right";
     menu.style.top = `${top}px`;
