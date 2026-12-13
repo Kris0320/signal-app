@@ -44,7 +44,7 @@ Posts (X), long-form articles and podcasts; two or three new cards every morning
 
 ### 2. Read the original side by side
 
-Tap any "原文↗" and the original opens in a drawer at the bottom, scrolled to that passage and highlighted, without leaving Signal (the same for each article source of a topic card). The drawer stays at any height: the Chinese guide above, the English original below. Visitors can read the opening (about 500 words), then follow a link to the original site.
+Tap any "原文↗" and the original opens in a drawer at the bottom, scrolled to that passage and highlighted, without leaving Signal (the same for each article source of a topic card). The drawer stays at any height: the Chinese guide above, the English original below. The original's address sits at the top of the drawer, and a tap opens the site itself; the text is fetched live when opened and never stored.
 
 <img src="assets/screenshots/board-reader.en.jpg" width="100%" alt="At the quoted passage, highlighted; Half height: guide and original side by side; End of the excerpt: continue on the original site">
 
@@ -195,7 +195,7 @@ To try it on a phone on the same Wi-Fi, bind to the computer's LAN address, e.g.
 ### Server (Vercel functions, `api/`)
 | File | What it does | Environment |
 |---|---|---|
-| `fulltext.js` | Reading drawer: fetches the body live when opened, stores nothing. Visitors get the opening (about 500 words); the whole text needs a key | `SIGNAL_READ_KEY`; `SIGNAL_GUEST_KEYS` (`key:YYYY-MM-DD,…`, back to the excerpt after that day) |
+| `fulltext.js` | Reading drawer: fetches the body live when opened, stores nothing. Everyone gets the whole text; with `SIGNAL_OPEN_READING=0` visitors get the opening (about 500 words) and the whole text needs a key | `SIGNAL_READ_KEY`; `SIGNAL_GUEST_KEYS` (`key:YYYY-MM-DD,…`, back to the excerpt after that day) |
 | `tts.js` | Natural voice (Google Chirp 3 HD): article guides and originals, video guides and quotes | `GOOGLE_TTS_KEY`; optional `GOOGLE_TTS_VOICE_ZH` / `_EN` / `_QUOTES` |
 | `translate.js` | 译: translates the passages a reader is reading, stores nothing, daily limit per address | uses `ZHIPU_API_KEY` |
 | `analyze.js` | Paste a link | `ZHIPU_API_KEY` (Zhipu's free GLM model), or `ANTHROPIC_API_KEY` (key holders only) |

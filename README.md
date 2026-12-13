@@ -50,7 +50,7 @@ AI 内容多到看不完，其中不少很单薄：转述新闻、从不真正�
 
 ### 2. 读原文，对照着读
 
-点任何一处"原文↗"，原文在底部抽屉里打开，直接定位并高亮那一段，不用离开 Signal（综述卡里每个文章来源也一样）。抽屉可以停在任意高度，上面看中文导读，下面看英文原文。访客能读开头约 500 词，后面给出原网站的链接。
+点任何一处"原文↗"，原文在底部抽屉里打开，直接定位并高亮那一段，不用离开 Signal（综述卡里每个文章来源也一样）。抽屉可以停在任意高度，上面看中文导读，下面看英文原文。抽屉顶部是原网址，点一下就去原网站；正文打开时现场获取，不存储。
 
 <img src="assets/screenshots/board-reader.zh.jpg" width="100%" alt="定位并高亮引用的那一段；停在一半：导读和原文对照；节选结尾：去原网站继续读">
 
@@ -201,7 +201,7 @@ npm run serve         # python3 -m http.server 8000，然后打开 http://localh
 ### 服务端（Vercel 函数，`api/`）
 | 文件 | 作用 | 环境变量 |
 |---|---|---|
-| `fulltext.js` | 读原文抽屉：打开时现场抓取正文，不存储。访客看到开头约 500 词，全文需要钥匙 | `SIGNAL_READ_KEY`；`SIGNAL_GUEST_KEYS`（格式 `key:YYYY-MM-DD,…`，到期后回到节选） |
+| `fulltext.js` | 读原文抽屉：打开时现场抓取正文，不存储。所有人都能看全文；`SIGNAL_OPEN_READING=0` 时访客只看开头约 500 词，全文需要钥匙 | `SIGNAL_READ_KEY`；`SIGNAL_GUEST_KEYS`（格式 `key:YYYY-MM-DD,…`，到期后回到节选） |
 | `tts.js` | 自然人声朗读（Google Chirp 3 HD）：文章导读和原文、视频导读和原话 | `GOOGLE_TTS_KEY`；可选 `GOOGLE_TTS_VOICE_ZH` / `_EN` / `_QUOTES` |
 | `translate.js` | "译"：按段翻译读者正在读的原文，不存储，每个地址每天有上限 | 用 `ZHIPU_API_KEY` |
 | `analyze.js` | 粘贴链接分析 | `ZHIPU_API_KEY`（免费的智谱 GLM），或 `ANTHROPIC_API_KEY`（仅钥匙持有者） |

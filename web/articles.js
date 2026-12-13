@@ -1322,8 +1322,9 @@
   // Reading drawer (owner's decision, 2026-12-02)
   // ----------------------------------------------------------
   // A blog post or article opens in a bottom drawer instead of leaving Signal. The body is fetched live by
-  // api/fulltext.js and never stored. Visitors get the opening (about 500 words) and a link to continue on the
-  // original site; a key (the owner's, or a guest key with an end date for interviewers) gets the whole text.
+  // api/fulltext.js and never stored. Everyone gets the whole text (owner, 2026-12-13), under the original's address. The server
+  // can go back to the opening for visitors (lib/article.js readsAll); then a key (the owner's, or a guest key with an
+  // end date for interviewers) gets the whole text. The key also opens the owner's own parts (稍后看, 审核).
   // A key is saved once per device by opening the site with #readkey=<key>; #readkey=off removes it.
   const KEY_STORE = "signal.readkey.v1";
   const readKey = () => { try { return localStorage.getItem(KEY_STORE) || ""; } catch { return ""; } };
@@ -1351,7 +1352,7 @@
       toast(k.trim() ? "已开启全文阅读" : "已关闭全文阅读");
     });
   }
-  // Everyone reads in the drawer: visitors get the opening (about 500 words), a key gets the whole text.
+  // Everyone reads in the drawer.
   function canRead(a) { return !!a.url && (a.format === "blog" || a.format === "article"); }   // pasted ones too (reader mode)
 
   const fetched = new Map();  // url → body, for this visit only
@@ -1525,7 +1526,7 @@
     const EXT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M7 17L17 7M9 7h8v8"/></svg>';
     if (body.access !== "full") doc.insertAdjacentHTML("beforeend", `<div class="more"><span class="more__tag">开头部分</span>
       <p class="more__title">后面还有${a.length ? `（全文${esc(a.length.replace(/^约?\s*/, "约 "))}）` : ""}</p>
-      <p class="more__sub">Signal 是开发者自用的阅读工具，自己使用时可以读完全文。作为公开演示，访客只能看到开头这部分，完整内容请到原网站阅读。</p>
+      <p class="more__sub">这篇在 Signal 里只显示开头部分，完整内容请到原网站阅读。</p>
       <a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">继续在原网站阅读${EXT}</a></div>`);
     else doc.insertAdjacentHTML("beforeend", `<div class="more more--end"><a class="more__btn" href="${esc(a.url)}" target="_blank" rel="noopener">在原网站打开${EXT}</a></div>`);
     r.root.innerHTML = `<style>${READER_CSS}</style>`;
@@ -1575,8 +1576,8 @@
       // that changed (2026-12-03: a guest key went missing from Vercel and every guest device lost its key).
       if (key && json.key === "expired") {
         try { localStorage.removeItem(KEY_STORE); } catch {}
-        toast("阅读链接已过期，现在显示开头部分");
-      } else if (key && json.key === "bad") toast("阅读钥匙没有被认出，现在显示开头部分");
+        if (json.access !== "full") toast("阅读链接已过期，现在显示开头部分");
+      } else if (key && json.key === "bad" && json.access !== "full") toast("阅读钥匙没有被认出，现在显示开头部分");
       if (!res.ok) {
         const why = { "source unreachable": "原网站连不上", "no readable body": "页面里没有能读的正文", "not a published article": "这篇不在卡片里", "not configured": "服务器还没设置阅读钥匙", "today's reading limit": "今天读得有点多，明天再来" }[json.error]
           || (/^source answered (\d+)/.test(json.error || "") ? `原网站返回 ${json.error.match(/\d+/)[0]}` : `错误 ${res.status}`);

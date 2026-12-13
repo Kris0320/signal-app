@@ -3,9 +3,9 @@
 // The page never sends text to speak. It names a published article, what to read and which passage:
 //   GET /api/tts?url=<article url>&kind=zh&k=<n>    passage n of our Chinese guide (summary + section guide).
 //                                                    Our own text: anyone may listen, and the CDN keeps the audio.
-//   GET /api/tts?url=<article url>&kind=en&k=<n>    passage n of the English original: the opening (about 500
-//                                                    words) for everyone, the whole text with a read key (header
-//                                                    X-Signal-Key) — the same text the reading drawer shows.
+//   GET /api/tts?url=<article url>&kind=en&k=<n>    passage n of the English original: the same text the
+//                                                    reading drawer shows (the whole text, readsAll in
+//                                                    lib/article.js). A daily limit per address without a key.
 //                                                    Never cached or stored.
 //   GET /api/tts?url=<video address>&kind=zh&k=<n> passage n of a published video's Chinese guide (summary + 分段导读),
 //                                                    for when its video cannot play (owner, 2026-12-04). Cached as above.
@@ -17,7 +17,7 @@
 // each passage (POST { text, sig }), the original rebuilt from its address; a daily limit per address. Env: GOOGLE_TTS_KEY (an API key restricted to the Text-to-Speech API);
 // optional GOOGLE_TTS_VOICE_ZH / GOOGLE_TTS_VOICE_EN to change voices.
 
-import { topicSource, published, publishedVideo, videoGuidePassages, videoQuotePassages, access, extract, excerpt, guidePassages, originalPassages, publicUrl, dailyLimit, voiceSigOk } from "../lib/article.js";
+import { topicSource, published, publishedVideo, videoGuidePassages, videoQuotePassages, access, readsAll, extract, excerpt, guidePassages, originalPassages, publicUrl, dailyLimit, voiceSigOk } from "../lib/article.js";
 
 const VOICES = {
   zh: { languageCode: "cmn-CN", name: process.env.GOOGLE_TTS_VOICE_ZH || "cmn-CN-Chirp3-HD-Aoede" },
@@ -101,7 +101,7 @@ async function synthesize(text, kind, voice = VOICES[kind]) {
   return Buffer.concat(audio);
 }
 
-const overLimit = dailyLimit("voice", 400);   // passages a visitor may have voiced per day, for pasted articles
+const overLimit = dailyLimit("voice", 400);   // passages a visitor may have voiced per day: pasted articles and English originals
 
 export default async function handler(req, res) {
   const q = new URL(req.url, "http://x").searchParams;
@@ -115,8 +115,8 @@ export default async function handler(req, res) {
   }
   if (!process.env.GOOGLE_TTS_KEY) return json(res, 503, { error: "not configured" });
   const url = q.get("url") || "", kind = q.get("kind"), k = Number(q.get("k"));
-  // A topic card's source (data/topics.published.json, "drawer": true) is voiced like a published article's original:
-  // the opening for everyone, the whole text with a key; its guide is the topic's, which this server does not voice.
+  // A topic card's source (data/topics.published.json, "drawer": true) is voiced like a published article's original;
+  // its guide is the topic's, which this server does not voice.
   const card = published(url) || (kind === "en" ? topicSource(url) : null), video = card ? null : publishedVideo(url);
   if (!VOICES[kind] || !Number.isInteger(k) || k < 0) return json(res, 404, { error: "no such passage" });
   let passages, text;
@@ -125,7 +125,9 @@ export default async function handler(req, res) {
   } else if (card) {
     if (kind === "zh") passages = guidePassages(card);
     else {
-      passages = await originalOf(url, access(req.headers["x-signal-key"]) === "full");
+      const given = req.headers["x-signal-key"];
+      if (access(given) !== "full" && overLimit(req)) return json(res, 429, { error: "today's listening limit" });
+      passages = await originalOf(url, readsAll(url, given));
       if (passages.error) return json(res, passages.status || 502, { error: passages.error });
     }
     text = passages[k];
