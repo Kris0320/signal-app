@@ -46,6 +46,26 @@ const PROMPT = `把下面编号的英文段落逐段翻译成简体中文，供�
 const names = p => (String(p).match(/\b[A-Za-z]*(?:[a-z][A-Z]|\d)[A-Za-z0-9.-]*\b/g) || []).filter(w => /[A-Za-z]/.test(w));
 const keepsNames = (p, zh) => { const n = names(p); return !n.length || n.some(w => zh.includes(w)); };
 
+// Product names stay as written (owner, 2026-12-13: Claude came back as 克劳德). The check above only sees names with a
+// digit or a capital inside, so plain ones are listed: common ones here, plus the tools on the article's own card.
+// The model is told the names its passages contain; if one is still missing it is asked once more, and a known
+// Chinese rendering is put back by hand. A name left over is not worth losing the translation for.
+const PRODUCTS = ["Claude", "Claude Code", "Anthropic", "OpenAI", "ChatGPT", "Codex", "Gemini", "DeepMind", "Hugging Face", "GitHub", "Copilot",
+  "Cursor", "Figma", "Storybook", "Llama", "Mistral", "Qwen", "DeepSeek", "Kimi", "Grok", "Opus", "Sonnet", "Haiku", "Fable", "Astra",
+  "Perplexity", "Midjourney", "Vercel", "LangChain", "PyTorch", "Substack"];
+const RENDERED = { "Claude": /克劳德(?!·)|克洛德(?!·)/g, "Gemini": /双子座/g, "Hugging Face": /拥抱脸|抱抱脸/g, "Copilot": /副驾驶/g, "Llama": /羊驼/g };
+// On cards, but also everyday English words, or laws and formulas that have Chinese names of their own.
+const NOT_NAMES = /^(Linear|Notion|Exo|Muse|Slack)$|\b(Law|Formula|Attention)$/;
+const plain = t => String(t).replace(/[\u2010-\u2013]/g, "-").replace(/\s+/g, "");
+const escRe = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function productsIn(card, text) {
+  const own = (card?.tools || []).map(t => String(t?.text ?? t)).filter(t => /^[\x20-\x7E\u2010-\u2013]{3,40}$/.test(t) && /[A-Z]/.test(t) && !NOT_NAMES.test(t));
+  const dashes = t => String(t).replace(/[\u2010-\u2013]/g, "-");
+  return [...new Set([...PRODUCTS, ...own])].filter(w => new RegExp(`(?<![A-Za-z0-9])${escRe(dashes(w))}(?![A-Za-z0-9])`).test(dashes(text)));
+}
+const missing = (wanted, zh) => wanted.filter(w => !plain(zh).includes(plain(w)));
+const putBack = (wanted, zh) => missing(wanted, zh).reduce((t, w) => (RENDERED[w] ? t.replace(RENDERED[w], w) : t), zh);
+
 const firstJson = t => {
   const s = String(t || "");
   const i = s.indexOf("{"), j = s.lastIndexOf("}");
@@ -71,7 +91,10 @@ export default async function handler(req, res) {
   if (!chunk.length) return send(res, 404, { error: "no such passage" });
 
   const body = chunk.map((p, i) => `[${i + 1}] ${p}`).join("\n\n");
-  let busy = "";
+  const card = readable(url), wanted = chunk.map(p => productsIn(card, p)), all = [...new Set(wanted.flat())];
+  const system = all.length ? `${PROMPT}\n\n下面这些名称必须原样保留英文，不翻译，也不音译：${all.join("、")}` : PROMPT;
+  let busy = "", best = null;   // best: a sound translation that still misses a product name
+  const done = () => send(res, 200, { k, t: best.t, model: best.model });
   for (const model of ZHIPU_MODELS) {   // the next free model when one is overloaded or not open (lib/article.js)
     for (let attempt = 0; attempt < 2; attempt++) {
       let r;
@@ -84,11 +107,12 @@ export default async function handler(req, res) {
             temperature: 0.2,
             max_tokens: 4000,
             ...(zhipuThinks(model) ? { thinking: { type: "disabled" } } : {}),
-            messages: [{ role: "system", content: PROMPT }, { role: "user", content: body }],
+            messages: [{ role: "system", content: system }, { role: "user", content: body }],
           }),
           signal: AbortSignal.timeout(60000),
         });
-      } catch { busy = `${model} unreachable`; break; }
+      } catch { if (best) return done(); busy = `${model} unreachable`; break; }
+      if (!r.ok && best) return done();
       if (r.status === 429 || r.status === 400 || r.status >= 500) {
         const e = await r.json().then(j => j?.error || {}).catch(() => ({}));
         console.log("zhipu", model, r.status, e.code, e.message);
@@ -102,9 +126,15 @@ export default async function handler(req, res) {
       // A placeholder copied from the instructions is not a translation, nor is one that drops every name its passage
       // has (owner, 2026-12-03: a title came back as an unrelated sentence); names are kept in English.
       const real = Array.isArray(t) && t.length === chunk.length && t.every((x, i) => typeof x === "string" && x && !/^第\s*\d+\s*段(译文)?$/.test(x) && keepsNames(chunk[i], x));
-      if (real) return send(res, 200, { k, t, model });
+      if (real) {
+        const fixed = t.map((x, i) => putBack(wanted[i], x)), lost = fixed.reduce((sum, x, i) => sum + missing(wanted[i], x).length, 0);
+        const second = !!best;
+        if (!best || lost < best.lost) best = { t: fixed, model, lost };
+        if (!best.lost || second) return done();
+      }
     }
   }
+  if (best) return done();
   if (busy) return send(res, 429, { error: "translator busy", detail: busy });
   return send(res, 502, { error: "translation did not fit" });
 }
