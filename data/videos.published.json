@@ -1995,6 +1995,376 @@
       ]
     },
     {
+      "n": "D20261213-3",
+      "issue": "2026-12-13",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://dev.to/davequinta/a-new-dad-in-the-age-of-ai-h0h",
+      "cover": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhbr1hh5n21gsxalaqp0i.png",
+      "title": "A new dad in the age of AI",
+      "publisher": "David Quintanilla",
+      "platform": "DEV Community",
+      "length": "约 1400 词",
+      "published": "2026-11-26",
+      "summary": [
+        {
+          "text": "一位刚当上父亲的工程师，讲他在儿子出生前后向 Claude 提问的经历，前后开了 140 多个对话。",
+          "a": [
+            "today it has more than 140"
+          ],
+          "t": []
+        },
+        {
+          "text": "他写了 Claude 帮上忙的地方，比如解释诊断里的术语、读懂检查报告、整理要问医生的问题。",
+          "a": [
+            "asking it to translate the paper in my hand"
+          ],
+          "t": []
+        },
+        {
+          "text": "他也写了三处出错的地方，其中一处是同一个问题先后得到四个不同的答案。",
+          "a": [
+            "I wanted one number and got four"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（个人经历：新手父亲用 Claude 的记录）",
+      "domains": [
+        "产品与设计"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者说明自己不是医生，而是刚当父亲的工程师，要讲 Claude 在这段时间帮了什么、错了什么。{a:I'm an engineer who just became a dad}"
+        },
+        {
+          "h": "Understanding what each thing meant",
+          "text": "他先请 Claude 解释诊断和治疗里的术语，再拍下心脏超声报告让它逐项讲解，自己并不让它做决定。{a:I wasn't asking it to decide anything}"
+        },
+        {
+          "h": "Is this normal?",
+          "text": "他问得最多的是\"这正常吗\"，很多问题是半夜问的；他还提到一项研究里的新手妈妈也有类似用法。{a:came in the middle of the night}"
+        },
+        {
+          "h": "Finding the doctor and the rest",
+          "text": "约 16 个对话用来找医生、比较商品；安全座椅的推荐在 Claude 得知安装方式后换了一款。{a:For the car seat, it recommended one model}"
+        },
+        {
+          "h": "Where it got it wrong",
+          "text": "列出三类错误：恢复时间前后说法不一，医生评分没有核对就给出，看照片判断肤色时答案反复变化。{a:they aren't the same mistake}"
+        },
+        {
+          "h": "What the doctor decides",
+          "text": "关于孩子的决定都由医生做，变化在于他去看诊时已经读过报告、写好了问题。{a:No decision about my son was made by a chat}"
+        },
+        {
+          "h": "Today",
+          "text": "他发现每个对话只知道当次告诉它的事，所以不再指望它记得以前聊过的内容；孩子现在情况良好。{a:What came up in one doesn't always reach the next}"
+        }
+      ],
+      "tools": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "terms": [
+        {
+          "term": "心脏超声",
+          "explain": "用超声波查看心脏结构和血流的检查，不用开刀，也没有辐射。"
+        },
+        {
+          "term": "项目",
+          "explain": "Claude 里的一个文件夹，把同一主题的对话和资料放在一起。"
+        },
+        {
+          "term": "知识库",
+          "explain": "事先整理好、供 AI 回答时查阅的一批资料。"
+        }
+      ],
+      "content": [
+        "文中说，作者在 Claude 里为儿子建了一个项目，每个问题开一个新对话，多用手机口述，常附上化验单或处方的照片。{a:almost always dictating from my phone}（开头）",
+        "文中说，到 11 月 16 日为止，有 20 到 30 个对话都在问\"这正常吗\"，之后一周又有 6 个。{a:between 20 and 30 chats were some version of}（Is this normal?）",
+        "文中说，当年发表的一项研究里，土耳其 15 位初为人母的女性用 ChatGPT 解答疑问，遇到严重的事仍更愿意找专业人士。{a:for anything serious they preferred a professional}（Is this normal?）",
+        "文中说，医生讲心脏问题大约一年会好；Claude 先后给出一年到一年半、一到三年、一年符合证据、3 到 9 个月几种说法。{a:most resolved between 3 and 9 months}（Where it got it wrong）",
+        "文中说，其中几次回答条理清楚、附有来源，但彼此并不一致。{a:That didn't make them agree}（Where it got it wrong）",
+        "文中说，Claude 先告诉他专科医生在一个医疗目录上的评分是 4.1，几周后在另一个对话里又说不要看重这个分数，因为同一页写着没有评分。{a:It gave me the first number without checking it}（Where it got it wrong）",
+        "文中说，他发了几张照片询问孩子的肤色，答案随照片而变。{a:the answer changed from one photo to the next}（Where it got it wrong）",
+        "文中说，另一位从事 AI 工作的父亲事先用六本育儿书建了 37 个文件的知识库，孩子出生后 Claude 用量一夜之间下降了 87%。{a:his Claude usage dropped 87% overnight}（Today）"
+      ],
+      "quotes": [
+        "「None of those answers is crazy. But I wanted one number and got four.」（中文：这些答案单看都不离谱。但我想要一个数字，却得到了四个。）{a:None of those answers is crazy}",
+        "「Claude can explain a report, but it doesn't know my son the way we're getting to know him.」（中文：Claude 能解释一份报告，但它不像我们这样在慢慢了解我的儿子。）{a:Claude can explain a report}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "这是作者的亲身经历；文中提到的那项研究和另一位父亲的做法属于转述。"
+        ]
+      },
+      "audience": [
+        "想知道普通人在家庭和看病场景里怎么用 AI、会遇到什么问题的读者；不需要技术背景。文章是个人经历，不是医疗建议。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261213-4",
+      "issue": "2026-12-13",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://lordtoots.bearblog.dev/ai-is-destroying-my-cs-degree/",
+      "title": "AI is destroying my CS degree",
+      "publisher": "who even knows",
+      "platform": "Bear Blog",
+      "length": "约 600 词",
+      "published": "2026-11-03",
+      "summary": [
+        {
+          "text": "一名拿奖学金读计算机和 AI 的学生，讲学校对 AI 的态度怎样反复变化，以及这让学习体验变差。",
+          "a": [
+            "my uni has flip flopped between"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中写到作业说明错误多、工作量变成原来的三倍，导师也更难联系上。",
+          "a": [
+            "The amount of work involved has also tripled"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者说自己仍然想学计算机和数学，不管别人怎么说这一行要结束了。",
+          "a": [
+            "I still want to learn about them!"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（在读学生的亲身经历）",
+      "domains": [
+        "商业与行业"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者介绍自己靠奖学金入学，入学前数学只有 GCSE 的 B，也没受过技术训练；课程难，但作者喜欢这种挑战。{a:I only had a B in maths from GCSE}"
+        },
+        {
+          "h": "The flip flopping makes everything uncertain",
+          "text": "学校时而禁止、时而要求使用 AI，自己也把 AI 用在批改、课程内容和邮件上，过几个月又撤回。{a:only to roll back the decision 3 months later}"
+        },
+        {
+          "h": "Coursework design has gone down the toilet",
+          "text": "作者认为作业说明是用 Claude 写的，冗长且错误多，量也大到只能赶着学。{a:crank out bloated assessment briefs}"
+        },
+        {
+          "h": "Tutors are overloaded (even more than usual)",
+          "text": "作者认为扩大规模的压力落在了导师身上，自己只在被系统标为有风险时才收到导师消息。{a:their data dashboard flagged me as 'at risk'}"
+        },
+        {
+          "h": "Doomers left, right and centre",
+          "text": "作者厌倦了\"软件工程已死\"之类的标题，说自己只是想学统计，打算先回去做点小游戏。{a:Can't a girl learn statistics for fun?}"
+        }
+      ],
+      "tools": [
+        "Claude",
+        "OpenProcessing"
+      ],
+      "terms": [
+        {
+          "term": "GCSE",
+          "explain": "英国学生通常在 16 岁参加的全国性中学考试，按科目计分。"
+        },
+        {
+          "term": "大语言模型",
+          "explain": "ChatGPT、Claude 这类能读写文字的 AI 背后的技术，英文缩写是 LLM。"
+        },
+        {
+          "term": "OpenProcessing",
+          "explain": "一个在浏览器里写代码做图形和小游戏、并分享作品的网站。"
+        }
+      ],
+      "content": [
+        "文中说，学校先后出现过三种说法：绝不能用 AI、必须用 AI，以及学校自己在用但学生不该用。{a:YOU MUST NEVER USE AI and YOU MUST USE AI}（The flip flopping makes everything uncertain）",
+        "文中说，学校把 AI 用在批改和反馈、课程内容制作，以及给学生发的邮件上。{a:marking and feedback, course content creation, and student engagement emails}（The flip flopping makes everything uncertain）",
+        "文中说，有的作业要求学生用 AI，到了下一个模块，用了大语言模型就会扣分。{a:where you lose marks for even touching an LLM}（The flip flopping makes everything uncertain）",
+        "文中说，作业说明里错误很多，更正常常在截止前一两周才来。{a:corrections coming a week or two before the deadline}（Coursework design has gone down the toilet）",
+        "文中说，一份 3000 词的作业要交 15 项成果。{a:the 15 deliverables I have for a 3,000 word assignment}（Coursework design has gone down the toilet）",
+        "文中说，如今只有在一段时间没登录在线平台时，作者才会收到导师的消息。{a:when I haven't accessed the online portal in a while}（Tutors are overloaded (even more than usual)）"
+      ],
+      "quotes": [
+        "「I am here to learn, god damn it, not barely scratch the surface of the 15 deliverables I have for a 3,000 word assignment.」（中文：我是来学东西的，见鬼，不是来给一份 3000 词作业的 15 项成果都蜻蜓点水一遍的。）{a:I am here to learn, god damn it}",
+        "「I don't care if computer science and maths are over! I still want to learn about them!」（中文：我不在乎计算机科学和数学是不是完了！我还是想学！）{a:I don't care if computer science and maths are over!}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "这是作者的亲身经历，没有写学校名称。有些说法（作业说明用 Claude 写、工作量变成三倍、导师超负荷）没有给出处。"
+        ]
+      },
+      "audience": [
+        "想从学生角度了解 AI 怎样影响大学课程的读者；不需要技术背景。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261213-5",
+      "issue": "2026-12-13",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://ambitiousdesigner.substack.com/p/design-system-for-ai-agents",
+      "cover": "https://substackcdn.com/image/fetch/$s_!YfCs!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5a1f2c40-1977-462e-a65f-5bf016635d30_1520x856.png",
+      "title": "Who Designs the Product When Agents Write the Code?",
+      "publisher": "The Ambitious Designer",
+      "platform": "Substack",
+      "length": "约 2700 词",
+      "published": "2026-11-24",
+      "summary": [
+        {
+          "text": "作者是团队里唯一的设计师，也是唯一能修改设计系统的人；工程师和他们的编程智能体直接从这个仓库取组件和规则。",
+          "a": [
+            "I’m the only one with write access to our design system"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章给出仓库的文件结构，并说明作者的时间现在主要花在例外上：什么时候规则不该适用，怎样写给智能体看。",
+          "a": [
+            "So most of my time on the system now goes into exceptions"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者也写了这套做法在三种情况下会吃力：来了第二位设计师、待处理的问题积压、由 AI 修改规则。",
+          "a": [
+            "a second designer, a slow queue, and AI editing the rules"
+          ],
+          "t": []
+        }
+      ],
+      "type": "实操演示（作者自己团队的设计系统做法，附文件结构和规则示例）",
+      "domains": [
+        "产品与设计",
+        "AI 编程与智能体"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者提出，编程智能体照仓库里的规则做事，所以写规则的人就在做设计决定。{a:is the person making the design decisions}"
+        },
+        {
+          "h": "The stack in two minutes",
+          "text": "介绍设计系统传给智能体的四类文件，并提出同一个决定散落在几个文件里时由谁负责同步。{a:who owns the seams?}"
+        },
+        {
+          "h": "My setup",
+          "text": "列出作者的五项做法，并把能用机器检查的规则放进 JSON、需要品味判断的放进 Markdown。{a:is it objective or subjective?}"
+        },
+        {
+          "h": "Rules are easy. Exceptions are the job.",
+          "text": "智能体遇到例外时，要么处处套用规则，要么把一个例外当成新模式到处复制。{a:treats it as a brand new pattern to copy everywhere else}"
+        },
+        {
+          "h": "Explain the why, so it generalizes",
+          "text": "给规则写上理由，智能体就能自己推断新情况，例子是强调色和删除按钮。{a:falls apart the first time someone builds a delete button}"
+        },
+        {
+          "h": "Keep every exception in one managed list",
+          "text": "所有例外集中在一个文件里，写明适用范围、原因和能否推广；智能体能读，不能改。{a:Agents can read the exceptions file, but they can’t write to it}"
+        },
+        {
+          "h": "Why one writer works",
+          "text": "借康威定律说明产品界面会反映谁能写这些文件，并给出由一个人负责的四个理由。{a:There’s an old idea in software called Conway’s law}"
+        },
+        {
+          "h": "What I do about the bottleneck",
+          "text": "作者只在第一个原型或最终审查时介入，并给产品的每个版本一个固定链接，用链接代替设计说明。{a:That link becomes the spec}"
+        },
+        {
+          "h": "What I’d add as the team grows",
+          "text": "团队变大后，作者会先做三件事：把提议和合并分开、让智能体上报缺口、让机器检查是否合规。{a:separate proposing from merging}"
+        },
+        {
+          "h": "Where it breaks",
+          "text": "说明三种会让这套做法吃力的情况，并认为知识都写在仓库里，人员离开的风险基本解决了。{a:It breaks the day a second designer joins}"
+        },
+        {
+          "h": "So who owns your write path?",
+          "text": "作者总结，智能体让采用设计系统几乎不费力，稀缺的是对规则边界的判断。{a:Agents make adoption close to free}"
+        }
+      ],
+      "tools": [
+        "Claude Code",
+        "Figma",
+        "Storybook",
+        "Linear",
+        "Notion"
+      ],
+      "terms": [
+        {
+          "term": "设计系统",
+          "explain": "一套统一的组件、颜色、间距和使用规则，让产品各处保持一致。"
+        },
+        {
+          "term": "编程智能体",
+          "explain": "能自己读代码、改文件、运行命令的 AI 工具，比如 Claude Code。"
+        },
+        {
+          "term": "仓库",
+          "explain": "存放代码和文档、并记录每次改动的地方，常放在 GitHub 上。"
+        },
+        {
+          "term": "JSON",
+          "explain": "一种格式固定的数据写法，程序容易读取和检查。"
+        },
+        {
+          "term": "Markdown",
+          "explain": "用简单符号标出标题和列表的纯文本写法。"
+        },
+        {
+          "term": "康威定律",
+          "explain": "一个组织做出的系统，结构往往和这个组织内部的沟通方式相似。"
+        },
+        {
+          "term": "合并",
+          "explain": "把一份改动正式并入主版本，通常要先经过审阅。"
+        }
+      ],
+      "content": [
+        "文中说，作者不再在 Figma 里设计改动，而是打开线上文档站，找到组件的问题，用 Claude Code 当场修改。{a:I don’t design changes in Figma anymore}（My setup）",
+        "文中说，作者和 AI 一起编写 CLAUDE.md 和 DESIGN.md，并审阅每一处改动。{a:review every diff}（My setup）",
+        "文中说，智能体被要求把 JSON 规则当作硬性约束，遇到没有覆盖的情况就停下来问，不要自创组件。{a:If nothing covers what you need, stop and ask}（My setup）",
+        "文中说，作者以前审阅设计稿，现在审阅两样东西：线上渲染出的组件，和底层改动的记录。{a:I used to review mockups. Now I review two things}（My setup）",
+        "文中举例，聊天的发送按钮是圆形，例外清单里写明不要推广到其他按钮。{a:Don't make other buttons round}（Keep every exception in one managed list）",
+        "文中说，一位设计师对整个工程团队，听起来像瓶颈，但实际上还没有成为瓶颈。{a:In practice it hasn’t been}（What I do about the bottleneck）",
+        "文中说，如果问题等作者处理的时间比它们卡住的工作还长，作者就成了瓶颈。{a:I’ve become the bottleneck I was trying to avoid}（Where it breaks）",
+        "文中说，智能体修改 CLAUDE.md 时可能混入矛盾或冗余，所以作者逐条审阅并定期删减。{a:can slip in contradictions or bloat}（Where it breaks）"
+      ],
+      "quotes": [
+        "「I used to review mockups. Now I review two things: the rendered component on the live site, and the diff of whatever changed underneath it.」（中文：我以前审阅设计稿。现在我审阅两样东西：线上站点里渲染出的组件，和底层改动的差异记录。）{a:I used to review mockups}",
+        "「It breaks the day a second designer joins. Single-writer works because one person’s taste is the system.」（中文：第二位设计师加入的那天，它就行不通了。一个人写能成立，是因为一个人的品味就是这套系统。）{a:one person’s taste is the system}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "文末列出了参考文章，包括 Murphy Trueman 关于智能体文件的文章和 Melvin Conway 1968 年的论文；作者自己团队的做法属于亲身经验，没有给出公司名称。"
+        ]
+      },
+      "audience": [
+        "做设计系统，或和使用编程智能体的工程师合作的设计师；需要了解组件、代码仓库这些基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261212-1",
       "issue": "2026-12-12",
       "kind": "article",
