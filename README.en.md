@@ -141,6 +141,8 @@ Each step started from a real problem met in use. The full record is in [docs/de
 | Dec 5 | Owner review in the app; step-by-step progress | Not picking videos in a chat; waiting should be visible | [Four days of feedback](docs/design/2026-12-07-owner-feedback.md) |
 | Dec 6 | [Topic cards](#f1); [稍后看 (for later) and a Chrome extension](#f5) | Sources disagree; good articles pile up in browser windows | [Four days of feedback](docs/design/2026-12-07-owner-feedback.md) · [sync plan](docs/plan-save-sync.md) |
 | Dec 7 | [Videos · 最新 and Gemini video guides](#f4); English guides on request; [settings in 我的](#f7) | Breakfast still started on YouTube; a demo for English readers | [Which AI models](#which-ai-models-and-why) |
+| Dec 11 | [Term explanations and a domain filter](#f1) | Jargon is the second barrier in English AI content; more cards need sorting by interest | [Dec 11 feedback](docs/design/2026-12-11-owner-feedback.md) |
+| Dec 13 | [The whole original for everyone](#f2), under its own address; every quote rechecked, missing text restored | WeChat opens an article in full at a tap; one quote "could not be found" in the text | [Dec 13 feedback](docs/design/2026-12-13-owner-feedback.md) |
 
 **Next**
 
