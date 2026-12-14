@@ -99,20 +99,8 @@
 .screen--saved.is-empty-events #clash-card,
 .screen--saved.is-empty-events #saved-segmented { display: none !important; }
 
-/* Articles list: single-column guide cards (format · source, title, the start of the Chinese guide summary) */
+/* Articles list */
 #articles-list { gap: 12px; padding: 4px 4px 8px; }
-.art-fcard { background: var(--surface-container-lowest, #fff); border: 1px solid var(--surface-container-high); border-radius: var(--radius-lg); padding: 12px 14px 14px; cursor: pointer; }
-.art-fcard:active { background: var(--surface-container-low); }
-.art-fcard__top { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.art-fcard__fmt { flex: 0 0 auto; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
-.art-fcard__src { flex: 1 1 auto; min-width: 0; font-size: 12.5px; color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.art-fcard__top .art-promo { flex: 0 0 auto; font-size: 12.5px; }
-.art-fcard__save { flex: 0 0 auto; width: 32px; height: 32px; margin: -6px -8px -6px 0; display: inline-flex; align-items: center; justify-content: center; color: var(--on-surface-variant); background: none; border: 0; cursor: pointer; }
-.art-fcard__save.is-saved { color: var(--primary); }
-.art-fcard__title { font-size: 16.5px; font-weight: 600; line-height: 1.4; color: var(--on-surface); margin: 8px 0 6px;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.art-fcard__sum { font-size: 15px; line-height: 1.65; color: var(--on-surface);
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Sources of the hand-curated city events */
 .src-HDX  { background: var(--tag-coral);  color: var(--tag-coral-on); }
@@ -124,7 +112,6 @@
 .city-row__sub { display: block; font-size: 12px; font-weight: 400; color: var(--on-surface-variant); margin-top: 2px; }
 
 /* Share images (og:image) on cards and article pages; a broken one removes itself */
-.art-fcard__cover { display: block; width: calc(100% + 28px); margin: -12px -14px 12px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--surface-container-high); }
 .art-top__cover { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--radius-md); background: var(--surface-container-high); }
 .art-top--pod .art-top__cover { margin-bottom: 12px; }
 
@@ -132,36 +119,20 @@
 .event-card__thumb.date-tile { flex-direction: column; gap: 2px; background: var(--surface-container-high); color: var(--on-surface); }
 .date-tile__day { font-size: 22px; font-weight: 700; line-height: 1; }
 .date-tile__sub { font-size: 11px; font-weight: 500; color: var(--on-surface-variant); letter-spacing: 0; }
-.art-fcard__avatar { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; object-fit: cover; margin-right: -2px; background: var(--surface-container-high); }
 
-/* Compact row for items without a cover (WeChat-style: text left, square thumbnail right) */
-.art-row { display: flex; gap: 12px; padding: 12px 14px; background: var(--surface-container-lowest, #fff); border: 1px solid var(--surface-container-high); border-radius: var(--radius-lg); cursor: pointer; }
-.art-row:active { background: var(--surface-container-low); }
-.art-row__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.art-row__title { font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--on-surface);
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.art-row__sum { font-size: 14px; line-height: 1.6; color: var(--on-surface);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.art-row__meta { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12.5px; color: var(--on-surface-variant); }
-.art-row__src { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.art-row__meta .art-promo { flex: 0 0 auto; }
-.art-row__side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; }
+/* Square thumbnail of a saved video (saved.js) */
 .art-row__thumb { width: 76px; height: 76px; border-radius: 10px; object-fit: cover; background: var(--surface-container); }   /* a soft block, not a hole, while it loads */
-.art-row__thumb--tile { display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
-.art-row__side .art-fcard__save { margin: 0; }
 
 /* A thin border so pictures with white edges don't melt into the white card (owner's note, 2026-12-02) */
-.art-fcard__cover { border-bottom: 1px solid var(--surface-container-high); }
 .art-top__cover, .art-row__thumb { border: 1px solid var(--surface-container-high); box-sizing: border-box; }
-.art-fcard__avatar { border: 1px solid var(--surface-container-high); box-sizing: border-box; }
 
-/* Third step of the image ladder: the platform's own icon, small and centred on white */
+/* No picture: the platform's own icon, small and centred on white */
 .art-row__thumb--logo { display: inline-flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--surface-container-high); box-sizing: border-box; }
 .art-row__thumb--logo img { width: 40px; height: 40px; object-fit: contain; }
 
 /* Long press on list cards (press-menu.js): the card lifts a little and a small menu opens next to it. No iOS link
    preview, text selection or tap flash on the cards, so the hold reaches the menu. */
-.art-fcard, .art-row, .event-card--swipe {
+.event-card--swipe {
   position: relative; touch-action: pan-y; transition: transform 0.18s ease, box-shadow 0.18s ease;
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
 }
@@ -183,20 +154,12 @@
 .press-menu__item:active, .press-menu__item:hover { background: var(--surface-container); }
 .press-menu__item[data-act="save"] svg { color: var(--primary); }
 .press-menu__item[data-act="hide"] { color: var(--on-surface-variant); }
-/* "Saved" as information, not a button */
-.saved-mark { flex: 0 0 auto; display: inline-flex; align-items: center; color: var(--outline-variant); margin-left: auto; padding-left: 6px; }
-.saved-mark.is-saved { color: var(--primary); }   /* saved is violet everywhere, like the bookmark buttons */
-.saved-mark svg { width: 16px; height: 16px; }
 .event-card--swipe { grid-template-columns: 64px 1fr; }
 .event-card__meta { flex-wrap: nowrap; }
 .list-hidden { display: block; margin: 8px auto 16px; padding: 8px 12px; border: 0; background: none; font-size: 13px; color: var(--on-surface-variant); cursor: pointer; }
 
 /* Saved page rows: same thumbnail ladder; a video thumbnail keeps its 16:9 shape */
-.art-row--saved { margin-bottom: 10px; }
 .art-row__thumb--video { width: 112px; height: 63px; }
-.art-row--saved .art-row__side { flex-direction: row; align-items: center; gap: 8px; }
-.art-row--saved .art-row__thumb { width: 64px; height: 64px; }
-.art-row--saved .art-row__thumb--video { width: 96px; height: 54px; }
 
 /* Saved rows: a platform icon sits small and centred on white inside the usual 64px thumbnail */
 .event-card__thumb.art-thumb--logo { background: #fff; border: 1px solid var(--surface-container-high); box-sizing: border-box; }
@@ -211,8 +174,6 @@
 .saved-tag { color: var(--on-surface-variant); }   /* grey like the rest of the meta line (owner, 2026-12-02) */
 .saved-tag svg { flex: 0 0 auto; }
 
-/* Daily items published today */
-.art-new { flex: 0 0 auto; font-size: 11.5px; font-weight: 600; padding: 1px 6px; border-radius: 8px; background: #FA9D3B; color: #fff; }
 
 /* ============================================================
    Private reading drawer (owner only; articles.js "Private reading drawer")
