@@ -435,6 +435,71 @@
       "added": "2026-12-13",
       "why": "Composio 的 Karan Vaidya 在 AI Engineer 上讲用智能体群运行公司的演讲。",
       "decision": null
+    },
+    {
+      "id": "yt:eog15BLdmh4",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
+      "title": "What could AI help us discover?",
+      "channel": "Anthropic",
+      "published": "2026-12-11",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-14",
+      "why": "Anthropic 自己发布的视频，从标题看讲 AI 可能帮助人们发现什么。",
+      "decision": null
+    },
+    {
+      "id": "yt:HcaejOboGlk",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=HcaejOboGlk",
+      "title": "AI labs shouldn’t get to keep the best AI for themselves",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-12",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-14",
+      "why": "Dwarkesh Patel 频道发布，标题表明讨论 AI 实验室是否应保留最强模型。",
+      "decision": null
+    },
+    {
+      "id": "yt:VNUYN7UkHaQ",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=VNUYN7UkHaQ",
+      "title": "Blacksmith’s AI Code Pipeline & Andon Labs’ Real-World AI Businesses | AI:AM",
+      "channel": "Cognitive Revolution",
+      "published": "2026-12-09",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-14",
+      "why": "访谈两家公司的做事者，标题涉及 AI 代码流水线和真实世界的 AI 业务。",
+      "decision": null
+    },
+    {
+      "id": "yt:TqWEJhxcWzk",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=TqWEJhxcWzk",
+      "title": "Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks",
+      "channel": "AI Engineer",
+      "published": "2026-12-13",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-14",
+      "why": "大会演讲，由 Databricks 的两位讲者讲代码评审智能体。",
+      "decision": null
+    },
+    {
+      "id": "yt:8qaJcrhTraA",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=8qaJcrhTraA",
+      "title": "Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten",
+      "channel": "AI Engineer",
+      "published": "2026-12-13",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-14",
+      "why": "大会演讲，由 Baseten 的讲者讲智能体框架与自有推理。",
+      "decision": null
     }
   ]
 }
