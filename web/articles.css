@@ -81,7 +81,7 @@
 /* Primary: what kind of saved item (tab bar with counts, under the page title) */
 .saved-tabs { flex: 0 0 auto; display: flex; margin: 0 16px 12px; border-bottom: 1px solid var(--surface-container-high); }
 .saved-tab { flex: 1; padding: 10px 0 9px; font-size: 15px; font-weight: 500; color: var(--on-surface-variant); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
-.saved-tab.is-on { color: var(--on-surface); font-weight: 600; border-bottom-color: var(--primary); }
+.saved-tab.is-on { color: var(--on-surface); font-weight: 600; border-bottom-color: currentColor; }   /* neutral: a tab says where you are */
 .saved-tab__n { margin-left: 5px; font-size: 12.5px; font-weight: 500; color: var(--on-surface-variant); }
 /* Secondary: how events are grouped. Smaller and quieter than the tabs, so it reads as an option of the Events list */
 #saved-segmented { gap: 4px; padding: 0 16px 8px; }
@@ -181,11 +181,11 @@
   background: none; font: inherit; font-size: 15px; color: var(--on-surface); text-align: left; cursor: pointer;
 }
 .press-menu__item:active, .press-menu__item:hover { background: var(--surface-container); }
-.press-menu__item[data-act="save"] svg { color: #FA9D3B; }
+.press-menu__item[data-act="save"] svg { color: var(--primary); }
 .press-menu__item[data-act="hide"] { color: var(--on-surface-variant); }
 /* "Saved" as information, not a button */
 .saved-mark { flex: 0 0 auto; display: inline-flex; align-items: center; color: var(--outline-variant); margin-left: auto; padding-left: 6px; }
-.saved-mark.is-saved { color: #FA9D3B; }   /* same orange as 收藏 in the long-press menu */
+.saved-mark.is-saved { color: var(--primary); }   /* saved is violet everywhere, like the bookmark buttons */
 .saved-mark svg { width: 16px; height: 16px; }
 .event-card--swipe { grid-template-columns: 64px 1fr; }
 .event-card__meta { flex-wrap: nowrap; }
@@ -527,7 +527,7 @@ button.art-tag--promo[aria-expanded="true"] .tag__caret { transform: rotate(180d
 .region-tab.is-on { background: #fff; color: var(--on-surface); box-shadow: 0 1px 3px rgba(20, 20, 30, 0.12); }
 #city-drawer .city-row { padding-left: 4px; }
 #city-drawer .city-row.is-current { color: var(--on-surface); }
-#city-drawer .city-row.is-current .city-row__check { color: var(--primary); }
+#city-drawer .city-row.is-current .city-row__check { color: var(--on-surface); }
 .drawer.reader.is-lowered { box-shadow: 0 -8px 30px rgba(20, 20, 30, 0.18); }   /* lowered: the page above stays usable */
 
 /* One content edge (版心, owner's request 2026-12-03): on a phone, titles, chips, list pictures, article text and the

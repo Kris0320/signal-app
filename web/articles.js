@@ -1603,7 +1603,8 @@
        not on small inline icons */
     figure img, picture img, p > img:only-child, .doc div > img:only-child { border: 1px solid #E3E1E6; border-radius: 8px; box-sizing: border-box; }
     figure { margin: 1.2em 0; } figcaption { font-size: 13px; color: #76767F; }
-    a { color: #6A3DFF; }
+    /* always underlined: the passage being read is violet too, so the line is what says "link" */
+    a { color: #6A3DFF; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     pre { overflow-x: auto; background: #EFEDF1; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
     code { font-size: 0.9em; } blockquote { margin: 1em 0; padding-left: 14px; border-left: 3px solid #C7C5D0; color: #46464F; }
     table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 14px; }

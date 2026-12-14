@@ -194,14 +194,14 @@ input { font-family: inherit; }
 }
 .city-row__label { flex: 1; line-height: 1; }
 .city-row__check {
-  color: var(--primary);
+  color: var(--on-surface);
   opacity: 0;
   flex: 0 0 auto;
   display: inline-flex;
 }
-.city-row.is-current { color: var(--primary); font-weight: 600; }
+.city-row.is-current { font-weight: 600; }  /* neutral: it says where you are */
 .city-row.is-current .city-row__check { opacity: 1; }
-.city-row.is-current .city-row__pin { color: var(--primary); }
+.city-row.is-current .city-row__pin { color: var(--on-surface); }
 
 /* ============================================================
    Icon buttons
