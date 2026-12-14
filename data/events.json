@@ -285,24 +285,25 @@
     "image": "data/images/407004b88fbff890.png"
   },
   {
-    "id": "kcl:kcato-webinar-applying-for-an-nihr-predoctoral-award",
-    "sourceEventId": "10704c23-5efe-4b08-a9a8-0d17f799eec6",
-    "title": "KCATO Webinar: Applying for an NIHR Predoctoral Award",
-    "desc": "This webinar will help you understand the application process for the NIHR Predoctoral Award.",
+    "id": "kcl:kings-pre-university-summer-school-information-session-9-december-2026-1100-copy",
+    "sourceEventId": "855357fc-6800-42bf-bf42-58b53eac31e4",
+    "title": "King's Pre-University Summer School - Information Session - 14 January 2027",
+    "desc": "King's Pre-University Summer School - Information Session",
     "source": "KCL",
-    "date": "2027-01-14T13:00:00",
+    "date": "2027-01-14T10:00:00",
     "durationMin": 60,
-    "venue": "Strand",
-    "area": "Strand",
+    "venue": "Online",
+    "area": "Online",
     "price": 0,
     "tags": [
-      "Technology & Science",
-      "Health"
+      "Summer school",
+      "Arts & Culture",
+      "Business & Finance"
     ],
-    "format": "In person",
+    "format": "Online",
     "match": 70,
-    "url": "https://www.kcl.ac.uk/events/kcato-webinar-applying-for-an-nihr-predoctoral-award",
-    "image": "data/images/375b42b40697692e.jpg"
+    "url": "https://www.kcl.ac.uk/events/kings-pre-university-summer-school-information-session-9-december-2026-1100-copy",
+    "image": "data/images/f7e92c7818d75fc3.jpg"
   },
   {
     "id": "ic:217700",
@@ -440,27 +441,6 @@
     "image": "data/images/6036fd02be422ec5.jpg"
   },
   {
-    "id": "ic:217814",
-    "sourceEventId": "217814",
-    "title": "Christmas Biomathematics Symposium",
-    "desc": "You are warmly invited to our Christmas Biomathematics Symposium on Monday 14 December.\n\nThe programme will include two short research talks from members of the department, followed by a keynote lecture from Professor Peter Swain (University of Edinburgh). We will finish the afternoon with pizza and beers.\n\nProgramme\n\n2:00-2:25 pm\n\nCryptic mtDNA Mutations: Age-related Accumulation and Evolution in Mouse Brain Cells Alistair Green & Ferdinando Insalata (Jones group)\n\nAbstract: Mitochondrial dysfunction and genomic instability are key hallmarks of ageing, which can be linked through somatic mutations in mitochondrial DNA (mtDNA). In energy-intensive organs such as the brain, the dynamics of these mutations are of particular interest. The multicopy nature of mtDNA, coupled with the cellular…",
-    "source": "IC",
-    "date": "2026-12-14T14:00:00+00:00",
-    "durationMin": 120,
-    "venue": "Huxley 140, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Colloquium",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217814/christmas-biomathematics-symposium/",
-    "image": "data/images/5378b299790f4be0.jpg"
-  },
-  {
     "id": "ic:216615",
     "sourceEventId": "216615",
     "title": "GM3 2026, the 23rd UK Travelling Workshop “Geomechanics from Micro to Macro”",
@@ -588,7 +568,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217147/shining-new-light-on-highly-symmetric-molecules/",
-    "image": "data/images/5378b299790f4be0.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:217966",
@@ -789,7 +769,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:213935",
@@ -834,6 +814,27 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/212797/astatine-trio/",
     "image": "data/images/5d0d502026fec5a1.jpg"
+  },
+  {
+    "id": "ic:213393",
+    "sourceEventId": "213393",
+    "title": "Teaching Seminar: Prof Ian Jones (Loughborough University)",
+    "desc": "Speaker: Prof Ian Jones (Loughborough University)\n\nTalk title: Comparing students’ mathematical writing for learning and assessment\n\nAbstract: TBC",
+    "source": "IC",
+    "date": "2027-01-14T13:00:00+00:00",
+    "durationMin": 60,
+    "venue": "140, Huxley Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/213393/teaching-seminar-prof-ian-jones-loughborough-university/",
+    "image": "data/images/5f47d88be043d445.jpg"
   },
   {
     "id": "lse:ai-democracy",
