@@ -442,50 +442,6 @@
     "image": "data/images/e34db1ab1fe969dd.jpg"
   },
   {
-    "id": "ic:216824",
-    "sourceEventId": "216824",
-    "title": "Online Information Session: MSc Programmes in Geotechnical and Geological Engineering",
-    "desc": "Find out more about our three MSc programmes:\n\nMSc Geotechnical Engineering\n\nMSc Geological Engineering\n\nMSc Geotechnical Engineering with Offshore Renewables\n\nAbout the session\n\nExplore our postgraduate courses in Geotechnical Engineering, Geotechnical Engineering with Offshore Renewables, and Geological Engineering. Learn about the application process, course content, specialisation options, teaching and assessment, research opportunities and career paths, with an opportunity to ask questions about studying at Imperial.\n\nThe session will take place online on December 15, from 10AM to 11:30AM UK (GMT) time.\n\nRegister for your free place by completing the registration form linked on this page. You will be sent a link to join the session closer to the time.\n\nThe contact details you…",
-    "source": "IC",
-    "date": "2026-12-15T10:00:00+00:00",
-    "durationMin": 90,
-    "venue": "Imperial College London",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Open days",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/216824/online-information-session-for-msc-geotechnics-msc-programmes/",
-    "image": "data/images/0f9ec39168a8fcfa.jpg"
-  },
-  {
-    "id": "ic:217363",
-    "sourceEventId": "217363",
-    "title": "IDE Seminar Series – Professor Roberto Rosà",
-    "desc": "Roberto Rosà is Associate Professor of Infectious and Parasitic Diseases of Animals and Humans at the Centre Agriculture Food Environment, University of Trento (Italy), where he has held a permanent position since 2018. He graduated in Mathematics from the University of Trento in 1994 and received a PhD in Biology from the University of Stirling (UK), in 2003. His research focuses on modelling the ecological and epidemiological processes underlying infectious and parasitic diseases, particularly host–parasite interactions and vector-borne diseases. Before joining the University of Trento, he worked at the Centre for Alpine Ecology and Fondazione Edmund Mach, where he led research on the spatiotemporal dynamics of zoonotic infections. He has contributed to national and international…",
-    "source": "IC",
-    "date": "2026-12-15T12:30:00+00:00",
-    "durationMin": 60,
-    "venue": "202, School of Public Health, White City Campus",
-    "area": "White City",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Infectious diseases",
-      "MRC Centre for Global Infectious Disease Analysis",
-      "Modelling",
-      "Event"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/217363/ide-seminar-series-prof-roberto-rosa/",
-    "image": "data/images/96ac89c828d76fff.jpg"
-  },
-  {
     "id": "ic:215784",
     "sourceEventId": "215784",
     "title": "Imperial Grand Rounds: ‘What are the best treatment combinations for influenza in hospital: results from the REMAP-CAP trial’ – Professor Anthony Gordon, Chair in Anaesthesia and Critical Care and Dr Ruth Prendecki, Respiratory Resident",
@@ -547,7 +503,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217147/shining-new-light-on-highly-symmetric-molecules/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "ic:217966",
@@ -751,6 +707,28 @@
     "image": "data/images/263a03c01b826444.jpg"
   },
   {
+    "id": "ic:218128",
+    "sourceEventId": "218128",
+    "title": "HEP seminar: Marc Schumann (Freiburg) – Measuring low-energy solar neutrinos in XENONnT",
+    "desc": "Originally conceived for the direct detection of dark matter, the current generation of liquid xenon detectors has achieved ultra-low background levels – turning irreducible neutrino backgrounds into valuable physics signals. Operating deep underground at Italy’s Gran Sasso National Laboratory (LNGS), the XENONnT experiment recently achieved the first measurement of low-energy solar neutrinos via elastic neutrino-electron scattering with a statistical significance of 5 sigma. Thanks to its remarkably low energy threshold, XENONnT detected recoils induced by neutrinos with energies down to 17 keV, the lowest neutrino energy ever observed. In this talk, I will introduce the XENONnT experiment, detail the search for low-energy neutrinos, and explore the future potential of this technology.",
+    "source": "IC",
+    "date": "2027-01-13T15:00:00+00:00",
+    "durationMin": 60,
+    "venue": "539, Blackett Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Physics of Particles",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/218128/hep-seminar-marc-schumann-freiburg-measuring-low-energy-solar-neutrinos-in-xenonnt/",
+    "image": "data/images/89ae9f5af0cf5a61.jpg"
+  },
+  {
     "id": "ic:213935",
     "sourceEventId": "213935",
     "title": "STING 27 (Statistical Inference on Networks and Graphs) Workshop",
@@ -813,7 +791,49 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213393/teaching-seminar-prof-ian-jones-loughborough-university/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
+  },
+  {
+    "id": "ic:215120",
+    "sourceEventId": "215120",
+    "title": "CSEP Seminar: Cross Over of Industrial Policy and Economic Security Policy",
+    "desc": "Join us for the Centre for Sectoral Economic Performance's seminar with Taka Mogi titled, \"Cross Over of Industrial Policy and Economic Security Policy\".",
+    "source": "IC",
+    "date": "2027-01-19T13:00:00+00:00",
+    "durationMin": 60,
+    "venue": "Dyson Library, Dyson Building of Design Engineering, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/215120/csep-seminar-cross-over-of-industrial-policy-and-economic-security-policy/",
+    "image": "data/images/8ebf3142d3d4ac4d.jpg"
+  },
+  {
+    "id": "ic:217974",
+    "sourceEventId": "217974",
+    "title": "Imperial Grand Rounds: ‘Can HIV be cured, or put into treatment-free remission?’ – Professor Sarah Fidler, Professor of HIV and Communicable Diseases and Dr Tamara Elliott, Clinical Lecturer in GU Medicine/ HIV",
+    "desc": "The Imperial Grand Round series brings together academics and clinicians across the University and our NHS partners to explore and showcase how engagement with patients and treating clinical cases leads to scientific research which can benefit patients and populations.\n\nChair:\n\nTBC\n\nSpeaker details:\n\n12.30 to 13.30\n\nThis is an internal only event . On-campus venues and online streaming details for this session can be found on the FoM Staff Round webpage (requires log-in): https://www.imperial.ac.uk/medicine/fom-staff/staff-rounds/",
+    "source": "IC",
+    "date": "2027-01-20T12:30:00+00:00",
+    "durationMin": 60,
+    "venue": "Online",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "Seminar",
+      "Event",
+      "Open to all"
+    ],
+    "format": "Online",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/217974/20-january-2027/",
+    "image": "data/images/29226a33d2e41291.jpg"
   },
   {
     "id": "lse:ai-democracy",
@@ -1185,7 +1205,7 @@
     "format": "In person + online",
     "match": 70,
     "url": "https://royalsociety.org/science-events-and-lectures/2027/02/wilkins-bernal-medawar-prize-lecture/",
-    "image": "data/images/4da23637355c004d.png"
+    "image": "data/images/063ff0213e743da8.jpg"
   },
   {
     "id": "rs:2027-03-africa-prize-lecture",
