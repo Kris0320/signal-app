@@ -500,6 +500,71 @@
       "added": "2026-12-14",
       "why": "大会演讲，由 Baseten 的讲者讲智能体框架与自有推理。",
       "decision": null
+    },
+    {
+      "id": "yt:-8I-Vfmd66Q",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=-8I-Vfmd66Q",
+      "title": "What will AI actually look like next year?",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-14",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-15",
+      "why": "访谈者就明年 AI 的样子提出自己的判断和理由。",
+      "decision": null
+    },
+    {
+      "id": "yt:jff02Et8VvA",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=jff02Et8VvA",
+      "title": "Multiplayer Software Factories — Patrick Debois, Tessl",
+      "channel": "AI Engineer",
+      "published": "2026-12-14",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-15",
+      "why": "会议演讲：讲者介绍多人协作的软件工厂做法。",
+      "decision": null
+    },
+    {
+      "id": "yt:G5HSZdJKzCQ",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=G5HSZdJKzCQ",
+      "title": "Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition",
+      "channel": "AI Engineer",
+      "published": "2026-12-14",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-15",
+      "why": "会议演讲：Cognition 的两位讲者演示如何用 Devin 完成各类任务。",
+      "decision": null
+    },
+    {
+      "id": "yt:PG61RxSb-Sk",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=PG61RxSb-Sk",
+      "title": "Behind the scenes of Dear Upstairs Neighbors",
+      "channel": "Google DeepMind",
+      "published": "2026-12-14",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-15",
+      "why": "DeepMind 展示一部作品的制作幕后。",
+      "decision": null
+    },
+    {
+      "id": "yt:8Goad9DKtM0",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=8Goad9DKtM0",
+      "title": "Build decision workflows with Decisions API",
+      "channel": "OpenAI",
+      "published": "2026-12-09",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-15",
+      "why": "演示如何用 Decisions API 搭建决策工作流。",
+      "decision": null
     }
   ]
 }
