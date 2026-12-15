@@ -420,27 +420,6 @@
     "image": "data/images/a31f0467b783a296.jpg"
   },
   {
-    "id": "ic:213657",
-    "sourceEventId": "213657",
-    "title": "Prof. Anthony G. Evans Workshop on Ceramics",
-    "desc": "Join researchers from across the UK for two days of discussion on the latest developments in ceramics, their applications and the future direction of the field.\n\nThe Prof Anthony G. Evans Workshop on Ceramics will bring together experts from across the field to explore current advances in ceramics, with presentations spanning processing, properties and modelling. The workshop will provide an open forum for knowledge exchange, discussion of emerging areas of research and opportunities to develop new collaborations across the UK ceramics community.\n\nThe workshop forms part of the Royal School of Mines’ 175th anniversary celebrations. The Centre for Advanced Structural Ceramics (CASC) has been based at the Royal School of Mines since its establishment in 2008. The workshop is named in…",
-    "source": "IC",
-    "date": "2026-12-14T10:00:00+00:00",
-    "durationMin": 480,
-    "venue": "RSM G20, Royal School Of Mines, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "General",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/213657/prof-anthony-g-evans-workshop-on-ceramics/",
-    "image": "data/images/6036fd02be422ec5.jpg"
-  },
-  {
     "id": "ic:216615",
     "sourceEventId": "216615",
     "title": "GM3 2026, the 23rd UK Travelling Workshop “Geomechanics from Micro to Macro”",
@@ -568,7 +547,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217147/shining-new-light-on-highly-symmetric-molecules/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/5f47d88be043d445.jpg"
   },
   {
     "id": "ic:217966",
@@ -769,7 +748,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
-    "image": "data/images/5378b299790f4be0.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:213935",
@@ -834,7 +813,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213393/teaching-seminar-prof-ian-jones-loughborough-university/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "lse:ai-democracy",
@@ -1127,7 +1106,7 @@
     "format": "In person",
     "match": 70,
     "url": "https://royalsociety.org/science-events-and-lectures/2027/04/recombinant-genealogies/",
-    "image": "data/images/b6d4a4028a4de58e.jpg"
+    "image": "data/images/3a6a60c0325387e5.jpg"
   },
   {
     "id": "rs:2027-05-ultrafine-particles",
