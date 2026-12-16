@@ -400,7 +400,7 @@
     "id": "ic:217853",
     "sourceEventId": "217853",
     "title": "Friday Forum – Science, Memory and Innovation",
-    "desc": "Science seems always to be looking into the future, into a better world where humanity at last realises the full value of the science taking place in its midst. But in finding our way forward as scientists, does the past have a role to play? Can we learn, as we set about our scientific work, from the history of our subject? Do the memories we have of the recent past, and of colleagues who influenced us, inform our daily practice? And how can STEM institutions, and museums, best act as living repositories of science both past and future?\n\nAt Imperial we rightly value impact, where the societal benefits of our work are worked on and debated from the start. We also know that the ethical aspects of our work loom ever larger, in a society where – to an extent – the trust in institutions seems…",
+    "desc": "While science looks towards the future, understanding its past can offer valuable lessons for scientific discovery and progress. This discussion explores how scientific history, personal experiences and insights from the humanities and social sciences can inform research practices, ethical considerations and societal impact. It also examines how these perspectives can help address emerging challenges in AI and robotics, influence STEM education and support institutions and museums in connecting science’s past with its future.\n\nAt Imperial we rightly value impact, where the benefits of our work are considered and discussed from the outset. We also know that the ethical aspects of our work loom ever larger, in a society where – to an extent – the trust in institutions seems more…",
     "source": "IC",
     "date": "2027-01-29T12:00:00+00:00",
     "durationMin": 120,
@@ -418,48 +418,6 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217853/friday-forum-science-memory-and-innovation/",
     "image": "data/images/a31f0467b783a296.jpg"
-  },
-  {
-    "id": "ic:215784",
-    "sourceEventId": "215784",
-    "title": "Imperial Grand Rounds: ‘What are the best treatment combinations for influenza in hospital: results from the REMAP-CAP trial’ – Professor Anthony Gordon, Chair in Anaesthesia and Critical Care and Dr Ruth Prendecki, Respiratory Resident",
-    "desc": "The Imperial Grand Round series brings together academics and clinicians across the University and our NHS partners to explore and showcase how engagement with patients and treating clinical cases leads to scientific research which can benefit patients and populations.\n\nChair:\n\nProfessor Graham Cooke\n\nSpeaker details:\n\n12.30 to 13.30\n\nThis is an internal only event . On-campus venues and online streaming details for this session can be found on the FoM Staff Round webpage (requires log-in): https://www.imperial.ac.uk/medicine/fom-staff/staff-rounds/",
-    "source": "IC",
-    "date": "2026-12-16T12:30:00+00:00",
-    "durationMin": 60,
-    "venue": "Online",
-    "area": "Online",
-    "price": 0,
-    "tags": [
-      "Seminar",
-      "Event",
-      "Open to all"
-    ],
-    "format": "Online",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/215784/16-dec-2026/",
-    "image": "data/images/29226a33d2e41291.jpg"
-  },
-  {
-    "id": "ic:212971",
-    "sourceEventId": "212971",
-    "title": "Departmental Colloquium – Professor Carey Priebe",
-    "desc": "Professor Carey Priebe : Performance guarantees for LLMs.\n\nAbstract: Performance guarantees for LLMs are essential to myriad critical applications, enabling for any application for which quantifiable confidence in LLM performance is nonnegotiable. We develop theory and methods for providing performance guarantees for LLMs in the context of a map between vector embeddings. The Data Kernel Perspective Space (DKPS) provides a framework to generate empirically validated theoretical predictions allowing guaranteed performance quantification for these transformative models. I will present probability, statistics and linear algebra for DKPS, and illustrative examples.\n\nBio: Carey E. Priebe is Professor in the Department of Applied Mathematics & Statistics and Director of the Mathematical…",
-    "source": "IC",
-    "date": "2026-12-16T16:00:00+00:00",
-    "durationMin": 60,
-    "venue": "340, Huxley Building, South Kensington Campus",
-    "area": "South Kensington",
-    "price": 0,
-    "tags": [
-      "Colloquium",
-      "Event",
-      "Open to all"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/212971/departmental-colloquium-professor-carey-priebe/",
-    "image": "data/images/b3e82a09676f59c2.jpg"
   },
   {
     "id": "ic:217147",
@@ -481,7 +439,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/217147/shining-new-light-on-highly-symmetric-molecules/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:217966",
@@ -682,7 +640,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:218128",
@@ -814,24 +772,49 @@
     "image": "data/images/29226a33d2e41291.jpg"
   },
   {
-    "id": "lse:ai-democracy",
-    "sourceEventId": "ai-democracy",
-    "title": "EVENT CANCELLED: AI and democracy",
-    "desc": "EVENT CANCELLED: AI and democracy",
-    "source": "LSE",
-    "date": "2027-01-19T18:30:00+01:00",
-    "durationMin": 90,
-    "venue": "In-person and online public event (LSE campus, venue tbc to ticketholders)",
-    "area": "Online",
+    "id": "ic:218130",
+    "sourceEventId": "218130",
+    "title": "HEP seminar: Juliette Alimena (DESY) – Sustainability in High-Energy Physics: From Footprint to Decisions",
+    "desc": "Environmental sustainability is becoming an increasingly explicit consideration in the design and operation of high-energy physics (HEP) facilities, detectors, and computing systems. This seminar will provide an overview of major sustainability initiatives in HEP, highlighting recent technical developments and the opportunities to reduce environmental impacts throughout the research lifecycle. Three areas will be examined in detail: lifecycle assessment and engineering choices for future facilities and accelerators; mitigation of greenhouse gas emissions from particle detectors through repair, reuse, replacement, and redesign; and sustainable computing through waste avoidance, direct measurement of energy efficiency, hardware acceleration, and surrogate models. Particular attention will…",
+    "source": "IC",
+    "date": "2027-01-20T15:00:00+00:00",
+    "durationMin": 60,
+    "venue": "539, Blackett Building, South Kensington Campus",
+    "area": "South Kensington",
     "price": 0,
     "tags": [
-      "AI",
+      "Seminar",
+      "Physics of Particles",
+      "Event",
       "Open to all"
     ],
-    "format": "Online",
-    "match": 74,
-    "url": "https://www.lse.ac.uk/events/ai-democracy",
-    "image": null
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/218130/hep-seminar-juliette-alimena-desy-sustainability-in-high-energy-physics-from-footprint-to-decisions/",
+    "image": "data/images/89ae9f5af0cf5a61.jpg"
+  },
+  {
+    "id": "ic:212810",
+    "sourceEventId": "212810",
+    "title": "Lunchtime Concert – New London Chamber Ensemble",
+    "desc": "New London Chamber Ensemble\n\nBeethoven Quintet in E flat for piano and winds Op 16\n\nPoulenc Sextet",
+    "source": "IC",
+    "date": "2027-01-21T13:00:00+00:00",
+    "durationMin": 45,
+    "venue": "Holy Trinity Church, Prince Consort Road London, SW7 2BA, Holy Trinity Church, Off campus",
+    "area": "Off",
+    "price": 0,
+    "tags": [
+      "Social",
+      "Concerts",
+      "Arts",
+      "Creative",
+      "Event"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/212810/lunchtime-concert-new-london-chamber-ensemble/",
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "lse:ai-conscious",
@@ -872,6 +855,26 @@
     "format": "Online",
     "match": 74,
     "url": "https://www.lse.ac.uk/events/women-health",
+    "image": null
+  },
+  {
+    "id": "lse:ai-democracy",
+    "sourceEventId": "ai-democracy",
+    "title": "EVENT POSTPONED: AI and democracy",
+    "desc": "EVENT POSTPONED: AI and democracy",
+    "source": "LSE",
+    "date": "2027-01-19T18:30:00+01:00",
+    "durationMin": 90,
+    "venue": "In-person and online public event (LSE campus, venue tbc to ticketholders)",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "AI",
+      "Open to all"
+    ],
+    "format": "Online",
+    "match": 74,
+    "url": "https://www.lse.ac.uk/events/ai-democracy",
     "image": null
   },
   {
