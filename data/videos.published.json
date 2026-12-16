@@ -1731,6 +1731,277 @@
       "notes": []
     },
     {
+      "n": "D20261216-1",
+      "issue": "2026-12-16",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "cover": "https://images.ctfassets.net/kftzwdyauwt9/6d9tdxmDBdbL2DutOYBSfU/3283c238f891d74f56a0124f12097157/dynamic-weird-machine-programming-social.png?w=1600&h=900&fit=fill",
+      "title": "Dynamic Weird Machine Programming",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 2100 词",
+      "published": "2026-12-15",
+      "summary": [
+        {
+          "text": "文章提出一种叫\"动态弱机器编程\"的利用方法：让模型在攻击运行时根据目标的实时状态，调整攻击载荷和手法。",
+          "a": [
+            "a model can dynamically customize its payload and exploit techniques"
+          ],
+          "t": []
+        },
+        {
+          "text": "在 NGINX HTTP/2 漏洞的测试里，作者称 GPT‑6 Cyber 在每次试验中都达到了代码执行，而写死的传统利用程序在同样条件下一直失败。",
+          "a": [
+            "achieved code execution in every trial"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章建议防守方把 AI 辅助测试纳入漏洞分级，并在证据显示更易被利用时上调 CVSS 评分。",
+          "a": [
+            "revise CVSS scores where the evidence indicates higher exploitability"
+          ],
+          "t": []
+        }
+      ],
+      "type": "实操演示（以 NGINX 漏洞为例的利用实验）",
+      "domains": [
+        "政策与安全",
+        "AI 编程与智能体"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "文章先概述结论：一些原本被认为很难利用的漏洞，现在可能被 AI 稳定利用，防守方需要重新评估可利用性。{a:Defenders should revisit how they assess exploitability and prioritize fixes.}"
+        },
+        {
+          "h": "Exploit primitives and (very) weird machines",
+          "text": "作者回顾利用原语和\"弱机器\"的研究脉络，并提出问题：模型能否在攻击运行时完成其中一部分工作。{a:Our question is how much of this work a reasoning model can do while the exploit is running.}"
+        },
+        {
+          "h": "“Programming” the live target",
+          "text": "作者让模型自己决定检查什么、解读结果并选择下一步，同时给它 NGINX 源代码；在高负载的 Rocky Linux 测试服务器上，写死的利用程序每次都中止，模型驱动的版本每次都完成。{a:reached code execution in every run under the same conditions}"
+        },
+        {
+          "h": "The frontier is composition",
+          "text": "作者用一个网页应用的例子说明，模型能把几个小错误组合成严重入侵。{a:combine tiny mistakes into a serious compromise}"
+        },
+        {
+          "h": "Helping address the vulnerability",
+          "text": "作者说明漏洞已通知 F5/NGINX，并给出已修复的版本号。{a:Operators should, of course, upgrade to the appropriate fixed release.}"
+        },
+        {
+          "h": "What we’re doing and what defenders can do",
+          "text": "文章列出 OpenAI 自己在做的事，例如 Patch the Planet 和面向一线防守方的基金。{a:Patch the Planet}"
+        },
+        {
+          "h": "Conclusion",
+          "text": "作者总结，防守方需要用同样的模型能力衡量可利用性，记录成功率、适用的部署和所需的人力。{a:measure exploitability with those same capabilities}"
+        }
+      ],
+      "tools": [
+        "GPT‑6 Cyber",
+        "Codex",
+        "Codex Security",
+        "Daybreak",
+        "Aardvark",
+        "NGINX"
+      ],
+      "terms": [
+        {
+          "term": "漏洞利用",
+          "explain": "把软件里的缺陷变成攻击者能真正执行的操作的程序或方法。"
+        },
+        {
+          "term": "堆溢出",
+          "explain": "程序在内存的\"堆\"区域写入超过预留大小的数据，覆盖了旁边的内容。"
+        },
+        {
+          "term": "远程代码执行",
+          "explain": "攻击者不在现场，也能让目标机器运行自己指定的代码。"
+        },
+        {
+          "term": "CVSS",
+          "explain": "给安全漏洞严重程度打分的通用标准。"
+        },
+        {
+          "term": "AVX-512",
+          "explain": "部分处理器支持的一组加速计算的指令。"
+        }
+      ],
+      "content": [
+        "文章写到，过去把概念验证做成可靠的利用程序，可能需要专家花数周或数月，甚至因目标状态太复杂而无法做到。{a:might take weeks or months of expert human time}（§开头）",
+        "作者给出一个粗略的影响评估公式：影响约等于利用的可靠性乘以互联网上有漏洞的系统数量再乘以这些系统的重要性。{a:impact ≈ reliability of exploitation × number of vulnerable systems on the internet × importance of those systems}（§开头）",
+        "文章写到，漏洞由 Ikotas Labs 用 Codex 发现，对方还提供了可用的远程代码执行利用程序和修复建议。{a:a Japanese security research firm}（§开头）",
+        "文章写到，原先的后续利用程序遇到对象里一个意料之外的字节时，判断继续会让工作进程崩溃，于是脚本停止。{a:its logic determined that continuing would crash the worker}（§开头）",
+        "作者写到，这个 HTTP/2 漏洞给了利用程序一个实时的内存读取能力。{a:a live memory reader}（§开头）",
+        "作者写到，在 Rocky Linux 测试服务器高负载下，写死的利用程序在每一次观察到的运行中都中止了。{a:the hardcoded exploit stopped in every run we observed}（§“Programming” the live target）",
+        "文章写到，模型事先并不知道系统是 Rocky Linux。{a:without knowing it was Rocky Linux ahead of time}（§“Programming” the live target）",
+        "文章写到，测试还表明这个漏洞在支持和不支持 AVX-512 的机器上都可能造成信息泄露和远程代码执行，模型可在运行时判断是否支持 AVX-512。{a:The model can determine AVX-512 support at runtime.}（§“Programming” the live target）",
+        "文章写到，该问题编号为 CVE-2026-123007，F5 在 NGINX Open Source 1.31.9 和 1.30.7 版本中发布了修复。{a:1.31.9 and 1.30.7}（§Helping address the vulnerability）",
+        "作者写到，最好的办法之一是少一些复杂的堆溢出，很多情况下把有风险的旧代码重写成内存安全语言是最佳方案。{a:rewriting of risky legacy code to a memory-safe language}（§What we’re doing and what defenders can do）"
+      ],
+      "quotes": [
+        "「No “final version” of the exploit ever needs to exist.」（中文：利用程序不再需要有一个“最终版本”。）{a:No “final version” of the exploit ever needs to exist.}",
+        "「To secure software with models, it is not enough to just find bugs.」（中文：用模型保护软件，光找出漏洞是不够的。）{a:it is not enough to just find bugs}"
+      ],
+      "promotion": [
+        {
+          "text": "文末邀请读者试用 Codex 并安装 Daybreak 插件，并可申请 Daybreak Trusted Access。{a:install the Daybreak plugin}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "文章是作者自己的实验和做法的叙述，没有给出独立数据来源；实验的具体试验次数文中没有写明。"
+        ]
+      },
+      "audience": [
+        "关心软件安全、漏洞管理的工程师和安全团队；需要了解堆内存、漏洞利用的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261216-2",
+      "issue": "2026-12-16",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "cover": "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/B6XIdSgjxasvDx-HgSSHe.png",
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "publisher": "Hugging Face 博客",
+      "platform": "Hugging Face",
+      "length": "约 1100 词",
+      "published": "2026-12-15",
+      "summary": [
+        {
+          "text": "文章说明团队把模型 Ash-Droid 放在一块 8 GB 的 Jetson 上，驱动一条真实的 SO-101 机械臂，完成放笔和递零食棒两项任务。",
+          "a": [
+            "It picks up a pen and puts it in a mug."
+          ],
+          "t": []
+        },
+        {
+          "text": "文章写到，这两项任务的训练数据来自物理仿真、脚本化专家和视频模型，真实机械臂上没有录制过这两项任务的演示。",
+          "a": [
+            "no demonstration of either task ever recorded on the real arm"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章给出在同一块显卡上与原版 π0.5 的对比：每次决策时间约为 78 毫秒对 131 毫秒，显存 3.3 GB 对 7.6 GB。",
+          "a": [
+            "Time per decision, median"
+          ],
+          "t": []
+        }
+      ],
+      "type": "实操演示（机器人模型在真实机械臂上的演示与速度对比）",
+      "domains": [
+        "机器人",
+        "硬件与算力"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "文章介绍 Ash 在 Jetson Orin Nano Super 上驱动机械臂，任务在仿真中学会。{a:on tasks it learned in simulation}"
+        },
+        {
+          "h": "Watch it",
+          "text": "两段真实运行录像，模型只接收两路摄像头画面和一句文字指令，并在机械臂旁的 Jetson 上运行。{a:No cloud, no GPU server, no one steering.}"
+        },
+        {
+          "h": "Why the Jetson matters",
+          "text": "原版 π0.5 放不进这块板子的内存，Ash-Droid 参数少 58% 并能运行。{a:58% fewer}"
+        },
+        {
+          "h": "How it learned the tasks",
+          "text": "团队用数字孪生、脚本化专家、photoreal 重渲染和微调四步准备训练数据。{a:Digital twin.}"
+        },
+        {
+          "h": "Speed, in one table",
+          "text": "文章在同一块 RTX 5080 上对比两个模型的单次决策时间和显存。{a:three alternating runs of 340 timed decisions each}"
+        },
+        {
+          "h": "What comes next",
+          "text": "作者说下一步要测真实机械臂上多次试验的成功率，并改进动作平滑度和抓取稳健性。{a:measuring the success rate over many trials on the real arm}"
+        },
+        {
+          "h": "Where to find the models",
+          "text": "基础模型已在 Hugging Face 上发布，SO-101 微调版本尚未发布。{a:are not released yet}"
+        }
+      ],
+      "tools": [
+        "Ash-Droid",
+        "Ash-Libero",
+        "Jetson Orin Nano Super",
+        "SO-101",
+        "MuJoCo",
+        "NVIDIA Cosmos",
+        "π0.5",
+        "TensorRT"
+      ],
+      "terms": [
+        {
+          "term": "Jetson",
+          "explain": "NVIDIA 做的小型嵌入式计算板，常装在机器人和设备里本地运行模型。"
+        },
+        {
+          "term": "数字孪生",
+          "explain": "在电脑里复刻真实设备和环境的虚拟版本。"
+        },
+        {
+          "term": "遥操作",
+          "explain": "由人远程操控机器人，同时记录动作作为示范数据。"
+        },
+        {
+          "term": "TensorRT",
+          "explain": "NVIDIA 的推理加速工具，让模型在其显卡上跑得更快。"
+        },
+        {
+          "term": "微调",
+          "explain": "在已训练好的模型基础上，用少量新数据继续训练以适应新任务。"
+        }
+      ],
+      "content": [
+        "文章写到，原版 π0.5 有 3.62B 参数，在这块 8 GB 的 Jetson 上无法运行；Ash-Droid 有 1.51B 参数，可以运行。{a:Ash-Droid has 1.51B parameters, 58% fewer, and runs there.}（§Why the Jetson matters）",
+        "文章写到，Ash-Droid 在这块板子上用 TensorRT 每次决策 230 毫秒，整块板子约 21 W，每次决策约 5 焦耳。{a:230 ms per decision with TensorRT}（§Why the Jetson matters）",
+        "文章写到，团队用 MuJoCo 搭了一个重现机械臂、垫子、物体和前置摄像头的仿真，并用真实画面校准了仿真摄像头。{a:We calibrated the simulated camera against real frames}（§How it learned the tasks）",
+        "文章写到，仿真里的脚本化专家知道每个物体的确切位置，也演示了抓取失败后重新放置、重试等恢复过程。{a:re-placing a pen after a bad grasp}（§How it learned the tasks）",
+        "文章写到，仿真画面用 NVIDIA Cosmos 重渲染成逼真视频，其中约 60% 贴近真实桌面，40% 随机化光照、纹理和背景。{a:about 60% styled to look like our actual desk}（§How it learned the tasks）",
+        "文章写到，最终检查点每项任务见过 160 段仿真片段和 240 段 Cosmos 渲染片段。{a:160 simulated episodes per task plus 240 Cosmos-rendered ones}（§How it learned the tasks）",
+        "文章写到，在 RTX 5080 上，决策时间中位数为 131 毫秒（原版）和 78 毫秒（Ash-Droid），文中标为快 1.7 倍。{a:1.7× faster}（§Speed, in one table）",
+        "文章写到，用 TensorRT 时，两个模型的 DROID 版本分别为 53.6 毫秒和 25.7 毫秒。{a:53.6 ms against 25.7 ms}（§Speed, in one table）",
+        "文章写到，这篇文章只展示了一个机械臂、一张桌子上的两项任务，Jetson 的延迟和功耗数据来自第一篇文章中的基准测试。{a:two tasks on one arm and one desk}（§What comes next）"
+      ],
+      "quotes": [
+        "「We did no teleoperation ourselves」（中文：我们自己没有做遥操作。）{a:We did no teleoperation ourselves}",
+        "「This post shows two tasks on one arm and one desk.」（中文：这篇文章展示的是一个机械臂、一张桌子上的两项任务。）{a:two tasks on one arm and one desk}"
+      ],
+      "promotion": [
+        {
+          "text": "文末给出了联系邮箱，邀请想了解更多的读者来信。{a:Want to know more?}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "文章是团队自己的演示和基准测试；成功率文中说明尚在测量。"
+        ]
+      },
+      "audience": [
+        "关注机器人、边缘设备上运行模型的工程师和设计者；需要了解模型推理的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261215-1",
       "issue": "2026-12-15",
       "kind": "article",
