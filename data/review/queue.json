@@ -565,6 +565,58 @@
       "added": "2026-12-15",
       "why": "演示如何用 Decisions API 搭建决策工作流。",
       "decision": null
+    },
+    {
+      "id": "yt:bQp756z71R0",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=bQp756z71R0",
+      "title": "Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog",
+      "channel": "AI Engineer",
+      "published": "2026-12-15",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-16",
+      "why": "讲者在 AI Engineer 大会上分享 PostHog 的智能体提交了 6,000 个 PR 以及后续让它们开发功能的做法。",
+      "decision": null
+    },
+    {
+      "id": "yt:lmYbIq5JTno",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=lmYbIq5JTno",
+      "title": "Designing a Drone from Scratch with Codex",
+      "channel": "OpenAI",
+      "published": "2026-12-15",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-16",
+      "why": "视频展示用 Codex 从零设计一架无人机的过程。",
+      "decision": null
+    },
+    {
+      "id": "yt:suIHOhNhgao",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=suIHOhNhgao",
+      "title": "Introducing Skydive in ChatGPT: Use your computer at the speed of thought",
+      "channel": "OpenAI",
+      "published": "2026-12-14",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-16",
+      "why": "OpenAI 自己发布并演示 ChatGPT 中的 Skydive 功能。",
+      "decision": null
+    },
+    {
+      "id": "yt:i8eKA2al4zI",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=i8eKA2al4zI",
+      "title": "Software Factories and AI Molecular Simulation | Zach Lloyd & Tim Duignan | AM:AM",
+      "channel": "Cognitive Revolution",
+      "published": "2026-12-15",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-16",
+      "why": "访谈两位从业者，谈软件工厂和 AI 分子模拟。",
+      "decision": null
     }
   ]
 }
