@@ -96,25 +96,6 @@
       "format": "In person"
     },
     {
-      "id": "luma:lww8gmtp",
-      "city": "NewYork",
-      "source": "LUMA",
-      "url": "https://luma.com/lww8gmtp",
-      "title": "NYC AI Builder Nights: Pizza & Prompts",
-      "desc": "Casual evening for people building with AI at Fabrik in Tribeca, hosted by Vonage. No presentations or workshops.",
-      "date": "2026-12-15T17:30:00",
-      "timeKnown": true,
-      "durationMin": 180,
-      "venue": "Fabrik NYC",
-      "area": "Tribeca",
-      "price": 0,
-      "tags": [
-        "Meetup"
-      ],
-      "format": "In person",
-      "image": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/mp/e5b5e289-f686-41e6-b96d-764cee609c82.png"
-    },
-    {
       "id": "luma:anyscale-zykf",
       "city": "NewYork",
       "source": "LUMA",
