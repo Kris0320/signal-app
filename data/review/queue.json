@@ -617,6 +617,71 @@
       "added": "2026-12-16",
       "why": "访谈两位从业者，谈软件工厂和 AI 分子模拟。",
       "decision": null
+    },
+    {
+      "id": "yt:gDcIGyv1BKI",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI",
+      "title": "Proving passive 3D quantum memory with Gemini 4 and Lean",
+      "channel": "Google DeepMind",
+      "published": "2026-12-16",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-17",
+      "why": "视频讲 DeepMind 用 Gemini 4 和 Lean 证明被动三维量子存储的研究过程。",
+      "decision": null
+    },
+    {
+      "id": "yt:07CPHWmm988",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=07CPHWmm988",
+      "title": "AI Labs Will Stop Releasing Their Best Models",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-15",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-17",
+      "why": "频道发布的一期访谈，标题称 AI 实验室将不再发布最好的模型。",
+      "decision": null
+    },
+    {
+      "id": "yt:1I5ty4lQl2c",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=1I5ty4lQl2c",
+      "title": "What could AI help us discover?",
+      "channel": "Anthropic",
+      "published": "2026-12-16",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-17",
+      "why": "Anthropic 官方频道发布的视频，标题问 AI 能帮人们发现什么。",
+      "decision": null
+    },
+    {
+      "id": "yt:d9FTQ-XpCkA",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=d9FTQ-XpCkA",
+      "title": "The Zero-Day Close: Rillet's Stephen Hedlund on Agentic ERP, Real-Time Books & Outcome Pricing",
+      "channel": "Cognitive Revolution",
+      "published": "2026-12-15",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-17",
+      "why": "访谈 Rillet 创始人，谈智能体 ERP、实时账本和按结果计价。",
+      "decision": null
+    },
+    {
+      "id": "yt:5jxA7FRxFso",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=5jxA7FRxFso",
+      "title": "Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS",
+      "channel": "AI Engineer",
+      "published": "2026-12-16",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-17",
+      "why": "AI Engineer 大会上讲者带着做一个 Kiro Crew 应用的演示。",
+      "decision": null
     }
   ]
 }
