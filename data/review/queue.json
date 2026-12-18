@@ -682,6 +682,58 @@
       "added": "2026-12-17",
       "why": "AI Engineer 大会上讲者带着做一个 Kiro Crew 应用的演示。",
       "decision": null
+    },
+    {
+      "id": "yt:l3FJZzTTXl0",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0",
+      "title": "A look back at AI in 2026 with Hannah Fry",
+      "channel": "Google DeepMind",
+      "published": "2026-12-17",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-18",
+      "why": "Google DeepMind 频道发布的年度回顾，由主持人与研究人员谈这一年的 AI 进展。",
+      "decision": null
+    },
+    {
+      "id": "yt:CLvemZ1GMH8",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=CLvemZ1GMH8",
+      "title": "How One AI Lab Could Outpower Every Nation",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-17",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-18",
+      "why": "Dwarkesh Patel 频道发布的讨论，主题是单个 AI 实验室的力量与国家的关系。",
+      "decision": null
+    },
+    {
+      "id": "yt:mWmSEsssR9Y",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=mWmSEsssR9Y",
+      "title": "What's Next in AI for 2027? RSI, Biology, Robotics & Cybersecurity",
+      "channel": "No Priors",
+      "published": "2026-12-17",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-18",
+      "why": "No Priors 频道发布的对谈，讨论 2027 年 AI 在自我改进、生物、机器人和网络安全方向的走向。",
+      "decision": null
+    },
+    {
+      "id": "yt:mY9lemOtqmU",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=mY9lemOtqmU",
+      "title": "The latest from our biology team",
+      "channel": "Anthropic",
+      "published": "2026-12-17",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-18",
+      "why": "Anthropic 频道发布的视频，介绍其生物团队的最新工作。",
+      "decision": null
     }
   ]
 }
