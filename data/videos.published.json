@@ -1731,6 +1731,279 @@
       "notes": []
     },
     {
+      "n": "D20261218-1",
+      "issue": "2026-12-18",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "cover": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png",
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "publisher": "Google DeepMind",
+      "platform": "Google DeepMind 网站",
+      "length": "约 1750 词",
+      "published": "2026-12-16",
+      "summary": [
+        {
+          "text": "文章介绍两个实时语音和视频对话模型：Gemini Live Duplex 1 可以同时看、听、说，Gemini Live 1 面向规模化的生产级语音智能体。",
+          "a": [
+            "Each model is designed for a distinct role"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章给出了多项基准成绩，例如 Duplex 1 在 Artificial Analysis 语音到语音指数上排名第一，Live 1 在 Tau-Bench 3.0 Voice 上的任务完成率为 88.0%。",
+          "a": [
+            "debuts at #1 overall"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章还介绍了新基准 LiveAV-Bench、安全措施，以及在 Google AI Studio 和 Gemini 应用中的使用方式。",
+          "a": [
+            "we're also introducing LiveAV-Bench"
+          ],
+          "t": []
+        }
+      ],
+      "type": "测评对比（模型发布，附基准成绩）",
+      "domains": [
+        "模型研究",
+        "产品与设计"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "宣布两个新模型，共用 Gemini 4 Live 的升级底座；Live 1 面向全球规模的语音智能体，Duplex 1 是首个能同时看、听、说的全双工模型。{a:Each model is designed for a distinct role}"
+        },
+        {
+          "h": "Frontier-level real-time conversation models",
+          "text": "给出两个模型在 Artificial Analysis 指数和 Hume 排行榜上的位置，并说明两者都支持隐式上下文缓存。{a:Implicit context caching is now supported on both models}"
+        },
+        {
+          "h": "Powering natural, real-time audio-visual conversations with Gemini Live Duplex 1",
+          "text": "说明 Duplex 1 如何打破轮流发言，包括倾听反馈、主动插话，以及在说话时继续看视频；并给出 Full-Duplex-Bench 成绩。{a:shares the conversational floor with you}"
+        },
+        {
+          "h": "Introducing LiveAV-Bench",
+          "text": "介绍新基准，用来在视频流持续输入时测试轮流发言、视觉问答和屏幕理解。{a:evaluate real-time audio and video conversation together}"
+        },
+        {
+          "h": "Scaling voice agents with Gemini Live 1",
+          "text": "说明 Live 1 在语音质量、边思考边讲话和多语言任务完成上的改进。{a:Smoother narration while reasoning}"
+        },
+        {
+          "h": "Getting more done with Gemini Live in the Gemini app",
+          "text": "说明 Gemini 应用里的 Live 更新，可以异步处理任务。{a:handling tasks asynchronously}"
+        },
+        {
+          "h": "Building safely",
+          "text": "说明针对连续音视频交互调整了安全评估，并为所有音频加上 SynthID 水印。{a:imperceptible SynthID watermark}"
+        },
+        {
+          "h": "Getting started",
+          "text": "列出试用和接入方式，以及集成的开发者平台。{a:build over WebRTC and WebSocket via the Live Interactions API}"
+        }
+      ],
+      "tools": [
+        "Gemini Live 1",
+        "Gemini Live Duplex 1",
+        "Google AI Studio",
+        "Live Interactions API",
+        "Gemini 4 Live",
+        "LiveAV-Bench",
+        "Agora",
+        "Fishjam",
+        "LiveKit",
+        "Pipecat",
+        "Stream Agents",
+        "Vercel"
+      ],
+      "terms": [
+        {
+          "term": "全双工",
+          "explain": "双方可以同时说和听，像打电话时互相打断，而不是轮流发言。"
+        },
+        {
+          "term": "基准",
+          "explain": "用一组固定题目给模型打分的测试。"
+        },
+        {
+          "term": "上下文缓存",
+          "explain": "把重复出现的输入存起来，下次不必重新计算，从而降低成本。"
+        },
+        {
+          "term": "智能体",
+          "explain": "能自己规划步骤并调用工具完成任务的 AI 程序。"
+        },
+        {
+          "term": "水印",
+          "explain": "嵌入内容里的隐藏标记，用来识别它是 AI 生成的。"
+        }
+      ],
+      "content": [
+        "文章写到，Gemini Live 1 支持 70 多种语言和 2000 多种声音，用于全球规模的语音智能体。{a:across 70+ languages and 2000+ voices}（§开头）",
+        "文章写到，Gemini Live Duplex 1 主要针对英语优化，同样支持 2000 多种声音。{a:Primarily optimized for English}（§开头）",
+        "文章写到，在 Artificial Analysis 语音到语音指数上，Duplex 1 总排名第一，Live 1 排名第三。{a:Gemini Live 1 climbs to #3}（§Frontier-level real-time conversation models）",
+        "文章写到，两个模型支持隐式上下文缓存，缓存的输入 token 享 95% 折扣。{a:95% discount on cached input tokens}（§Frontier-level real-time conversation models）",
+        "文章写到，Duplex 1 在 Full-Duplex-Bench v1.5 上平均得分 88.4%。{a:with an 88.4% average}（§Powering natural, real-time audio-visual conversations with Gemini Live Duplex 1）",
+        "文章写到，Duplex 1 把输入音频、实时视频和自己的语音编成一条连续的流。{a:into a single continuous stream}（§Powering natural, real-time audio-visual conversations with Gemini Live Duplex 1）",
+        "文章写到，LiveAV-Bench 还衡量场景变化时模型避免视觉幻觉的能力。{a:avoid visual hallucinations as scenes change}（§Introducing LiveAV-Bench）",
+        "文章写到，Live 1 在 Sierra Tau-Bench 3.0 Voice 上的任务完成率为 88.0%，上一代模型为 79.2%。{a:88.0% (up from 79.2% for our previous model)}（§Scaling voice agents with Gemini Live 1）",
+        "文章写到，两个模型都可在 Google AI Studio 试用，Live 1 已在手机上的 Gemini 应用中提供。{a:Gemini Live 1 is available today across Gemini Live on mobile in the Gemini app}（§开头）",
+        "文章写到，两个模型输出的每一路音频都带有 SynthID 水印。{a:carries an imperceptible SynthID watermark}（§Building safely）"
+      ],
+      "quotes": [
+        "「Our first full-duplex model that can see, listen, and talk at the same time」（中文：我们的首个全双工模型，可以同时看、听、说。）{a:see, listen, and talk at the same time}",
+        "「Gemini Live 1 lifts Tau-Bench 3.0 Voice task completion rate to 88.0% (up from 79.2% for our previous model).」（中文：Gemini Live 1 把 Tau-Bench 3.0 Voice 的任务完成率提高到 88.0%（上一代模型为 79.2%）。）{a:Tau-Bench 3.0 Voice task completion rate to 88.0%}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "没给出处",
+        "detail": [
+          "基准成绩来自 Google 自己的描述和图表，文中给出了研究论文的指引，但未给出可直接查到的链接。"
+        ]
+      },
+      "audience": [
+        "开发语音智能体或实时对话产品的工程师和产品设计者；需要了解语音模型、基准和 API 的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261218-2",
+      "issue": "2026-12-18",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "cover": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u2YP8FnS0RgYVvNUfoFPG.png",
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "publisher": "allenai",
+      "platform": "Hugging Face 博客",
+      "length": "约 3100 词",
+      "published": "2026-12-17",
+      "summary": [
+        {
+          "text": "作者记录了把视觉语言模型 Molmo 3 移植到推理框架 vLLM 的过程：Molmo 3 的指向和分割头与 vLLM 的流水线不匹配，所以用了一系列旁路手段。",
+          "a": [
+            "this involved a number of hacks"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章列出了这些做法的限制，并说明作者几乎没有手写代码，而是与编程智能体来回讨论完成。",
+          "a": [
+            "I wrote practically none of the code by hand"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者最后讨论\"基础设施锁定\"：框架对模型的假设会让人不愿尝试其他架构。",
+          "a": [
+            "infrastructure lock-in"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（工程移植记录与经验总结）",
+      "domains": [
+        "AI 编程与智能体",
+        "模型研究"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明这篇文章讲的是把 Molmo 3 移植进 vLLM，以及编程体验和基础设施对模型设计的影响。{a:my adventure porting Molmo 3 into vLLM}"
+        },
+        {
+          "h": "The Molmo 3 model",
+          "text": "概述 Molmo 3 的结构，以及它用注意力机制而不是文字坐标来指向和分割的方式。{a:attention-based pointing head}"
+        },
+        {
+          "h": "vLLM",
+          "text": "说明 vLLM 处理请求的各步骤，以及指向头和分割头给这些步骤增加的依赖。{a:That is a lot of extra arrows.}"
+        },
+        {
+          "h": "Molmo 3 in vLLM",
+          "text": "逐步说明每一步用了什么旁路，如把位置 ID 藏进虚拟 token、把更宽的张量藏在多模态输出里、借助 vLLM-Omni 记录状态。{a:sneak out a wider tensor}"
+        },
+        {
+          "h": "Limitations",
+          "text": "列出不支持的功能，如部分编译模式、前缀缓存、流水线并行、推测解码和束搜索。{a:Beam search is not supported.}"
+        },
+        {
+          "h": "Coding post-mortem",
+          "text": "总结与编程智能体合作的体会，包括它有时断言不可行、有时不断修补不合适的方案，并提到发现了 vLLM 的一个错误。{a:core vLLM bug}"
+        },
+        {
+          "h": "Infrastructure lock-in",
+          "text": "作者认为软件基础设施过度适配现有模型，会让研究者缺少动力探索别的方案，同时肯定 vLLM 的努力。{a:This is not a knock on vLLM.}"
+        }
+      ],
+      "tools": [
+        "Molmo 3",
+        "vLLM",
+        "vLLM-Omni",
+        "Claude Opus 5.1 到 5.4",
+        "PyTorch"
+      ],
+      "terms": [
+        {
+          "term": "视觉语言模型",
+          "explain": "能同时理解图像和文字的 AI 模型。"
+        },
+        {
+          "term": "vLLM",
+          "explain": "一个开源的大模型推理框架，目标是更快、更省地运行模型。"
+        },
+        {
+          "term": "推理",
+          "explain": "模型训练完成后，用它来回答问题或处理输入的过程。"
+        },
+        {
+          "term": "KV 缓存",
+          "explain": "把已算过的注意力中间结果存起来，避免重复计算。"
+        },
+        {
+          "term": "分割",
+          "explain": "找出图像中某个物体所占的像素区域。"
+        },
+        {
+          "term": "张量",
+          "explain": "用来存放模型数据的多维数组。"
+        }
+      ],
+      "content": [
+        "文章写到，Molmo 3 用基于注意力的指向头和分割头来生成点和掩码。{a:attention-based pointing and segmentation heads to build points and masks}（§开头）",
+        "文章写到，图像经过 ViT 后，每个 14x14 的图像块产生特征，连接器把它们合并为覆盖 28x28 图像块的视觉 token。{a:pooled features that cover 28x28 image patches}（§The Molmo 3 model）",
+        "文章写到，模型按 <|PATCH|> <|SUBPATCH|> <|LOCATION|> 的顺序由粗到细地指向位置。{a:coarse-to-fine manner}（§Pointing and segmentation）",
+        "文章写到，作者给分词器加入了从不被模型使用的假 token，如 <|PATCH_591|>，用来把位置 ID 夹带进 token 序列。{a:piggyback extra information into the token sequence}（§Molmo 3 in vLLM）",
+        "文章写到，张量是 bf16，只能精确表示到 256 的整数，所以每个整数被拆成多个 256 进制的数位。{a:split each integer into several base-256 digits}（§Molmo 3 in vLLM）",
+        "文章写到，切换到 vLLM-Omni 后，可以利用其模型运行器为每个请求提供的字典来保存状态。{a:a dictionary per request in which to track arbitrary state}（§Molmo 3 in vLLM）",
+        "文章写到，默认情况下大张量被卸载到 CPU，也可以用 MOLMO3_GROUNDING_STORE=kv 把它们留在 GPU 上。{a:By default we offload the large tensors to the CPU.}（§Molmo 3 in vLLM）",
+        "文章写到，vLLM 默认的 FULL_AND_PIECEWISE 和 FULL 编译模式不被支持。{a:compilation modes are not supported}（§Limitations）",
+        "文章写到，作者使用 Claude Opus 5.1 到 5.4 完成这项工作，几乎没有手写代码。{a:I used Claude Opus 5.1 to 5.4 for this work}（§Coding post-mortem）",
+        "文章写到，这个项目还暴露出 vLLM 的一个核心错误：图像 token 可能被错误地拆开并分块送入 forward。{a:image tokens could get incorrectly split and fed into forward in chunks}（§Coding post-mortem）"
+      ],
+      "quotes": [
+        "「Typical VLMs point by outputting image coordinates in literal text (e.g., generating “x=64.2, y=45.2”).」（中文：典型的视觉语言模型通过输出文字形式的图像坐标来指向，例如生成“x=64.2, y=45.2”。）{a:Typical VLMs point by outputting image coordinates in literal text}",
+        "「The agent would sometimes assert something is impossible」（中文：智能体有时会断言某件事不可能。）{a:The agent would sometimes assert something is impossible}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "文章是作者自己的工程经验记录；开头指向技术报告、模型和 vLLM 插件的链接，但具体做法来自作者自述。"
+        ]
+      },
+      "audience": [
+        "做模型部署、推理框架或多模态模型的工程师与研究者；需要了解视觉语言模型、KV 缓存和 vLLM 的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261217-1",
       "issue": "2026-12-17",
       "kind": "article",
