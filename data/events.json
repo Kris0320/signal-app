@@ -617,7 +617,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/263a03c01b826444.jpg"
   },
   {
     "id": "ic:218128",
@@ -704,7 +704,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213393/teaching-seminar-prof-ian-jones-loughborough-university/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:218230",
@@ -726,6 +726,29 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/218230/magick-decoding-the-visual-culture-of-spells-illusions-and-psychic-power/",
     "image": "data/images/4fb669faf20b8ca8.jpg"
+  },
+  {
+    "id": "ic:218247",
+    "sourceEventId": "218247",
+    "title": "Gig a Bites – Julia Biel",
+    "desc": "Please join us in The Works Restaurant – Sir Michael Uren Building. 86 Wood Lane |White City Campus | London | W12 0BZ",
+    "source": "IC",
+    "date": "2027-01-14T17:00:00+00:00",
+    "durationMin": 90,
+    "venue": "The Works Restaurant, Sir Michael Uren Hub, White City Campus",
+    "area": "White City",
+    "price": 0,
+    "tags": [
+      "Social",
+      "Concerts",
+      "Arts",
+      "Creative",
+      "White City Campus"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/218247/gig-a-bites-julia-biel/",
+    "image": "data/images/e6162d53b9649c78.jpg"
   },
   {
     "id": "ic:215120",
@@ -790,29 +813,6 @@
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/218130/hep-seminar-juliette-alimena-desy-sustainability-in-high-energy-physics-from-footprint-to-decisions/",
     "image": "data/images/89ae9f5af0cf5a61.jpg"
-  },
-  {
-    "id": "ic:212810",
-    "sourceEventId": "212810",
-    "title": "Lunchtime Concert – New London Chamber Ensemble",
-    "desc": "New London Chamber Ensemble\n\nBeethoven Quintet in E flat for piano and winds Op 16\n\nPoulenc Sextet",
-    "source": "IC",
-    "date": "2027-01-21T13:00:00+00:00",
-    "durationMin": 45,
-    "venue": "Holy Trinity Church, Prince Consort Road London, SW7 2BA, Holy Trinity Church, Off campus",
-    "area": "Off",
-    "price": 0,
-    "tags": [
-      "Social",
-      "Concerts",
-      "Arts",
-      "Creative",
-      "Event"
-    ],
-    "format": "In person",
-    "match": 72,
-    "url": "https://www.imperial.ac.uk/events/212810/lunchtime-concert-new-london-chamber-ensemble/",
-    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "lse:ai-conscious",
