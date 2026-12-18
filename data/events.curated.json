@@ -94,25 +94,6 @@
         "分享会"
       ],
       "format": "In person"
-    },
-    {
-      "id": "luma:anyscale-zykf",
-      "city": "NewYork",
-      "source": "LUMA",
-      "url": "https://luma.com/anyscale-zykf",
-      "title": "RL Meetup - NYC",
-      "desc": "Meetup on post-training and scaling reinforcement learning runs. Hosted by Anyscale with Datadog.",
-      "date": "2026-12-16T17:30:00",
-      "timeKnown": true,
-      "durationMin": 150,
-      "venue": "New York, NY",
-      "area": "Midtown South",
-      "price": 0,
-      "tags": [
-        "Meetup"
-      ],
-      "format": "In person",
-      "image": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/lv/4e4e2a6c-032d-400b-98bc-20b5a4e8d846.png"
     }
   ]
 }
