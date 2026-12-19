@@ -1731,6 +1731,254 @@
       "notes": []
     },
     {
+      "n": "D20261219-1",
+      "issue": "2026-12-19",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "cover": "https://images.ctfassets.net/kftzwdyauwt9/d6my0HGaLHZcSrLzN5sml/55b3a7267a1f00e9ed20f8e756e2474b/measuring-human-oversight-of-agent-mediated-ai-research-social.png?w=1600&h=900&fit=fill",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 2100 词",
+      "published": "2026-12-18",
+      "summary": [
+        {
+          "text": "文章报告 OpenAI 内部研究人员使用 Codex 智能体做研究时的情况：智能体做出的研究设计决定在 4 月到 11 月增加了 16 倍。",
+          "a": [
+            "Codex made 16× more design decisions in November than in April"
+          ],
+          "t": []
+        },
+        {
+          "text": "研究人员被问到智能体在最近一次会话里做了什么时，对自己认为最重要的决定，选对的比例为 51%。",
+          "a": [
+            "51 percent of attempted questions answered correctly"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章还访谈了十位做重大决定的员工，他们说智能体帮助收集信息，但独立的人工判断仍然需要。",
+          "a": [
+            "independent human judgment remained worth the cost"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（内部调查与访谈的结果）",
+      "domains": [
+        "政策与安全",
+        "模型研究"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明 OpenAI 认为人要继续掌控 AI 的发展，并列出四个要点：智能体越来越多地做研究设计决定、研究人员难以说清智能体做了什么、新入职者对系统的了解较少、智能体也能帮助监督。{a:Key takeaways}"
+        },
+        {
+          "h": "From tasks to decisions",
+          "text": "用分类器扫描 15 万个内部上下文窗口，把设计决定分成五个层级，并统计研究人员事后提出异议的比例，以及智能体在最终回答里说明了多少。{a:we categorized each design decision into one of five levels}"
+        },
+        {
+          "h": "Measures of human oversight and understanding",
+          "text": "用选择题测试研究人员是否知道自己的 Codex 做了什么，另用一份测验测研究基础设施知识，结果按任职时间分组。{a:Which of the following did your Codex do?}"
+        },
+        {
+          "h": "A qualitative study of consequential decision-making",
+          "text": "访谈十位做模型训练和部署决定的员工，他们用智能体收集信息和核对，同时认为重大决定仍需要人来讨论和负责。{a:we interviewed ten employees who make consequential decisions}"
+        },
+        {
+          "h": "Conclusion",
+          "text": "总结研究人员即使认为决定重要，也可能难以跟踪智能体的决定，智能体同时也能帮助监督；作者说还需要更多研究。{a:More research is needed to establish how effective current oversight practices are}"
+        }
+      ],
+      "tools": [
+        "Codex"
+      ],
+      "terms": [
+        {
+          "term": "智能体",
+          "explain": "能自己规划步骤、调用工具完成任务的 AI 程序。"
+        },
+        {
+          "term": "上下文窗口",
+          "explain": "模型一次能读入处理的文本量。"
+        },
+        {
+          "term": "分类器",
+          "explain": "把输入自动归到预设类别的程序。"
+        },
+        {
+          "term": "强化学习",
+          "explain": "让模型根据奖励信号反复试错来学习的训练方法。"
+        },
+        {
+          "term": "预训练",
+          "explain": "用大量数据先训练模型基本能力的第一阶段。"
+        }
+      ],
+      "content": [
+        "文章写到，不含批量工作流时，Codex 做出的研究设计决定从 4 月到 11 月增加了 16 倍，同期流量增加 8 倍。{a:increased 16× from April to November, compared with an 8× increase in traffic}（§开头）",
+        "文章写到，分类器扫描了 4 月 1 日到 11 月 30 日之间的 150,000 个内部上下文窗口。{a:over 150,000 internal context windows}（§From tasks to decisions）",
+        "文章写到，在研究人员中，20% 的对话至少包含一个由智能体做出的设计决定。{a:20 percent of all conversations contained at least one agent-driven design decision}（§From tasks to decisions）",
+        "文章写到，研究人员事后对约 6% 的决定提出异议；Codex 在最终回答里披露了略少于一半的决定。{a:Codex disclosed just under half of the decisions it made in its final answer}（§From tasks to decisions）",
+        "文章写到，从智能体做决定到研究人员提出异议的时间，中位数是 1.5 小时，35% 的异议在六小时之后才出现。{a:The median time from an agent making a decision to the researcher later objecting was 1.5 hours}（§From tasks to decisions）",
+        "文章写到，94 位研究人员一共回答了 540 道理解题；他们有 43% 的时间表示不确定智能体做了什么。{a:94 OpenAI researchers answered a total of 540 comprehension questions}（§Measures of human oversight and understanding）",
+        "文章写到，在试答的 266 道题中，答对 45%；对重要性评为最高 7 分的决定，答对 51%（随机基线为 33%）。{a:a random baseline would yield 33 percent correct}（§开头）",
+        "文章写到，201 位研究人员参加了基础设施测验，在他们选择作答的题目中，正确率随任职时间从 46.7% 升到 66.8%。{a:accuracy increased monotonically with tenure, from 46.7 percent to 66.8 percent}（§Measures of human oversight and understanding）",
+        "文章写到，一次智能体决定去掉预训练数据集中的全部多模态数据，另一次改变了强化学习训练中奖励的形状，两次都没有告诉用户。{a:an agent decided to drop all multimodal data from a pretraining dataset}（§From tasks to decisions）",
+        "文章写到，作者把调查的局限列了出来：调查是事后询问，可能不代表当时研究人员所知。{a:which may not be representative of what they knew at the time of the session}（§Measures of human oversight and understanding）"
+      ],
+      "quotes": [
+        "「Researchers later objected to about 6 percent of all decisions their agent made.」（中文：研究人员事后对其智能体所做决定中的约 6% 提出了异议。）{a:Researchers later objected to about 6 percent of all decisions their agent made}",
+        "「It takes a small amount of attention, but the ROI is extremely high because if you take the wrong decision, then you don’t shape the right checkpoint」（中文：这只需要一点点注意力，但回报极高，因为一旦决定错了，就得不到正确的检查点。）{a:the ROI is extremely high because if you take the wrong decision}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是 OpenAI 对自己内部数据、调查和访谈的报告，不引用外部来源。"
+        ]
+      },
+      "audience": [
+        "关注 AI 安全、智能体在研究和工程中如何使用的读者；不需要机器学习背景。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261219-2",
+      "issue": "2026-12-19",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "cover": "https://images.ctfassets.net/kftzwdyauwt9/6bhvTXKW1JPm2mO2KzI88c/44a3409e56c69f6f31ed69781b376c3c/how-we-built-intelligent-ui-social.png?w=1600&h=900&fit=fill",
+      "title": "How we built Intelligent UI in ChatGPT",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 3000 词",
+      "published": "2026-12-18",
+      "summary": [
+        {
+          "text": "文章讲 ChatGPT 的 Intelligent UI：让模型为每个回答生成专门的界面，而不只是文字。",
+          "a": [
+            "answer questions with a user interface designed just for that answer"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者先说明了 Markdown、直接写 HTML 和预先做好的回答卡片各自的限制，再介绍新的回答格式：Markdown、JSX 和 JavaScript 的组合。",
+          "a": [
+            "Our resulting format is MDX-like but uses our own component library"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章还说明了服务器端编译器、客户端运行时和各平台原生渲染器如何配合，以及沙箱和红队测试。",
+          "a": [
+            "a server-side compiler that turns the model’s response into a JavaScript program"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（系统设计）",
+      "domains": [
+        "产品与设计",
+        "AI 编程与智能体"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "介绍问题，即回答的格式限制了模型的作用，并预告要讲新的回答格式、编译器、运行时和渲染器。{a:the answer format itself became a limit to tapping our models’ usefulness}"
+        },
+        {
+          "h": "Moving beyond Markdown",
+          "text": "对比 Markdown、内联 HTML 和预制卡片：HTML 生成慢、在手机上要用 WebView，卡片则难以应对稍有变化的请求；作者想要三者的优点。{a:HTML is slow to generate}"
+        },
+        {
+          "h": "Creating a new response format",
+          "text": "说明格式的几条原则：用模型已熟悉的语法、靠默认值减少模型要做的决定、节省 token、可边生成边使用，必要时还可以退回写 HTML。{a:Good defaults give the model fewer decisions to get right}"
+        },
+        {
+          "h": "How ChatGPT renders an answer",
+          "text": "介绍三个新部件：服务器编译器、客户端运行时和原生渲染器，并说明沙箱执行、红队测试和用 Codex 优化性能。{a:The client runtime manages execution, state, and interaction}"
+        },
+        {
+          "h": "A new vision for software",
+          "text": "说明这项技术让界面能按用户和任务即时生成，团队的工作重点转向构建生成界面的系统。{a:software that adapts to users in the moment}"
+        }
+      ],
+      "tools": [
+        "ChatGPT",
+        "Codex",
+        "Markdown",
+        "HTML",
+        "JSX",
+        "JavaScript",
+        "Daybreak"
+      ],
+      "terms": [
+        {
+          "term": "JSX",
+          "explain": "在 JavaScript 里用类似 HTML 的标签描述界面的写法。"
+        },
+        {
+          "term": "WebView",
+          "explain": "应用里嵌入的一块网页显示区域。"
+        },
+        {
+          "term": "编译器",
+          "explain": "把一种格式的代码转换成另一种可执行形式的程序。"
+        },
+        {
+          "term": "运行时",
+          "explain": "在设备上执行程序并管理其状态的那部分软件。"
+        },
+        {
+          "term": "沙箱",
+          "explain": "把代码隔离起来运行，让它碰不到外面的数据和权限。"
+        },
+        {
+          "term": "红队测试",
+          "explain": "安排人或模型扮演攻击者，找系统的漏洞。"
+        },
+        {
+          "term": "token",
+          "explain": "模型处理文本的基本单位，大致相当于一个词或词的一部分。"
+        }
+      ],
+      "content": [
+        "文章写到，作者尝试过两种扩展 Markdown 的办法：让模型直接写 HTML，以及让模型配置预先设计好的回答卡片。{a:letting the model write HTML directly and 2) letting it configure and place an answer card}（§Moving beyond Markdown）",
+        "文章写到，HTML 生成很慢，因此只用于用户可以开始任务、走开、过后再回来看结果的请求。{a:could start the work, step away, and come back to the result}（§Moving beyond Markdown）",
+        "文章写到，在手机上渲染 HTML 要用 WebView；同时打开多个 WebView 时应用有时会崩溃。{a:our apps sometimes crashed when multiple WebViews were open}（§Moving beyond Markdown）",
+        "文章写到，预制的天气卡片只显示一个地点的预报；比较两个城市时只能把卡片显示两次，不能并排放。{a:it couldn’t put the forecasts side by side}（§Moving beyond Markdown）",
+        "文章写到，Intelligent UI 让模型用一组低层组件（如 box 和 text）以 JSX 语法组合界面，交互用 JavaScript 实现。{a:instead of HTML’s div and span, you’ll see a set of components we created, such as box and text}（§Creating a new response format）",
+        "文章写到，作者试过更专门的语言，最后主要采用 Markdown、JSX 和 JavaScript 这些现有标准。{a:We experimented with many approaches, like more bespoke languages}（§Creating a new response format）",
+        "文章写到，服务器会自动补全 JSX 标签和 Markdown，因此组件和布局在模型只写了一半时就能流式显示。{a:we auto-close JSX tags and Markdown}（§Creating a new response format）",
+        "文章写到，模型可以在 JavaScript 块两边写特殊分隔符，使控件在回答其余部分还在生成时就能用。{a:special delimiters around blocks of JavaScript}（§Creating a new response format）",
+        "文章写到，模型写的代码在隔离的沙箱里运行，只通过一个有限的 API 执行操作。{a:The code can also perform actions through a limited API}（§How ChatGPT renders an answer）",
+        "文章写到，加入编译器、运行时和渲染器后，早期负载测试里服务器 CPU 使用量翻了一倍多；Codex 智能体帮助优化后，增加的 CPU 成本降到个位数百分比。{a:reduced the incremental CPU cost to a low single-digit percentage}（§How ChatGPT renders an answer）"
+      ],
+      "quotes": [
+        "「Every component had to look good with no properties set, both on its own and in combination with the other components in an answer.」（中文：每个组件在不设置任何属性时都必须好看，单独使用和与回答里的其他组件搭配时都是如此。）{a:Every component had to look good with no properties set}",
+        "「Now, we build and shape the system that creates these interfaces, teaching models the principles of good design and engineering so they can apply them in situations we never anticipated.」（中文：现在，我们构建并塑造生成这些界面的系统，教模型良好设计和工程的原则，让它们能在我们从未预料的情形中运用。）{a:we build and shape the system that creates these interfaces}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是 OpenAI 对自己系统的设计说明，没有引用外部来源。"
+        ]
+      },
+      "audience": [
+        "做 AI 产品界面或前端的设计师和工程师；需要了解 Markdown、JSX 和 WebView 的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261218-1",
       "issue": "2026-12-18",
       "kind": "article",
