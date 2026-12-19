@@ -734,6 +734,45 @@
       "added": "2026-12-18",
       "why": "Anthropic 频道发布的视频，介绍其生物团队的最新工作。",
       "decision": null
+    },
+    {
+      "id": "yt:1tyywaRhWck",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=1tyywaRhWck",
+      "title": "Introducing Claude Conjectures",
+      "channel": "Anthropic",
+      "published": "2026-12-17",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-19",
+      "why": "Anthropic 自己发布的视频，介绍 Claude Conjectures 这个项目。",
+      "decision": null
+    },
+    {
+      "id": "yt:wbRudJPOFG4",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=wbRudJPOFG4",
+      "title": "How powerful is the AI we can’t use?",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-18",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-19",
+      "why": "Dwarkesh Patel 频道的新访谈或讲解，主题是尚未对公众开放的 AI 的能力。",
+      "decision": null
+    },
+    {
+      "id": "yt:ENfIOhcxbWg",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=ENfIOhcxbWg",
+      "title": "Build a Personal Agent with Exa Search — Jakub Hojsan, Exa",
+      "channel": "AI Engineer",
+      "published": "2026-12-17",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-19",
+      "why": "AI Engineer 会议上由做事的人讲的一场演讲，内容是用 Exa 搜索构建个人智能体。",
+      "decision": null
     }
   ]
 }
