@@ -21,25 +21,6 @@
       "image": "https://wimg.huodongxing.com/logo/202611/9889554902500/986177486035856_v2.jpg@!wmlogo"
     },
     {
-      "id": "hdx:2871844488300",
-      "city": "Shenzhen",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/2871844488300",
-      "title": "OFweek 2026（第十一届）中国人工智能与物联网技术创新大会",
-      "desc": "活动行上的 AI 活动。主办方在活动行上的名称：OFweek维科网。",
-      "date": "2026-12-18T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "深圳达实大厦2楼会议中心报告厅",
-      "area": "深圳",
-      "price": null,
-      "tags": [
-        "大会"
-      ],
-      "format": "In person",
-      "image": "https://wimg.huodongxing.com/logo/202607/2871844488300/206054477087261_v2.jpg@!wmlogo"
-    },
-    {
       "id": "hdx:3882063218400",
       "city": "Shenzhen",
       "source": "HDX",
@@ -76,24 +57,6 @@
       ],
       "format": "In person",
       "image": "https://wimg.huodongxing.com/logo/202612/2889702738411/616178504711776_v2.jpg@!wmlogo"
-    },
-    {
-      "id": "hdx:6888139615711",
-      "city": "Shanghai",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/6888139615711",
-      "title": "数创新境·智启万象｜卓特视觉 × MiniMax × Yea野了 AI 产品分享会【上海站】",
-      "desc": "活动行上的 AI 活动。主办方在活动行上的名称：卓特视觉。",
-      "date": "2026-12-18T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "虹口 四川北路1318号盛邦国际大厦3001景观厅",
-      "area": "上海",
-      "price": null,
-      "tags": [
-        "分享会"
-      ],
-      "format": "In person"
     }
   ]
 }
