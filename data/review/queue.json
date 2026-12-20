@@ -773,6 +773,71 @@
       "added": "2026-12-19",
       "why": "AI Engineer 会议上由做事的人讲的一场演讲，内容是用 Exa 搜索构建个人智能体。",
       "decision": null
+    },
+    {
+      "id": "yt:Ucpm6iBgqHI",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=Ucpm6iBgqHI",
+      "title": "Scaling Discovery Requires Forgetting: Resetting Research Agents | Paper Club",
+      "channel": "Latent Space",
+      "published": "2026-12-19",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-20",
+      "why": "Paper Club 讨论研究智能体在长时间科研中如何通过重置来继续发现新结果。",
+      "decision": null
+    },
+    {
+      "id": "yt:rULRmRt6UT0",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=rULRmRt6UT0",
+      "title": "GPT-6.3 Astra for Developers",
+      "channel": "OpenAI",
+      "published": "2026-12-19",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-20",
+      "why": "OpenAI 自己介绍 GPT-6.3 Astra 面向开发者的用法。",
+      "decision": null
+    },
+    {
+      "id": "yt:2Lx_Bgd7ILo",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=2Lx_Bgd7ILo",
+      "title": "What’s new with GPT-6.3 Astra?",
+      "channel": "OpenAI",
+      "published": "2026-12-18",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-20",
+      "why": "OpenAI 自己讲解 GPT-6.3 Astra 的新变化。",
+      "decision": null
+    },
+    {
+      "id": "yt:bu_S9DR5cjs",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=bu_S9DR5cjs",
+      "title": "What’s new for ChatGPT plugin developers",
+      "channel": "OpenAI",
+      "published": "2026-12-18",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-20",
+      "why": "OpenAI 面向开发者介绍 ChatGPT 插件的更新。",
+      "decision": null
+    },
+    {
+      "id": "yt:d9EXwn1Eshs",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=d9EXwn1Eshs",
+      "title": "Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar",
+      "channel": "AI Engineer",
+      "published": "2026-12-16",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-20",
+      "why": "AI Engineer 大会上的实操环节，演示一个放进 CI 的代码验证智能体。",
+      "decision": null
     }
   ]
 }
