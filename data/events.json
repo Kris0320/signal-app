@@ -485,6 +485,27 @@
     "image": "data/images/bead4b2854c0db53.jpg"
   },
   {
+    "id": "ic:218297",
+    "sourceEventId": "218297",
+    "title": "Exhibition – Understanding Gaudi: Art, Science and Geometry",
+    "desc": "From 10 January to 10 March 2027, the Centre for Languages, Culture and Communication will host the exhibition Understanding Gaudi: Art, Science and Geometry curated by Ana Riera Mora.\n\nA roundtable event with experts is planned for Wednesday 3 February, 16:00-18:00 (pre-booking required). Details to follow.\n\nAlongside the exhibition, the Imperial College Photographic Society will be organising a photography competition open to all university students.\n\nT he exhibition will be open for general viewing in the CLCC Gallery from 9am-5pm during university term-time. No pre-registration is required to view the exhibition.\n\nThis exhibition has been made possible with the support of the Embassy of Spain in London, the Delegation of the Government of Catalonia to the UK and Ireland, and the…",
+    "source": "IC",
+    "date": "2027-01-10T09:00:00+00:00",
+    "durationMin": 480,
+    "venue": "CLCC Gallery, Centre for Languages, Culture and Communication, ASL Level 3, Access via Sherfield Building, Sherfield Building, South Kensington Campus",
+    "area": "South Kensington",
+    "price": 0,
+    "tags": [
+      "Exhibition",
+      "Event",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 72,
+    "url": "https://www.imperial.ac.uk/events/218297/exhibition-understanding-gaudi/",
+    "image": "data/images/228f1796273f4ff5.jpg"
+  },
+  {
     "id": "ic:218029",
     "sourceEventId": "218029",
     "title": "CCE Seminar: Learning from practically-based higher education – building bridges between HE and employment",
@@ -617,7 +638,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
-    "image": "data/images/263a03c01b826444.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:218128",
