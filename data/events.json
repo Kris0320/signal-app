@@ -623,7 +623,7 @@
     "id": "ic:213750",
     "sourceEventId": "213750",
     "title": "Control and Optimisation seminar – Brendan Ames (Southampton)",
-    "desc": "Title\n\nTBA\n\nAbstract\n\nTBA\n\nBio\n\nTBA",
+    "desc": "Title\n\nProvably correct biclustering through semidefinite programming\n\nAbstract\n\nWhen can hidden structure in noisy data be learned exactly and efficiently? We consider this question for biclustering, which seeks to simultaneously group the rows and columns of a data matrix, with applications including gene expression analysis, text mining, and recommender systems. We model the data as a weighted bipartite graph and seek k disjoint bicliques of maximum total density. This combinatorial problem is intractable in general, but it can be relaxed to a semidefinite program that can be solved efficiently.\n\nTo understand when this relaxation allows solution of the original combinatorial problem, we consider a heterogeneous planted bicluster model, in which a hidden block structure is obscured by…",
     "source": "IC",
     "date": "2027-01-13T14:00:00+00:00",
     "durationMin": 60,
@@ -638,7 +638,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
-    "image": "data/images/b86d11f01e230b11.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:218128",
@@ -725,7 +725,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213393/teaching-seminar-prof-ian-jones-loughborough-university/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/cdec15043aac087d.jpg"
   },
   {
     "id": "ic:218230",
@@ -895,6 +895,26 @@
     "match": 74,
     "url": "https://www.lse.ac.uk/events/ai-democracy",
     "image": null
+  },
+  {
+    "id": "wc:research-and-beyond-tasting-the-collection",
+    "sourceEventId": "research-and-beyond-tasting-the-collection",
+    "title": "Tasting the Collection",
+    "desc": "Join this discussion exploring how early modern recipe books from our collection inspired a performance about gender, migration and motherhood.",
+    "source": "WC",
+    "date": "2027-01-23T13:00:00+00:00",
+    "durationMin": 120,
+    "venue": "Reading Room",
+    "area": "Euston",
+    "price": 0,
+    "tags": [
+      "Session",
+      "Open to all"
+    ],
+    "format": "In person",
+    "match": 78,
+    "url": "https://wellcomecollection.org/events/research-and-beyond-tasting-the-collection",
+    "image": "data/images/e62f4f3e105d453b.avif"
   },
   {
     "id": "wc:schools-workshops-on-tenderness-and-rage",
