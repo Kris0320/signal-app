@@ -2,25 +2,6 @@
   "note": "Hand-curated AI events for cities without an automatic source. Collected 2026-12-02 from public listings (活动行 for Chinese cities, Luma for New York and the Bay Area). Times are local wall-clock times. timeKnown=false means the listing gave only the date; price=null means the listing did not show it. Check the event page before relying on any detail. image is the event page's own share image (og:image), linked, never stored.",
   "events": [
     {
-      "id": "hdx:9889554902500",
-      "city": "Shenzhen",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/9889554902500",
-      "title": "GAIC 全球人工智能大会・深圳峰会",
-      "desc": "活动行上的 AI 活动。主办方在活动行上的名称：数汇财经。",
-      "date": "2026-12-22T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "大中华喜来登酒店",
-      "area": "深圳",
-      "price": null,
-      "tags": [
-        "大会"
-      ],
-      "format": "In person",
-      "image": "https://wimg.huodongxing.com/logo/202611/9889554902500/986177486035856_v2.jpg@!wmlogo"
-    },
-    {
       "id": "hdx:3882063218400",
       "city": "Shenzhen",
       "source": "HDX",
@@ -38,25 +19,6 @@
       ],
       "format": "In person",
       "image": "https://wimg.huodongxing.com/logo/202610/3882063218400/986125443346398_v2.jpg@!wmlogo"
-    },
-    {
-      "id": "hdx:2889702738411",
-      "city": "Beijing",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/2889702738411",
-      "title": "codex 实操工作坊丨第14期",
-      "desc": "活动行上的 AI 活动。主办方在活动行上的名称：智能向前科技。",
-      "date": "2026-12-20T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "朝阳 国贸CBD",
-      "area": "北京",
-      "price": null,
-      "tags": [
-        "工作坊"
-      ],
-      "format": "In person",
-      "image": "https://wimg.huodongxing.com/logo/202612/2889702738411/616178504711776_v2.jpg@!wmlogo"
     }
   ]
 }
