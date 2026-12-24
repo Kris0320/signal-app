@@ -838,6 +838,71 @@
       "added": "2026-12-20",
       "why": "AI Engineer 大会上的实操环节，演示一个放进 CI 的代码验证智能体。",
       "decision": null
+    },
+    {
+      "id": "yt:Nm6s_3kwdZw",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=Nm6s_3kwdZw",
+      "title": "How AI Solved 50 \"Impossible\" Math Problems - Terence Tao",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-23",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-24",
+      "why": "Dwarkesh Patel 的访谈，谈 AI 解数学问题的经过。",
+      "decision": null
+    },
+    {
+      "id": "yt:ZEheHVY89Iw",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=ZEheHVY89Iw",
+      "title": "Are the big labs about to eat robotics? – Sergey Levine",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-22",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-24",
+      "why": "Dwarkesh Patel 与 Sergey Levine 的访谈，谈大实验室与机器人领域。",
+      "decision": null
+    },
+    {
+      "id": "yt:X4SyCMN4P8Y",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=X4SyCMN4P8Y",
+      "title": "How physicists are using GPT-Ada",
+      "channel": "OpenAI",
+      "published": "2026-12-21",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-24",
+      "why": "OpenAI 展示物理学家在研究中使用 GPT-Ada 的案例。",
+      "decision": null
+    },
+    {
+      "id": "yt:RW2ExRs1U3o",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=RW2ExRs1U3o",
+      "title": "A Conversation with Jensen Huang: Rebuilding Trust Through Action",
+      "channel": "No Priors",
+      "published": "2026-12-22",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-24",
+      "why": "No Priors 与 Jensen Huang 的对话。",
+      "decision": null
+    },
+    {
+      "id": "yt:l3FJZzTTXl0",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0",
+      "title": "A look back at AI in 2026 with Hannah Fry",
+      "channel": "Google DeepMind",
+      "published": "2026-12-17",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-24",
+      "why": "Google DeepMind 与 Hannah Fry 回顾 2026 年的 AI 进展。",
+      "decision": null
     }
   ]
 }
