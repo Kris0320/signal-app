@@ -890,19 +890,6 @@
       "added": "2026-12-24",
       "why": "No Priors 与 Jensen Huang 的对话。",
       "decision": null
-    },
-    {
-      "id": "yt:l3FJZzTTXl0",
-      "kind": "video",
-      "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0",
-      "title": "A look back at AI in 2026 with Hannah Fry",
-      "channel": "Google DeepMind",
-      "published": "2026-12-17",
-      "duration": null,
-      "captions": "unknown",
-      "added": "2026-12-24",
-      "why": "Google DeepMind 与 Hannah Fry 回顾 2026 年的 AI 进展。",
-      "decision": null
     }
   ]
 }
