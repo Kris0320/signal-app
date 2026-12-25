@@ -890,6 +890,58 @@
       "added": "2026-12-24",
       "why": "No Priors 与 Jensen Huang 的对话。",
       "decision": null
+    },
+    {
+      "id": "yt:STDkVQCNCBM",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=STDkVQCNCBM",
+      "title": "Why are simple chores so hard for robots? - Sergey Levine",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-24",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-25",
+      "why": "这是一期对机器人研究者 Sergey Levine 的访谈，主题是家务类任务为什么对机器人很难。",
+      "decision": null
+    },
+    {
+      "id": "yt:0R96QvzoPfI",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=0R96QvzoPfI",
+      "title": "Get the most out of GPT-6.3 Astra",
+      "channel": "OpenAI",
+      "published": "2026-12-24",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-25",
+      "why": "OpenAI 自己发布的视频，讲如何使用 GPT-6.3 Astra。",
+      "decision": null
+    },
+    {
+      "id": "yt:NK0tKg7lyAc",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=NK0tKg7lyAc",
+      "title": "The Only Way to Test AI Alignment Is to Ship It",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-20",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-25",
+      "why": "Dwarkesh Patel 频道的访谈片段，主题是怎样测试 AI 对齐。",
+      "decision": null
+    },
+    {
+      "id": "yt:mAmsZtWst5w",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=mAmsZtWst5w",
+      "title": "From Cage to Kradle: Multi-Agent Real-Time Evals & Raising Independent AIs w/ Kemal El Moujahid",
+      "channel": "Cognitive Revolution",
+      "published": "2026-12-22",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-25",
+      "why": "一期访谈，谈多智能体的实时评测。",
+      "decision": null
     }
   ]
 }
