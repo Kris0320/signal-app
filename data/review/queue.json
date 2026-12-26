@@ -942,6 +942,45 @@
       "added": "2026-12-25",
       "why": "一期访谈，谈多智能体的实时评测。",
       "decision": null
+    },
+    {
+      "id": "yt:lVLinQ9gveU",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=lVLinQ9gveU",
+      "title": "Will Most People Lose Their Jobs to AI? - Sergey Levine",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-22",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-26",
+      "why": "Dwarkesh Patel 与研究者 Sergey Levine 的访谈，谈 AI 与就业。",
+      "decision": null
+    },
+    {
+      "id": "yt:vrcEChL0S_g",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=vrcEChL0S_g",
+      "title": "Odd Lots: Modal CEO on the Fragmented GPU Market",
+      "channel": "Bloomberg Tech",
+      "published": "2026-12-22",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-26",
+      "why": "对 Modal 公司 CEO 的访谈，谈 GPU 市场的分散状况。",
+      "decision": null
+    },
+    {
+      "id": "yt:XBz1yGo2NH4",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=XBz1yGo2NH4",
+      "title": "What happens when writing code gets easy?",
+      "channel": "OpenAI",
+      "published": "2026-12-22",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-26",
+      "why": "OpenAI 频道的视频，主题是写代码变得容易之后会发生什么。",
+      "decision": null
     }
   ]
 }
