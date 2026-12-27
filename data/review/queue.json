@@ -981,6 +981,71 @@
       "added": "2026-12-26",
       "why": "OpenAI 频道的视频，主题是写代码变得容易之后会发生什么。",
       "decision": null
+    },
+    {
+      "id": "yt:qOfnhYx45o0",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=qOfnhYx45o0",
+      "title": "The Kitten Experiment That Explains What AI Is Missing - Sergey Levine",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-26",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-27",
+      "why": "Dwarkesh Patel 频道对 Sergey Levine 的访谈，标题提到一项小猫实验和 AI 缺少的能力。",
+      "decision": null
+    },
+    {
+      "id": "yt:ZbZjO1Qodh0",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=ZbZjO1Qodh0",
+      "title": "Tech Isn't Being Honest About AI and Jobs - Sergey Levine",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-23",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-27",
+      "why": "Dwarkesh Patel 频道对 Sergey Levine 的访谈，标题谈到 AI 与就业。",
+      "decision": null
+    },
+    {
+      "id": "yt:CFDid-L4ZOE",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=CFDid-L4ZOE",
+      "title": "Eight Claude Code Sessions, One Conversation",
+      "channel": "AI Engineer",
+      "published": "2026-12-26",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-27",
+      "why": "AI Engineer 频道的演讲，主题是同时运行八个 Claude Code 会话。",
+      "decision": null
+    },
+    {
+      "id": "yt:k6k-l4MAPCg",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=k6k-l4MAPCg",
+      "title": "Introducing OpenAI Voyager",
+      "channel": "OpenAI",
+      "published": "2026-12-21",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-27",
+      "why": "OpenAI 频道发布的 OpenAI Voyager 介绍视频。",
+      "decision": null
+    },
+    {
+      "id": "yt:OA4coY6IbQ4",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=OA4coY6IbQ4",
+      "title": "Introducing Skydive",
+      "channel": "OpenAI",
+      "published": "2026-12-20",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-27",
+      "why": "OpenAI 频道发布的 Skydive 介绍视频。",
+      "decision": null
     }
   ]
 }
