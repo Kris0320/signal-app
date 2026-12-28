@@ -1046,6 +1046,71 @@
       "added": "2026-12-27",
       "why": "OpenAI 频道发布的 Skydive 介绍视频。",
       "decision": null
+    },
+    {
+      "id": "yt:Fmz0Fp_j188",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=Fmz0Fp_j188",
+      "title": "Robots will be everywhere and you won’t notice - Sergey Levine",
+      "channel": "Dwarkesh Patel",
+      "published": "2026-12-27",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-28",
+      "why": "访谈：Sergey Levine 谈机器人的发展。",
+      "decision": null
+    },
+    {
+      "id": "yt:71Vn2SIDHH0",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=71Vn2SIDHH0",
+      "title": "Intellect 4: Training Recursive Language Models | Paper Club",
+      "channel": "Latent Space",
+      "published": "2026-12-26",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-28",
+      "why": "论文讨论：Intellect 4 中训练递归语言模型的方法。",
+      "decision": null
+    },
+    {
+      "id": "yt:otiXuaf4XoA",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=otiXuaf4XoA",
+      "title": "Finetuning with Sampling: Can SFT Learn Without Forgetting? | Paper Club",
+      "channel": "Latent Space",
+      "published": "2026-12-26",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-28",
+      "why": "论文讨论：监督微调中通过采样来减少遗忘的做法。",
+      "decision": null
+    },
+    {
+      "id": "yt:jz0tnXM9a0I",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=jz0tnXM9a0I",
+      "title": "One Bash Tool Can Replace a Stack of Agent Tools",
+      "channel": "AI Engineer",
+      "published": "2026-12-27",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-28",
+      "why": "会议演讲：用一个 bash 工具替代多个智能体工具的做法。",
+      "decision": null
+    },
+    {
+      "id": "yt:DMhL3UD7x5I",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=DMhL3UD7x5I",
+      "title": "When Coding Agents Became an Everyday Tool",
+      "channel": "AI Engineer",
+      "published": "2026-12-27",
+      "duration": null,
+      "captions": "unknown",
+      "added": "2026-12-28",
+      "why": "会议演讲：编程智能体成为日常工具的经过。",
+      "decision": null
     }
   ]
 }
