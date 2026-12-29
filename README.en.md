@@ -146,14 +146,6 @@ Each step started from a real problem met in use. The full record is in [docs/de
 | Dec 11 | [Term explanations and a domain filter](#f1) | Jargon is the second barrier in English AI content; more cards need sorting by interest | [Dec 11 feedback](docs/design/2026-12-11-owner-feedback.md) |
 | Dec 13 | [The whole original for everyone](#f2), under its own address; every quote rechecked, missing text restored; 译 in the drawer too; long-press a section to ask your own AI | WeChat opens an article in full at a tap; one quote "could not be found" in the text | [Dec 13 feedback](docs/design/2026-12-13-owner-feedback.md) |
 
-**Next**
-
-- Prepare guides for 最新 videos ahead, so they open at once.
-- Video Q&A: suggested questions, answers split into "said in the video (with times)" and "AI addition".
-- Video evidence cards checked word for word against a machine transcript.
-- Package the card rules and the quote checker as a reusable skill, so other AI assistants can write cards by the same rules.
-- Watch 3 to 5 target readers use it (PRD §4).
-
 ## How I built it
 
 I built Signal with Claude Code, in small reviewed steps: I set the direction, judge the result on my phone, and decide when something is not right yet; the AI writes the code and investigates causes. [docs/design/](docs/design/) keeps the record of that work, including feedback quoted in full ([December 3](docs/design/2026-12-03-owner-feedback.md), [December 4 to 7](docs/design/2026-12-07-owner-feedback.md)) and a before-and-after redesign ([quality pass](docs/design/2026-12-03-quality-pass.md)). These documents are in Chinese.
@@ -164,7 +156,7 @@ Signal started as a London event finder. That part remains as the events tab, no
 
 ## Status
 
-A working prototype. On cards generated automatically by AI, a program checks each quote word for word against the source; the cards have not yet had human review. The first topic card (Qwen 4) has not been reviewed either, and its page says so. Fields marked "AI 建议" or "AI 判断" are AI judgements. The next step is watching 3 to 5 target readers use it (PRD §4).
+A working prototype. On cards generated automatically by AI, a program checks each quote word for word against the source; the cards have not yet had human review. The first topic card (Qwen 4) has not been reviewed either, and its page says so. Fields marked "AI 建议" or "AI 判断" are AI judgements.
 
 ## Copyright
 
