@@ -1731,6 +1731,138 @@
       "notes": []
     },
     {
+      "n": "D20261229-1",
+      "issue": "2026-12-29",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://latent.space/p/ai-media-2026/",
+      "cover": "https://latent.space/og/card/post/ai-media-2026/844e0046efd97053ce671e86f4b683e00424c3c179180871f4eb168e289993b0.png",
+      "title": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+      "publisher": "Latent Space",
+      "platform": "Latent Space 网站",
+      "length": "约 1400 词",
+      "published": "2026-12-28",
+      "summary": [
+        {
+          "text": "文章回顾 2026 年 AI 生成的音乐和微短剧如何拥有观众，并引用榜单与研究机构的数据。",
+          "a": [
+            "18 of the 20 most-watched titles on paid microdrama apps were AI-generated"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章也写到图像和视频模型在可编辑性、速度、分辨率和一致性上的竞争，以及 Nano Banana、Kling 等模型的更新。",
+          "a": [
+            "much of the competition among image and video models centered on editability"
+          ],
+          "t": []
+        },
+        {
+          "text": "最后一部分写到视频模型走向可交互的世界模拟和机器人控制，涉及 Runway、Google DeepMind、World Labs、Black Forest Labs 和 Dyna Robotics。",
+          "a": [
+            "World Action Models (WAMs)"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（对 2026 年 AI 媒体生成的年度回顾，列出作者引用的数据和发布时间）",
+      "domains": [
+        "商业与行业",
+        "模型研究"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "概述 2026 年 AI 歌曲走红、AI 微短剧登上观看榜，以及 Netflix 的一笔收购。{a:Netflix spent a reported $587 million acquiring an AI filmmaking startup}"
+        },
+        {
+          "h": "AI-generated entertainment found its audience",
+          "text": "分别讲 AI 音乐的榜单成绩、各音乐平台的应对措施、微短剧中 AI 内容占比的变化，以及 Netflix 和 Higgsfield 的做法。{a:Deezer was receiving roughly 90,000 fully AI-generated tracks per day}"
+        },
+        {
+          "h": "Image and Video Models Got More Controllable",
+          "text": "讲图像模型和视频模型在可控性上的更新，并列出排行榜名次与时长变化。{a:Kling 4.5 Preview can generate up to 45 seconds in a single pass}"
+        },
+        {
+          "h": "World Models Became Interactive",
+          "text": "讲几家公司如何从视频生成转向交互式世界模拟和机器人，并给出各自的发布时间。{a:Dyna Robotics introduced Dyna-2}"
+        },
+        {
+          "h": "The mainstreaming of AI media in 2027",
+          "text": "结尾提到对 2027 年新娱乐形式，以及视频生成进展能否延伸到世界模型和机器人的期待。{a:what new entertainment formats emerge as creators gain more control}"
+        }
+      ],
+      "tools": [
+        "Suno",
+        "Seedance",
+        "Nano Banana",
+        "Kling",
+        "Genie 4",
+        "Atlas",
+        "FLUX 3",
+        "Cosmos 3",
+        "Dyna-2"
+      ],
+      "terms": [
+        {
+          "term": "微短剧",
+          "explain": "每集只有一两分钟的竖屏短剧，常在专门的应用里按集付费观看。"
+        },
+        {
+          "term": "世界模型",
+          "explain": "能模拟环境如何随动作变化的模型，可以用来生成可交互的虚拟场景。"
+        },
+        {
+          "term": "遥操作",
+          "explain": "由人远程控制机器人做动作，同时把动作数据记录下来。"
+        },
+        {
+          "term": "微调",
+          "explain": "在已训练好的模型上用少量新数据继续训练，让它适应具体任务。"
+        }
+      ],
+      "content": [
+        "文章写到，到第三季度，付费微短剧应用中观看量最高的 20 部里有 18 部是 AI 生成的。{a:18 of the 20 most-watched titles on paid microdrama apps were AI-generated}（§开头）",
+        "文章写到，歌曲\"GG EZ\"成为病毒式传播的 K-pop 舞蹈挑战，在 Billboard Japan 年终 Heatseekers 榜单上排第六。{a:finished sixth on Billboard Japan's year-end Heatseekers chart}（§AI-generated entertainment found its audience）",
+        "文章写到，到 11 月，Deezer 每天收到约 9 万首完全由 AI 生成的曲目，并把检测到的 AI 音乐排除在算法推荐之外。{a:roughly 90,000 fully AI-generated tracks per day}（§AI-generated entertainment found its audience）",
+        "文章写到，Bandcamp 在 1 月禁止了大量由 AI 生成的音乐。{a:banning substantially AI-generated music in January}（§AI-generated entertainment found its audience）",
+        "文章引用 Owl & Co 的研究：中国以外 16 个主要微短剧应用的新片中，AI 生成内容占比从第一季度的 3% 升到第三季度的 67%。{a:from accounting for just 3% of new releases}（§AI-generated entertainment found its audience）",
+        "文章写到，3 月 Netflix 以据报道 5.87 亿美元收购了 InterPositive，这是一家 16 人的创业公司。{a:Netflix acquired Ben Affleck's InterPositive for a reported $587M}（§AI-generated entertainment found its audience）",
+        "文章写到，Higgsfield 发布了 95 分钟的影片 Hell Grind，据报道制作成本为 50 万美元，并同时公开了制作用的提示词和素材。{a:reportedly produced for $500K}（§AI-generated entertainment found its audience）",
+        "文章写到，在使用相同提示词的并排测试中，Nano Banana 3 做出的信息图更干净，而一年前的 Pro 模型在某些写实人像、产品摄影和日文字体上仍然更好。{a:the year-old Pro model still excelled at certain photorealistic portraits}（§Image and Video Models Got More Controllable）",
+        "文章写到，在 Artificial Analysis 的文生图榜单上，Nano Banana 3 排第五，每张图的标价约为榜首的六分之一。{a:at roughly one-sixth of Sunburst's listed price per image}（§Image and Video Models Got More Controllable）",
+        "文章写到，Runway 的 GWM Worlds 2 在 9 月推出，生成 720p、24 帧每秒并带同步音频的交互式视频。{a:interactive 720p video at 24 fps with synchronized 48 kHz audio}（§World Models Became Interactive）",
+        "文章写到，Dyna Robotics 报告了一条人类到机器人的迁移缩放规律；在一个实验中，只用十分钟的机器人遥操作数据就足以微调出开瓶任务。{a:just ten minutes of robot teleoperation data was sufficient}（§World Models Became Interactive）",
+        "文章写到，World Labs 计划在 2027 年初发布模型权重和代码。{a:release the model weights and code in early 2027}（§World Models Became Interactive）"
+      ],
+      "quotes": [
+        "「Generative media is starting to become an entertainment business in its own right.」（中文：生成式媒体正开始成为一门独立的娱乐生意。）{a:Generative media is starting to become an entertainment business in its own right}",
+        "「The improvements aren't uniform.」（中文：这些改进并不均匀。）{a:The improvements aren't uniform}"
+      ],
+      "promotion": [
+        {
+          "text": "文章页面上有赞助内容：一段 Union.ai 的赞助文字，写有\"免费试用 30 天\"。{a:Try Union.ai free for 30 days through Google Cloud or AWS Marketplace}",
+          "kind": "promo"
+        },
+        {
+          "text": "文章里还提到作者团队的播客，并链接到相关节目。{a:As we discussed in our podcast with xAI's Ethan He}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "提到了但查不到",
+        "detail": [
+          "文中多处数据只写了来源名称（如 Owl & Co 的研究、Artificial Analysis 的榜单），正文里没有给出对应的链接；部分数字标明\"据报道\"。"
+        ]
+      },
+      "audience": [
+        "想了解 2026 年 AI 图像、视频和音乐生成动向的读者；不需要技术背景，但文中模型名较多。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261228-1",
       "issue": "2026-12-28",
       "kind": "article",
