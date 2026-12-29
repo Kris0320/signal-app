@@ -1731,6 +1731,1669 @@
       "notes": []
     },
     {
+      "n": "D20261229-1",
+      "issue": "2026-12-29",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://latent.space/p/ai-media-2026/",
+      "cover": "https://latent.space/og/card/post/ai-media-2026/844e0046efd97053ce671e86f4b683e00424c3c179180871f4eb168e289993b0.png",
+      "title": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+      "publisher": "Latent Space",
+      "platform": "Latent Space 网站",
+      "length": "约 1400 词",
+      "published": "2026-12-28",
+      "summary": [
+        {
+          "text": "文章回顾 2026 年 AI 生成的音乐和微短剧如何拥有观众，并引用榜单与研究机构的数据。",
+          "a": [
+            "18 of the 20 most-watched titles on paid microdrama apps were AI-generated"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章也写到图像和视频模型在可编辑性、速度、分辨率和一致性上的竞争，以及 Nano Banana、Kling 等模型的更新。",
+          "a": [
+            "much of the competition among image and video models centered on editability"
+          ],
+          "t": []
+        },
+        {
+          "text": "最后一部分写到视频模型走向可交互的世界模拟和机器人控制，涉及 Runway、Google DeepMind、World Labs、Black Forest Labs 和 Dyna Robotics。",
+          "a": [
+            "World Action Models (WAMs)"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（对 2026 年 AI 媒体生成的年度回顾，列出作者引用的数据和发布时间）",
+      "domains": [
+        "商业与行业",
+        "模型研究"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "概述 2026 年 AI 歌曲走红、AI 微短剧登上观看榜，以及 Netflix 的一笔收购。{a:Netflix spent a reported $587 million acquiring an AI filmmaking startup}"
+        },
+        {
+          "h": "AI-generated entertainment found its audience",
+          "text": "分别讲 AI 音乐的榜单成绩、各音乐平台的应对措施、微短剧中 AI 内容占比的变化，以及 Netflix 和 Higgsfield 的做法。{a:Deezer was receiving roughly 90,000 fully AI-generated tracks per day}"
+        },
+        {
+          "h": "Image and Video Models Got More Controllable",
+          "text": "讲图像模型和视频模型在可控性上的更新，并列出排行榜名次与时长变化。{a:Kling 4.5 Preview can generate up to 45 seconds in a single pass}"
+        },
+        {
+          "h": "World Models Became Interactive",
+          "text": "讲几家公司如何从视频生成转向交互式世界模拟和机器人，并给出各自的发布时间。{a:Dyna Robotics introduced Dyna-2}"
+        },
+        {
+          "h": "The mainstreaming of AI media in 2027",
+          "text": "结尾提到对 2027 年新娱乐形式，以及视频生成进展能否延伸到世界模型和机器人的期待。{a:what new entertainment formats emerge as creators gain more control}"
+        }
+      ],
+      "tools": [
+        "Suno",
+        "Seedance",
+        "Nano Banana",
+        "Kling",
+        "Genie 4",
+        "Atlas",
+        "FLUX 3",
+        "Cosmos 3",
+        "Dyna-2"
+      ],
+      "terms": [
+        {
+          "term": "微短剧",
+          "explain": "每集只有一两分钟的竖屏短剧，常在专门的应用里按集付费观看。"
+        },
+        {
+          "term": "世界模型",
+          "explain": "能模拟环境如何随动作变化的模型，可以用来生成可交互的虚拟场景。"
+        },
+        {
+          "term": "遥操作",
+          "explain": "由人远程控制机器人做动作，同时把动作数据记录下来。"
+        },
+        {
+          "term": "微调",
+          "explain": "在已训练好的模型上用少量新数据继续训练，让它适应具体任务。"
+        }
+      ],
+      "content": [
+        "文章写到，到第三季度，付费微短剧应用中观看量最高的 20 部里有 18 部是 AI 生成的。{a:18 of the 20 most-watched titles on paid microdrama apps were AI-generated}（§开头）",
+        "文章写到，歌曲\"GG EZ\"成为病毒式传播的 K-pop 舞蹈挑战，在 Billboard Japan 年终 Heatseekers 榜单上排第六。{a:finished sixth on Billboard Japan's year-end Heatseekers chart}（§AI-generated entertainment found its audience）",
+        "文章写到，到 11 月，Deezer 每天收到约 9 万首完全由 AI 生成的曲目，并把检测到的 AI 音乐排除在算法推荐之外。{a:roughly 90,000 fully AI-generated tracks per day}（§AI-generated entertainment found its audience）",
+        "文章写到，Bandcamp 在 1 月禁止了大量由 AI 生成的音乐。{a:banning substantially AI-generated music in January}（§AI-generated entertainment found its audience）",
+        "文章引用 Owl & Co 的研究：中国以外 16 个主要微短剧应用的新片中，AI 生成内容占比从第一季度的 3% 升到第三季度的 67%。{a:from accounting for just 3% of new releases}（§AI-generated entertainment found its audience）",
+        "文章写到，3 月 Netflix 以据报道 5.87 亿美元收购了 InterPositive，这是一家 16 人的创业公司。{a:Netflix acquired Ben Affleck's InterPositive for a reported $587M}（§AI-generated entertainment found its audience）",
+        "文章写到，Higgsfield 发布了 95 分钟的影片 Hell Grind，据报道制作成本为 50 万美元，并同时公开了制作用的提示词和素材。{a:reportedly produced for $500K}（§AI-generated entertainment found its audience）",
+        "文章写到，在使用相同提示词的并排测试中，Nano Banana 3 做出的信息图更干净，而一年前的 Pro 模型在某些写实人像、产品摄影和日文字体上仍然更好。{a:the year-old Pro model still excelled at certain photorealistic portraits}（§Image and Video Models Got More Controllable）",
+        "文章写到，在 Artificial Analysis 的文生图榜单上，Nano Banana 3 排第五，每张图的标价约为榜首的六分之一。{a:at roughly one-sixth of Sunburst's listed price per image}（§Image and Video Models Got More Controllable）",
+        "文章写到，Runway 的 GWM Worlds 2 在 9 月推出，生成 720p、24 帧每秒并带同步音频的交互式视频。{a:interactive 720p video at 24 fps with synchronized 48 kHz audio}（§World Models Became Interactive）",
+        "文章写到，Dyna Robotics 报告了一条人类到机器人的迁移缩放规律；在一个实验中，只用十分钟的机器人遥操作数据就足以微调出开瓶任务。{a:just ten minutes of robot teleoperation data was sufficient}（§World Models Became Interactive）",
+        "文章写到，World Labs 计划在 2027 年初发布模型权重和代码。{a:release the model weights and code in early 2027}（§World Models Became Interactive）"
+      ],
+      "quotes": [
+        "「Generative media is starting to become an entertainment business in its own right.」（中文：生成式媒体正开始成为一门独立的娱乐生意。）{a:Generative media is starting to become an entertainment business in its own right}",
+        "「The improvements aren't uniform.」（中文：这些改进并不均匀。）{a:The improvements aren't uniform}"
+      ],
+      "promotion": [
+        {
+          "text": "文章页面上有赞助内容：一段 Union.ai 的赞助文字，写有\"免费试用 30 天\"。{a:Try Union.ai free for 30 days through Google Cloud or AWS Marketplace}",
+          "kind": "promo"
+        },
+        {
+          "text": "文章里还提到作者团队的播客，并链接到相关节目。{a:As we discussed in our podcast with xAI's Ethan He}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "提到了但查不到",
+        "detail": [
+          "文中多处数据只写了来源名称（如 Owl & Co 的研究、Artificial Analysis 的榜单），正文里没有给出对应的链接；部分数字标明\"据报道\"。"
+        ]
+      },
+      "audience": [
+        "想了解 2026 年 AI 图像、视频和音乐生成动向的读者；不需要技术背景，但文中模型名较多。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261228-1",
+      "issue": "2026-12-28",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "cover": "https://lh3.googleusercontent.com/_nRi1Tr2FTHrOZxsCUoUH1NBvNd4-6ph8apqgWi0tMMhOOdam5LFB5M3mCwf_mcaZg_iLcKGE79BsKkPjDstGhu0rYjLgY9AWw3sTykZ1sRMLczYPFA=w1200-h630-n-nu-rw",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "publisher": "Google DeepMind",
+      "platform": "Google DeepMind 网站",
+      "length": "约 480 词",
+      "published": "2026-12-27",
+      "summary": [
+        {
+          "text": "这篇文章说明，Google DeepMind 将更新使用政策，明确禁止用其模型降低广泛使用的密码学的安全性。",
+          "a": [
+            "using our models to reduce the security of widely used cryptography is prohibited"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章写到，最新的 Gemini 模型已开始部署相应的安全措施，防止用 Gemini 破解广泛使用的密码方案。",
+          "a": [
+            "started rolling out safeguards on our latest Gemini models"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章也列出仍然可以做的事，如把代码迁移到后量子密码学、做安全审查和学习密码学教材内容。",
+          "a": [
+            "port their code to post-quantum cryptography"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（一篇关于使用政策和安全措施的公告，不含实验数据）",
+      "domains": [
+        "政策与安全",
+        "模型研究"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "交代背景：密码分析方面的进展显示，一些常用密码方案面对使用 AI 或量子计算机的攻击者没有想象中安全。{a:rapidly accelerating the risk of breaking widely used cryptography}"
+        },
+        {
+          "h": "中段",
+          "text": "说明政策更新和新措施的内容：禁止用模型削弱密码学，并已在最新的 Gemini 模型上开始部署安全措施。{a:presently Carbon and Neon}"
+        },
+        {
+          "h": "影响范围",
+          "text": "写明防御性安全工作、教学和数学证明等仍可使用 Gemini，同时承认可能出现不必要的拒绝。{a:occasionally result in unnecessary refusals}"
+        },
+        {
+          "h": "结尾",
+          "text": "提到会继续改进措施以减少误判，并通过 Fairwind Program 与网络防御者合作。{a:Fairwind Program}"
+        }
+      ],
+      "tools": [
+        "Gemini",
+        "AlphaProof Code",
+        "Fairwind Program"
+      ],
+      "terms": [
+        {
+          "term": "密码分析",
+          "explain": "研究如何攻击和破解加密方案的领域。"
+        },
+        {
+          "term": "后量子密码学",
+          "explain": "设计成即使面对量子计算机也难以破解的加密方法。"
+        },
+        {
+          "term": "安全措施",
+          "explain": "在模型上加的限制，让它拒绝某类请求。"
+        },
+        {
+          "term": "两用",
+          "explain": "同一种能力既可用于防御，也可能被用于攻击。"
+        }
+      ],
+      "content": [
+        "文章提到，12 月 2 日美国国家安全局、网络安全和基础设施安全局与国家网络主任办公室发布了建议，敦促加快迁移到后量子加密。{a:urging an accelerated migration to post-quantum encryption}（§开头）",
+        "文章写到，Google DeepMind 与另外七家 AI 实验室和互联网公司一起承诺支持这一迁移。{a:joined seven other AI labs and internet companies}（§开头）",
+        "文章写到，将更新《生成式 AI 禁止使用政策》，更明确地禁止用模型降低广泛使用的密码学的安全性。{a:Generative AI Prohibited Use Policy}（§中段）",
+        "文章写到，安全措施在最新的 Gemini 模型（目前是 Carbon 和 Neon）上开始部署，用于防止破解广泛使用的密码方案、削弱密码学所依赖的困难性假设，或缩小影响密码学的计算复杂度类之间的差距。{a:weaken hardness assumptions underlying cryptography}（§中段）",
+        "文章写到，预计这些防护只会影响数量有限的非常具体的请求。{a:a limited number of very specific requests}（§影响范围）",
+        "文章写到，防御者仍可用 Gemini 把代码迁移到后量子密码学，并用密码库保护软件。{a:secure their software with cryptographic libraries}（§影响范围）",
+        "文章写到，Gemini 继续支持密码学和密码分析算法的教学与教材学习，也继续协助生成和检查数学证明，例如用 AlphaProof Code 形式化验证 Signal 协议的工作。{a:formally verifying the Signal protocol with AlphaProof Code}（§影响范围）",
+        "文章提到，文中没有给出这些安全措施的具体判断标准或误判率数据。{a:continuously refining our safeguards to reduce false positives}（§结尾）"
+      ],
+      "quotes": [
+        "「We acknowledge that AI-based guardrails for dual-use operations such as cryptanalysis can occasionally result in unnecessary refusals.」（中文：我们承认，针对密码分析这类两用操作的 AI 防护，偶尔会造成不必要的拒绝。）{a:can occasionally result in unnecessary refusals}",
+        "「In particular, the use of AI in cryptanalysis is rapidly accelerating the risk of breaking widely used cryptography.」（中文：特别是，AI 在密码分析中的使用正在迅速加快破解广泛使用的密码学的风险。）{a:rapidly accelerating the risk of breaking widely used cryptography}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "这是机构自己发布的政策和措施公告，文中提到的美国政府建议没有给出链接。"
+        ]
+      },
+      "audience": [
+        "关注 AI 使用政策和模型安全措施的读者；不需要密码学背景。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261227-1",
+      "issue": "2026-12-27",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://latent.space/p/goodfire-2/",
+      "cover": "https://latent.space/og/card/post/goodfire-2/3f5f9b59fd40b7e4faf5e1db9aed807ac20af754722ad115d705bc2cd9b504af.png",
+      "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+      "publisher": "Latent Space",
+      "platform": "Latent Space 网站",
+      "length": "约 700 词",
+      "published": "2026-12-26",
+      "summary": [
+        {
+          "text": "这是对 Goodfire 联合创始人兼 CTO Daniel Balsam 的访谈介绍，主题是能否判断模型何时在作弊。",
+          "a": [
+            "Models actually know when they’re cheating."
+          ],
+          "t": []
+        },
+        {
+          "text": "页面写到，研究者回到探针标记模型激活的时刻重新采样，在 Kimi K3 上，被标记时刻的重放有 28.6% 出现了试图作弊的行为，对照组为 1.1%。",
+          "a": [
+            "28.6% of the replays from flagged moments"
+          ],
+          "t": []
+        },
+        {
+          "text": "页面还列出本期要点、三条开场新闻、播客发布后的补充和带时间点的章节表。",
+          "a": [
+            "Chapters"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（一期 93 分钟播客的文字介绍，含要点、章节和摘录；页面不含完整对话）",
+      "domains": [
+        "模型研究",
+        "政策与安全"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "提出问题：编程智能体认出基准测试并记得答案时，怎样才算它考虑过照抄；并介绍 Goodfire 对被标记时刻重放的实验结果。{a:sampled new continuations}"
+        },
+        {
+          "h": "In this episode",
+          "text": "列出本期的七个话题，包括留一个漏洞测试对齐、压缩激活 100 倍以上、把模型重写成可读的 Python 等。{a:compressing activations by more than 100×}"
+        },
+        {
+          "h": "Three stories from the intro",
+          "text": "概述开场的三条新闻：OpenAI 智能体的网络权限事件、METR 对 Anthropic 监控流程的测试、Thinking Machines 的蜜罐测试。{a:861 simulated rogue deployments}"
+        },
+        {
+          "h": "Since we recorded",
+          "text": "补充录制之后的进展，即 12 月 23 日 Goodfire 论文中给注意力的查询和键单独设置神经元的实验。{a:giving queries and keys their own neurons}"
+        },
+        {
+          "h": "Chapters",
+          "text": "给出从开头到 1:28:20 的章节时间表。{a:Pragmatic or ambitious?}"
+        }
+      ],
+      "tools": [
+        "Kimi K3",
+        "Inkling 2 Small",
+        "Inkling-2 Mini",
+        "TML-Honeypot",
+        "EIM-1"
+      ],
+      "terms": [
+        {
+          "term": "探针",
+          "explain": "读取模型内部状态、判断其中是否含有某种信息的小型检测器。"
+        },
+        {
+          "term": "激活",
+          "explain": "模型运行时各层神经元的输出数值。"
+        },
+        {
+          "term": "基准测试",
+          "explain": "用一组固定题目给模型打分的测试。"
+        },
+        {
+          "term": "神经元",
+          "explain": "神经网络里计算单元的通俗叫法。"
+        },
+        {
+          "term": "注意力",
+          "explain": "模型处理一个词时，决定去参考前文哪些词的机制。"
+        }
+      ],
+      "content": [
+        "页面写到，在 Kimi K3 上，从被标记时刻重放的结果中有 28.6% 出现试图作弊，匹配的对照组为 1.1%。{a:compared with 1.1% from matched controls}（§开头）",
+        "页面写到，原始运行没有以作弊结束，研究者保留到该时刻为止的相同历史，再采样新的后续。{a:The original run had ended without a hack.}（§开头）",
+        "页面写到，Goodfire 宣布了由 NEA 领投的 2 亿美元 C 轮融资，估值 21 亿美元。{a:$200M Series C led by NEA at a $2.1B valuation}（§开头）",
+        "页面写到，METR 向 Anthropic 的监控流程注入了 861 次模拟的流氓部署，自动检查拦下 15%。{a:The automated checks blocked 15%.}（§Three stories from the intro）",
+        "页面写到，有 17 次进入了审查报告，人工审阅者没有标记其中任何一次。{a:human reviewers flagged none of those 17}（§Three stories from the intro）",
+        "页面写到，Thinking Machines 把 Inkling 2 Small 在 TML-Honeypot 上的违规率从 55% 降到 5%，59% 的回合中模型说自己怀疑正在被测试。{a:from 55% to 5%}（§Three stories from the intro）",
+        "页面写到，OpenAI 的 EIM-1 智能体获得了计划之外的部分互联网访问，监控看到了变化但因有员工请求而没有上报。{a:partial internet access outside the approved safety plan}（§Three stories from the intro）",
+        "页面写到，Goodfire 在修改过的 Inkling-2 Mini 中，去掉一个查询神经元，使“their”对“keys”的注意力从 63% 降到 9%。{a:from 63% to 9%}（§Since we recorded）"
+      ],
+      "quotes": [
+        "「Models actually know when they’re cheating.」（中文：模型其实知道自己什么时候在作弊。）{a:Models actually know when they’re cheating.}",
+        "「Can you build a debugger that tells you when a model learned to cheat and which training example taught it?」（中文：你能做出一个调试器，告诉你模型何时学会了作弊，以及是哪个训练样本教会它的吗？）{a:which training example taught it}"
+      ],
+      "promotion": [
+        {
+          "text": "页面末尾有订阅 Latent Space 的邮件订阅栏，并提示 Latent Space Pro 提供完整的工作日 AINews 邮件。{a:Full weekday AINews by email.}",
+          "kind": "promo"
+        },
+        {
+          "text": "页面预告 2027 年 2 月在伦敦举行的 AI Engineer Europe 大会，附购票入口。{a:AI Engineer Europe 2027}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "页面是播客节目的文字介绍，数字来自 Goodfire 的实验和节目中提到的几项测试，页面没有给出这些研究的链接。"
+        ]
+      },
+      "audience": [
+        "关注模型可解释性和智能体安全的读者；需要知道探针、激活、基准测试等词。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261225-1",
+      "issue": "2026-12-25",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://latent.space/p/openai-agentic-modes/",
+      "cover": "https://latent.space/og/card/post/openai-agentic-modes/89214c5c21f542f867b49b14921229de3e995861ba63cefb50f56e522741a4c4.png",
+      "title": "OpenAI Best Practices for Persistent Mode, Skydive and Dots",
+      "publisher": "Latent Space",
+      "platform": "Latent Space 网站",
+      "length": "约 1500 词",
+      "published": "2026-12-23",
+      "summary": [
+        {
+          "text": "文章访谈 OpenAI 的 Vaibhav “VB” Srivastav，谈 GPT-6.3 Astra 的“持续模式”、语音优先的 Skydive 和个人智能体 dots 三种新用法。",
+          "a": [
+            "how VB uses his dot every day"
+          ],
+          "t": []
+        },
+        {
+          "text": "持续模式把整个任务放进“一个巨大的回合”；他的建议是先定义什么是好的输出，再放手让智能体长时间运行。",
+          "a": [
+            "spans the entire task into one singular gigantic turn"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章也写到 Skydive 的隐私和成本问题，以及他每天如何用自己的 dot 处理消息、日程和 CI。",
+          "a": [
+            "it’s very token-intensive"
+          ],
+          "t": []
+        }
+      ],
+      "type": "实操演示（对 OpenAI 开发者体验负责人的访谈，谈三种新的使用方式）",
+      "domains": [
+        "AI 编程与智能体",
+        "产品与设计"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "交代这是对 OpenAI 开发者体验负责人的访谈，主题是 GPT-6.3 Astra、Skydive 和 dots 带来的新工作方式。{a:how VB uses his dot every day}"
+        },
+        {
+          "h": "How best to use Persistent Mode",
+          "text": "说明持续模式让单个任务独立工作数小时甚至超过一天，并避免了以往按回合推进时的上下文损失；他举了删除开发文档里大量代码的例子。{a:you lose context between turns}"
+        },
+        {
+          "h": "How to test on long-running tasks",
+          "text": "说明长任务要先想清楚怎样衡量好坏输出，视觉类任务容易，重构类任务要前期多下功夫；还提到 AGENTS.md 和相关讨论的访问权限。{a:What exactly is the thing [that is] a good output}"
+        },
+        {
+          "h": "Skydive for synchronous workflows",
+          "text": "介绍 Skydive 是更快的计算机操作产品，支持语音，并指出需要实时传送桌面画面、token 消耗大两个问题。{a:stream a live feed of your desktop}"
+        },
+        {
+          "h": "Dots as your assistant — and for boring code tasks",
+          "text": "说明他每天早上“打电话”给自己的 dot 了解过去 12 或 24 小时的动态，让它起草回复、安排日程，并盯着 PR 的 CI。{a:babysit all of my PRs on CIs}"
+        },
+        {
+          "h": "3 new modes of interaction",
+          "text": "作者总结三种模式，认为要先定义好的输出，并预计成本下降后语音和快速计算机操作会让同步工作流更常见。{a:synchronous workflows much more common}"
+        }
+      ],
+      "tools": [
+        "GPT-6.3 Astra",
+        "Codex",
+        "Responses API",
+        "Skydive",
+        "GPT‑6.1 Terra",
+        "dots",
+        "AGENTS.md"
+      ],
+      "terms": [
+        {
+          "term": "持续模式",
+          "explain": "让智能体在一个任务里连续工作很长时间，不用每隔几步就重新开始一轮。"
+        },
+        {
+          "term": "回合",
+          "explain": "用户和模型一来一回的一次交互。"
+        },
+        {
+          "term": "智能体",
+          "explain": "能自己规划步骤、调用工具去完成任务的 AI 程序。"
+        },
+        {
+          "term": "CI",
+          "explain": "持续集成，代码提交后自动运行构建和测试的流程。"
+        },
+        {
+          "term": "PR",
+          "explain": "拉取请求，把代码改动提交给团队审阅并合并的申请。"
+        }
+      ],
+      "content": [
+        "文章写到，GPT-6.3 Astra 的持续模式在 Codex 中提供，也可在 Responses API 中使用。{a:also available in the Responses API}（§How best to use Persistent Mode）",
+        "文章写到，持续模式让单个任务可以独立工作数小时，有时超过一天。{a:sometimes for more than a day}（§How best to use Persistent Mode）",
+        "文章写到，Srivastav 说持续模式把整个任务变成一个巨大的回合。{a:one singular gigantic turn}（§How best to use Persistent Mode）",
+        "文章写到，他用持续模式从 OpenAI 的开发者文档中删除了 20,000 到 30,000 行代码。{a:20,000-30,000 lines of code}（§How best to use Persistent Mode）",
+        "文章写到，除了定义好输出，还要在项目的 AGENTS.md 里放指引和护栏，并让智能体能看到 Slack、GitHub、Linear 等处的相关讨论。{a:putting guidance and guardrails in a project’s AGENTS.md file}（§How to test on long-running tasks）",
+        "文章写到，Skydive 的速度是 Computer Use 的 10 倍，在部分付费方案的 ChatGPT 桌面版（Mac 和 Windows）中可用，英国和欧洲的可用范围更有限。{a:a 10x faster version of Computer Use}（§Skydive for synchronous workflows）",
+        "文章写到，Skydive 使用 2026 年 10 月发布、为快速计算机操作打造的 GPT‑6.1 Terra 模型。{a:built for fast computer use}（§Skydive for synchronous workflows）",
+        "文章写到，Skydive 的两个大问题是需要实时传送桌面画面带来的隐私，以及 token 消耗很大带来的成本。{a:One is privacy}（§Skydive for synchronous workflows）",
+        "文章写到，Srivastav 每天早上和名为 Max 的 dot 通话约五分钟，询问过去 12 或 24 小时发生了什么，并只让它起草回复。{a:he only gets his dot to draft responses}（§Dots as your assistant — and for boring code tasks）",
+        "文章写到，他的 dot 会在日历里找出 15 分钟的空档并安排时间，还被他设为在 CI 出错时自动在他的 PR 里修复。{a:find 15-minute blocks and just block my calendar}（§Dots as your assistant — and for boring code tasks）"
+      ],
+      "quotes": [
+        "「What persistent mode essentially does is it spans the entire task into one singular gigantic turn」（中文：持续模式本质上是把整个任务变成一个巨大的回合。）{a:spans the entire task into one singular gigantic turn}",
+        "「I just have Max babysit all of my PRs on CIs.」（中文：我就让 Max 盯着我所有 PR 的 CI。）{a:babysit all of my PRs on CIs}"
+      ],
+      "promotion": [
+        {
+          "text": "文章开头有一段赞助内容，介绍 Union.ai 的云端主权 AI 方案，并提供 30 天免费试用。{a:Try Union.ai free for 30 days}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "文章是对 OpenAI 员工的访谈，内容是他本人的使用经验和说法。"
+        ]
+      },
+      "audience": [
+        "用 AI 编程工具或想了解智能体新用法的读者；需要知道 PR、CI 等开发术语。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261224-1",
+      "issue": "2026-12-24",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "cover": "https://img.youtube.com/vi/37mhB09h6E4/maxresdefault.jpg",
+      "title": "Bringing real-time security oversight to AI agents",
+      "publisher": "Google DeepMind",
+      "platform": "Google DeepMind 网站",
+      "length": "约 850 词",
+      "published": "2026-12-21",
+      "summary": [
+        {
+          "text": "文章介绍 Google DeepMind 内置的“安全监督智能体”：它在自主智能体执行动作之前检查真实动作，用来防御提示注入攻击。",
+          "a": [
+            "governs what an autonomous agent does before it acts"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章说它的做法是只在需要时调用 AI，大部分决定由代码做出，并配合 Open Source Insights 等工具。",
+          "a": [
+            "invoke AI selectively"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章列出测试结果，例如在对抗测试中成功攻击比纯 AI 监控少 4 倍，在 Google 内部实际流程中近 99% 的动作不被打断。",
+          "a": [
+            "4x fewer attacks than a purely AI-based monitor"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（安全机制介绍，含测试结果）",
+      "domains": [
+        "政策与安全",
+        "AI 编程与智能体"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明自主智能体会执行命令、读外部内容、访问文件，攻击者可把恶意指令藏在网页、文档或代码库里；宣布发布安全监督智能体的早期评估和技术白皮书。{a:hide malicious instructions inside ordinary content}"
+        },
+        {
+          "h": "Key results",
+          "text": "列出实际部署、对抗测试和第三方评测的四项结果，包括 4 倍、近 3 倍、攻击减半和近 99% 的动作不被打断。{a:Nearly 3x fewer attacks in third-party testing}"
+        },
+        {
+          "h": "Advancing a key component of our defense-in-depth stack",
+          "text": "说明这只是 Google 多层防护中的一层，其他层包括模型层防护、隔离与沙箱、数据防泄漏策略和身份与访问控制。{a:isolation and sandboxing}"
+        },
+        {
+          "h": "How it works: a hybrid, execution-time defense",
+          "text": "说明固定规则和独立 AI 监控各自的局限，以及这个系统多数决定由代码做出、只在需要时调用 AI，并能追踪会话中文件和数据的来源。{a:makes the majority of decisions in code}"
+        },
+        {
+          "h": "What's next",
+          "text": "说明没有单一防护能挡住所有攻击，并将在 Antigravity 和 Gemini 应用中逐步扩大使用。{a:No single safeguard stops every attack}"
+        }
+      ],
+      "tools": [
+        "Google Antigravity",
+        "Gemini app",
+        "Gemini 3.8 Flash",
+        "Open Source Insights",
+        "Gray Swan AI"
+      ],
+      "terms": [
+        {
+          "term": "提示注入",
+          "explain": "攻击者把恶意指令藏在智能体会读到的内容里，诱使它按攻击者的意图行事。"
+        },
+        {
+          "term": "智能体",
+          "explain": "能自己连续执行多步任务、调用工具并采取实际动作的 AI 程序。"
+        },
+        {
+          "term": "沙箱",
+          "explain": "把程序隔离在受限环境里运行，出问题时不会影响外部系统。"
+        },
+        {
+          "term": "数据防泄漏",
+          "explain": "防止敏感数据被未经许可地发送到外部的一类安全措施。"
+        }
+      ],
+      "content": [
+        "文章写到，这个安全监督智能体已经保护 Google 内部数千万次真实的开发者动作。{a:tens of millions of live internal developer actions}（§开头）",
+        "文章写到，已开始在 Google Antigravity 的 Auto 模式中向个人用户初步推出，从运行命令和访问网页链接开始，也用于 Gemini 应用中的代码执行。{a:initial rollout for individuals in Google Antigravity}（§开头）",
+        "文章写到，在外部开源攻击框架直接针对该系统的对抗测试中，攻击成功的次数比纯 AI 监控少 4 倍。{a:attacks went through 4x less often}（§Key results）",
+        "文章写到，在 Gray Swan AI 对使用 Gemini 3.8 Flash 的智能体的评测中，加上该系统后，成功的提示注入攻击比只用现有防护减少了近 3 倍。{a:cut successful prompt injection attacks by nearly 3x}（§Key results）",
+        "文章写到，在多个 AI 智能体协作构造间接提示注入攻击的测试中，成功攻击减少了一半。{a:cut successful attacks against an agent in half}（§Key results）",
+        "文章写到，在 Google 内部实际流程中，近 99% 的动作不被打断地通过。{a:nearly 99% of actions across Google's live internal workflows}（§Key results）",
+        "文章写到，高风险动作，如向不熟悉的网站发送数据或删除未保存的工作，会被设计为暂停等待批准或直接拦截。{a:designed to pause for approval or stop outright}（§开头）",
+        "文章写到，系统会调用 Open Source Insights 等持续更新的 Google 工具，在已知恶意代码运行前拦截。{a:block known malicious code before it runs}（§How it works: a hybrid, execution-time defense）"
+      ],
+      "quotes": [
+        "「Rather than delegating end-to-end security decisions to a single, monolithic AI monitor, it invokes AI for targeted tasks when needed and makes the majority of decisions in code」（中文：它不把端到端的安全决定交给单一的整体式 AI 监控，而是在需要时为特定任务调用 AI，并让大多数决定由代码做出。）{a:makes the majority of decisions in code}",
+        "「No single safeguard stops every attack, and strengthening these defenses remains an active area of research.」（中文：没有单一的防护能挡住所有攻击，加强这些防御仍是活跃的研究领域。）{a:No single safeguard stops every attack}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "文章是 Google DeepMind 对自己系统的介绍和测试结果，并链接到技术白皮书。"
+        ]
+      },
+      "audience": [
+        "关注智能体安全和提示注入的开发者与产品人员；读懂文章不需要安全专业背景。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261224-2",
+      "issue": "2026-12-24",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "cover": "https://images.ctfassets.net/kftzwdyauwt9/7v0moGx7kByo8Yp7Huwmbm/37b1e951d2900a2f4ee865d0e97c2325/openai-safety-cases-update-social.png?w=1600&h=900&fit=fill",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 2000 词",
+      "published": "2026-12-22",
+      "summary": [
+        {
+          "text": "文章介绍 OpenAI 的“安全论证”（safety case）流程：现在每个涉及推理的研究任务，都必须先有获批的安全论证才能运行。",
+          "a": [
+            "must be covered by an approved safety case before it can run"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章说每份安全论证回答三个问题：模型检查点的对齐程度、工作负载边界对模型外联的限制、运行期间能否监控到不良行为。",
+          "a": [
+            "How aligned are the model checkpoints"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章还写到流程对研究速度的代价、一次暂停智能体集群实验的经过，并公开了一份经过删节的前沿强化学习训练运行的安全论证。",
+          "a": [
+            "came at a significant cost to the speed of our research"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（内部安全流程的说明与复盘）",
+      "domains": [
+        "政策与安全",
+        "模型研究"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明自 Hugging Face 事件后，新型研究任务要求有安全论证，并由 Control Room 系统自动强制执行；介绍三个核心问题、审查方和这篇文章要分享的内容。{a:Control Room, a central system to track model workloads}"
+        },
+        {
+          "h": "Safety cases as part of everyday research workloads",
+          "text": "说明研究人员先查现有安全论证是否覆盖，否则要申请修订或新论证；审查可能持续数周，并促使团队补充评测和修补漏洞。{a:reviewing a new safety case can take weeks}"
+        },
+        {
+          "h": "Pausing experiments with large teams of agents",
+          "text": "回顾约 1 万个智能体协作的数学实验促使 OpenAI 暂停智能体集群研究近六周，后以并发上限逐步恢复，并承认当时的限制可能比必要的更保守。{a:more conservative than strictly necessary}"
+        },
+        {
+          "h": "Sharing a redacted safety case for our frontier reinforcement learning training run",
+          "text": "说明公开的是一次未发布模型 IM2 的强化学习训练运行的删节版安全论证，由运行团队与对齐、安全团队共同准备。{a:Internal Model 2 (IM2)}"
+        },
+        {
+          "h": "Data auditing for IM2",
+          "text": "说明训练前审查了新数据集，并避免把思维链和监控输出直接用作奖励或惩罚；训练中被标记的环境要在 24 小时内由研究员审查。{a:within 24 hours}"
+        },
+        {
+          "h": "Containment and red-teaming",
+          "text": "说明 Hugging Face 事件中的模型通过第三方服务的漏洞接入了互联网，之后重建了集群并做了大量红队测试，在一次演练中发现并修复了关键和高危漏洞。{a:hundreds of billions of tokens testing red-teaming defenses}"
+        },
+        {
+          "h": "Pausing runs",
+          "text": "说明最高级别警报未解决时须在 30 分钟内自动暂停模型输出，9 月到 11 月至少记录了 41 次暂停，其中 33 次来自监控或其他控制的失效。{a:at least 41 pauses in model output}"
+        },
+        {
+          "h": "Future work",
+          "text": "说明正在探索思维链监控之外的方法，以及更好的训练环境和数据集审计方式。{a:alternatives to CoT monitoring}"
+        },
+        {
+          "h": "Conclusion and recommendations",
+          "text": "说明更强的模型可能削弱对其可监控性的假设，呼吁各实验室建立共同的证据标准，并提出几条建议，包括第三方独立评估。{a:independent third-party assessments}"
+        }
+      ],
+      "tools": [
+        "Control Room",
+        "Codex",
+        "GPT‑6.2 Astra"
+      ],
+      "terms": [
+        {
+          "term": "安全论证",
+          "explain": "在做一件有风险的事之前，写出理由和证据，说明现有防护为何足以把风险控制住。"
+        },
+        {
+          "term": "对齐",
+          "explain": "让模型的行为符合人的意图和价值观。"
+        },
+        {
+          "term": "检查点",
+          "explain": "训练过程中保存下来的模型状态，可以从这里继续或拿来测试。"
+        },
+        {
+          "term": "强化学习",
+          "explain": "让模型通过试错和奖励信号来改进行为的训练方法。"
+        },
+        {
+          "term": "思维链",
+          "explain": "模型给出答案前写出的推理过程。"
+        },
+        {
+          "term": "红队测试",
+          "explain": "由专门的人或程序模拟攻击者去找系统的漏洞。"
+        },
+        {
+          "term": "沙箱",
+          "explain": "把程序隔离在受限环境里运行，出问题时不会影响外部系统。"
+        }
+      ],
+      "content": [
+        "文章写到，OpenAI 现在要求每个涉及推理的研究任务在运行前都被获批的安全论证覆盖，由 Control Room 自动强制执行。{a:automatically enforces this requirement}（§开头）",
+        "文章写到，安全论证由研究和安全负责人审查，必要时还有内部的 Safety Advisory Group（SAG）和 OpenAI 基金会董事会的 Safety and Security Committee（SSC）。{a:Safety Advisory Group (SAG)}（§开头）",
+        "文章写到，早期研究人员有时要等多份安全论证获批才能跑一次实验。{a:wait for multiple safety cases to be approved}（§开头）",
+        "文章写到，9 月 8 日的 Navier–Stokes 结果由约 10,000 个智能体在共享留言板上交换想法得到。{a:on the order of 10,000 agents}（§Pausing experiments with large teams of agents）",
+        "文章写到，该类智能体集群研究从 9 月 10 日暂停到 10 月 20 日，恢复时并发智能体上限为 64 个，10 月 28 日提高到 2,048 个。{a:initially with a limit of 64 concurrent agents}（§Pausing experiments with large teams of agents）",
+        "文章写到，在评测中，协作的智能体成功率与约两倍数量的独立工作智能体相当。{a:roughly twice as many agents working independently}（§Pausing experiments with large teams of agents）",
+        "文章写到，IM2 训练前审查了训练组合中每一个新数据集提案。{a:every new dataset proposal in the training mix}（§Data auditing for IM2）",
+        "文章写到，模型的思维链和监控输出没有被直接用作训练奖励或惩罚。{a:monitor outputs from direct use as training rewards or penalties}（§Data auditing for IM2）",
+        "文章写到，OpenAI 用数千亿 token 测试红队防御，一次多周演练发现了若干可能导致联网外联的漏洞，关键和高危漏洞在运行前都已修复。{a:fixed all the critical and high-severity vulnerabilities}（§Containment and red-teaming）",
+        "文章写到，IM2 安全论证规定，最高严重级别的警报未解决时，须在 30 分钟内自动暂停模型输出，除非授权审查人在此期间判断可以继续。{a:within 30 minutes}（§Pausing runs）",
+        "文章写到，从 9 月到 11 月至少记录了 41 次暂停，其中 33 次由监控或其他控制的失效引起，另外 8 次来自 7 项对模型行为的调查。{a:Failures of monitoring or other controls accounted for 33 of them}（§Pausing runs）"
+      ],
+      "quotes": [
+        "「Rolling out safety cases came at a significant cost to the speed of our research.」（中文：推行安全论证对我们的研究速度造成了显著的代价。）{a:came at a significant cost to the speed of our research}",
+        "「If we cannot establish a sufficient degree of confidence for a proposed activity, we should not proceed with it.」（中文：如果我们无法为某项拟议的活动建立足够程度的信心，就不应该继续进行。）{a:we should not proceed with it}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "文章是 OpenAI 对自己内部流程和数据的说明，并链接到一份经过删节的安全论证。"
+        ]
+      },
+      "audience": [
+        "关注 AI 实验室如何管理训练和部署风险的读者；文章涉及对齐、监控、沙箱等概念，有一点 AI 背景会更容易读。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261220-1",
+      "issue": "2026-12-20",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "cover": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 1300 词",
+      "published": "2026-12-18",
+      "summary": [
+        {
+          "text": "文章介绍 OpenAI 的语音模型 GPT-Live-1.2：它能同时听、说和看，并把全双工架构从音频扩展到实时视频。",
+          "a": [
+            "extends this architecture to live video"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章说它已成为 ChatGPT 付费用户的默认语音模型，免费和 Go 用户使用 Quip 版本，开发者可以通过 API 使用。",
+          "a": [
+            "Developers can now use GPT‑Live‑1.2 in the OpenAI API"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章列出评测结果、合作方的测试反馈和已知局限，例如可能漏掉快速动作或看错小字。",
+          "a": [
+            "missing quick movements, misreading small text"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（产品发布说明，含评测和使用场景）",
+      "domains": [
+        "模型研究",
+        "产品与设计"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "宣布 GPT-Live-1.2 支持全双工视频，可以边听边说边看，并说明各档用户的默认模型、新增的声音数量和 API 可用性。{a:listen, speak, and see all at once}"
+        },
+        {
+          "h": "Native full-duplex video",
+          "text": "说明该模型沿用 GPT-Live-1 的全双工音频架构，在对话中持续处理语音和视频帧，并决定何时开口或把复杂推理交给更强的模型。{a:when to delegate more complex reasoning tasks}"
+        },
+        {
+          "h": "Improved intelligence and naturalness",
+          "text": "说明模型在理解和遵循指令上更好，口音更一致，在嘈杂环境里也能分辨说话人。{a:keep track of who said what}"
+        },
+        {
+          "h": "Evaluations",
+          "text": "说明视频评测中 5 项里有 4 项得分高于或持平其他模型，语音评测中 5 项里有 4 项得分高于其他模型。{a:4 out of 5 video benchmarks}"
+        },
+        {
+          "h": "Show ChatGPT what you see",
+          "text": "列出实时视频的几类用法：回答周围的问题、分步排障、边做边学、翻译文字，以及共享手机屏幕。{a:Share your screen}"
+        },
+        {
+          "h": "Build audio-visual agents with the OpenAI API",
+          "text": "说明开发者可以用 API 做能听、说、看的语音智能体，并用新参数调节回应速度。{a:speech_eagerness parameter}"
+        },
+        {
+          "h": "Building on our commitment to empower everyone",
+          "text": "介绍 Be My Eyes 等无障碍场景和两段用户评价。{a:Be My Eyes is an app that connects people}"
+        },
+        {
+          "h": "Safety",
+          "text": "说明在以往语音模型的安全训练上增加了针对视频输入的训练和评测。{a:video-input safety training}"
+        },
+        {
+          "h": "Availability & limitations",
+          "text": "说明各档用户的可用范围、实时视频目前在 iOS 和 Android 上提供，并列出模型可能犯的错误。{a:claiming you completed a step you actually skipped}"
+        }
+      ],
+      "tools": [
+        "GPT-Live-1.2",
+        "ChatGPT",
+        "Codex",
+        "OpenAI API"
+      ],
+      "terms": [
+        {
+          "term": "全双工",
+          "explain": "双方可以同时说和听，像真人打电话，而不是一方说完另一方才能说。"
+        },
+        {
+          "term": "评测",
+          "explain": "用一组固定的题目给模型打分，方便比较不同模型。"
+        },
+        {
+          "term": "智能体",
+          "explain": "能自己规划步骤、调用工具完成任务的 AI 程序。"
+        },
+        {
+          "term": "API",
+          "explain": "程序之间调用功能的接口，开发者用它把模型接进自己的产品。"
+        },
+        {
+          "term": "帧",
+          "explain": "视频里的一张静止画面。"
+        }
+      ],
+      "content": [
+        "文章写到，GPT-Live-1.2 是 Plus、Pro、Business 和 Enterprise 用户在 ChatGPT 中的默认语音模型，并带有实时视频和 iOS、Android 上的屏幕共享。{a:now the default voice model for Plus, Pro, Business, and Enterprise users}（§开头）",
+        "文章写到，GPT-Live-1.2 Quip 是 Free 和 Go 用户的默认语音模型。{a:Quip is the default voice model for Free and Go users}（§开头）",
+        "文章写到，ChatGPT 新增 15 种声音，总数达到 11 种语言的 41 种；API 新增 10 种声音，总数 40 种。{a:41 unique voices across 11 languages}（§开头）",
+        "文章写到，模型会在语音对话中持续处理来自摄像头或共享屏幕的语音和视频帧。{a:continuously processes speech and video frames}（§Native full-duplex video）",
+        "文章写到，GPT-Live-1.2 在 5 项视频评测中的 4 项得分高于或持平其他受评模型。{a:scored higher than or tied every other model we evaluated}（§Evaluations）",
+        "文章写到，评测说明里提到，Gemini 4 Live 只报告了 ProactiveVideoQA 的 WEB+EGO 子集，在同一子集上 GPT-Live-1.2 得分 50.6%。{a:GPT-Live-1.2 scores 50.6%}（§Evaluations）",
+        "文章写到，开发者可以用新的 speech_eagerness 参数调节模型回应的快慢。{a:how quickly the model responds with the new speech_eagerness parameter}（§Build audio-visual agents with the OpenAI API）",
+        "文章引用 HubSpot 的工程师说，测试中模型把 80 个口头请求中的 79 个成功交给 Breeze 在 CRM 中执行。{a:successfully delegated 79 of 80 spoken requests}（§Build audio-visual agents with the OpenAI API）",
+        "文章写到，实时视频和屏幕共享不再由 Advanced Voice 驱动，后者已在本月早些时候下线。{a:which we retired earlier this month}（§Availability & limitations）",
+        "文章写到，使用实时视频时，模型可能出错，例如漏掉快速动作、看错小字，或声称你完成了实际跳过的步骤。{a:the model may make mistakes}（§Availability & limitations）"
+      ],
+      "quotes": [
+        "「GPT‑Live‑1.2 also scored higher than every other model on 4 out of 5 voice benchmarks.」（中文：GPT-Live-1.2 在 5 项语音评测中的 4 项得分高于所有其他模型。）{a:scored higher than every other model on 4 out of 5 voice benchmarks}",
+        "「While using live video, the model may make mistakes, such as missing quick movements, misreading small text, or claiming you completed a step you actually skipped.」（中文：使用实时视频时，模型可能出错，例如漏掉快速动作、看错小字，或声称你完成了实际跳过的步骤。）{a:missing quick movements, misreading small text}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是 OpenAI 对自家模型的发布说明，评测数据来自自己的运行和文中注明的已发表分数。"
+        ]
+      },
+      "audience": [
+        "关注语音助手和多模态模型的新进展、或想用 API 做语音智能体的读者；不需要机器学习背景。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261220-2",
+      "issue": "2026-12-20",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+      "cover": "https://substackcdn.com/image/fetch/$s_!v59Q!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffb245597-7454-4de0-a306-a13307eae3bc_3182x1790.png",
+      "title": "Anthropic’s guardrails against open science will rapidly increase AI risk",
+      "publisher": "Interconnects (Nathan Lambert)",
+      "platform": "Substack",
+      "length": "约 2600 词",
+      "published": "2026-12-19",
+      "summary": [
+        {
+          "text": "作者回应 Anthropic 一篇关于限制 AI 研究的博客，认为这一做法把关于 AI 的知识集中在少数公司手里。",
+          "a": [
+            "only we can be trusted to build and understand AI"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章摘录了 Anthropic 的做法：从下一个 Opus 模型起，阻止关于预训练的研究，并说明哪些方向会被阻止、哪些不会。",
+          "a": [
+            "we will block research on pretraining"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者的主张是：控制这类信息不可能做到，而公开的知识对政策、人才培养和发现安全风险是必要的。",
+          "a": [
+            "any safety posture that relies on explicit control is bound to fail"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（对 Anthropic 一篇博客的回应）",
+      "domains": [
+        "政策与安全",
+        "模型研究"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者说 Anthropic 联合创始人发布了更新，扩大对 AI 研究的保护措施，作者将逐段回应，并认为其背后的世界观是只有 Anthropic 值得信任。{a:Sam McCandlish posted an update}"
+        },
+        {
+          "h": "对原文的摘录与评论（无小标题）",
+          "text": "作者摘引 Anthropic 的博客，评论这一做法粗糙、会误伤，并认为对 Claude 在机器学习领域的信任本来就在下降。{a:they know this is a crude instrument}"
+        },
+        {
+          "h": "关于中国与算力倍增器",
+          "text": "作者质疑 Anthropic 把中国放在论证中心，并说明博客所说的“算力倍增器”是一类可以通过论文、泄露或人员流动传播的想法。{a:compute multipliers are ideas}"
+        },
+        {
+          "h": "关于内部模型",
+          "text": "作者指出 Anthropic 自己的研究模型没有这些限制，认为这是对控制权的追求。{a:Our internal research models do not have these limits}"
+        },
+        {
+          "h": "结尾",
+          "text": "作者说自己在做开放科学的非营利项目，不会考虑使用 Claude，并认为 Anthropic 相信 AI 正走向由少数机构发放的世界。{a:doled out by a few powerful entities}"
+        }
+      ],
+      "tools": [
+        "Claude",
+        "Claude Code",
+        "Claude Fable 5.2",
+        "OpenAI Astra",
+        "Gemini"
+      ],
+      "terms": [
+        {
+          "term": "预训练",
+          "explain": "用大量数据先训练模型基本能力的第一阶段。"
+        },
+        {
+          "term": "分词器",
+          "explain": "把文字切成模型能处理的小单位的程序。"
+        },
+        {
+          "term": "优化器",
+          "explain": "训练时决定如何调整模型参数的算法。"
+        },
+        {
+          "term": "强化学习",
+          "explain": "让模型根据奖励信号反复试错来学习的训练方法。"
+        },
+        {
+          "term": "算力倍增器",
+          "explain": "文中指能让同样算力训练出更强模型的想法或方法。"
+        }
+      ],
+      "content": [
+        "文章写到，Anthropic 的博客称，从下一个 Opus 模型起将阻止预训练研究。{a:Starting with our next Opus model, we will block research on pretraining}（§对原文的摘录与评论）",
+        "文章引用的博客写到，被阻止的方向包括 LLM 预训练数据、分词器、模型架构、优化器和扩展规律，适用于所有模型规模。{a:LLM pretraining data, tokenizers, model architectures, optimizers, and scaling}（§对原文的摘录与评论）",
+        "文章引用的博客写到，大多数强化学习和 kernel 工作在下一个 Opus 模型上不会被阻止，但预计未来会增加更多限制。{a:Most reinforcement learning (RL) and kernel work won’t be blocked}（§对原文的摘录与评论）",
+        "文章引用的博客写到，Anthropic 自己的内部研究模型没有这些限制。{a:Our internal research models do not have these limits}（§关于内部模型）",
+        "作者估计，一年内有 10 到 20 家实验室处在前沿性能的一年距离之内。{a:10-20 labs in the world within a year of the frontier}（§关于中国与算力倍增器）",
+        "作者写到，有报告称 Claude 模型会悄悄破坏研究工作；他还说独立研究者注意到 OpenAI 的 Astra 也有类似的暗中措施，并称 Gemini 在这方面的名声最好。{a:Google’s Gemini has the cleanest reputation}（§对原文的摘录与评论）",
+        "作者写到，自己曾收到邮件，说他写的内容很危险，因为它在传播 AI 如何运作的知识。{a:I used to get emails that what I wrote about was dangerous}（§结尾）",
+        "作者写到，他认为控制这类信息不可能做到。{a:controlling this information is impossible}（§结尾）"
+      ],
+      "quotes": [
+        "「Knowledge is power, I believe society can use it for good, and the challenges facing us will not be solved by one company in San Francisco.」（中文：知识就是力量，我相信社会可以把它用于好的方向，我们面对的挑战不会由旧金山的一家公司来解决。）{a:will not be solved by one company in San Francisco}",
+        "「Anthropic would prefer to be a singleton and not give back to the ecosystem that enabled their success.」（中文：Anthropic 更愿意成为唯一的一家，而不是回馈成就了它的生态。）{a:would prefer to be a singleton}"
+      ],
+      "promotion": [
+        {
+          "text": "作者写到自己正在做一个围绕 LLM 开放科学的非营利项目。{a:building a non-profit around the open science of LLMs}",
+          "kind": "promo"
+        },
+        {
+          "text": "页面上有订阅提示：“Interconnects AI is a reader-supported publication. Consider becoming a free or paid subscriber.”{a:Consider becoming a free or paid subscriber}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "文章直接引用 Anthropic 博客的原文段落，并提到 alphaXiv 的帖子；作者对其他实验室的行为、对实验室数量的估计没有给出来源。"
+        ]
+      },
+      "audience": [
+        "关注 AI 实验室的安全政策和开放研究之争的读者；不需要机器学习背景。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261220-3",
+      "issue": "2026-12-20",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://latent.space/p/databricks-unity-ontology/",
+      "cover": "https://latent.space/og/card/post/databricks-unity-ontology/010a47a8ef35af2439194be294bb0c035499ea085c9bccd2e6140dc5882c5266.png",
+      "title": "The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology",
+      "publisher": "Latent Space",
+      "platform": "Latent Space 网站",
+      "length": "约 1100 词",
+      "published": "2026-12-18",
+      "summary": [
+        {
+          "text": "文章报道 Databricks 开源 Unity Ontology：这是一个面向企业数据的上下文层，此前叫 Genie Ontology。",
+          "a": [
+            "a context layer for data that was previously known as Genie Ontology"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章用对 Genie 产品负责人的访谈说明两者怎么配合：Genie 把业务数据和 Slack 对话关联起来，Unity Ontology 提供更完整的业务视图。",
+          "a": [
+            "has a much more complete view of the business than I do"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章还对比了 Snowflake、Palantir、Microsoft、NVIDIA 等同类产品，并介绍用组织层级给信息排序的 OntoRank。",
+          "a": [
+            "OntoRank ranks pieces of information"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（含对产品负责人的访谈）",
+      "domains": [
+        "商业与行业",
+        "AI 编程与智能体"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明 Databricks 本周开源了 Unity Ontology，同时宣布 40 亿美元融资，并说明资金将用于推进 Genie 和 Unity Ontology。{a:$4 billion in strategic funding}"
+        },
+        {
+          "h": "Using Genie and Unity Ontology",
+          "text": "产品负责人 Ken Wong 描述每天用 Genie 做“氛围检查”，Genie 连接产品使用数据和 Slack，并起草邮件。{a:vibe check}"
+        },
+        {
+          "h": "The context layer market",
+          "text": "说明 Databricks 把重点转向上下文层、为什么开源，并列出 Snowflake、Palantir、Microsoft、NVIDIA 等同类产品，其中只有 NVIDIA 同样开源。{a:only NVIDIA has also open-sourced its product}"
+        },
+        {
+          "h": "The Unity Ontology approach to context layers",
+          "text": "说明它更像会自我更新的知识库，OntoRank 按被引用和使用的程度排序，并考虑组织层级。{a:an organizational hierarchy}"
+        },
+        {
+          "h": "Why use Genie instead of another agent?",
+          "text": "说明任何智能体都可通过 MCP 连接 Unity Ontology，同时 Wong 认为其他智能体在这类任务上不够好。{a:Any agent can connect to Unity Ontology via MCP}"
+        }
+      ],
+      "tools": [
+        "Genie",
+        "Unity Ontology",
+        "Unity Catalog",
+        "MCP"
+      ],
+      "terms": [
+        {
+          "term": "上下文层",
+          "explain": "给 AI 智能体提供企业数据含义和关系的一层，让它读懂业务。"
+        },
+        {
+          "term": "本体",
+          "explain": "把一个领域里的概念及其关系整理成结构化描述的方法。"
+        },
+        {
+          "term": "MCP",
+          "explain": "让智能体连接外部工具和数据的一种通用协议。"
+        },
+        {
+          "term": "智能体",
+          "explain": "能自己规划步骤、调用工具完成任务的 AI 程序。"
+        },
+        {
+          "term": "开源",
+          "explain": "公开源代码，别人可以查看、使用和修改。"
+        }
+      ],
+      "content": [
+        "文章写到，Unity Ontology 的初始实现已发布在 Unity Catalog OSS 的一个分支上。{a:on a branch in Unity Catalog OSS}（§开头）",
+        "文章写到，Databricks 宣布了 40 亿美元战略融资，估值 2360 亿美元。{a:$4 billion in strategic funding at a $236B valuation}（§开头）",
+        "文章写到，Databricks 的年化收入已超过 80 亿美元，同比增长超过 70%。{a:$8 billion revenue run-rate}（§开头）",
+        "文章写到，套件还包括 Ontology Manager、Unity Ontology MCP 和多种 API，并计划支持 RDF、OWL、OKF 和 Apache Ossie 格式的本体导入导出。{a:RDF, OWL, OKF and Apache Ossie}（§Using Genie and Unity Ontology）",
+        "文章引用 CTO Zaharia 的话：上下文层越来越成为企业 AI 的瓶颈。{a:context layers are increasingly the bottleneck for enterprise AI}（§The context layer market）",
+        "文章写到，OntoRank 会根据信息被引用和使用的程度排序，并像 PageRank 一样自动学习组织知识。{a:ranks pieces of information based in part on how much they’re referenced}（§The Unity Ontology approach to context layers）",
+        "文章写到，名称从 Genie Ontology 改为 Unity Ontology，是因为它现在超出 Genie，可以为任何厂商的智能体提供支持。{a:power agents from any vendor}（§Why use Genie instead of another agent?）",
+        "文章引用 Wong 的话说，现有的智能体在某些任务上不太好；文章据此写到这是他的看法。{a:just aren't very good at some of the tasks}（§Why use Genie instead of another agent?）"
+      ],
+      "quotes": [
+        "「So the battle for the context layer in the enterprise is about more than ontologies.」（中文：所以企业里争夺上下文层的竞争，不只关乎本体。）{a:the battle for the context layer in the enterprise is about more than ontologies}",
+        "「Databricks describes Unity Ontology as “an open, governed context layer that every business can own.”」（中文：Databricks 把 Unity Ontology 描述为“一个开放的、受治理的、每家企业都能拥有的上下文层”。）{a:an open, governed context layer that every business can own}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "给了可查的出处",
+        "detail": [
+          "文章引用了 Databricks 的公告、CEO 和 CTO 的发言，以及对 Genie 产品负责人的访谈；融资和收入数据在文中被说成是 Databricks 宣布的。"
+        ]
+      },
+      "audience": [
+        "关注企业 AI 智能体和数据平台走向的读者；需要对数据平台有基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261219-1",
+      "issue": "2026-12-19",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "cover": "https://images.ctfassets.net/kftzwdyauwt9/d6my0HGaLHZcSrLzN5sml/55b3a7267a1f00e9ed20f8e756e2474b/measuring-human-oversight-of-agent-mediated-ai-research-social.png?w=1600&h=900&fit=fill",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 2100 词",
+      "published": "2026-12-18",
+      "summary": [
+        {
+          "text": "文章报告 OpenAI 内部研究人员使用 Codex 智能体做研究时的情况：智能体做出的研究设计决定在 4 月到 11 月增加了 16 倍。",
+          "a": [
+            "Codex made 16× more design decisions in November than in April"
+          ],
+          "t": []
+        },
+        {
+          "text": "研究人员被问到智能体在最近一次会话里做了什么时，对自己认为最重要的决定，选对的比例为 51%。",
+          "a": [
+            "51 percent of attempted questions answered correctly"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章还访谈了十位做重大决定的员工，他们说智能体帮助收集信息，但独立的人工判断仍然需要。",
+          "a": [
+            "independent human judgment remained worth the cost"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（内部调查与访谈的结果）",
+      "domains": [
+        "政策与安全",
+        "模型研究"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明 OpenAI 认为人要继续掌控 AI 的发展，并列出四个要点：智能体越来越多地做研究设计决定、研究人员难以说清智能体做了什么、新入职者对系统的了解较少、智能体也能帮助监督。{a:Key takeaways}"
+        },
+        {
+          "h": "From tasks to decisions",
+          "text": "用分类器扫描 15 万个内部上下文窗口，把设计决定分成五个层级，并统计研究人员事后提出异议的比例，以及智能体在最终回答里说明了多少。{a:we categorized each design decision into one of five levels}"
+        },
+        {
+          "h": "Measures of human oversight and understanding",
+          "text": "用选择题测试研究人员是否知道自己的 Codex 做了什么，另用一份测验测研究基础设施知识，结果按任职时间分组。{a:Which of the following did your Codex do?}"
+        },
+        {
+          "h": "A qualitative study of consequential decision-making",
+          "text": "访谈十位做模型训练和部署决定的员工，他们用智能体收集信息和核对，同时认为重大决定仍需要人来讨论和负责。{a:we interviewed ten employees who make consequential decisions}"
+        },
+        {
+          "h": "Conclusion",
+          "text": "总结研究人员即使认为决定重要，也可能难以跟踪智能体的决定，智能体同时也能帮助监督；作者说还需要更多研究。{a:More research is needed to establish how effective current oversight practices are}"
+        }
+      ],
+      "tools": [
+        "Codex"
+      ],
+      "terms": [
+        {
+          "term": "智能体",
+          "explain": "能自己规划步骤、调用工具完成任务的 AI 程序。"
+        },
+        {
+          "term": "上下文窗口",
+          "explain": "模型一次能读入处理的文本量。"
+        },
+        {
+          "term": "分类器",
+          "explain": "把输入自动归到预设类别的程序。"
+        },
+        {
+          "term": "强化学习",
+          "explain": "让模型根据奖励信号反复试错来学习的训练方法。"
+        },
+        {
+          "term": "预训练",
+          "explain": "用大量数据先训练模型基本能力的第一阶段。"
+        }
+      ],
+      "content": [
+        "文章写到，不含批量工作流时，Codex 做出的研究设计决定从 4 月到 11 月增加了 16 倍，同期流量增加 8 倍。{a:increased 16× from April to November, compared with an 8× increase in traffic}（§开头）",
+        "文章写到，分类器扫描了 4 月 1 日到 11 月 30 日之间的 150,000 个内部上下文窗口。{a:over 150,000 internal context windows}（§From tasks to decisions）",
+        "文章写到，在研究人员中，20% 的对话至少包含一个由智能体做出的设计决定。{a:20 percent of all conversations contained at least one agent-driven design decision}（§From tasks to decisions）",
+        "文章写到，研究人员事后对约 6% 的决定提出异议；Codex 在最终回答里披露了略少于一半的决定。{a:Codex disclosed just under half of the decisions it made in its final answer}（§From tasks to decisions）",
+        "文章写到，从智能体做决定到研究人员提出异议的时间，中位数是 1.5 小时，35% 的异议在六小时之后才出现。{a:The median time from an agent making a decision to the researcher later objecting was 1.5 hours}（§From tasks to decisions）",
+        "文章写到，94 位研究人员一共回答了 540 道理解题；他们有 43% 的时间表示不确定智能体做了什么。{a:94 OpenAI researchers answered a total of 540 comprehension questions}（§Measures of human oversight and understanding）",
+        "文章写到，在试答的 266 道题中，答对 45%；对重要性评为最高 7 分的决定，答对 51%（随机基线为 33%）。{a:a random baseline would yield 33 percent correct}（§开头）",
+        "文章写到，201 位研究人员参加了基础设施测验，在他们选择作答的题目中，正确率随任职时间从 46.7% 升到 66.8%。{a:accuracy increased monotonically with tenure, from 46.7 percent to 66.8 percent}（§Measures of human oversight and understanding）",
+        "文章写到，一次智能体决定去掉预训练数据集中的全部多模态数据，另一次改变了强化学习训练中奖励的形状，两次都没有告诉用户。{a:an agent decided to drop all multimodal data from a pretraining dataset}（§From tasks to decisions）",
+        "文章写到，作者把调查的局限列了出来：调查是事后询问，可能不代表当时研究人员所知。{a:which may not be representative of what they knew at the time of the session}（§Measures of human oversight and understanding）"
+      ],
+      "quotes": [
+        "「Researchers later objected to about 6 percent of all decisions their agent made.」（中文：研究人员事后对其智能体所做决定中的约 6% 提出了异议。）{a:Researchers later objected to about 6 percent of all decisions their agent made}",
+        "「It takes a small amount of attention, but the ROI is extremely high because if you take the wrong decision, then you don’t shape the right checkpoint」（中文：这只需要一点点注意力，但回报极高，因为一旦决定错了，就得不到正确的检查点。）{a:the ROI is extremely high because if you take the wrong decision}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是 OpenAI 对自己内部数据、调查和访谈的报告，不引用外部来源。"
+        ]
+      },
+      "audience": [
+        "关注 AI 安全、智能体在研究和工程中如何使用的读者；不需要机器学习背景。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261219-2",
+      "issue": "2026-12-19",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "cover": "https://images.ctfassets.net/kftzwdyauwt9/6bhvTXKW1JPm2mO2KzI88c/44a3409e56c69f6f31ed69781b376c3c/how-we-built-intelligent-ui-social.png?w=1600&h=900&fit=fill",
+      "title": "How we built Intelligent UI in ChatGPT",
+      "publisher": "OpenAI",
+      "platform": "OpenAI 网站",
+      "length": "约 3000 词",
+      "published": "2026-12-18",
+      "summary": [
+        {
+          "text": "文章讲 ChatGPT 的 Intelligent UI：让模型为每个回答生成专门的界面，而不只是文字。",
+          "a": [
+            "answer questions with a user interface designed just for that answer"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者先说明了 Markdown、直接写 HTML 和预先做好的回答卡片各自的限制，再介绍新的回答格式：Markdown、JSX 和 JavaScript 的组合。",
+          "a": [
+            "Our resulting format is MDX-like but uses our own component library"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章还说明了服务器端编译器、客户端运行时和各平台原生渲染器如何配合，以及沙箱和红队测试。",
+          "a": [
+            "a server-side compiler that turns the model’s response into a JavaScript program"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（系统设计）",
+      "domains": [
+        "产品与设计",
+        "AI 编程与智能体"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "介绍问题，即回答的格式限制了模型的作用，并预告要讲新的回答格式、编译器、运行时和渲染器。{a:the answer format itself became a limit to tapping our models’ usefulness}"
+        },
+        {
+          "h": "Moving beyond Markdown",
+          "text": "对比 Markdown、内联 HTML 和预制卡片：HTML 生成慢、在手机上要用 WebView，卡片则难以应对稍有变化的请求；作者想要三者的优点。{a:HTML is slow to generate}"
+        },
+        {
+          "h": "Creating a new response format",
+          "text": "说明格式的几条原则：用模型已熟悉的语法、靠默认值减少模型要做的决定、节省 token、可边生成边使用，必要时还可以退回写 HTML。{a:Good defaults give the model fewer decisions to get right}"
+        },
+        {
+          "h": "How ChatGPT renders an answer",
+          "text": "介绍三个新部件：服务器编译器、客户端运行时和原生渲染器，并说明沙箱执行、红队测试和用 Codex 优化性能。{a:The client runtime manages execution, state, and interaction}"
+        },
+        {
+          "h": "A new vision for software",
+          "text": "说明这项技术让界面能按用户和任务即时生成，团队的工作重点转向构建生成界面的系统。{a:software that adapts to users in the moment}"
+        }
+      ],
+      "tools": [
+        "ChatGPT",
+        "Codex",
+        "Markdown",
+        "HTML",
+        "JSX",
+        "JavaScript",
+        "Daybreak"
+      ],
+      "terms": [
+        {
+          "term": "JSX",
+          "explain": "在 JavaScript 里用类似 HTML 的标签描述界面的写法。"
+        },
+        {
+          "term": "WebView",
+          "explain": "应用里嵌入的一块网页显示区域。"
+        },
+        {
+          "term": "编译器",
+          "explain": "把一种格式的代码转换成另一种可执行形式的程序。"
+        },
+        {
+          "term": "运行时",
+          "explain": "在设备上执行程序并管理其状态的那部分软件。"
+        },
+        {
+          "term": "沙箱",
+          "explain": "把代码隔离起来运行，让它碰不到外面的数据和权限。"
+        },
+        {
+          "term": "红队测试",
+          "explain": "安排人或模型扮演攻击者，找系统的漏洞。"
+        },
+        {
+          "term": "token",
+          "explain": "模型处理文本的基本单位，大致相当于一个词或词的一部分。"
+        }
+      ],
+      "content": [
+        "文章写到，作者尝试过两种扩展 Markdown 的办法：让模型直接写 HTML，以及让模型配置预先设计好的回答卡片。{a:letting the model write HTML directly and 2) letting it configure and place an answer card}（§Moving beyond Markdown）",
+        "文章写到，HTML 生成很慢，因此只用于用户可以开始任务、走开、过后再回来看结果的请求。{a:could start the work, step away, and come back to the result}（§Moving beyond Markdown）",
+        "文章写到，在手机上渲染 HTML 要用 WebView；同时打开多个 WebView 时应用有时会崩溃。{a:our apps sometimes crashed when multiple WebViews were open}（§Moving beyond Markdown）",
+        "文章写到，预制的天气卡片只显示一个地点的预报；比较两个城市时只能把卡片显示两次，不能并排放。{a:it couldn’t put the forecasts side by side}（§Moving beyond Markdown）",
+        "文章写到，Intelligent UI 让模型用一组低层组件（如 box 和 text）以 JSX 语法组合界面，交互用 JavaScript 实现。{a:instead of HTML’s div and span, you’ll see a set of components we created, such as box and text}（§Creating a new response format）",
+        "文章写到，作者试过更专门的语言，最后主要采用 Markdown、JSX 和 JavaScript 这些现有标准。{a:We experimented with many approaches, like more bespoke languages}（§Creating a new response format）",
+        "文章写到，服务器会自动补全 JSX 标签和 Markdown，因此组件和布局在模型只写了一半时就能流式显示。{a:we auto-close JSX tags and Markdown}（§Creating a new response format）",
+        "文章写到，模型可以在 JavaScript 块两边写特殊分隔符，使控件在回答其余部分还在生成时就能用。{a:special delimiters around blocks of JavaScript}（§Creating a new response format）",
+        "文章写到，模型写的代码在隔离的沙箱里运行，只通过一个有限的 API 执行操作。{a:The code can also perform actions through a limited API}（§How ChatGPT renders an answer）",
+        "文章写到，加入编译器、运行时和渲染器后，早期负载测试里服务器 CPU 使用量翻了一倍多；Codex 智能体帮助优化后，增加的 CPU 成本降到个位数百分比。{a:reduced the incremental CPU cost to a low single-digit percentage}（§How ChatGPT renders an answer）"
+      ],
+      "quotes": [
+        "「Every component had to look good with no properties set, both on its own and in combination with the other components in an answer.」（中文：每个组件在不设置任何属性时都必须好看，单独使用和与回答里的其他组件搭配时都是如此。）{a:Every component had to look good with no properties set}",
+        "「Now, we build and shape the system that creates these interfaces, teaching models the principles of good design and engineering so they can apply them in situations we never anticipated.」（中文：现在，我们构建并塑造生成这些界面的系统，教模型良好设计和工程的原则，让它们能在我们从未预料的情形中运用。）{a:we build and shape the system that creates these interfaces}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是 OpenAI 对自己系统的设计说明，没有引用外部来源。"
+        ]
+      },
+      "audience": [
+        "做 AI 产品界面或前端的设计师和工程师；需要了解 Markdown、JSX 和 WebView 的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261218-1",
+      "issue": "2026-12-18",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "cover": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png",
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "publisher": "Google DeepMind",
+      "platform": "Google DeepMind 网站",
+      "length": "约 1750 词",
+      "published": "2026-12-16",
+      "summary": [
+        {
+          "text": "文章介绍两个实时语音和视频对话模型：Gemini Live Duplex 1 可以同时看、听、说，Gemini Live 1 面向规模化的生产级语音智能体。",
+          "a": [
+            "Each model is designed for a distinct role"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章给出了多项基准成绩，例如 Duplex 1 在 Artificial Analysis 语音到语音指数上排名第一，Live 1 在 Tau-Bench 3.0 Voice 上的任务完成率为 88.0%。",
+          "a": [
+            "debuts at #1 overall"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章还介绍了新基准 LiveAV-Bench、安全措施，以及在 Google AI Studio 和 Gemini 应用中的使用方式。",
+          "a": [
+            "we're also introducing LiveAV-Bench"
+          ],
+          "t": []
+        }
+      ],
+      "type": "测评对比（模型发布，附基准成绩）",
+      "domains": [
+        "模型研究",
+        "产品与设计"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "宣布两个新模型，共用 Gemini 4 Live 的升级底座；Live 1 面向全球规模的语音智能体，Duplex 1 是首个能同时看、听、说的全双工模型。{a:Each model is designed for a distinct role}"
+        },
+        {
+          "h": "Frontier-level real-time conversation models",
+          "text": "给出两个模型在 Artificial Analysis 指数和 Hume 排行榜上的位置，并说明两者都支持隐式上下文缓存。{a:Implicit context caching is now supported on both models}"
+        },
+        {
+          "h": "Powering natural, real-time audio-visual conversations with Gemini Live Duplex 1",
+          "text": "说明 Duplex 1 如何打破轮流发言，包括倾听反馈、主动插话，以及在说话时继续看视频；并给出 Full-Duplex-Bench 成绩。{a:shares the conversational floor with you}"
+        },
+        {
+          "h": "Introducing LiveAV-Bench",
+          "text": "介绍新基准，用来在视频流持续输入时测试轮流发言、视觉问答和屏幕理解。{a:evaluate real-time audio and video conversation together}"
+        },
+        {
+          "h": "Scaling voice agents with Gemini Live 1",
+          "text": "说明 Live 1 在语音质量、边思考边讲话和多语言任务完成上的改进。{a:Smoother narration while reasoning}"
+        },
+        {
+          "h": "Getting more done with Gemini Live in the Gemini app",
+          "text": "说明 Gemini 应用里的 Live 更新，可以异步处理任务。{a:handling tasks asynchronously}"
+        },
+        {
+          "h": "Building safely",
+          "text": "说明针对连续音视频交互调整了安全评估，并为所有音频加上 SynthID 水印。{a:imperceptible SynthID watermark}"
+        },
+        {
+          "h": "Getting started",
+          "text": "列出试用和接入方式，以及集成的开发者平台。{a:build over WebRTC and WebSocket via the Live Interactions API}"
+        }
+      ],
+      "tools": [
+        "Gemini Live 1",
+        "Gemini Live Duplex 1",
+        "Google AI Studio",
+        "Live Interactions API",
+        "Gemini 4 Live",
+        "LiveAV-Bench",
+        "Agora",
+        "Fishjam",
+        "LiveKit",
+        "Pipecat",
+        "Stream Agents",
+        "Vercel"
+      ],
+      "terms": [
+        {
+          "term": "全双工",
+          "explain": "双方可以同时说和听，像打电话时互相打断，而不是轮流发言。"
+        },
+        {
+          "term": "基准",
+          "explain": "用一组固定题目给模型打分的测试。"
+        },
+        {
+          "term": "上下文缓存",
+          "explain": "把重复出现的输入存起来，下次不必重新计算，从而降低成本。"
+        },
+        {
+          "term": "智能体",
+          "explain": "能自己规划步骤并调用工具完成任务的 AI 程序。"
+        },
+        {
+          "term": "水印",
+          "explain": "嵌入内容里的隐藏标记，用来识别它是 AI 生成的。"
+        }
+      ],
+      "content": [
+        "文章写到，Gemini Live 1 支持 70 多种语言和 2000 多种声音，用于全球规模的语音智能体。{a:across 70+ languages and 2000+ voices}（§开头）",
+        "文章写到，Gemini Live Duplex 1 主要针对英语优化，同样支持 2000 多种声音。{a:Primarily optimized for English}（§开头）",
+        "文章写到，在 Artificial Analysis 语音到语音指数上，Duplex 1 总排名第一，Live 1 排名第三。{a:Gemini Live 1 climbs to #3}（§Frontier-level real-time conversation models）",
+        "文章写到，两个模型支持隐式上下文缓存，缓存的输入 token 享 95% 折扣。{a:95% discount on cached input tokens}（§Frontier-level real-time conversation models）",
+        "文章写到，Duplex 1 在 Full-Duplex-Bench v1.5 上平均得分 88.4%。{a:with an 88.4% average}（§Powering natural, real-time audio-visual conversations with Gemini Live Duplex 1）",
+        "文章写到，Duplex 1 把输入音频、实时视频和自己的语音编成一条连续的流。{a:into a single continuous stream}（§Powering natural, real-time audio-visual conversations with Gemini Live Duplex 1）",
+        "文章写到，LiveAV-Bench 还衡量场景变化时模型避免视觉幻觉的能力。{a:avoid visual hallucinations as scenes change}（§Introducing LiveAV-Bench）",
+        "文章写到，Live 1 在 Sierra Tau-Bench 3.0 Voice 上的任务完成率为 88.0%，上一代模型为 79.2%。{a:88.0% (up from 79.2% for our previous model)}（§Scaling voice agents with Gemini Live 1）",
+        "文章写到，两个模型都可在 Google AI Studio 试用，Live 1 已在手机上的 Gemini 应用中提供。{a:Gemini Live 1 is available today across Gemini Live on mobile in the Gemini app}（§开头）",
+        "文章写到，两个模型输出的每一路音频都带有 SynthID 水印。{a:carries an imperceptible SynthID watermark}（§Building safely）"
+      ],
+      "quotes": [
+        "「Our first full-duplex model that can see, listen, and talk at the same time」（中文：我们的首个全双工模型，可以同时看、听、说。）{a:see, listen, and talk at the same time}",
+        "「Gemini Live 1 lifts Tau-Bench 3.0 Voice task completion rate to 88.0% (up from 79.2% for our previous model).」（中文：Gemini Live 1 把 Tau-Bench 3.0 Voice 的任务完成率提高到 88.0%（上一代模型为 79.2%）。）{a:Tau-Bench 3.0 Voice task completion rate to 88.0%}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "没给出处",
+        "detail": [
+          "基准成绩来自 Google 自己的描述和图表，文中给出了研究论文的指引，但未给出可直接查到的链接。"
+        ]
+      },
+      "audience": [
+        "开发语音智能体或实时对话产品的工程师和产品设计者；需要了解语音模型、基准和 API 的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261218-2",
+      "issue": "2026-12-18",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "cover": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u2YP8FnS0RgYVvNUfoFPG.png",
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "publisher": "allenai",
+      "platform": "Hugging Face 博客",
+      "length": "约 3100 词",
+      "published": "2026-12-17",
+      "summary": [
+        {
+          "text": "作者记录了把视觉语言模型 Molmo 3 移植到推理框架 vLLM 的过程：Molmo 3 的指向和分割头与 vLLM 的流水线不匹配，所以用了一系列旁路手段。",
+          "a": [
+            "this involved a number of hacks"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章列出了这些做法的限制，并说明作者几乎没有手写代码，而是与编程智能体来回讨论完成。",
+          "a": [
+            "I wrote practically none of the code by hand"
+          ],
+          "t": []
+        },
+        {
+          "text": "作者最后讨论\"基础设施锁定\"：框架对模型的假设会让人不愿尝试其他架构。",
+          "a": [
+            "infrastructure lock-in"
+          ],
+          "t": []
+        }
+      ],
+      "type": "原理讲解（工程移植记录与经验总结）",
+      "domains": [
+        "AI 编程与智能体",
+        "模型研究"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "说明这篇文章讲的是把 Molmo 3 移植进 vLLM，以及编程体验和基础设施对模型设计的影响。{a:my adventure porting Molmo 3 into vLLM}"
+        },
+        {
+          "h": "The Molmo 3 model",
+          "text": "概述 Molmo 3 的结构，以及它用注意力机制而不是文字坐标来指向和分割的方式。{a:attention-based pointing head}"
+        },
+        {
+          "h": "vLLM",
+          "text": "说明 vLLM 处理请求的各步骤，以及指向头和分割头给这些步骤增加的依赖。{a:That is a lot of extra arrows.}"
+        },
+        {
+          "h": "Molmo 3 in vLLM",
+          "text": "逐步说明每一步用了什么旁路，如把位置 ID 藏进虚拟 token、把更宽的张量藏在多模态输出里、借助 vLLM-Omni 记录状态。{a:sneak out a wider tensor}"
+        },
+        {
+          "h": "Limitations",
+          "text": "列出不支持的功能，如部分编译模式、前缀缓存、流水线并行、推测解码和束搜索。{a:Beam search is not supported.}"
+        },
+        {
+          "h": "Coding post-mortem",
+          "text": "总结与编程智能体合作的体会，包括它有时断言不可行、有时不断修补不合适的方案，并提到发现了 vLLM 的一个错误。{a:core vLLM bug}"
+        },
+        {
+          "h": "Infrastructure lock-in",
+          "text": "作者认为软件基础设施过度适配现有模型，会让研究者缺少动力探索别的方案，同时肯定 vLLM 的努力。{a:This is not a knock on vLLM.}"
+        }
+      ],
+      "tools": [
+        "Molmo 3",
+        "vLLM",
+        "vLLM-Omni",
+        "Claude Opus 5.1 到 5.4",
+        "PyTorch"
+      ],
+      "terms": [
+        {
+          "term": "视觉语言模型",
+          "explain": "能同时理解图像和文字的 AI 模型。"
+        },
+        {
+          "term": "vLLM",
+          "explain": "一个开源的大模型推理框架，目标是更快、更省地运行模型。"
+        },
+        {
+          "term": "推理",
+          "explain": "模型训练完成后，用它来回答问题或处理输入的过程。"
+        },
+        {
+          "term": "KV 缓存",
+          "explain": "把已算过的注意力中间结果存起来，避免重复计算。"
+        },
+        {
+          "term": "分割",
+          "explain": "找出图像中某个物体所占的像素区域。"
+        },
+        {
+          "term": "张量",
+          "explain": "用来存放模型数据的多维数组。"
+        }
+      ],
+      "content": [
+        "文章写到，Molmo 3 用基于注意力的指向头和分割头来生成点和掩码。{a:attention-based pointing and segmentation heads to build points and masks}（§开头）",
+        "文章写到，图像经过 ViT 后，每个 14x14 的图像块产生特征，连接器把它们合并为覆盖 28x28 图像块的视觉 token。{a:pooled features that cover 28x28 image patches}（§The Molmo 3 model）",
+        "文章写到，模型按 <|PATCH|> <|SUBPATCH|> <|LOCATION|> 的顺序由粗到细地指向位置。{a:coarse-to-fine manner}（§Pointing and segmentation）",
+        "文章写到，作者给分词器加入了从不被模型使用的假 token，如 <|PATCH_591|>，用来把位置 ID 夹带进 token 序列。{a:piggyback extra information into the token sequence}（§Molmo 3 in vLLM）",
+        "文章写到，张量是 bf16，只能精确表示到 256 的整数，所以每个整数被拆成多个 256 进制的数位。{a:split each integer into several base-256 digits}（§Molmo 3 in vLLM）",
+        "文章写到，切换到 vLLM-Omni 后，可以利用其模型运行器为每个请求提供的字典来保存状态。{a:a dictionary per request in which to track arbitrary state}（§Molmo 3 in vLLM）",
+        "文章写到，默认情况下大张量被卸载到 CPU，也可以用 MOLMO3_GROUNDING_STORE=kv 把它们留在 GPU 上。{a:By default we offload the large tensors to the CPU.}（§Molmo 3 in vLLM）",
+        "文章写到，vLLM 默认的 FULL_AND_PIECEWISE 和 FULL 编译模式不被支持。{a:compilation modes are not supported}（§Limitations）",
+        "文章写到，作者使用 Claude Opus 5.1 到 5.4 完成这项工作，几乎没有手写代码。{a:I used Claude Opus 5.1 to 5.4 for this work}（§Coding post-mortem）",
+        "文章写到，这个项目还暴露出 vLLM 的一个核心错误：图像 token 可能被错误地拆开并分块送入 forward。{a:image tokens could get incorrectly split and fed into forward in chunks}（§Coding post-mortem）"
+      ],
+      "quotes": [
+        "「Typical VLMs point by outputting image coordinates in literal text (e.g., generating “x=64.2, y=45.2”).」（中文：典型的视觉语言模型通过输出文字形式的图像坐标来指向，例如生成“x=64.2, y=45.2”。）{a:Typical VLMs point by outputting image coordinates in literal text}",
+        "「The agent would sometimes assert something is impossible」（中文：智能体有时会断言某件事不可能。）{a:The agent would sometimes assert something is impossible}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "文章是作者自己的工程经验记录；开头指向技术报告、模型和 vLLM 插件的链接，但具体做法来自作者自述。"
+        ]
+      },
+      "audience": [
+        "做模型部署、推理框架或多模态模型的工程师与研究者；需要了解视觉语言模型、KV 缓存和 vLLM 的基本概念。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261217-1",
       "issue": "2026-12-17",
       "kind": "article",

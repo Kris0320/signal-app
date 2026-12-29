@@ -2,44 +2,6 @@
   "note": "Hand-curated AI events for cities without an automatic source. Collected 2026-12-02 from public listings (活动行 for Chinese cities, Luma for New York and the Bay Area). Times are local wall-clock times. timeKnown=false means the listing gave only the date; price=null means the listing did not show it. Check the event page before relying on any detail. image is the event page's own share image (og:image), linked, never stored.",
   "events": [
     {
-      "id": "hdx:9889554902500",
-      "city": "Shenzhen",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/9889554902500",
-      "title": "GAIC 全球人工智能大会・深圳峰会",
-      "desc": "活动行上的 AI 活动。主办方在活动行上的名称：数汇财经。",
-      "date": "2026-12-22T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "大中华喜来登酒店",
-      "area": "深圳",
-      "price": null,
-      "tags": [
-        "大会"
-      ],
-      "format": "In person",
-      "image": "https://wimg.huodongxing.com/logo/202611/9889554902500/986177486035856_v2.jpg@!wmlogo"
-    },
-    {
-      "id": "hdx:2871844488300",
-      "city": "Shenzhen",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/2871844488300",
-      "title": "OFweek 2026（第十一届）中国人工智能与物联网技术创新大会",
-      "desc": "活动行上的 AI 活动。主办方在活动行上的名称：OFweek维科网。",
-      "date": "2026-12-18T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "深圳达实大厦2楼会议中心报告厅",
-      "area": "深圳",
-      "price": null,
-      "tags": [
-        "大会"
-      ],
-      "format": "In person",
-      "image": "https://wimg.huodongxing.com/logo/202607/2871844488300/206054477087261_v2.jpg@!wmlogo"
-    },
-    {
       "id": "hdx:3882063218400",
       "city": "Shenzhen",
       "source": "HDX",
@@ -57,62 +19,6 @@
       ],
       "format": "In person",
       "image": "https://wimg.huodongxing.com/logo/202610/3882063218400/986125443346398_v2.jpg@!wmlogo"
-    },
-    {
-      "id": "hdx:2889702738411",
-      "city": "Beijing",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/2889702738411",
-      "title": "codex 实操工作坊丨第14期",
-      "desc": "活动行上的 AI 活动。主办方在活动行上的名称：智能向前科技。",
-      "date": "2026-12-20T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "朝阳 国贸CBD",
-      "area": "北京",
-      "price": null,
-      "tags": [
-        "工作坊"
-      ],
-      "format": "In person",
-      "image": "https://wimg.huodongxing.com/logo/202612/2889702738411/616178504711776_v2.jpg@!wmlogo"
-    },
-    {
-      "id": "hdx:6888139615711",
-      "city": "Shanghai",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/6888139615711",
-      "title": "数创新境·智启万象｜卓特视觉 × MiniMax × Yea野了 AI 产品分享会【上海站】",
-      "desc": "活动行上的 AI 活动。主办方在活动行上的名称：卓特视觉。",
-      "date": "2026-12-18T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "虹口 四川北路1318号盛邦国际大厦3001景观厅",
-      "area": "上海",
-      "price": null,
-      "tags": [
-        "分享会"
-      ],
-      "format": "In person"
-    },
-    {
-      "id": "luma:anyscale-zykf",
-      "city": "NewYork",
-      "source": "LUMA",
-      "url": "https://luma.com/anyscale-zykf",
-      "title": "RL Meetup - NYC",
-      "desc": "Meetup on post-training and scaling reinforcement learning runs. Hosted by Anyscale with Datadog.",
-      "date": "2026-12-16T17:30:00",
-      "timeKnown": true,
-      "durationMin": 150,
-      "venue": "New York, NY",
-      "area": "Midtown South",
-      "price": 0,
-      "tags": [
-        "Meetup"
-      ],
-      "format": "In person",
-      "image": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/lv/4e4e2a6c-032d-400b-98bc-20b5a4e8d846.png"
     }
   ]
 }
