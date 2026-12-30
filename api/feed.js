@@ -7,10 +7,12 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { redis, REDIS_URL, REDIS_TOKEN } from "../lib/redis.js";
 
 const DAYS = 21;    // how far back
 const MAX = 60;     // how many at most
 const PER = 8;     // at most this many from one channel, so a busy one does not fill the list
+const FEED_KEY = "feed:ch:v1";
 // Mixed channels (marked "filter": "ai"): keep a video only when its title is about AI.
 const AI = /\bAI\b|A\.I\.|artificial intelligence|\bLLMs?\b|\bGPT|OpenAI|Anthropic|Claude|Gemini|DeepMind|Llama|Nvidia|chips?\b|data cent(er|re)s?|\bagents?\b|\bmodels?\b|robot|superintelligen|AGI\b|Copilot|machine learning|neural/i;
 
@@ -30,23 +32,55 @@ export function parseFeed(xml, ch) {
     .map(({ id, title, published }) => ({ id, title, published, channel: ch.name, group: ch.group }));
 }
 
-async function fetchFeed(ch) {
+async function fetchOnce(ch) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 6000);
   try {
     const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${ch.channel_id}`, { signal: ctl.signal });
-    return r.ok ? parseFeed(await r.text(), ch) : [];
-  } catch { return []; }   // one slow or missing channel never holds up the rest
+    return r.ok ? parseFeed(await r.text(), ch) : null;
+  } catch { return null; }   // one slow or missing channel never holds up the rest
   finally { clearTimeout(timer); }
 }
 
-export async function latest(get = fetchFeed) {
+async function fetchFeed(ch) {
+  const first = await fetchOnce(ch);
+  if (first !== null) return first;
+  await new Promise(r => setTimeout(r, 300));
+  return fetchOnce(ch);
+}
+
+function merge(items) {
   const since = Date.now() - DAYS * 864e5;
-  const all = (await Promise.all(list().map(get))).flat()
-    .filter(v => Date.parse(v.published) >= since)
+  const all = items.filter(v => Date.parse(v.published) >= since)
     .sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
   const seen = {};
   return all.filter(v => (seen[v.channel] = (seen[v.channel] || 0) + 1) <= PER).slice(0, MAX);
+}
+
+export async function latest(get = fetchFeed, { cached = false } = {}) {
+  const chs = list();
+  const useStore = get === fetchFeed && !!(REDIS_URL && REDIS_TOKEN);
+  const readStore = async () => {
+    if (!useStore) return null;
+    try { const raw = await redis(["GET", FEED_KEY]); return raw ? JSON.parse(raw) : null; }
+    catch { return null; }
+  };
+  if (cached && useStore) {
+    const saved = await readStore();
+    if (saved) return merge(chs.flatMap(ch => saved[ch.channel_id] || []));
+  }
+  const [saved, got] = await Promise.all([readStore(), Promise.all(chs.map(get))]);
+  const next = {};
+  let anyLive = false;
+  for (let i = 0; i < chs.length; i++) {
+    const cid = chs[i].channel_id;
+    if (Array.isArray(got[i])) { next[cid] = got[i]; anyLive = true; }
+    else if (saved?.[cid]) next[cid] = saved[cid];
+  }
+  if (useStore && anyLive) {
+    try { await redis(["SET", FEED_KEY, JSON.stringify(next), "EX", 86400]); } catch {}
+  }
+  return merge(Object.values(next).flat());
 }
 
 export default async function handler(req, res) {

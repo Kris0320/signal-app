@@ -122,7 +122,8 @@ export default async function handler(req, res) {
   if (!process.env.GEMINI_API_KEY) return send(res, 503, { error: "服务器还没设置 Gemini 的密钥" });
   const id = new URL(req.url, "http://x").searchParams.get("id") || "";
   if (!/^[\w-]{11}$/.test(id)) return send(res, 400, { error: "视频编号不对" });
-  const v = (await latest()).find(x => x.id === id);
+  let v = (await latest(undefined, { cached: true })).find(x => x.id === id);
+  if (!v) v = (await latest()).find(x => x.id === id);
   if (!v) return send(res, 404, { error: "只能为「最新」里的视频生成导读" });
   const store = REDIS_URL && REDIS_TOKEN;
   res.statusCode = 200;
