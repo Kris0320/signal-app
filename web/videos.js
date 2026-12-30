@@ -1252,7 +1252,26 @@
   // Which videos have a guide, or one being made (owner, 2026-12-07: leaving the player should not lose track of it).
   const GDONE = "signal.vguides.v1";
   const doneIds = () => { try { return new Set(JSON.parse(localStorage.getItem(GDONE) || "[]")); } catch { return new Set(); } };
-  const markDone = id => { const d = doneIds(); d.add(id); try { localStorage.setItem(GDONE, JSON.stringify([...d].slice(-300))); } catch {} };
+  const saveDone = d => { try { localStorage.setItem(GDONE, JSON.stringify([...d].slice(-300))); } catch {} };
+  const markDone = id => { const d = doneIds(); d.add(id); saveDone(d); };
+  const unmarkDone = id => { const d = doneIds(); if (d.delete(id)) saveDone(d); };
+  async function syncGuides(list) {
+    const ids = (list || []).map(v => v.id).filter(Boolean);
+    if (!ids.length) return;
+    try {
+      const r = await fetch(`/api/videoguide?ids=${encodeURIComponent(ids.join(","))}`);
+      if (!r.ok) return;
+      const onServer = new Set((await r.json()).guides || []);
+      const d = doneIds();
+      let changed = false;
+      for (const id of ids) {
+        const has = onServer.has(id) || guideCache.has(id);
+        if (has && !d.has(id)) { d.add(id); changed = true; }
+        else if (!has && d.has(id)) { d.delete(id); changed = true; }
+      }
+      if (changed) { saveDone(d); refreshRows(); }
+    } catch {}
+  }
   const busy = new Set();
   const badge = id => (busy.has(id) ? `<em class="vl-badge is-busy">导读生成中</em>` : doneIds().has(id) ? `<em class="vl-badge">有导读</em>` : "");
   // Where YouTube's picture host is out of reach (mainland China, owner, 2026-12-07), a row shows a tile with the
@@ -1291,6 +1310,7 @@
         if (!r.ok) throw new Error(r.status);
         latest = (await r.json()).videos || [];
         latestAt = Date.now();
+        syncGuides(latest);
       } catch {
         if (!latest) { latestBox.innerHTML = `<p class="vl-empty">暂时取不到最新视频，稍后再试。</p>`; return; }
       }
@@ -1361,9 +1381,11 @@
         player.querySelector("[data-vl-guide]")?.remove();
         box.innerHTML = guideHtml(j);
       } else if (j.error) {
+        unmarkDone(id); refreshRows();
         player.querySelector("[data-vl-guide]")?.remove();
         box.innerHTML = `<p class="vl-guide__err">${esc(j.error)}，请${ytLinkHtml(id)}。</p>`;
       } else {
+        unmarkDone(id); refreshRows();
         showBtn();
       }
     } catch { if (player.isConnected && latestPlayer === player && !guideCache.has(id) && !busy.has(id)) showBtn(); }

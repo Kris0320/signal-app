@@ -120,9 +120,23 @@ async function askStream(model, id, onText, light = true, timeoutMs = 280000) {
 
 export default async function handler(req, res) {
   const u = new URL(req.url, "http://x");
+  const store = REDIS_URL && REDIS_TOKEN;
+  // Batch cache check for the 最新 list: exact server truth for which cards have a guide in Redis right now.
+  const idsParam = u.searchParams.get("ids");
+  if (idsParam !== null) {
+    const ids = [...new Set(idsParam.split(",").filter(x => /^[\w-]{11}$/.test(x)))].slice(0, 80);
+    if (!ids.length || !store) return send(res, 200, { guides: [] });
+    try {
+      const vals = await redis(["MGET", ...ids.map(x => `vg2:${x}`)]);
+      const guides = ids.filter((_, i) => {
+        if (!vals?.[i]) return false;
+        try { return !JSON.parse(vals[i]).fail; } catch { return false; }
+      });
+      return send(res, 200, { guides });
+    } catch (e) { console.log("videoguide batch peek", String(e.message || e)); return send(res, 200, { guides: [] }); }
+  }
   const id = u.searchParams.get("id") || "";
   if (!/^[\w-]{11}$/.test(id)) return send(res, 400, { error: "视频编号不对" });
-  const store = REDIS_URL && REDIS_TOKEN;
   // Cache-only peek from the player: auto-expand guides already in Redis without ever invoking Gemini.
   if (u.searchParams.get("cached") === "1") {
     if (store) {
