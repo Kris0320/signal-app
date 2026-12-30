@@ -127,7 +127,7 @@ export default async function handler(req, res) {
   if (u.searchParams.get("cached") === "1") {
     if (store) {
       try {
-        const kept = await redis(["GET", `vg:${id}`]);
+        const kept = await redis(["GET", `vg2:${id}`]);
         if (kept) {
           const k = JSON.parse(kept);
           return send(res, 200, k.fail ? { error: k.fail, kept: true } : { done: true, kept: true, ...k });
@@ -147,7 +147,7 @@ export default async function handler(req, res) {
   const say = o => res.write(JSON.stringify(o) + "\n");
   if (store) {
     try {
-      const kept = await redis(["GET", `vg:${id}`]);
+      const kept = await redis(["GET", `vg2:${id}`]);
       if (kept) {
         const k = JSON.parse(kept);
         say(k.fail ? { error: k.fail, kept: true } : { done: true, kept: true, ...k });
@@ -180,7 +180,7 @@ export default async function handler(req, res) {
       const out = { id, model, ...g };
       console.log("videoguide", id, model, JSON.stringify(got.usage || {}));
       if (store) {
-        try { await redis(["SET", `vg:${id}`, JSON.stringify(out), "EX", 7 * 86400]); }
+        try { await redis(["SET", `vg2:${id}`, JSON.stringify(out), "EX", 7 * 86400]); }
         catch (e) { console.log("videoguide cache write", String(e.message || e)); }
       }
       say({ done: true, ...out });
@@ -198,7 +198,7 @@ export default async function handler(req, res) {
       : "这条视频暂时生成不了导读";
   // Short-cache deterministic/timeout failures (not 429/503) so readers and hourly prewarm don't wait 4+ min again.
   if (store && [400, 403, 504].includes(last?.status)) {
-    try { await redis(["SET", `vg:${id}`, JSON.stringify({ fail: msg }), "EX", 12 * 3600]); }
+    try { await redis(["SET", `vg2:${id}`, JSON.stringify({ fail: msg }), "EX", 12 * 3600]); }
     catch (e) { console.log("videoguide fail cache write", String(e.message || e)); }
   }
   say({ error: msg });
