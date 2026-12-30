@@ -86,8 +86,8 @@ async function askStream(model, id, onText, light = true, timeoutMs = 280000) {
       signal: ctl.signal,
       headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
       body: JSON.stringify({
-        // One frame every 5 s (owner, 2026-12-07): the guide rests on what is said; fewer frames, less waiting.
-        contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${id}` }, ...(light ? { video_metadata: { fps: 0.2 } } : {}) }, { text: PROMPT }] }],
+        // One frame every 10 s: the guide rests on what is said; fewer frames help hour-long talks finish in time.
+        contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${id}` }, ...(light ? { video_metadata: { fps: 0.1 } } : {}) }, { text: PROMPT }] }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.2, mediaResolution: "MEDIA_RESOLUTION_LOW" },
       }),
     });
@@ -134,7 +134,11 @@ export default async function handler(req, res) {
   if (store) {
     try {
       const kept = await redis(["GET", `vg:${id}`]);
-      if (kept) { say({ done: true, kept: true, ...JSON.parse(kept) }); return res.end(); }
+      if (kept) {
+        const k = JSON.parse(kept);
+        say(k.fail ? { error: k.fail, kept: true } : { done: true, kept: true, ...k });
+        return res.end();
+      }
     } catch (e) { console.log("videoguide cache read", String(e.message || e)); }
   }
   if (overLimit(req)) { say({ error: `每台设备每天最多生成 ${DAILY} 条视频导读，明天再来` }); return res.end(); }
@@ -161,7 +165,10 @@ export default async function handler(req, res) {
       if (!g?.summary.length) { say({ error: "生成的导读格式不对，请再试一次" }); return res.end(); }
       const out = { id, model, ...g };
       console.log("videoguide", id, model, JSON.stringify(got.usage || {}));
-      if (store) redis(["SET", `vg:${id}`, JSON.stringify(out), "EX", 7 * 86400]).catch(e => console.log("videoguide cache write", String(e.message || e)));
+      if (store) {
+        try { await redis(["SET", `vg:${id}`, JSON.stringify(out), "EX", 7 * 86400]); }
+        catch (e) { console.log("videoguide cache write", String(e.message || e)); }
+      }
       say({ done: true, ...out });
       return res.end();
     }
@@ -170,6 +177,16 @@ export default async function handler(req, res) {
     if (got.status && ![404, 429, 503].includes(got.status)) break;   // an empty reply (no status) tries the next model
   }
   console.log("videoguide fail", id, last?.status, last?.error);
-  say({ error: last?.status === 429 ? "Gemini 现在太忙，稍后再试" : "这条视频暂时生成不了导读" });
+  const msg = last?.status === 429
+    ? "Gemini 现在太忙，稍后再试"
+    : [400, 403, 504].includes(last?.status)
+      ? "这条视频过长或受限，暂时生成不了导读"
+      : "这条视频暂时生成不了导读";
+  // Short-cache deterministic/timeout failures (not 429/503) so readers and hourly prewarm don't wait 4+ min again.
+  if (store && [400, 403, 504].includes(last?.status)) {
+    try { await redis(["SET", `vg:${id}`, JSON.stringify({ fail: msg }), "EX", 12 * 3600]); }
+    catch (e) { console.log("videoguide fail cache write", String(e.message || e)); }
+  }
+  say({ error: msg });
   res.end();
 }
