@@ -77,9 +77,9 @@ const cleanGuide = c => ({
 });
 
 // One model, streamed (server-sent events from Gemini); onText gets the reply so far. { text } or { status, error }.
-async function askStream(model, id, onText, light = true) {
+async function askStream(model, id, onText, light = true, timeoutMs = 280000) {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 280000);
+  const timer = setTimeout(() => ctl.abort(), Math.max(1000, timeoutMs));
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
       method: "POST",
@@ -91,25 +91,28 @@ async function askStream(model, id, onText, light = true) {
         generationConfig: { responseMimeType: "application/json", temperature: 0.2, mediaResolution: "MEDIA_RESOLUTION_LOW" },
       }),
     });
-    if (!r.ok && r.status === 400 && light) return askStream(model, id, onText, false);   // frame rate refused: ask plainly
+    if (!r.ok && r.status === 400 && light) return askStream(model, id, onText, false, timeoutMs);   // frame rate refused: ask plainly
     if (!r.ok) { const j = await r.json().catch(() => ({})); return { status: r.status, error: j?.error?.message || `Gemini ${r.status}` }; }
     const dec = new TextDecoder();
     let buf = "", text = "", usage = null;
+    const consume = ev => {
+      const data = ev.split("\n").filter(l => l.startsWith("data:")).map(l => l.slice(5).trimStart()).join("\n");
+      if (!data) return;
+      try {
+        const j = JSON.parse(data);
+        const add = (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("");
+        if (j.usageMetadata) usage = j.usageMetadata;
+        if (add) { text += add; onText(text); }
+      } catch {}
+    };
     for await (const chunk of r.body) {
-      buf += dec.decode(chunk, { stream: true });
+      // Gemini SSE uses \r\n\r\n; normalize after appending so a \r|\n split across chunks still matches.
+      buf = (buf + dec.decode(chunk, { stream: true })).replace(/\r\n/g, "\n");
       let k;
-      while ((k = buf.indexOf("\n\n")) >= 0) {
-        const ev = buf.slice(0, k); buf = buf.slice(k + 2);
-        const line = ev.split("\n").find(l => l.startsWith("data: "));
-        if (!line) continue;
-        try {
-          const j = JSON.parse(line.slice(6));
-          text += (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
-          if (j.usageMetadata) usage = j.usageMetadata;
-          onText(text);
-        } catch {}
-      }
+      while ((k = buf.indexOf("\n\n")) >= 0) { consume(buf.slice(0, k)); buf = buf.slice(k + 2); }
     }
+    buf = (buf + dec.decode()).replace(/\r\n/g, "\n");
+    if (buf.trim()) consume(buf);
     return { text, usage };
   } catch (e) { return { status: 504, error: e.name === "AbortError" ? "Gemini 太久没有回应" : String(e.message || e) }; }
   finally { clearTimeout(timer); }
@@ -135,8 +138,11 @@ export default async function handler(req, res) {
   }
   if (overLimit(req)) { say({ error: `每台设备每天最多生成 ${DAILY} 条视频导读，明天再来` }); return res.end(); }
   say({ stage: "watch" });
+  const deadline = Date.now() + 285000;
   let last = null;
   for (const model of await models()) {
+    const left = deadline - Date.now();
+    if (left < 15000) break;
     let wrote = false, sentS = 0, sentP = 0;
     const got = await askStream(model, id, text => {
       if (!wrote && text.trim()) { wrote = true; say({ stage: "write" }); }
@@ -147,7 +153,7 @@ export default async function handler(req, res) {
         const q = p.points[sentP], t = toSec(q.t);
         if (Number.isFinite(t) && q.text && !VERDICT.test(q.text)) say({ point: { t, text: String(q.text) } });
       }
-    });
+    }, true, Math.min(280000, left));
     if (got.text) {
       const c = firstJson(got.text);
       const g = c && cleanGuide(c);
