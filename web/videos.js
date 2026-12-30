@@ -614,6 +614,18 @@
   // What the shared YouTube player reports: time (moves the bar and the chapter card), state and mute.
   addEventListener("message", e => {
     if (e.origin !== YT && e.origin !== "https://www.youtube.com") return;
+    // 最新 player: once YouTube reports the video's duration, stop offering a guide for videos over 90 min.
+    const lf = latestPlayer?.querySelector("iframe");
+    if (lf && e.source === lf.contentWindow) {
+      let d;
+      try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
+      const dur = Number(d?.info?.duration);
+      if (dur > 0 && latestPlayer._dur !== dur) {
+        latestPlayer._dur = dur;
+        if (dur > MAX_GUIDE_SEC) markTooLong(latestPlayer, dur);
+      }
+      return;
+    }
     if (!host.frame || e.source !== host.frame.contentWindow) return;
     heard();
     let d;
@@ -1328,11 +1340,27 @@
   // the guide's sentences appear, then each timed point. The server streams JSON lines (api/videoguide.js).
   const GSTEPS = ["Gemini 看视频", "写导读", "整理带时间的要点"];
   const pointLi = p => `<li><button class="vl-t" data-vl-seek="${p.t}">${clock(p.t)}</button><span>${esc(p.text)}</span></li>`;
+  const MAX_GUIDE_SEC = 90 * 60;
+  const durLabel = s => { const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? (m ? `${h} 小时 ${m} 分钟` : `${h} 小时`) : `${m} 分钟`; };
+  const ytLinkHtml = id => `<a href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">前往 YouTube 观看 ↗</a>`;
+  const guideCtl = new Map();   // id -> AbortController for an in-flight guide request
+  function markTooLong(player, dur) {
+    const id = player?.dataset.id;
+    if (!id || guideCache.has(id)) return;
+    guideCtl.get(id)?.abort();
+    guideCtl.delete(id);
+    busy.delete(id);
+    refreshRows();
+    player.querySelector("[data-vl-guide]")?.remove();
+    const box = player.querySelector(".vl-guide");
+    if (box) box.innerHTML = `<p class="vl-guide__err">这条视频较长（${esc(durLabel(dur))}，超过 90 分钟），暂不支持生成导读，请${ytLinkHtml(id)}。</p>`;
+  }
   async function makeGuide(btn) {
     const box = latestPlayer?.querySelector(".vl-guide");
     if (!box) return;
-    btn?.remove();
     const id = box.dataset.vlId, t0 = Date.now(), v = latestPlayer._v;
+    if (latestPlayer._dur > MAX_GUIDE_SEC && !guideCache.has(id)) return markTooLong(latestPlayer, latestPlayer._dur);
+    btn?.remove();
     busy.add(id);
     refreshRows();
     box.innerHTML = `<div class="gp"><ol class="gp__steps">${GSTEPS.map(t => `<li><i></i><span class="gp__t">${t}</span><small></small></li>`).join("")}
@@ -1343,9 +1371,17 @@
     const step = k => { for (let n = 0; n < li.length; n++) li[n].className = n < k ? "is-done" : n === k ? "is-on" : ""; if (on >= 0 && on < k) li[on].querySelector("small").textContent = ""; on = k; };
     step(0);
     const tick = setInterval(() => { if (!box.isConnected) return clearInterval(tick); if (on >= 0) li[on].querySelector("small").textContent = `${Math.round((Date.now() - t0) / 1000)} 秒`; }, 1000);
-    const fail = msg => { busy.delete(id); refreshRows(); if (box.isConnected) box.innerHTML = `<p class="vl-guide__err">${esc(msg || "没能生成导读")}</p><button class="vl-guide__go" data-vl-guide>重试</button>`; };
+    const fail = (msg, retry = true) => {
+      busy.delete(id); refreshRows();
+      if (!box.isConnected) return;
+      box.innerHTML = retry
+        ? `<p class="vl-guide__err">${esc(msg || "没能生成导读")}</p><button class="vl-guide__go" data-vl-guide>重试</button>`
+        : `<p class="vl-guide__err">${esc(msg || "暂不支持生成导读")}，请${ytLinkHtml(id)}。</p>`;
+    };
+    const ctl = new AbortController();
+    guideCtl.set(id, ctl);
     try {
-      const r = await fetch(`/api/videoguide?id=${encodeURIComponent(id)}`);
+      const r = await fetch(`/api/videoguide?id=${encodeURIComponent(id)}`, { signal: ctl.signal });
       if (!r.body || !/ndjson/.test(r.headers.get("content-type") || "")) { const j = await r.json().catch(() => ({})); return fail(j.error || `出错了（${r.status}）`); }
       const reader = r.body.getReader(), dec = new TextDecoder();
       let buf = "", finished = false;
@@ -1357,7 +1393,7 @@
         while ((k = buf.indexOf("\n")) >= 0) {
           const line = buf.slice(0, k); buf = buf.slice(k + 1);
           let ev; try { ev = JSON.parse(line); } catch { continue; }
-          if (ev.error) return fail(ev.error);
+          if (ev.error) return fail(ev.error, !ev.kept && !/过长或受限/.test(ev.error));
           if (ev.done) {
             finished = true; guideCache.set(id, ev); busy.delete(id); markDone(id); refreshRows();
             if (box.isConnected) box.innerHTML = guideHtml(ev);
@@ -1372,8 +1408,8 @@
         }
       }
       if (!finished) fail("连接中断了，再试一次");
-    } catch { fail("网络出错，再试一次"); }
-    finally { clearInterval(tick); }
+    } catch (e) { if (e?.name !== "AbortError") fail("网络出错，再试一次"); }
+    finally { guideCtl.delete(id); clearInterval(tick); }
   }
   screen.addEventListener("click", e => {
     const go = e.target.closest("[data-vl-guide]");
