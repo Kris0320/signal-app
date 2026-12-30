@@ -36,7 +36,10 @@ async function fetchOnce(ch) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 6000);
   try {
-    const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${ch.channel_id}`, { signal: ctl.signal });
+    const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${ch.channel_id}`, {
+      signal: ctl.signal,
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; Signal/1.0)", Accept: "application/atom+xml, application/xml, text/xml" },
+    });
     return r.ok ? parseFeed(await r.text(), ch) : null;
   } catch { return null; }   // one slow or missing channel never holds up the rest
   finally { clearTimeout(timer); }
@@ -78,15 +81,18 @@ export async function latest(get = fetchFeed, { cached = false } = {}) {
     else if (saved?.[cid]) next[cid] = saved[cid];
   }
   if (useStore && anyLive) {
-    try { await redis(["SET", FEED_KEY, JSON.stringify(next), "EX", 86400]); } catch {}
+    try { await redis(["SET", FEED_KEY, JSON.stringify(next), "EX", 7 * 86400]); } catch {}
   }
   return merge(Object.values(next).flat());
 }
 
 export default async function handler(req, res) {
   const videos = await latest();
+  const channels = new Set(videos.map(v => v.channel)).size;
   res.statusCode = videos.length ? 200 : 502;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", videos.length ? "public, s-maxage=1800, stale-while-revalidate=86400" : "no-store");
+  // Never lock an incomplete cold-start response into the 30-minute CDN cache.
+  const cache = !videos.length ? "no-store" : channels < 5 ? "public, s-maxage=15, stale-while-revalidate=60" : "public, s-maxage=1800, stale-while-revalidate=86400";
+  res.setHeader("Cache-Control", cache);
   res.end(JSON.stringify({ made: new Date().toISOString(), videos }));
 }
