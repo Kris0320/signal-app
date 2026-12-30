@@ -1314,12 +1314,13 @@
       <div class="vl-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
       <div class="vl-info"><h2>${esc(v.title)}</h2>
         <p class="vl-meta">${esc([v.channel, sinceText(v.published)].filter(Boolean).join(" · "))} · <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">YouTube ↗</a></p>
-        <div class="vl-acts">${laterBtn(v.id)}${guideCache.has(v.id) || busy.has(v.id) ? "" : `<button class="vl-guide__go" data-vl-guide>生成中文导读</button>`}</div></div>
+        <div class="vl-acts">${laterBtn(v.id)}${guideCache.has(v.id) || busy.has(v.id) || doneIds().has(v.id) ? "" : `<button class="vl-guide__go" data-vl-guide>生成中文导读</button>`}</div></div>
       <section class="vl-guide" data-vl-id="${esc(v.id)}">${guideCache.has(v.id) ? guideHtml(guideCache.get(v.id)) : busy.has(v.id) ? `<p class="vl-guide__note">导读正在生成，做好了会提示你。</p>` : ""}</section>`;
     screen.appendChild(latestPlayer);
     // The player answers commands (seek from a guide's time) only after this handshake, as in 精选.
     const f = latestPlayer.querySelector("iframe");
     f.onload = () => f.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), YT);
+    if (!guideCache.has(v.id) && !busy.has(v.id)) peekGuide(latestPlayer, v.id);
   }
   function closeLatest() { latestPlayer?.remove(); latestPlayer = null; }
   // Opened from 我的 · 稍后看: the video's player, and back returns to 我的.
@@ -1343,6 +1344,30 @@
   const MAX_GUIDE_SEC = 90 * 60;
   const durLabel = s => { const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? (m ? `${h} 小时 ${m} 分钟` : `${h} 小时`) : `${m} 分钟`; };
   const ytLinkHtml = id => `<a href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">前往 YouTube 观看 ↗</a>`;
+  async function peekGuide(player, id) {
+    const showBtn = () => {
+      const acts = player.querySelector(".vl-acts");
+      if (acts && !acts.querySelector("[data-vl-guide]") && !(player._dur > MAX_GUIDE_SEC)) acts.insertAdjacentHTML("beforeend", `<button class="vl-guide__go" data-vl-guide>生成中文导读</button>`);
+    };
+    try {
+      const r = await fetch(`/api/videoguide?id=${encodeURIComponent(id)}&cached=1`);
+      if (!r.ok) return showBtn();
+      const j = await r.json();
+      if (!player.isConnected || latestPlayer !== player || guideCache.has(id) || busy.has(id)) return;
+      const box = player.querySelector(".vl-guide");
+      if (!box) return;
+      if (j.done) {
+        guideCache.set(id, j); markDone(id); refreshRows();
+        player.querySelector("[data-vl-guide]")?.remove();
+        box.innerHTML = guideHtml(j);
+      } else if (j.error) {
+        player.querySelector("[data-vl-guide]")?.remove();
+        box.innerHTML = `<p class="vl-guide__err">${esc(j.error)}，请${ytLinkHtml(id)}。</p>`;
+      } else {
+        showBtn();
+      }
+    } catch { if (player.isConnected && latestPlayer === player && !guideCache.has(id) && !busy.has(id)) showBtn(); }
+  }
   const guideCtl = new Map();   // id -> AbortController for an in-flight guide request
   function markTooLong(player, dur) {
     const id = player?.dataset.id;

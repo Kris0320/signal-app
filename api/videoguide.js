@@ -119,13 +119,27 @@ async function askStream(model, id, onText, light = true, timeoutMs = 280000) {
 }
 
 export default async function handler(req, res) {
-  if (!process.env.GEMINI_API_KEY) return send(res, 503, { error: "服务器还没设置 Gemini 的密钥" });
-  const id = new URL(req.url, "http://x").searchParams.get("id") || "";
+  const u = new URL(req.url, "http://x");
+  const id = u.searchParams.get("id") || "";
   if (!/^[\w-]{11}$/.test(id)) return send(res, 400, { error: "视频编号不对" });
+  const store = REDIS_URL && REDIS_TOKEN;
+  // Cache-only peek from the player: auto-expand guides already in Redis without ever invoking Gemini.
+  if (u.searchParams.get("cached") === "1") {
+    if (store) {
+      try {
+        const kept = await redis(["GET", `vg:${id}`]);
+        if (kept) {
+          const k = JSON.parse(kept);
+          return send(res, 200, k.fail ? { error: k.fail, kept: true } : { done: true, kept: true, ...k });
+        }
+      } catch (e) { console.log("videoguide cache peek", String(e.message || e)); }
+    }
+    return send(res, 200, { miss: true });
+  }
+  if (!process.env.GEMINI_API_KEY) return send(res, 503, { error: "服务器还没设置 Gemini 的密钥" });
   let v = (await latest(undefined, { cached: true })).find(x => x.id === id);
   if (!v) v = (await latest()).find(x => x.id === id);
   if (!v) return send(res, 404, { error: "只能为「最新」里的视频生成导读" });
-  const store = REDIS_URL && REDIS_TOKEN;
   res.statusCode = 200;
   res.setHeader("Content-Type", "application/x-ndjson; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
