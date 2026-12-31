@@ -19,6 +19,7 @@ const PAST_DAYS = 14;    // a video picked in these days is not picked again
 const SHOW_DAYS = 7;     // how many days the stream goes back
 const KEEP = 90 * 86400; // a saved video keeps its write-up this long
 const MAX = 6, MIN = 3, TRIES = 5;
+const RULES = 2;         // raise it when WRITE changes: the day is written again, old text stays up until then
 const HOUR = 36e5;
 const dayKey = d => `vday1:${d}`;
 const guideKey = id => `vd2:${id}`;
@@ -40,6 +41,8 @@ const WRITE = `你为 Signal 写一条英文视频的中文整理。读者没时
 - 只写视频里说的内容，不补充背景，不推测。不用评价词（值得一看、必看、精彩、重磅等），不打分。
 - 写具体：谁、做了什么、数字、日期、模型名、公司名。人名、产品名、模型名用英文原文。
 - 分清事实和看法：是某个人的判断或预测，写明是谁说的；视频里说还没证实的，写明没有证实；有限制条件的，把条件写出来。
+- 看准是谁说的：主持人说的，不能算到被讨论的人头上；警告和担心不能写成预测；别人宣称的成果，写明是谁宣称的、有没有人核实过。
+- 数字照视频里说的写，没听清就不写。
 - 赞助广告、片头和寒暄不写。
 - 分清已经发生的和计划中的："邀请了 10 个国家的专家"不能写成"10 个国家的专家已经参加"。
 - 读者不是工程师。用平常说话的中文短句，像给朋友讲这件事。技术名词能不用就不用；一定要用时，当场用半句话说明它是干什么的。不要逐字翻译英文，不要"旨在""赋能""助力""范式""构建……体系"这类书面词，不要"本期节目探讨了"这类空话。
@@ -127,7 +130,7 @@ async function write(id, ms, from = 0) {
     if (got.text) {
       const out = cleanWrite(firstJson(got.text));
       console.log("daily write", id, model, out ? "ok" : "unusable", JSON.stringify(got.usage || {}));
-      if (out) return { id, model, ...out };
+      if (out) return { id, model, rules: RULES, ...out };
       why = "unusable reply";
       continue;
     }
@@ -150,7 +153,8 @@ async function step() {
     return { date: today, picked: day.items.length, left: day.items.length };   // the first write-up is the next call
   }
   const have = await redis(["MGET", ...day.items.map(x => guideKey(x.id))]);
-  const todo = day.items.filter((x, i) => !have[i] && x.tries < TRIES).sort((a, b) => a.tries - b.tries);
+  for (const x of day.items) if (x.rules !== RULES) { x.rules = RULES; x.tries = 0; }
+  const todo = day.items.filter((x, i) => parse(have[i])?.rules !== RULES && x.tries < TRIES).sort((a, b) => a.tries - b.tries);
   if (!todo.length) return { date: today, left: 0 };
   const x = todo[0];
   x.tries++;
@@ -170,7 +174,7 @@ async function stream() {
   return days.map(d => ({
     date: d.date,
     videos: d.items.filter(x => by.get(x.id)).map(({ id, title, channel, published }) => {
-      const { model, id: _, ...g } = by.get(id);
+      const { model, rules, id: _, ...g } = by.get(id);
       return { id, original: title, channel, published, ...g };
     }),
   })).filter(d => d.videos.length);

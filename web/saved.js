@@ -333,15 +333,15 @@
   }
   function settingsHtml() {
     const p = prefs();
-    let lang = "zh", tab = "";
-    try { lang = localStorage.getItem("signal.guideLang.v1") === "en" ? "en" : "zh"; tab = localStorage.getItem("signal.vtab.v1") || ""; } catch {}
+    let lang = "zh";
+    try { lang = localStorage.getItem("signal.guideLang.v1") === "en" ? "en" : "zh"; } catch {}
     return `<div class="drawer__handle" aria-hidden="true"></div>
       <div class="mh-savesheet__head"><b>设置</b><button class="icon-btn" data-set-close aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <h3 class="mh-set__h">「我的」页面显示</h3>
       <div class="mh-set__group" data-set-parts>${order().map(k => dragRow(k, p[k])).join("")}</div>
       <p class="mh-set__note">按住左边的 ≡ 拖动，调整在「我的」里的顺序。关掉的部分，点顶部的数字卡或「全部」仍然能看到。</p>
       <h3 class="mh-set__h">阅读</h3>
-      <div class="mh-set__group">${segRow("导读语言", "data-set-lang", ["zh", "中文"], ["en", "English"], lang === "en")}${segRow("视频页先打开", "data-set-vtab", ["latest", "最新"], ["picks", "精选"], tab === "picks")}</div>
+      <div class="mh-set__group">${segRow("导读语言", "data-set-lang", ["zh", "中文"], ["en", "English"], lang === "en")}</div>
       <p class="mh-set__note">设置只存在这台设备上。</p>`;
   }
   function openSettings() {
@@ -355,8 +355,6 @@
         if (e.target.closest("[data-set-close]")) return close();
         const lang = e.target.closest("[data-set-lang]");
         if (lang) { try { localStorage.setItem("signal.guideLang.v1", lang.dataset.setLang); } catch {} setSheet.box.innerHTML = settingsHtml(); return; }
-        const vt = e.target.closest("[data-set-vtab]");
-        if (vt) { try { localStorage.setItem("signal.vtab.v1", vt.dataset.setVtab); } catch {} setSheet.box.innerHTML = settingsHtml(); }
       }));
       dragParts(setSheet.box);
       setSheet.box.addEventListener("change", e => {

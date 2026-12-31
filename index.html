@@ -35,7 +35,7 @@
   <link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="web/styles.css?v=20261214-1" />
-  <link rel="stylesheet" href="web/videos.css?v=20261211-1" />
+  <link rel="stylesheet" href="web/videos.css?v=20261231-1" />
   <link rel="stylesheet" href="web/articles.css?v=20261214-2" />
 </head>
 <body>
@@ -159,10 +159,8 @@
         <button class="vtop__ic" data-videos-back aria-label="返回">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <nav class="vtabs" aria-label="视频分类">
-          <button class="vtab" data-vtab="latest">最新</button>
-          <button class="vtab is-on" data-vtab="picks" aria-current="page">精选 <small id="videos-count"></small></button>
-        </nav>
+        <!-- One stream, no tabs (owner, 2026-12-31): which day the video on screen belongs to -->
+        <div class="vday" id="videos-day"></div>
         <!-- 图文 / 视频 (owner, 2026-12-04): two labelled choices, so it reads as a switch, not an upload button -->
         <div class="vmode" role="radiogroup" aria-label="YouTube 视频怎么看">
           <button class="vmode__opt" data-vmode="slides" role="radio" aria-checked="true">图文</button>
@@ -170,8 +168,6 @@
         </div>
       </header>
       <div class="vfeed" id="videos-feed"></div>
-      <!-- 最新 (owner, 2026-12-07): the latest videos from the approved channels, at once; played with YouTube's player -->
-      <div class="vlatest" id="videos-latest" hidden></div>
       <div class="vtoast hidden" id="videos-toast" role="status" aria-live="polite"></div>
     </section>
 
@@ -380,9 +376,9 @@
   <script src="web/edge-back.js?v=20261203-1"></script>
   <script src="web/script.js?v=20261203-6"></script>
   <script src="web/terms.js?v=20261211-1"></script>
-  <script src="web/videos.js?v=20261211-2"></script>
+  <script src="web/videos.js?v=20261231-1"></script>
   <script src="web/articles.js?v=20261214-2"></script>
-  <script src="web/saved.js?v=20261211-1"></script>
+  <script src="web/saved.js?v=20261231-1"></script>
   <script src="web/review.js?v=20261211-1"></script>
 </body>
 </html>

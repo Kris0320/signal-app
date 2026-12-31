@@ -1,6 +1,6 @@
 # 计划：让视频页签持续更新
 
-状态：草稿（2026-12-05），只是计划，还没有动手做。依据 [PRD](prd.md) 6.5、7、11 节，[每日任务](daily-routine.md)，[视频页计划](plan-videos-tab.md)和 [`docs/spikes/`](spikes/) 里的技术验证。最后一节的选项等负责人决定。
+状态：**已被取代（2026-12-31）**：负责人决定改成每天自动挑选、AI 整理、不审核的单条视频流，规则见 `CLAUDE.md`「Videos · one daily stream」。以下是当时的草稿（2026-12-05）。依据 [PRD](prd.md) 6.5、7、11 节，[每日任务](daily-routine.md)，[视频页计划](plan-videos-tab.md)和 [`docs/spikes/`](spikes/) 里的技术验证。最后一节的选项等负责人决定。
 
 ## 1. 问题
 

@@ -62,11 +62,13 @@ The Chinese guide or the English original, read aloud in a natural voice (Google
 
 ### 4. Videos: picture mode or video
 
-**最新 (latest)**: the last three weeks of videos from 11 first-hand AI channels (Anthropic, OpenAI, Google DeepMind, Bloomberg Tech, Dwarkesh Patel and more), there at once and played in YouTube's own player. 生成中文导读 has Gemini watch the video and write a few sentences and timed points, shown as they are written; tap a time to jump there. With no transcript to check against, it is marked as an AI summary, not an evidence card. Guides for new videos are prepared every hour; the bookmark saves a video to 收藏, beside the 精选 ones.
+**New videos every day**: one video per screen, swipe to change, no tabs. Each day 3 to 6 videos are picked automatically from the last two days of 11 first-hand AI channels (Anthropic, OpenAI, Google DeepMind, Bloomberg Tech, Dwarkesh Patel and more), in order of importance, without promos and repeats. Gemini watches each one and writes a Chinese title, what happened, and timed sections; a long video starts at its most important part, and tapping a time jumps there. After the last one the page says today is done; further down are earlier days, then past picks. With no transcript to check against and no human review, it is marked as an AI summary, not an evidence card.
 
-**精选 (picks)**: one video per screen (YouTube and Bilibili); swipe to change. A switch at the top right chooses: **video** plays it; **picture mode** shows YouTube's own preview pictures as a swipeable slideshow and reads the Chinese guide aloud on its own, or the card's English quotes, like a short-video feed, and works where YouTube cannot be reached (the default in mainland China time zones). A chapter progress bar; the evidence card pulls up with the video still in view.
+**Past picks**: videos checked by hand (YouTube and Bilibili), each with an evidence card that pulls up while the video stays in view. Where YouTube cannot be reached, the page switches to **picture mode**: YouTube's own preview pictures as a swipeable slideshow, with the Chinese guide read aloud (the default in mainland China time zones, with a switch at the top right). The progress bar is split by chapter.
 
 <img src="assets/screenshots/board-video-4c815dbe.en.jpg" width="100%" alt="最新: the newest first-hand AI videos; the Chinese guide being written; the finished guide with timed points; 精选 video mode; 精选 picture mode; the evidence card under the video">
+
+<sub>The screenshots show the page before the 2026-12-31 change.</sub>
 
 <a id="f5"></a>
 
@@ -118,7 +120,7 @@ Each model sits where it fits best; whatever it writes is never trusted as is.
 | Claude Code (Anthropic) | Building the product; the 08:00 cloud run that picks articles, writes cards, runs checks, commits | Works for long stretches by the rules in `CLAUDE.md` | Cards still pass the word-for-word checker | Subscription |
 | Zhipu GLM free models | Visitors' paste-a-link analysis; bilingual reading | Free, fine for a public demo | Sometimes busy, so the next free model is tried; 8 a day per device | Free |
 | Claude (Anthropic API) | Article analysis for key holders | Structured output keeps the card's shape | Key holders only | Pay per use |
-| Gemini (Google, Flash family) | Chinese guides for 最新 videos | Watches the YouTube video itself, so Signal fetches no captions | Watches the whole video before writing (one to several minutes); no transcript to check against, so marked "AI summary, times not checked word for word" | ~30k tokens for 5 minutes of video, ~240k for 45; prepared hourly, at most 4 a run |
+| Gemini (Google, Flash family) | Picking the day's new videos and writing them up in Chinese | Watches the YouTube video itself, so Signal fetches no captions | Watches the whole video before writing (one to several minutes); no transcript to check against, so marked "AI summary, times not checked word for word" | ~30k tokens for 5 minutes of video, ~240k for 45; prepared hourly, at most 4 a run |
 | Google Cloud Text-to-Speech (Chirp 3 HD) | Natural voice for guides and English originals | Natural in both languages | Original audio is never cached; the device voice when not set up | Per character |
 
 **Rules for all of them**

@@ -26,10 +26,8 @@
 /* ---------- Header: back | 本周 · 往期 · 收藏 | search ---------- */
 .vtop { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 4px 8px; }
 .vtop__ic { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--v-text); }
-.vtabs { display: flex; gap: 20px; align-items: baseline; }
-.screen--videos .vtab { font-size: 16px; font-weight: 500; color: #8A8A95; padding: 6px 0; }
-.screen--videos .vtab.is-on { color: #fff; font-weight: 600; border-bottom: 2px solid #fff; }
-.vtab small { font-size: 11px; font-weight: 400; color: var(--v-muted); margin-left: 2px; }
+.vday { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--v-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vday b { font-size: 16px; font-weight: 600; color: #fff; }
 
 /* ---------- Feed: one video per screen ---------- */
 .vfeed {
@@ -335,23 +333,8 @@
   padding: 5px 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; pointer-events: none; }
 
 /* ---------- 最新 (owner, 2026-12-07): the latest videos from the approved channels, as a plain list ---------- */
-.screen--videos.is-latest .vmode { visibility: hidden; }
-.vlatest { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 4px 16px calc(var(--bottom-nav-h, 64px) + 24px); }
-.vl-list { display: grid; gap: 14px; }
-.vl-item { display: grid; grid-template-columns: 148px 1fr; gap: 12px; align-items: start; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
-.vl-pic { display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #1C1C24; }
-.vl-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* No YouTube pictures (mainland China): the channel's name on a quiet tone of its own */
-.vl-pic { position: relative; container-type: inline-size; }
-.vl-pic__name { display: none; }
-.vl-pic.is-tile { display: grid; place-items: center; padding: 6px; box-sizing: border-box; background: var(--tone, #1C1C24); }
-.vl-pic.is-tile .vl-pic__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-align: center;
   font-size: clamp(12px, 7cqw, 20px); font-weight: 600; line-height: 1.3; color: rgba(255, 255, 255, 0.78); word-break: break-word; }
-.vl-text b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; font-weight: 600; line-height: 1.4; color: #fff; }
-.vl-text small { display: block; margin-top: 4px; font-size: 12.5px; color: #8A8A95; }
-.vl-item.is-skel b, .vl-item.is-skel small { height: 12px; border-radius: 6px; background: #1C1C24; }
-.vl-item.is-skel b { margin-top: 4px; width: 90%; } .vl-item.is-skel small { width: 50%; margin-top: 10px; }
-.vl-foot, .vl-empty { margin: 22px 2px 0; font-size: 12.5px; color: #6E6E78; }
 .vl-player { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; background: #0E0E12; padding-top: var(--safe-top, 0px); }
 .vl-player__bar { display: flex; align-items: center; min-height: 52px; padding: 4px 8px; }
 .vl-frame { aspect-ratio: 16 / 9; background: #000; }
@@ -361,13 +344,10 @@
 .vl-info p { margin: 6px 0 12px; font-size: 13px; color: #8A8A95; }
 .vl-info a { font-size: 14px; color: #C9B8FF; text-decoration: none; }
 @media (min-width: 768px) {
-  .vl-list { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px 18px; }
-  .vl-item { grid-template-columns: 1fr; }
-  .vlatest { padding-inline: 24px; }
   .vl-player .vl-frame, .vl-player .vl-info { width: min(100%, 960px); margin-inline: auto; }
 }
 
-.screen--videos .vfeed[hidden], .screen--videos .vlatest[hidden] { display: none !important; }
+
 
 /* 最新 · the guide under the player (api/videoguide.js) */
 .vl-player { overflow-y: auto; }
@@ -417,10 +397,25 @@
 .vl-info .vl-acts .vl-guide__go { margin-top: 0; }
 .vl-player .vl-save { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 19px; background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; }
 .vl-player .vl-save.is-on { color: #C9B8FF; }
-.vl-badge { display: inline-block; margin-top: 5px; padding: 1px 7px; border-radius: 6px; font-style: normal; font-size: 11.5px; background: rgba(134, 214, 160, 0.14); color: #9BDDB2; }
-.vl-badge.is-busy { background: rgba(201, 184, 255, 0.14); color: #C9B8FF; }
 
 /* 最新 when YouTube is out of reach: why the pictures are channel names, and where to go instead (owner, 2026-12-10) */
-.vl-offline { display: grid; gap: 6px; margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); color: #C8C8D0; font-size: 13px; line-height: 1.5; }
-.vl-offline b { color: #F2F2F5; font-size: 14px; font-weight: 600; }
-.vl-offline button { justify-self: start; margin-top: 2px; padding: 7px 14px; border: 0; border-radius: 999px; background: #6A3DFF; color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+/* ---------- The daily stream (owner, 2026-12-31) ---------- */
+.vmode[hidden] { display: none; }
+.vitem--ai .vtitle { white-space: normal; font-size: 19px; text-wrap: balance; }
+.vitem--ai .vlede { -webkit-line-clamp: 5; }
+.vitem--ai .vp__segments > li > b { font-size: 16px; }
+.vitem--ai .vp__segments > li > p { font-size: 15.5px; line-height: 1.75; }
+.screen--videos .vbar__head { flex: none; margin-left: auto; padding: 8px 0 8px 12px; margin-block: -8px; color: var(--v-accent); }
+.vitem--end { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+.screen--videos .vitem--end { display: flex; }
+.vitem--end h2 { font-size: 20px; font-weight: 600; }
+.vitem--end p { margin-top: 10px; font-size: 14.5px; line-height: 1.7; color: var(--v-muted); }
+.screen--videos .vitem--end button { margin-top: 22px; padding: 11px 22px; border: 1px solid #4A4A56; border-radius: 22px; font-size: 15px; }
+/* Nothing in the column is squeezed; on a short phone the texts give up lines instead. */
+.vitem--ai .vstage > * { flex-shrink: 0; }
+@media (max-height: 740px) and (max-width: 1023px) {
+  .vitem--ai .vlede { -webkit-line-clamp: 3; }
+  .vitem--ai .vnow { margin-top: 10px; padding: 10px 14px; }
+  .vitem--ai .vnow__p { -webkit-line-clamp: 1; }
+}
