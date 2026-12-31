@@ -142,6 +142,7 @@ async function step() {
     day = await pickDay(today, days.slice(1));
     if (!day) return { date: today, left: 0, note: "nothing picked" };
     await save();
+    return { date: today, picked: day.items.length, left: day.items.length };   // the first write-up is the next call
   }
   const have = await redis(["MGET", ...day.items.map(x => guideKey(x.id))]);
   const todo = day.items.filter((x, i) => !have[i] && x.tries < TRIES).sort((a, b) => a.tries - b.tries);
