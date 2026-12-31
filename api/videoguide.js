@@ -147,7 +147,7 @@ export default async function handler(req, res) {
           if (!k.fail) return send(res, 200, { done: true, kept: true, ...k });
         }
         // A video from the daily stream (api/daily.js) that has left it: its full write-up, in this guide's shape.
-        const d = JSON.parse((await redis(["GET", `vd1:${id}`])) || "null");
+        const d = JSON.parse((await redis(["GET", `vd2:${id}`])) || "null");
         if (d) return send(res, 200, { done: true, kept: true, id, model: d.model, summary: [d.lead], points: d.sections.map(s => ({ t: s.t, text: `${s.h}：${s.text}` })) });
         if (kept) return send(res, 200, { error: JSON.parse(kept).fail, kept: true });
       } catch (e) { console.log("videoguide cache peek", String(e.message || e)); }

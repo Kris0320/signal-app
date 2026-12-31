@@ -107,7 +107,7 @@ async function dailyVideo(url) {
   const id = (url.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/) || [])[1];
   if (!id || !REDIS_URL || !REDIS_TOKEN) return null;
   try {
-    const d = JSON.parse(await redis(["GET", `vd1:${id}`]));
+    const d = JSON.parse(await redis(["GET", `vd2:${id}`]));
     return d && { summary: [{ text: d.lead }], segments: d.sections };
   } catch { return null; }
 }
