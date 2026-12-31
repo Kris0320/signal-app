@@ -10,3 +10,4 @@ research/
 
 # Local export of the private M0 cards for the Videos tab (scripts/videos/export-m0-cards.mjs); never publish
 data/videos.local.json
+data/daily.local.json

@@ -39,6 +39,63 @@
     return { sample: true, videos: [] };
   }
 
+  // The daily stream (owner, 2026-12-31; api/daily.js): a few new videos a day, picked and written up by AI with no
+  // review step. One stream, no tabs, like the short-video apps: today first, then "今天的看完了", the days before,
+  // and last the hand-checked picks from before the stream.
+  let dailyAt = 0;
+  async function loadDaily() {
+    const local = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(location.hostname);
+    for (const url of ["/api/daily", ...(local ? ["data/daily.local.json"] : [])]) {
+      try {
+        const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+        if (r.ok) { dailyAt = Date.now(); return (await r.json()).days || []; }
+      } catch { /* the picks still show */ }
+    }
+    return null;
+  }
+  const dayText = d => { const [, m, x] = d.split("-").map(Number); return `${m} 月 ${x} 日`; };
+  const localDay = (back = 0) => { const d = new Date(Date.now() - back * 864e5); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const dayName = d => (d === localDay() ? "今天" : d === localDay(1) ? "昨天" : "");
+  const fromDaily = (x, date) => ({
+    ai: true, youtube: x.id, title: x.title, original: x.original, publisher: x.channel, published: String(x.published || "").slice(0, 10), publishedAt: x.published,
+    duration_s: x.duration, start: x.start || 0, summary: [{ text: x.lead }], segments: x.sections, terms: x.terms, _day: date,
+  });
+  function joinStream(days, picks) {
+    const out = [];
+    (days || []).forEach((d, k) => {
+      d.videos.forEach((x, n) => out.push(Object.assign(fromDaily(x, d.date), { _n: n + 1, _of: d.videos.length })));
+      if (!k) out.push({ end: true, _day: d.date, n: d.videos.length });
+    });
+    const have = new Set(out.map(v => v.youtube).filter(Boolean));
+    const old = picks.filter(v => !v.youtube || !have.has(v.youtube));
+    return out.concat(old.map((v, n) => Object.assign(v, { _n: n + 1, _of: old.length })));
+  }
+  let picks = [], days = null;
+  async function loadAll() {
+    const [d, daily] = await Promise.all([load(), loadDaily()]);
+    picks = (d.videos || []).filter(v => v.kind !== "article");  // articles are shown by articles.js
+    days = daily || [];
+    return { ...d, videos: joinStream(days, picks) };
+  }
+  let loading = null;
+  const ensure = () => (loading ||= loadAll().then(d => { data = d; render(); }));
+  // Left open overnight (a home-screen app): look again for a new day, and start from its first video.
+  async function refresh() {
+    if (!data || Date.now() - dailyAt < 20 * 60e3) return;
+    const next = await loadDaily();
+    const key = x => JSON.stringify((x || []).map(d => [d.date, d.videos.map(v => v.id)]));
+    if (!next?.length || key(next) === key(days)) return;
+    const newDay = next[0].date !== days[0]?.date, at = data.videos[current];
+    if (!newDay && screen.classList.contains("is-active")) return;   // more of the same day: shown on the next visit
+    days = next;
+    data.videos = joinStream(days, picks);
+    stopAll();
+    render();
+    const back = newDay || !at ? 0 : Math.max(0, data.videos.findIndex(v => (at.end ? v.end : vid(v) === vid(at))));
+    requestAnimationFrame(() => { feed.scrollTop = back * feed.clientHeight; current = -1; settle(); });
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && screen.classList.contains("is-active")) refresh(); });
+
   // Stored copies of YouTube's own preview pictures (scripts/thumbs/build.mjs; owner's decision, 2026-12-04): the
   // cover and three stills, shown from Signal's own site so they appear on any network.
   let thumbs = {};
@@ -52,7 +109,8 @@
   // ----------------------------------------------------------
   // Formatting
   // ----------------------------------------------------------
-  const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const mmss = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`; };
+  const longText = s => (s >= 3600 ? `${Math.floor(s / 3600)} 小时${Math.floor(s % 3600 / 60) ? ` ${Math.floor(s % 3600 / 60)} 分钟` : ""}` : `${Math.max(1, Math.round(s / 60))} 分钟`);
   function monthsAgo(iso, today = new Date()) {  // PRD §6.2: whole months, counted on the display day
     const [y, m, d] = iso.split("-").map(Number);
     let months = (today.getFullYear() - y) * 12 + (today.getMonth() + 1 - m);
@@ -143,10 +201,15 @@
   // title, the guide and the chapter now playing; any up/down swipe changes video) and reading (the evidence card
   // pulled up from the bottom over the text, the video still in view; swipes only scroll the card).
   // ----------------------------------------------------------
-  function item(v, i) {
+  const endItem = (v, i) => `<article class="vitem vitem--end" data-i="${i}"><h2>${dayName(v._day) || dayText(v._day)}的看完了</h2><p>一共 ${v.n} 条，每天早上更新。<br>继续往下滑，是之前的视频。</p><button data-again>回到第一条</button></article>`;
+  function barHtml(v) {
     const ch = (v._ch = chapters(v));
     const pct = x => Math.min(100, (x / v.duration_s) * 100).toFixed(2);
-    const bar = ch.map((c, k) => `<span class="vbar__seg${c.cat === "promo" ? " is-promo" : c.cat === "empty" ? " is-empty" : ""}" style="left:${pct(c.t)}%;width:calc(${pct(c.end - c.t)}% - 2px)"><i></i></span>`).join("");
+    return ch.map(c => `<span class="vbar__seg${c.cat === "promo" ? " is-promo" : c.cat === "empty" ? " is-empty" : ""}" style="left:${pct(c.t)}%;width:calc(${pct(c.end - c.t)}% - 2px)"><i></i></span>`).join("");
+  }
+  function item(v, i) {
+    if (v.end) return endItem(v, i);
+    const bar = barHtml(v);
     const promo = (v.promotion || []).filter(p => p.kind === "promo").length;
     const noAds = (v.promotion || []).some(p => p.kind === "no_ads");
     const chip = promo ? `<button class="vchip" data-to-promo>推广 ${promo}</button>`
@@ -158,28 +221,27 @@
          <div class="vflash hidden" aria-hidden="true"></div>
          <button class="vfull" data-full aria-label="全屏"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vfull__in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="vfull__out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>`
       : `<div class="vvideo"><span>示例条目，没有视频</span></div>`;
-    const n = data.videos.length;
     const segN = (v.segments || []).length, qN = (v.quotes || []).length;
-    const sub = [segN ? `分段导读 ${segN}` : `内容 ${(v.content || []).length}`, qN ? `原话 ${qN}` : "", promo ? `推广 ${promo}` : "", "出处"].filter(Boolean).join(" · ");
-    return `<article class="vitem" data-i="${i}">
+    const sub = v.ai ? `AI 概括 · ${segN} 节 · 约 ${Math.max(1, Math.round(v.segments.reduce((n, s) => n + s.text.length, 0) / 350))} 分钟读完` : [segN ? `分段导读 ${segN}` : `内容 ${(v.content || []).length}`, qN ? `原话 ${qN}` : "", promo ? `推广 ${promo}` : "", "出处"].filter(Boolean).join(" · ");
+    return `<article class="vitem${v.ai ? " vitem--ai" : ""}" data-i="${i}">
       <div class="vstage">
         <div class="vwrap">${video}</div>
         <div class="vbar" data-bar role="slider" aria-label="进度" aria-valuemin="0" aria-valuemax="${v.duration_s || 0}" aria-valuenow="0">
           <div class="vbar__track">${bar}</div><div class="vbar__knob"></div>
         </div>
-        <div class="vbar__info"><span class="vbar__time">${v.duration_s ? mmss(v.duration_s) : ""}</span><span class="vbar__chap"></span></div>
+        <div class="vbar__info"><span class="vbar__time">${v.duration_s ? mmss(v.duration_s) : ""}</span><span class="vbar__chap"></span>${v.start ? `<button class="vbar__head" data-head>从头看</button>` : ""}</div>
         <div class="vhead">
           ${i === 0 && data.sample ? `<p class="vsample">示例数据，只用来展示界面</p>` : ""}
           <h2 class="vtitle">${esc(v.title)}</h2>
-          <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· ${esc(viewsText(v.views))}${v.published ? ` · ${agoPub(v.published)}` : ""}</span>${chip}${saveBtn(v)}</div>
+          <div class="vmeta"><span class="vmeta__who">${esc(v.publisher)}</span><span class="vmeta__rest">· ${v.ai ? longText(v.duration_s) : esc(viewsText(v.views))}${v.published ? ` · ${agoPub(v.published)}` : ""}</span>${chip}${saveBtn(v)}</div>
           ${months != null && months > 12 ? `<div class="vold">${OLD_NOTICE}</div>` : ""}
         </div>
         <p class="vlede">${(v.summary || []).map(s => esc(s.text)).join("")}</p>
         <div class="vnow" data-now></div>
       </div>
-      <section class="vsheet" aria-label="证据卡">
+      <section class="vsheet" aria-label="${v.ai ? "完整整理" : "证据卡"}">
         <button class="vsheet__grip" data-grip aria-expanded="false">
-          <span class="vsheet__title">证据卡<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
+          <span class="vsheet__title">${v.ai ? "完整整理" : "证据卡"}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
           <span class="vsheet__sub">${esc(sub)}</span>
         </button>
         <div class="vpanel">${evidenceHtml(v, i === data.videos.length - 1)}</div>
@@ -200,7 +262,10 @@
   }, true);
   feed.addEventListener("click", e => {
     const b = e.target.closest("[data-vsave]");
-    if (b) window.SignalStore.toggle("videos", b.dataset.vsave);
+    if (!b) return;
+    // The stream moves on, so a saved daily video keeps its title, channel and date (saved.js fromMeta).
+    const v = videoOf(+b.closest(".vitem").dataset.i);
+    window.SignalStore.toggle("videos", b.dataset.vsave, v?.ai ? { title: v.title, channel: v.publisher, published: v.publishedAt || "" } : undefined);
   });
   window.SignalStore?.subscribe(() => {  // reflect saves made here or on the Saved page
     $$("[data-vsave]").forEach(b => {
@@ -215,7 +280,7 @@
   function render() {
     const vids = data.videos || [];
     if (!vids.length) {
-      feed.innerHTML = `<p class="vempty">这周还没有精选视频。</p>`;
+      feed.innerHTML = `<p class="vempty">现在取不到视频，稍后再试。</p>`;
       return;
     }
     feed.innerHTML = vids.map(item).join("");
@@ -633,6 +698,16 @@
     if (!d?.info || host.i < 0) return;
     const i = host.i, el = itemEl(i), s = (st[i] ||= { t: 0, state: -1, muted: true });
     if (d.info.playerState != null) { s.state = host.state = d.info.playerState; }
+    // The length in an AI write-up is Gemini's; the player knows the real one, so the chapter bar is redrawn.
+    const v = videoOf(i), real = Math.round(+d.info.duration);
+    if (v.ai && real > 0 && Math.abs(real - v.duration_s) > 3) {
+      v.duration_s = real;
+      v.segments = v.segments.filter(x => x.t < real);
+      el.querySelector(".vbar__track").innerHTML = barHtml(v);
+      el.querySelector(".vbar").setAttribute("aria-valuemax", real);
+      el.querySelector(".vmeta__rest").textContent = `· ${longText(real)}${v.published ? ` · ${agoPub(v.published)}` : ""}`;
+      s.k = null;
+    }
     if (d.info.muted != null) {
       s.muted = host.muted = d.info.muted;
       if (!host.muted) mustMute = false;
@@ -728,16 +803,18 @@
   // ----------------------------------------------------------
   let current = -1, settleTimer;
   function settle() {
-    if (screen.classList.contains("is-latest")) return;   // 最新 is showing: nothing plays or reads by itself
+    if (latestPlayer) return;   // a video opened from 我的 covers the stream: nothing plays or reads under it
     if (LAND.matches || !screen.classList.contains("is-active") || !data?.videos?.length || !feed.clientHeight) return;  // hidden pane: no height yet
     const i = Math.max(0, Math.min(data.videos.length - 1, Math.round(feed.scrollTop / feed.clientHeight)));
-    $("#videos-count").textContent = `${i + 1}/${data.videos.length}`;
+    const at = videoOf(i);
+    $("#videos-day").innerHTML = at.end ? "" : at._day
+      ? `${dayName(at._day) ? `<b>${dayName(at._day)}</b>` : ""}<span>${dayText(at._day)} · ${at._n}/${at._of}</span>` : `<b>往期精选</b><span>${at._n}/${at._of}</span>`;
     if (i === current) return;
     current = i;
     $$(".vitem").forEach((el, k) => { el.classList.toggle("is-current", k === i); if (k !== i) sheet(el, false); });
     $$(".vshield").forEach(s => s.classList.remove("hidden"));
     stopAll(i);
-    if (videoOf(i).youtube ? host.i !== i || host.el?.classList.contains("is-away") : !itemEl(i).querySelector("iframe")) playAt(i, 0);
+    if (videoOf(i).youtube ? host.i !== i || host.el?.classList.contains("is-away") : !itemEl(i).querySelector("iframe")) playAt(i, videoOf(i).start || 0);
   }
   feed.addEventListener("scroll", () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); });
   LAND.addEventListener("change", () => {
@@ -827,7 +904,7 @@
     const groups = segs.map(() => []), rest = [];
     facts.forEach(e => { const t = first(e); const k = t == null ? -1 : at(t); (k < 0 ? rest : groups[k]).push(e); });
     const rows = segs.map((s, i) => `<li>${s.t != null ? rich(`{t:${s.t}}`, v) : ""}<b>${esc(s.h)}</b><p>${rich(s.text, v)}</p>${groups[i].length ? `<ul class="vp__facts">${groups[i].map(e => `<li>${rich(e, v)}</li>`).join("")}</ul>` : ""}</li>`).join("");
-    return `<h3>分段导读 <span class="vp__ai">AI 概括</span></h3><ol class="vp__segments">${rows}</ol>
+    return `${v.ai ? "" : `<h3>分段导读 <span class="vp__ai">AI 概括</span></h3>`}<ol class="vp__segments">${rows}</ol>
       ${rest.length ? `<h3>其他具体内容</h3><ul>${rest.map(e => `<li>${rich(e, v)}</li>`).join("")}</ul>` : ""}`;
   }
 
@@ -842,6 +919,13 @@
     const months = v.published ? monthsAgo(v.published) : null;
     const promos = v.promotion || [];
     const art = v.kind === "article";
+    if (v.ai) return `${segmentsHtml(v)}
+      <div class="vp__foot">
+        <p>由 AI（Gemini）看完视频后概括，没有人工核对，时间点也没有逐字核对。</p>
+        <p>原标题：${esc(v.original)}</p>
+        <p>${esc(v.publisher)} · ${esc(v.published)} · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">YouTube 原视频 ↗</a></p>
+      </div>
+      ${last ? "" : `<button class="vp__end" data-next>下一条 ↓</button>`}`;
     if (art) return articleEvidence(v, list, months);
     return `<div class="vp__type">${esc(v.type || "")}<span>AI 建议的类型</span></div>
       <div class="vp__summary">${(v.summary || []).map(s => esc(s.text)).join("")}</div>
@@ -862,7 +946,7 @@
           ? "点「原文↗」会打开原文，并尽量停在那一句。有的网站做不到，在微信里打开公众号文章时也会停在开头，这时按 § 后面的小节名找。"
           : "方括号 [ ] 里的词是按读音校对过的转写。时间轴上每一段从这里的一条内容开始，橙色是推广。"}</p>
       </div>
-      ${noEnd ? "" : last ? `<div class="vp__end">已经是本周最后一条</div>` : `<button class="vp__end" data-next>下一条 ↓</button>`}`;
+      ${noEnd ? "" : last ? `<div class="vp__end">已经是最后一条</div>` : `<button class="vp__end" data-next>下一条 ↓</button>`}`;
   }
 
   // ----------------------------------------------------------
@@ -908,6 +992,7 @@
   function fullscreen(el, on) {
     if (!el) return;
     const w = el.classList.contains("uses-host") && host.el ? host.el : el.querySelector(".vwrap");
+    if (!w) return;   // the end page
     if (!IPHONE && (w.requestFullscreen || w.webkitRequestFullscreen)) {
       if (on) (w.requestFullscreen || w.webkitRequestFullscreen).call(w)?.then?.(() => screen.orientation?.lock?.("landscape").catch(() => {}), () => {});
       else if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
@@ -921,12 +1006,82 @@
   document.addEventListener("webkitfullscreenchange", fsSync);
   LAND.addEventListener("change", () => $$(".vitem.is-full").forEach(el => fullscreen(el, false)));
 
+  function gestures(el, sh, panel) {
+    // ---------- Touch: one gesture, one job ----------
+    let g = null;
+    el.addEventListener("touchstart", e => {
+      const t = e.touches[0], tg = e.target;
+      if (tg.closest(".vbar") || e.touches.length > 1 || el.classList.contains("is-full")) { g = null; return; }
+      const open = !!sh?.classList.contains("is-open");
+      let kind;
+      if (SIDE_BY_SIDE.matches) kind = tg.closest(".vsheet") ? null : "feed";
+      else if (tg.closest("[data-grip]")) kind = "sheet";
+      else if (open && tg.closest(".vpanel")) kind = panel.scrollTop <= 0 ? "maybe-sheet" : null;
+      else if (open) kind = "close";
+      else kind = "feed";
+      g = kind && { kind, x: t.clientX, y: t.clientY, dy: 0, at: Date.now(), last: [t.clientY, Date.now()], prev: [t.clientY, Date.now()], on: false };
+    }, { passive: true });
+    el.addEventListener("touchmove", e => {
+      if (!g) return;
+      if (el.classList.contains("is-fast")) { e.preventDefault(); return; }   // holding for 2×: no paging
+      const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+      if (!g.on) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dx) > Math.abs(dy) || (g.kind === "maybe-sheet" && dy < 0)) { g = null; return; }  // sideways, or reading on
+        g.on = true;
+        if (g.kind === "maybe-sheet") g.kind = "sheet";
+        if (g.kind === "sheet") { placeSheet(el); g.base = sh.classList.contains("is-open") ? 0 : sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight; sh.style.transition = "none"; }
+        if (g.kind === "feed") g.base = current * feed.clientHeight;
+      }
+      e.preventDefault();
+      g.dy = dy;
+      g.prev = g.last; g.last = [t.clientY, Date.now()];
+      if (g.kind === "sheet") {
+        const max = sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight;
+        sh.style.transform = `translateY(${Math.max(0, Math.min(max, g.base + dy))}px)`;
+      } else if (g.kind === "feed") {
+        const n = data.videos.length, h = feed.clientHeight;
+        let y = g.base - dy;
+        if (y < 0) y /= 3;
+        if (y > (n - 1) * h) y = (n - 1) * h + (y - (n - 1) * h) / 3;   // resist past either end
+        feed.scrollTop = y;
+      }
+    }, { passive: false });
+    el.addEventListener("touchend", () => {
+      if (!g) return;
+      const { kind, dy, on } = g, g0base = g.base || 0;
+      const v1 = (g.last[0] - g.prev[0]) / Math.max(1, g.last[1] - g.prev[1]);   // px per ms at release
+      g = null;
+      if (kind === "close" && on && dy > 30) { sheet(el, false); return; }
+      if (!on) return;
+      if (kind === "sheet") {
+        sh.style.transition = "";
+        const max = sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight;
+        const y = Math.max(0, Math.min(max, g0base + dy));
+        sheet(el, v1 > 0.5 ? false : v1 < -0.5 ? true : y < max / 2);   // the flick's way, else the nearer height
+        return;
+      }
+      if (kind === "feed") {
+        const h = feed.clientHeight;
+        if (dy < -h * 0.18 || v1 < -0.45) go(1);
+        else if (dy > h * 0.18 || v1 > 0.45) go(-1);
+        else feed.scrollTo({ top: current * h, behavior: "smooth" });
+      }
+    }, { passive: true });
+  }
+
   function bind() {
     $$(".vitem").forEach((el, i) => {
       const v = videoOf(i);
+      if (v.end) {
+        el.querySelector("[data-again]").addEventListener("click", () => feed.scrollTo({ top: 0, behavior: "smooth" }));
+        gestures(el);
+        return;
+      }
       placeSheet(el);
+      el.querySelector("[data-head]")?.addEventListener("click", () => playAt(i, 0));
       el.querySelector("[data-play]")?.addEventListener("click", e => {
-        if (v.youtube ? host.i !== i : !e.currentTarget.querySelector("iframe")) playAt(i, 0);
+        if (v.youtube ? host.i !== i : !e.currentTarget.querySelector("iframe")) playAt(i, v.start || 0);
       });
       // Over the video: on YouTube a tap pauses or plays (our own controls); on Bilibili it hands over to its player.
       el.querySelector(".vshield")?.addEventListener("click", e => {
@@ -938,7 +1093,7 @@
           flash(el, playing);
           return;
         }
-        if (v.youtube && host.i !== i) { playAt(i, 0); return; }
+        if (v.youtube && host.i !== i) { playAt(i, v.start || 0); return; }
         e.currentTarget.classList.add("hidden");
       });
       el.querySelector("[data-full]")?.addEventListener("click", e => {
@@ -1062,70 +1217,13 @@
       bar.addEventListener("pointerup", endScrub);
       bar.addEventListener("pointercancel", () => { scrub = null; bar.classList.remove("is-scrub"); });
 
-      // ---------- Touch: one gesture, one job ----------
-      let g = null;
-      el.addEventListener("touchstart", e => {
-        const t = e.touches[0], tg = e.target;
-        if (tg.closest(".vbar") || e.touches.length > 1 || el.classList.contains("is-full")) { g = null; return; }
-        const open = sh.classList.contains("is-open");
-        let kind;
-        if (SIDE_BY_SIDE.matches) kind = tg.closest(".vsheet") ? null : "feed";
-        else if (tg.closest("[data-grip]")) kind = "sheet";
-        else if (open && tg.closest(".vpanel")) kind = panel.scrollTop <= 0 ? "maybe-sheet" : null;
-        else if (open) kind = "close";
-        else kind = "feed";
-        g = kind && { kind, x: t.clientX, y: t.clientY, dy: 0, at: Date.now(), last: [t.clientY, Date.now()], prev: [t.clientY, Date.now()], on: false };
-      }, { passive: true });
-      el.addEventListener("touchmove", e => {
-        if (!g) return;
-        if (el.classList.contains("is-fast")) { e.preventDefault(); return; }   // holding for 2×: no paging
-        const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
-        if (!g.on) {
-          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-          if (Math.abs(dx) > Math.abs(dy) || (g.kind === "maybe-sheet" && dy < 0)) { g = null; return; }  // sideways, or reading on
-          g.on = true;
-          if (g.kind === "maybe-sheet") g.kind = "sheet";
-          if (g.kind === "sheet") { placeSheet(el); g.base = sh.classList.contains("is-open") ? 0 : sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight; sh.style.transition = "none"; }
-          if (g.kind === "feed") g.base = current * feed.clientHeight;
-        }
-        e.preventDefault();
-        g.dy = dy;
-        g.prev = g.last; g.last = [t.clientY, Date.now()];
-        if (g.kind === "sheet") {
-          const max = sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight;
-          sh.style.transform = `translateY(${Math.max(0, Math.min(max, g.base + dy))}px)`;
-        } else if (g.kind === "feed") {
-          const n = data.videos.length, h = feed.clientHeight;
-          let y = g.base - dy;
-          if (y < 0) y /= 3;
-          if (y > (n - 1) * h) y = (n - 1) * h + (y - (n - 1) * h) / 3;   // resist past either end
-          feed.scrollTop = y;
-        }
-      }, { passive: false });
-      el.addEventListener("touchend", () => {
-        if (!g) return;
-        const { kind, dy, on } = g, g0base = g.base || 0;
-        const v1 = (g.last[0] - g.prev[0]) / Math.max(1, g.last[1] - g.prev[1]);   // px per ms at release
-        g = null;
-        if (kind === "close" && on && dy > 30) { sheet(el, false); return; }
-        if (!on) return;
-        if (kind === "sheet") {
-          sh.style.transition = "";
-          const max = sh.offsetHeight - sh.querySelector("[data-grip]").offsetHeight;
-          const y = Math.max(0, Math.min(max, g0base + dy));
-          sheet(el, v1 > 0.5 ? false : v1 < -0.5 ? true : y < max / 2);   // the flick's way, else the nearer height
-          return;
-        }
-        if (kind === "feed") {
-          const h = feed.clientHeight;
-          if (dy < -h * 0.18 || v1 < -0.45) go(1);
-          else if (dy > h * 0.18 || v1 > 0.45) go(-1);
-          else feed.scrollTo({ top: current * h, behavior: "smooth" });
-        }
-      }, { passive: true });
+      gestures(el, sh, panel);
       el.querySelector("[data-grip]").addEventListener("click", () => sheet(el, !sh.classList.contains("is-open")));
 
-      showChapter(i, (st[i] = { t: 0, state: -1, muted: true, k: v._ch[0]?.cat === "empty" && v._ch[1] ? 1 : 0 }).k);
+      const from = v.start || 0;
+      st[i] = { t: from, state: -1, muted: true };
+      if (from) showTime(i, from);
+      else showChapter(i, (st[i].k = v._ch[0]?.cat === "empty" && v._ch[1] ? 1 : 0));
       panel.querySelector(".vp__summary")?.remove();   // the guide already shows above the card
     });
   }
@@ -1169,6 +1267,9 @@
     });
   }
   showMode();
+  // One less choice at the top (owner, 2026-12-31): the switch only shows where YouTube may be out of reach (mainland
+  // China's time zones), or where 图文 was already chosen. A blocked network still falls back to 图文 by itself.
+  $(".vmode").hidden = !(vmode === "slides" || (() => { try { return CN_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch { return true; } })());
   modeOpts.forEach(b => b.addEventListener("click", () => {
     if (b.dataset.vmode === vmode) return;
     vmode = b.dataset.vmode;
@@ -1218,12 +1319,12 @@
       }
     }, { passive: true });
   }
-  const indexOf = id => (data?.videos || []).findIndex(v => vid(v) === id);
+  const indexOf = id => (data?.videos || []).findIndex(v => !v.end && vid(v) === id);
   // For the Saved page (saved.js): the list, and opening one video in the feed. Back returns to Saved.
   window.SignalVideos = {
     async all() {
-      if (!data) { data = await load(); data.videos = (data.videos || []).filter(v => v.kind !== "article"); render(); }
-      return data.videos;
+      await ensure();
+      return data.videos.filter(v => !v.end);
     },
     async open(id) {
       // A 最新 video in 收藏: its own player, from what the bookmark kept (back returns to 我的).
@@ -1235,13 +1336,10 @@
     },
   };
   // ----------------------------------------------------------
-  // 最新 (owner, 2026-12-07): a fast list of the latest first-hand AI videos (api/feed.js, from the channels the owner
-  // approved). Only YouTube's own title, picture and date; a tap opens YouTube's player here. No evidence card yet:
-  // it will be made only when asked. Mainland China time zones start on 精选, which works without YouTube.
+  // One video opened from 我的 (收藏, 稍后看) that is not in the stream: its own player over the stream, with the guide
+  // made by api/videoguide.js, or the write-up it had in the stream. (Until 2026-12-31 this was also the 最新 list.)
   // ----------------------------------------------------------
-  const latestBox = $("#videos-latest");
-  const TAB_STORE = "signal.vtab.v1";
-  let latest = null, latestAt = 0, latestPlayer = null;
+  let latestPlayer = null;
   const sinceText = iso => {
     if (!iso) return "";
     const h = (Date.now() - Date.parse(iso)) / 36e5;
@@ -1255,69 +1353,8 @@
   const saveDone = d => { try { localStorage.setItem(GDONE, JSON.stringify([...d].slice(-300))); } catch {} };
   const markDone = id => { const d = doneIds(); d.add(id); saveDone(d); };
   const unmarkDone = id => { const d = doneIds(); if (d.delete(id)) saveDone(d); };
-  async function syncGuides(list) {
-    const ids = (list || []).map(v => v.id).filter(Boolean);
-    if (!ids.length) return;
-    try {
-      const r = await fetch(`/api/videoguide?ids=${encodeURIComponent(ids.join(","))}`);
-      if (!r.ok) return;
-      const onServer = new Set((await r.json()).guides || []);
-      const d = doneIds();
-      let changed = false;
-      for (const id of ids) {
-        const has = onServer.has(id) || guideCache.has(id);
-        if (has && !d.has(id)) { d.add(id); changed = true; }
-        else if (!has && d.has(id)) { d.delete(id); changed = true; }
-      }
-      if (changed) { saveDone(d); refreshRows(); }
-    } catch {}
-  }
   const busy = new Set();
-  const badge = id => (busy.has(id) ? `<em class="vl-badge is-busy">导读生成中</em>` : doneIds().has(id) ? `<em class="vl-badge">有导读</em>` : "");
-  // Where YouTube's picture host is out of reach (mainland China, owner, 2026-12-07), a row shows a tile with the
-  // channel's name instead: no network needed. The first picture that fails or hangs (img-timeout.js) switches the
-  // rest of the list to tiles, so no one waits five seconds per row.
-  let ytPicsDown = false;
-  // And say why, at the top of the list (owner, 2026-12-10: friends in mainland China saw only coloured channel tiles
-  // and could not tell it was their network): what does not work here, and where to go instead.
-  const offlineNote = () => `<div class="vl-offline" role="status"><b>当前网络打不开 YouTube</b><span>「最新」的封面和播放都来自 YouTube，所以这里只显示频道名，视频也播放不了。「精选」里的视频不依赖 YouTube，可以看图、听中文导读。</span><button type="button" data-vl-to-picks>去看精选</button></div>`;
-  // One picture that fails or is slow is not a blocked network (owner, 2026-12-11: the notice showed on a network that
-  // plays YouTube fine; a new video may have no picture yet, and a phone on a slow line can pass the 5 s timeout).
-  // Only when two pictures fail and none has loaded is the whole list switched to tiles with the notice.
-  let ytLoaded = 0, ytFailed = 0;
-  window.SignalYtOk = () => { ytLoaded++; };
-  window.SignalYtFail = () => { ytFailed++; if (!ytLoaded && ytFailed >= 2) window.SignalYtDown(); };
-  window.SignalYtDown = () => {
-    if (ytPicsDown) return;
-    ytPicsDown = true;
-    latestBox.querySelectorAll(".vl-pic img").forEach(i => window.SignalVlTile(i));
-    if (!latestBox.querySelector(".vl-offline")) latestBox.insertAdjacentHTML("afterbegin", offlineNote());
-  };
-  const TILE_TONES = ["#2A2440", "#1F3340", "#3A2A30", "#22362C", "#38321F", "#2B2B3A"];
-  const tone = s => TILE_TONES[[...String(s)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % TILE_TONES.length];
-  window.SignalVlTile = img => { const p = img.parentElement; if (!p) return; p.classList.add("is-tile"); img.remove(); };
-  const latestPic = v => `<span class="vl-pic${ytPicsDown ? " is-tile" : ""}" style="--tone:${tone(v.channel)}"><span class="vl-pic__name">${esc(v.channel)}</span>${ytPicsDown ? "" : `<img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy" onload="window.SignalYtOk()" onerror="window.SignalVlTile(this);window.SignalYtFail()">`}</span>`;
-  const latestRow = (v, k) => `<button class="vl-item" data-vl="${k}">
-      ${latestPic(v)}
-      <span class="vl-text"><b>${esc(v.title)}</b><small>${esc(v.channel)} · ${esc(sinceText(v.published))}</small>${badge(v.id)}</span>
-    </button>`;
-  const refreshRows = () => { if (latest && !latestBox.hidden && latestBox.querySelector(".vl-list")) showLatest(); dispatchEvent(new Event("signal:adhoc")); };
-  async function showLatest() {
-    if (!latest || Date.now() - latestAt > 10 * 60e3) {
-      if (!latest) latestBox.innerHTML = `<div class="vl-list">${'<div class="vl-item is-skel"><span class="vl-pic"></span><span class="vl-text"><b></b><small></small></span></div>'.repeat(6)}</div>`;
-      try {
-        const r = await fetch("/api/feed");
-        if (!r.ok) throw new Error(r.status);
-        latest = (await r.json()).videos || [];
-        latestAt = Date.now();
-        syncGuides(latest);
-      } catch {
-        if (!latest) { latestBox.innerHTML = `<p class="vl-empty">暂时取不到最新视频，稍后再试。</p>`; return; }
-      }
-    }
-    latestBox.innerHTML = `${ytPicsDown ? offlineNote() : ""}<div class="vl-list">${latest.map(latestRow).join("")}</div><p class="vl-foot">来自 ${new Set(latest.map(v => v.channel)).size} 个一手 AI 频道，最近三周。证据卡之后可以按需生成。</p>`;
-  }
-  function openLatest(k) { const v = latest?.[k]; if (v) openVideo(v); }
+  const refreshRows = () => dispatchEvent(new Event("signal:adhoc"));   // 我的 shows which guides are being made
   const BOOK = on => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></svg>`;
   // The bookmark on a 最新 video is 收藏, like on every other card (owner, 2026-12-07: one icon, one place); 稍后看 is
   // for what a reader brings in from elsewhere. The entry keeps the title, channel and date, as 最新 changes daily.
@@ -1342,13 +1379,16 @@
     f.onload = () => f.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), YT);
     if (!guideCache.has(v.id) && !busy.has(v.id)) peekGuide(latestPlayer, v.id);
   }
-  function closeLatest() { latestPlayer?.remove(); latestPlayer = null; }
+  function closeLatest() {
+    if (!latestPlayer) return;
+    latestPlayer.remove(); latestPlayer = null;
+    if (data && screen.classList.contains("is-active")) { current = -1; requestAnimationFrame(settle); }
+  }
   // Opened from 我的 · 稍后看: the video's player, and back returns to 我的.
-  function openSaved({ id, title, channel }) {
+  function openSaved({ id, title, channel, published }) {
     if (!screen.classList.contains("is-active")) document.querySelector('.nav-btn[data-nav="videos"]')?.click();
-    if (!screen.classList.contains("is-latest")) setTab("latest", false);
-    const v = latest?.find(x => x.id === id) || { id, title, channel: channel || "YouTube", published: "" };
-    openVideo(v, true);
+    if (data) stopAll();
+    openVideo({ id, title, channel: channel || "YouTube", published: published || "" }, true);
   }
   // The guide for a 最新 video (owner, 2026-12-07), made when asked by api/videoguide.js: Gemini watches the video,
   // so there is no transcript to check against; it says so, and it is kept apart from evidence cards.
@@ -1464,7 +1504,6 @@
     const seek = e.target.closest("[data-vl-seek]");
     if (seek) { const f = latestPlayer?.querySelector("iframe"); ytCommand(f, "seekTo", [+seek.dataset.vlSeek, true]); ytCommand(f, "playVideo"); }
   });
-  latestBox.addEventListener("click", e => { const b = e.target.closest("[data-vl]"); if (b) openLatest(+b.dataset.vl); });
   screen.addEventListener("click", e => {
     if (e.target.closest("[data-vl-close]")) {
       const back = latestPlayer?.dataset.from === "saved";
@@ -1472,7 +1511,6 @@
       if (back) document.querySelector('.nav-btn[data-nav="saved"]')?.click();
       return;
     }
-    if (e.target.closest("[data-vl-to-picks]")) { setTab("picks"); return; }
     const sv = e.target.closest("[data-vl-save]");
     if (sv && latestPlayer) {
       const v = latestPlayer._v;
@@ -1481,20 +1519,8 @@
       if (b) b.outerHTML = laterBtn(v.id);
     }
   });
-  function setTab(name, remember = true) {
-    const isLatest = name === "latest";
-    screen.classList.toggle("is-latest", isLatest);
-    $$("[data-vtab]").forEach(b => { const on = b.dataset.vtab === name; b.classList.toggle("is-on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-    feed.hidden = isLatest;
-    latestBox.hidden = !isLatest;
-    if (remember) try { localStorage.setItem(TAB_STORE, name); } catch {}
-    if (isLatest) { if (data) stopAll(); narrStop(); showLatest(); }
-    else { closeLatest(); if (data) { current = -1; requestAnimationFrame(settle); } }
-  }
-  $$("[data-vtab]").forEach(b => b.addEventListener("click", () => setTab(b.dataset.vtab)));
   // For 我的 · 稍后看 (saved.js) and articles.js: a saved video's state, and opening it.
   Object.assign(window.SignalVideos, { hasGuide: id => doneIds().has(id), guideBusy: id => busy.has(id), openSaved });
-  const startTab = () => { let t = null; try { t = localStorage.getItem(TAB_STORE); } catch {} if (t) return t; try { return CN_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "picks" : "latest"; } catch { return "picks"; } };
   const toast = $("#videos-toast");
   $$("[data-soon]").forEach(b => b.addEventListener("click", () => {
     toast.textContent = `「${b.dataset.soon}」还没开放`;
@@ -1516,7 +1542,7 @@
       try { seen = localStorage.getItem("signal.videoHint.v1") === "1"; localStorage.setItem("signal.videoHint.v1", "1"); } catch {}
       if (!seen) {
         const t = document.getElementById("videos-toast");
-        if (t) { t.textContent = "上下滑切换视频 · 上拉证据卡看详情"; t.classList.remove("hidden"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.add("hidden"), 3500); }
+        if (t) { t.textContent = "上下滑切换视频 · 上拉看完整整理"; t.classList.remove("hidden"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.add("hidden"), 3500); }
       }
       // Once too, for chapters (owner, 2026-12-05): the dots on the chapter card hint at it; this says it once.
       let seenCh = true;
@@ -1530,13 +1556,10 @@
     if (screen.classList.contains("is-active") && history.state?.signal !== "videos") history.pushState({ signal: "videos" }, "");
     if (!screen.classList.contains("is-active") && history.state?.signal === "videos") history.replaceState(null, "");
     document.documentElement.style.background = screen.classList.contains("is-active") ? "#0E0E12" : "";
-    if (screen.classList.contains("is-active") && !screen.dataset.tabSet) { screen.dataset.tabSet = "1"; setTab(startTab(), false); }
     if (!screen.classList.contains("is-active")) closeLatest();
     if (screen.classList.contains("is-active")) {
       if (!data) {
-        data = await load();
-        data.videos = (data.videos || []).filter(v => v.kind !== "article");  // articles are shown by articles.js
-        render();
+        await ensure();
         if (pendingId == null) return;
       }
       // Showing a snapping scroller again lets the browser re-snap it (it drifted one item); put it back exactly.
@@ -1545,6 +1568,7 @@
       pendingId = null;
       const back = wanted >= 0 ? wanted : Math.max(0, current);
       requestAnimationFrame(() => { feed.scrollTop = back * feed.clientHeight; current = -1; settle(); });
+      if (wanted < 0) refresh();
     } else {
       if (data) stopAll();
     }
