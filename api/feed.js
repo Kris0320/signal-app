@@ -27,9 +27,9 @@ export function parseFeed(xml, ch) {
   return [...String(xml).matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(m => {
     const e = m[1];
     const link = (e.match(/<link rel="alternate" href="([^"]+)"/) || [])[1] || "";
-    return { id: tag(e, "yt:videoId"), title: unxml(tag(e, "title")), published: tag(e, "published"), link };
+    return { id: tag(e, "yt:videoId"), title: unxml(tag(e, "title")), published: tag(e, "published"), link, desc: unxml(tag(e, "media:description")).slice(0, 500) };
   }).filter(v => v.id && !/\/shorts\//.test(v.link) && (ch.filter !== "ai" || AI.test(v.title)))
-    .map(({ id, title, published }) => ({ id, title, published, channel: ch.name, group: ch.group }));
+    .map(({ id, title, published, desc }) => ({ id, title, published, channel: ch.name, group: ch.group, desc }));   // desc: only for the daily pick (api/daily.js)
 }
 
 async function fetchOnce(ch) {
@@ -87,7 +87,7 @@ export async function latest(get = fetchFeed, { cached = false } = {}) {
 }
 
 export default async function handler(req, res) {
-  const videos = await latest();
+  const videos = (await latest()).map(({ desc, ...v }) => v);
   const channels = new Set(videos.map(v => v.channel)).size;
   res.statusCode = videos.length ? 200 : 502;
   res.setHeader("Content-Type", "application/json; charset=utf-8");

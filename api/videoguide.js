@@ -21,7 +21,7 @@ const overLimit = dailyLimit("videoguide", DAILY);
 // per instance, since names change: the first guesses, gemini-3-flash / 2.5 / 2.0, all answered 404 on 2026-12-07).
 // A model that is busy (429, 503) or not open to the key (404) passes to the next.
 let modelList = null;
-async function models() {
+export async function models() {
   if (process.env.GEMINI_MODEL) return [process.env.GEMINI_MODEL];
   if (modelList) return modelList;
   try {
@@ -54,9 +54,9 @@ const send = (res, status, body, cache = "no-store") => {
   res.setHeader("Cache-Control", cache);
   res.end(JSON.stringify(body));
 };
-const toSec = t => String(t || "").split(":").map(Number).reduce((s, n) => (Number.isFinite(n) ? s * 60 + n : NaN), 0);
-const firstJson = s => { const i = s.indexOf("{"), j = s.lastIndexOf("}"); try { return JSON.parse(s.slice(i, j + 1)); } catch { return null; } };
-const VERDICT = /值得一看|值得看|必看|精彩|低质量|优质|强烈推荐/;
+export const toSec = t => String(t || "").split(":").map(Number).reduce((s, n) => (Number.isFinite(n) ? s * 60 + n : NaN), 0);
+export const firstJson = s => { const i = s.indexOf("{"), j = s.lastIndexOf("}"); try { return JSON.parse(s.slice(i, j + 1)); } catch { return null; } };
+export const VERDICT = /值得一看|值得看|必看|精彩|低质量|优质|强烈推荐/;
 
 // The guide's sentences and points that are already complete in a partial JSON reply.
 function partial(acc) {
@@ -77,7 +77,7 @@ const cleanGuide = c => ({
 });
 
 // One model, streamed (server-sent events from Gemini); onText gets the reply so far. { text } or { status, error }.
-async function askStream(model, id, onText, light = true, timeoutMs = 280000) {
+export async function askStream(model, id, onText, light = true, timeoutMs = 280000, prompt = PROMPT) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), Math.max(1000, timeoutMs));
   try {
@@ -87,11 +87,11 @@ async function askStream(model, id, onText, light = true, timeoutMs = 280000) {
       headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
       body: JSON.stringify({
         // One frame every 10 s: the guide rests on what is said; fewer frames help hour-long talks finish in time.
-        contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${id}` }, ...(light ? { video_metadata: { fps: 0.1 } } : {}) }, { text: PROMPT }] }],
+        contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${id}` }, ...(light ? { video_metadata: { fps: 0.1 } } : {}) }, { text: prompt }] }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.2, mediaResolution: "MEDIA_RESOLUTION_LOW" },
       }),
     });
-    if (!r.ok && r.status === 400 && light) return askStream(model, id, onText, false, timeoutMs);   // frame rate refused: ask plainly
+    if (!r.ok && r.status === 400 && light) return askStream(model, id, onText, false, timeoutMs, prompt);   // frame rate refused: ask plainly
     if (!r.ok) { const j = await r.json().catch(() => ({})); return { status: r.status, error: j?.error?.message || `Gemini ${r.status}` }; }
     const dec = new TextDecoder();
     let buf = "", text = "", usage = null;
@@ -144,8 +144,12 @@ export default async function handler(req, res) {
         const kept = await redis(["GET", `vg2:${id}`]);
         if (kept) {
           const k = JSON.parse(kept);
-          return send(res, 200, k.fail ? { error: k.fail, kept: true } : { done: true, kept: true, ...k });
+          if (!k.fail) return send(res, 200, { done: true, kept: true, ...k });
         }
+        // A video from the daily stream (api/daily.js) that has left it: its full write-up, in this guide's shape.
+        const d = JSON.parse((await redis(["GET", `vd1:${id}`])) || "null");
+        if (d) return send(res, 200, { done: true, kept: true, id, model: d.model, summary: [d.lead], points: d.sections.map(s => ({ t: s.t, text: `${s.h}：${s.text}` })) });
+        if (kept) return send(res, 200, { error: JSON.parse(kept).fail, kept: true });
       } catch (e) { console.log("videoguide cache peek", String(e.message || e)); }
     }
     return send(res, 200, { miss: true });
