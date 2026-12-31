@@ -17,6 +17,7 @@
 // each passage (POST { text, sig }), the original rebuilt from its address; a daily limit per address. Env: GOOGLE_TTS_KEY (an API key restricted to the Text-to-Speech API);
 // optional GOOGLE_TTS_VOICE_ZH / GOOGLE_TTS_VOICE_EN to change voices.
 
+import { redis, REDIS_URL, REDIS_TOKEN } from "../lib/redis.js";
 import { topicSource, published, publishedVideo, videoGuidePassages, videoQuotePassages, access, readsAll, extract, excerpt, guidePassages, originalPassages, publicUrl, dailyLimit, voiceSigOk } from "../lib/article.js";
 
 const VOICES = {
@@ -101,6 +102,16 @@ async function synthesize(text, kind, voice = VOICES[kind]) {
   return Buffer.concat(audio);
 }
 
+// A video of the daily stream (api/daily.js): its write-up, in the shape of a published video's guide.
+async function dailyVideo(url) {
+  const id = (url.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/) || [])[1];
+  if (!id || !REDIS_URL || !REDIS_TOKEN) return null;
+  try {
+    const d = JSON.parse(await redis(["GET", `vd1:${id}`]));
+    return d && { summary: [{ text: d.lead }], segments: d.sections };
+  } catch { return null; }
+}
+
 const overLimit = dailyLimit("voice", 400);   // passages a visitor may have voiced per day: pasted articles and English originals
 
 export default async function handler(req, res) {
@@ -117,7 +128,7 @@ export default async function handler(req, res) {
   const url = q.get("url") || "", kind = q.get("kind"), k = Number(q.get("k"));
   // A topic card's source (data/topics.published.json, "drawer": true) is voiced like a published article's original;
   // its guide is the topic's, which this server does not voice.
-  const card = published(url) || (kind === "en" ? topicSource(url) : null), video = card ? null : publishedVideo(url);
+  const card = published(url) || (kind === "en" ? topicSource(url) : null), video = card ? null : publishedVideo(url) || (kind === "zh" ? await dailyVideo(url) : null);
   if (!VOICES[kind] || !Number.isInteger(k) || k < 0) return json(res, 404, { error: "no such passage" });
   let passages, text;
   if (video) {   // a published video: its Chinese guide, or (en) the short quotes its card shows
