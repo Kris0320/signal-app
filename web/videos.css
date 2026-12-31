@@ -412,3 +412,10 @@
 .vitem--end h2 { font-size: 20px; font-weight: 600; }
 .vitem--end p { margin-top: 10px; font-size: 14.5px; line-height: 1.7; color: var(--v-muted); }
 .screen--videos .vitem--end button { margin-top: 22px; padding: 11px 22px; border: 1px solid #4A4A56; border-radius: 22px; font-size: 15px; }
+/* Nothing in the column is squeezed; on a short phone the texts give up lines instead. */
+.vitem--ai .vstage > * { flex-shrink: 0; }
+@media (max-height: 740px) and (max-width: 1023px) {
+  .vitem--ai .vlede { -webkit-line-clamp: 3; }
+  .vitem--ai .vnow { margin-top: 10px; padding: 10px 14px; }
+  .vitem--ai .vnow__p { -webkit-line-clamp: 1; }
+}
