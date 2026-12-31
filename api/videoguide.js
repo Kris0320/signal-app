@@ -113,7 +113,7 @@ export async function askStream(model, id, onText, light = true, timeoutMs = 280
     }
     buf = (buf + dec.decode()).replace(/\r\n/g, "\n");
     if (buf.trim()) consume(buf);
-    return { text, usage };
+    return { text, usage, light };
   } catch (e) { return { status: 504, error: e.name === "AbortError" ? "Gemini 太久没有回应" : String(e.message || e) }; }
   finally { clearTimeout(timer); }
 }

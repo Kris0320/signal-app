@@ -21,6 +21,13 @@ const KEEP = 90 * 86400; // a saved video keeps its write-up this long
 const MAX = 6, MIN = 3, TRIES = 5;
 const RULES = 2;         // raise it when WRITE changes: the day is written again, old text stays up until then
 const HOUR = 36e5;
+// Gemini sometimes misjudges how long a video is and squeezes the later sections in, at wrong times. What it was
+// charged tells the real length: 25 tokens a second of sound and 6.6 of picture (one low-resolution frame every 10 s).
+const TOKENS_PER_SEC = 31.6;
+const realLength = g => Math.round((g?.tokens?.VIDEO || 0) / TOKENS_PER_SEC);
+// Written with a wrong length: written once more, this time with the length given (told).
+export const wrongLength = g => !g?.told && realLength(g) > 0 && Math.abs(realLength(g) - g.duration) > Math.max(30, realLength(g) * 0.08);
+const clock = s => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, "0")).join(":");
 const dayKey = d => `vday1:${d}`;
 const guideKey = id => `vd2:${id}`;
 const dates = (n, now = Date.now()) => Array.from({ length: n }, (_, i) => new Date(now - i * 864e5).toISOString().slice(0, 10));
@@ -102,13 +109,13 @@ async function pickDay(date, past) {
 }
 
 // Gemini's reply, checked: times in order and inside the video, verdict words out. null when it cannot be used.
-export function cleanWrite(c) {
+export function cleanWrite(c, length = 0) {
   const str = x => String(x ?? "").trim();
   let sections = (Array.isArray(c?.sections) ? c.sections : [])
     .map(s => ({ t: toSec(s.t), h: str(s.h), text: str(s.text) }))
     .filter(s => Number.isFinite(s.t) && s.h && s.text && !VERDICT.test(s.h + s.text))
     .sort((a, b) => a.t - b.t);
-  let duration = toSec(c?.duration);
+  let duration = length || toSec(c?.duration);
   if (!(duration > 0)) duration = (sections.at(-1)?.t || 0) + 60;
   sections = sections.filter((s, i) => s.t < duration && (!i || s.t > sections[i - 1].t)).slice(0, 14);
   const title = str(c?.title), lead = str(c?.lead);
@@ -119,19 +126,20 @@ export function cleanWrite(c) {
   return { title, lead, duration, start, sections, terms };
 }
 
-async function write(id, ms, from = 0) {
+async function write(id, ms, from = 0, length = 0) {
+  const prompt = length ? `${WRITE}\n这条视频的真实时长是 ${clock(length)}。时间点要对准视频里真正讲到的时刻，整理要一直写到结尾。` : WRITE;
   const deadline = Date.now() + ms;
   let why = "no model answered";
   const all = await models(), n = from % all.length;
   for (const model of [...all.slice(n), ...all.slice(0, n)]) {   // a model that hung last time is not first again
     const left = deadline - Date.now();
     if (left < 20000) break;
-    const got = await askStream(model, id, () => {}, true, Math.min(left, 150000), WRITE);
-    const tokens = Object.fromEntries((got.usage?.promptTokensDetails || []).map(d => [d.modality, d.tokenCount]));
+    const got = await askStream(model, id, () => {}, true, Math.min(left, 150000), prompt);
+    const tokens = Object.fromEntries((got.light && got.usage?.promptTokensDetails || []).map(d => [d.modality, d.tokenCount]));
     if (got.text) {
-      const out = cleanWrite(firstJson(got.text));
+      const out = cleanWrite(firstJson(got.text), length);
       console.log("daily write", id, model, out ? "ok" : "unusable", JSON.stringify(got.usage || {}));
-      if (out) return { id, model, rules: RULES, tokens, ...out };
+      if (out) return { id, model, rules: RULES, tokens, told: length > 0, ...out };
       why = "unusable reply";
       continue;
     }
@@ -155,15 +163,16 @@ async function step() {
   }
   const have = await redis(["MGET", ...day.items.map(x => guideKey(x.id))]);
   for (const x of day.items) if (x.rules !== RULES) { x.rules = RULES; x.tries = 0; }
-  const todo = day.items.filter((x, i) => parse(have[i])?.rules !== RULES && x.tries < TRIES).sort((a, b) => a.tries - b.tries);
+  const old = new Map(day.items.map((x, i) => [x.id, parse(have[i])]));
+  const todo = day.items.filter(x => (old.get(x.id)?.rules !== RULES || wrongLength(old.get(x.id))) && x.tries < TRIES).sort((a, b) => a.tries - b.tries);
   if (!todo.length) return { date: today, left: 0 };
   const x = todo[0];
   x.tries++;
   await save();   // counted before the work, so a call that is cut off still counts
-  const out = await write(x.id, 270000, x.tries - 1);
+  const out = await write(x.id, 270000, x.tries - 1, wrongLength(old.get(x.id)) ? realLength(old.get(x.id)) : 0);
   if (out.fail) { x.fail = out.fail; if (out.busy) x.tries--; await save(); }   // Gemini being busy does not use up a try
   else await redis(["SET", guideKey(x.id), JSON.stringify(out), "EX", KEEP]);
-  return { date: today, id: x.id, ok: !out.fail, why: out.fail, duration: out.duration, tokens: out.tokens, busy: !!out.busy, left: todo.length - (out.fail && x.tries < TRIES ? 0 : 1) };
+  return { date: today, id: x.id, ok: !out.fail, why: out.fail, duration: out.duration, tokens: out.tokens, busy: !!out.busy, left: todo.length - ((out.fail || wrongLength(out)) && x.tries < TRIES ? 0 : 1) };
 }
 
 async function stream() {
@@ -175,7 +184,7 @@ async function stream() {
   return days.map(d => ({
     date: d.date,
     videos: d.items.filter(x => by.get(x.id)).map(({ id, title, channel, published }) => {
-      const { model, rules, tokens, id: _, ...g } = by.get(id);
+      const { model, rules, tokens, told, id: _, ...g } = by.get(id);
       return { id, original: title, channel, published, ...g };
     }),
   })).filter(d => d.videos.length);
