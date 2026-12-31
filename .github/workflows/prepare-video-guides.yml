@@ -1,7 +1,7 @@
-# Prepare guides for new 最新 videos (owner, 2026-12-07): Gemini needs one to several minutes per video, so this asks
-# the live site for the guides of the newest videos ahead of time; a reader then gets them at once. A guide that is
-# already kept comes back in a second and costs nothing; at most 4 new ones are made per run. Nothing is committed.
-name: Prepare video guides
+# The daily video stream (owner, 2026-12-31): asks the live site to pick the day's videos and write them up, one piece
+# of work per call (api/daily.js). Gemini needs one to several minutes per video. Once the day is done a call costs
+# nothing; a video Gemini was too busy for is tried again the next hour. Nothing is committed.
+name: Daily video stream
 
 on:
   schedule:
@@ -18,22 +18,16 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
-      - name: Ask for the newest guides
+      - name: Pick and write up today's videos
         run: |
           set -u
-          site="https://signal.wuqihang.com"
-          ids=$(curl -sf -m 30 "$site/api/feed" | python3 -c 'import json,sys; print(" ".join(v["id"] for v in json.load(sys.stdin)["videos"][:15]))') || { echo "feed unavailable"; exit 0; }
-          made=0
-          tried=0
-          for id in $ids; do
-            [ "$made" -ge 4 ] || [ "$tried" -ge 8 ] && break
-            last=$(curl -s -N -m 295 "$site/api/videoguide?id=$id" | tail -n 1)
-            case "$last" in
-              *'"kept":true'*) echo "$id kept" ;;
-              *'"done":true'*) echo "$id made"; made=$((made + 1)); tried=$((tried + 1)) ;;
-              *) echo "$id not made: ${last:0:120}"; tried=$((tried + 1)) ;;
+          for n in $(seq 1 9); do
+            out=$(curl -s -m 300 "https://signal.wuqihang.com/api/daily?step=1" | tr -s ' ')
+            echo "$out"
+            case "$out" in
+              *'"left":0'*) break ;;
+              *'"busy":true'*|*'"error"'*|'') sleep 60 ;;
             esac
           done
-          echo "new guides this run: $made (tried: $tried)"
