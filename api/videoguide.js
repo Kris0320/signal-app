@@ -88,7 +88,7 @@ export async function askStream(model, id, onText, light = true, timeoutMs = 280
       body: JSON.stringify({
         // One frame every 10 s: the guide rests on what is said; fewer frames help hour-long talks finish in time.
         contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${id}` }, ...(light ? { video_metadata: { fps: 0.1 } } : {}) }, { text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.2, mediaResolution: "MEDIA_RESOLUTION_LOW" },
+        generationConfig: { responseMimeType: "application/json", temperature: 0.2, mediaResolution: "MEDIA_RESOLUTION_LOW", ...(light && prompt !== PROMPT ? { thinkingConfig: { thinkingLevel: "low" } } : {}) },
       }),
     });
     if (!r.ok && r.status === 400 && light) return askStream(model, id, onText, false, timeoutMs, prompt);   // frame rate refused: ask plainly

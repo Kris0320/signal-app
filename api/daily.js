@@ -15,9 +15,10 @@ import { latest } from "./feed.js";
 import { models, askStream, toSec, firstJson, VERDICT } from "./videoguide.js";
 import { redis, REDIS_URL, REDIS_TOKEN } from "../lib/redis.js";
 
-const SHOW_DAYS = 14;    // how many days the stream goes back
+const PAST_DAYS = 14;    // a video picked in these days is not picked again
+const SHOW_DAYS = 7;     // how many days the stream goes back
 const KEEP = 90 * 86400; // a saved video keeps its write-up this long
-const MAX = 6, MIN = 3, TRIES = 3;
+const MAX = 6, MIN = 3, TRIES = 5;
 const HOUR = 36e5;
 const dayKey = d => `vday1:${d}`;
 const guideKey = id => `vd1:${id}`;
@@ -110,13 +111,14 @@ export function cleanWrite(c) {
   return { title, lead, duration, start, sections, terms };
 }
 
-async function write(id, ms) {
+async function write(id, ms, from = 0) {
   const deadline = Date.now() + ms;
   let why = "no model answered";
-  for (const model of await models()) {
+  const all = await models(), n = from % all.length;
+  for (const model of [...all.slice(n), ...all.slice(0, n)]) {   // a model that hung last time is not first again
     const left = deadline - Date.now();
     if (left < 20000) break;
-    const got = await askStream(model, id, () => {}, true, left, WRITE);
+    const got = await askStream(model, id, () => {}, true, Math.min(left, 150000), WRITE);
     if (got.text) {
       const out = cleanWrite(firstJson(got.text));
       console.log("daily write", id, model, out ? "ok" : "unusable", JSON.stringify(got.usage || {}));
@@ -124,15 +126,15 @@ async function write(id, ms) {
       why = "unusable reply";
       continue;
     }
-    why = `${got.status || ""} ${got.error || "empty"}`.trim();
+    why = `${got.status || ""} ${model}: ${got.error || "empty"}`.trim();
     console.log("daily write", id, model, why);
-    if (got.status && ![404, 429, 503].includes(got.status)) break;
+    if (got.status && ![404, 429, 503, 504].includes(got.status)) break;
   }
-  return { fail: why };
+  return { fail: why, busy: /^(429|503)/.test(why) };
 }
 
 async function step() {
-  const ds = dates(SHOW_DAYS), today = ds[0];
+  const ds = dates(PAST_DAYS), today = ds[0];
   const days = (await redis(["MGET", ...ds.map(dayKey)])).map(parse);
   let day = days[0];
   const save = () => redis(["SET", dayKey(today), JSON.stringify(day), "EX", 30 * 86400]);
@@ -147,10 +149,10 @@ async function step() {
   const x = todo[0];
   x.tries++;
   await save();   // counted before the work, so a call that is cut off still counts
-  const out = await write(x.id, 235000);
-  if (out.fail) { x.fail = out.fail; await save(); }
+  const out = await write(x.id, 270000, x.tries - 1);
+  if (out.fail) { x.fail = out.fail; if (out.busy) x.tries--; await save(); }   // Gemini being busy does not use up a try
   else await redis(["SET", guideKey(x.id), JSON.stringify(out), "EX", KEEP]);
-  return { date: today, id: x.id, ok: !out.fail, why: out.fail, left: todo.length - (out.fail && x.tries < TRIES ? 0 : 1) };
+  return { date: today, id: x.id, ok: !out.fail, why: out.fail, busy: !!out.busy, left: todo.length - (out.fail && x.tries < TRIES ? 0 : 1) };
 }
 
 async function stream() {
