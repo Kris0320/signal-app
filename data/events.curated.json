@@ -1,24 +1,4 @@
 {
   "note": "Hand-curated AI events for cities without an automatic source. Collected 2026-12-02 from public listings (活动行 for Chinese cities, Luma for New York and the Bay Area). Times are local wall-clock times. timeKnown=false means the listing gave only the date; price=null means the listing did not show it. Check the event page before relying on any detail. image is the event page's own share image (og:image), linked, never stored.",
-  "events": [
-    {
-      "id": "hdx:3882063218400",
-      "city": "Shenzhen",
-      "source": "HDX",
-      "url": "https://www.huodongxing.com/event/3882063218400",
-      "title": "AIZQ2026 第二届粤港澳大湾区 AI 硬件千人嘉年华",
-      "desc": "活动行上的 AI 活动。主办方在活动行上的名称：AIZQ知穹传媒/AI硬件圈。",
-      "date": "2026-12-29T00:00:00",
-      "timeKnown": false,
-      "durationMin": null,
-      "venue": "南山 夫子国际会议中心（海岸城店）鹏润达广场11楼",
-      "area": "深圳",
-      "price": null,
-      "tags": [
-        "AI 硬件"
-      ],
-      "format": "In person",
-      "image": "https://wimg.huodongxing.com/logo/202610/3882063218400/986125443346398_v2.jpg@!wmlogo"
-    }
-  ]
+  "events": []
 }

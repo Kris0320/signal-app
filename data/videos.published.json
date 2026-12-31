@@ -1731,6 +1731,295 @@
       "notes": []
     },
     {
+      "n": "D20261231-1",
+      "issue": "2026-12-31",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/",
+      "cover": "https://latent.space/og/card/post/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/d7e4805f773c22889bc84e45c89c68431a5faf77930325ad07f385e47409f1f2.png",
+      "title": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure",
+      "publisher": "Latent Space",
+      "platform": "Latent Space 网站",
+      "length": "约 3500 词",
+      "published": "2026-12-30",
+      "summary": [
+        {
+          "text": "文章整理了对 Commure 联合创始人兼 CTO Dhruv Parthasarathy 的访谈，讲 AI 智能体如何处理医生向保险公司收费的流程。",
+          "a": [
+            "Commure’s AI agents now write and send 70% of insurance appeals"
+          ],
+          "t": []
+        },
+        {
+          "text": "文中写到，保险公司首次拒付的索赔占 15 到 20%，Commure 的智能体承担了大部分申诉和查询门户的工作，而保险公司一方也有智能体接电话。",
+          "a": [
+            "insurers reject 15 to 20% of claims on the first try"
+          ],
+          "t": []
+        },
+        {
+          "text": "访谈还谈到独立诊所减少、AI 记录工具的创业空间、General Catalyst 收购医院系统，以及 AI 对工程团队的影响。",
+          "a": [
+            "why he wouldn’t start an AI scribe company today"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（对 Commure 联合创始人兼 CTO 的访谈整理，谈 AI 智能体在医疗计费中的使用）",
+      "domains": [
+        "商业与行业"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "概述访谈主题：Commure 的智能体写出并发送 70% 的保险申诉，部分保险公司在合同里禁止使用机器人。{a:some insurers explicitly ban bots in their contracts}"
+        },
+        {
+          "h": "From a home blood test to billing",
+          "text": "Athelas 先做了可在家检测血细胞的设备，随后因为医生难以收到款项，做了计费系统，最后又做了电子病历系统。{a:Athelas built a billing system for its own device}"
+        },
+        {
+          "h": "Why it’s so hard for doctors to get paid",
+          "text": "医生看诊后，保险公司那一份可能要打几个月电话才能拿到，还可能少付，需要诊所自己发现差额。{a:Getting the insurer’s share can take months of phone calls}"
+        },
+        {
+          "h": "Why independent practices are disappearing",
+          "text": "独立诊所的医生占比从 2012 年约 60% 降到 2024 年的 42%，文中给出了管理负担和医院并购两方面的原因。{a:By 2024, that figure was down to 42%}"
+        },
+        {
+          "h": "How to bring down the cost of US healthcare",
+          "text": "Dhruv 认为多出来的开支主要去了行政和楼宇，希望开诊所能像创办科技公司一样简便。{a:Most of the increase has gone toward things like administration and buildings}"
+        },
+        {
+          "h": "One platform, from the first call to the final payment",
+          "text": "Commure 想把接电话、核对保险、事先授权、就诊前摘要和诊中记录放进一个平台。{a:one of Commure’s AI voice agents can pick up}"
+        },
+        {
+          "h": "No room left for AI scribe startups",
+          "text": "Dhruv 认为做 AI 记录工具的窗口已经关闭，因为电子病历厂商自己提供了这类功能。{a:The companies that make EHRs now offer their own scribes}"
+        },
+        {
+          "h": "How insurers underpay doctors",
+          "text": "首次通过率通常在 80% 到 90%，Dhruv 把医生与保险公司在拒付上的成本差距称为“不对称战争”。{a:asymmetric warfare}"
+        },
+        {
+          "h": "Agent vs. agent",
+          "text": "Commure 的智能体写出并发送约 70% 的申诉，保险公司也用智能体接电话，Dhruv 认为双方势均力敌。{a:they write and send about 70% of appeals}"
+        },
+        {
+          "h": "Lessons from merging two companies",
+          "text": "两家公司规模相近但文化不同，Dhruv 的建议是尽早做重大决定，并坦诚说明人事调整。{a:make the big calls early}"
+        },
+        {
+          "h": "Why General Catalyst bought a hospital system",
+          "text": "General Catalyst 收购了俄亥俄州的 Summa Health，Summa 的 AI 记录全部用 Commure，Dhruv 不同意把它叫做实验室。{a:Dhruv pushes back on calling Summa a lab}"
+        },
+        {
+          "h": "What hospitals will buy next, and why Epic is the real fight",
+          "text": "Dhruv 预计医院接下来会买 AI 呼叫中心、转诊和计费软件，随后会轮到电子病历本身，并与 Epic 竞争。{a:Dhruv thinks the EHR itself is next}"
+        },
+        {
+          "h": "How AI changed Commure’s engineering team",
+          "text": "AI 让原型一天就能做出来，团队因此在动手前花更多时间想产品和技术设计；Dhruv 认为前线部署工程师这个角色会一直存在。{a:The team can usually put together a prototype in a day}"
+        }
+      ],
+      "tools": [
+        "Commure",
+        "Epic",
+        "Stripe",
+        "Rippling"
+      ],
+      "terms": [
+        {
+          "term": "智能体",
+          "explain": "能自己分步骤完成任务、调用工具的 AI 程序，比如自动登录网站查询并写出申诉。"
+        },
+        {
+          "term": "电子病历",
+          "explain": "医院和诊所用来保存患者病历和记录的软件系统，英文缩写 EHR。"
+        },
+        {
+          "term": "事先授权",
+          "explain": "做某项治疗前先取得保险公司同意的流程，英文是 prior authorization。"
+        },
+        {
+          "term": "前线部署工程师",
+          "explain": "直接驻在客户那里、根据客户情况调整产品的工程师。"
+        }
+      ],
+      "content": [
+        "文章写到，Athelas 在 2023 年 10 月与 Commure 合并。{a:Athelas merged with Commure in October 2023}（§开头）",
+        "文章写到，保险公司可以书面同意付 20 美元，实际只付 15 美元，由医生自己发现少付的 5 美元。{a:pay $15, and leave it up to the doctor to notice the missing $5}（§开头）",
+        "文章写到，独立诊所的医生占比在 2012 年约为 60%，到 2024 年降到 42%。{a:In 2012, about 60% of doctors worked in independent practices}（§Why independent practices are disappearing）",
+        "文章写到，私营保险公司付费通常按医保（Medicare）价格的 1.1 倍或 1.3 倍计算。{a:They might pay 1.1 or 1.3 times the Medicare rate}（§Why independent practices are disappearing）",
+        "文章写到，保险公司对高复杂度就诊的支付约为中等复杂度的 1.5 倍。{a:about 1.5 times as much for a high-complexity visit}（§No room left for AI scribe startups）",
+        "文章写到，Dhruv 说良好诊所的首次通过率通常在 80% 到 90%。{a:usually between 80% and 90%}（§How insurers underpay doctors）",
+        "文章写到，Commure 的智能体写出并发送约 70% 的申诉，并完成约 90% 的登录保险公司门户查询索赔的工作。{a:roughly 90% of the work involved in logging into insurers’ portals}（§Agent vs. agent）",
+        "文章写到，部分保险公司明文禁止机器人，发现诊所用机器人打电话可以取消合同。{a:they can cancel the contract}（§Agent vs. agent）",
+        "文章写到，在大型医疗系统里，最大的变化出现在招聘上：不增加计费人员也能接待更多患者。{a:they can see more patients with the billing team they already have}（§Agent vs. agent）",
+        "文章写到，Summa Health 的 AI 记录全部使用 Commure。{a:Summa now uses Commure for all its AI scribing}（§Why General Catalyst bought a hospital system）",
+        "文章写到，Dhruv 希望在未来几年把另一半非 Epic 市场的一大块转到 Commure 的电子病历上。{a:about half the market still runs on something else}（§What hospitals will buy next, and why Epic is the real fight）"
+      ],
+      "quotes": [
+        "「They write and send about 70% of appeals and do roughly 90% of the work involved in logging into insurers’ portals to check on claims.」（中文：它们写出并发送约 70% 的申诉，并完成约 90% 的登录保险公司门户查询索赔的工作。）{a:write and send about 70% of appeals}",
+        "「Dhruv suspects some insurers deliberately deny more claims than they should.」（中文：Dhruv 怀疑有些保险公司故意拒付了超出应有数量的索赔。）{a:deliberately deny more claims than they should}"
+      ],
+      "promotion": [],
+      "provenance": {
+        "value": "没给出处",
+        "detail": [
+          "数字和判断来自受访者 Dhruv 的口述，文末列出的链接只对应公司合并公告、融资公告和收购公告，没有对应上述比例的来源。"
+        ]
+      },
+      "audience": [
+        "想了解 AI 智能体在美国医疗计费里实际做什么的读者；需要对保险、电子病历有一点好奇，不需要技术背景。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
+      "n": "D20261231-2",
+      "issue": "2026-12-31",
+      "kind": "article",
+      "format": "blog",
+      "url": "https://www.interconnects.ai/p/2026-interconnects-year-in-review",
+      "cover": "https://substackcdn.com/image/fetch/$s_!DWEd!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F43917ec8-bed5-4c69-9e1c-d2c9f80963fc_1024x768.jpeg",
+      "title": "2026 Interconnects year in review",
+      "publisher": "Interconnects (Nathan Lambert)",
+      "platform": "Substack",
+      "length": "约 2000 词",
+      "published": "2026-12-29",
+      "summary": [
+        {
+          "text": "作者回顾自己 2026 年的变化：离开 Ai2，十月推出 Trillium Labs，全年写了 73 篇文章。",
+          "a": [
+            "I wrote 73 posts this year"
+          ],
+          "t": []
+        },
+        {
+          "text": "文章按浏览量列出了全年前十篇文章，主题包括中国 AI 实验室、开放模型和智能体。",
+          "a": [
+            "The top 10 posts as of Tuesday, Dec. 29th 2026 are:"
+          ],
+          "t": []
+        },
+        {
+          "text": "后半部分把全年文章分成模型发布、访谈、开放模型、政策、RSI 和智能体等类别，并标出作者自己最喜欢的。",
+          "a": [
+            "I’ve marked my favorite posts with ★"
+          ],
+          "t": []
+        }
+      ],
+      "type": "观点评论（作者对自己 2026 年写作的回顾，附全年文章分类目录）",
+      "domains": [
+        "模型研究",
+        "政策与安全"
+      ],
+      "sections": [
+        {
+          "h": "开头",
+          "text": "作者说这一年是转型年，从离开 Ai2 到启动 Trillium 花了近 7 个月，文章数据平平但影响力在增长。{a:almost 7 months}"
+        },
+        {
+          "h": "写作与观点的变化",
+          "text": "作者说自己对中国实验室的怀疑减少了，并且希望新增生物、机器人等关注领域，2027 年会多花时间与政策制定者交流。{a:doubting the Chinese labs less}"
+        },
+        {
+          "h": "全年文章构成",
+          "text": "73 篇里 9 篇讲模型发布，10 篇是开放模型汇总，9 篇是播客或演讲，其余 45 篇是一般分析。{a:the remaining 45 were general analysis}"
+        },
+        {
+          "h": "Top Posts (by pageviews)",
+          "text": "前十篇依次从“Notes from inside China’s AI labs”的 87.8K 浏览量往下排，并附作者一句说明。{a:Notes from inside China’s AI labs — 87.8K}"
+        },
+        {
+          "h": "Model Releases & Reviews",
+          "text": "按日期列出全年 9 篇模型发布和评论文章，从 Opus 4.6 到 Meta 的相关文章。{a:Opus 4.6, Codex 5.3, and the post-benchmark era}"
+        },
+        {
+          "h": "Interviews, Podcasts & Talks",
+          "text": "按日期列出访谈、播客和三场演讲，并附幻灯片与 YouTube 链接。{a:My recent talks on the state of post-training & open models}"
+        },
+        {
+          "h": "The Rest: Analysis",
+          "text": "按开放模型、政策与安全、RSI 与评测、使用智能体、个人与项目几类，列出其余分析文章。{a:Banning Open Source AI Would Be A Mistake}"
+        },
+        {
+          "h": "Artifacts Logs: Open Model Roundups",
+          "text": "与 Florian Brand 合写的月度开放模型汇总，供付费订阅者阅读，全年共十期。{a:Monthly roundups with Florian Brand, for paid subscribers.}"
+        }
+      ],
+      "tools": [
+        "Substack",
+        "Claude Code",
+        "Codex",
+        "Kimi K3",
+        "GLM-5.2",
+        "Gemma 4"
+      ],
+      "terms": [
+        {
+          "term": "开放模型",
+          "explain": "公开了模型权重、他人可以下载和使用的 AI 模型。"
+        },
+        {
+          "term": "后训练",
+          "explain": "在基础模型训练完之后，再用额外数据和方法调整其行为的阶段。"
+        },
+        {
+          "term": "RSI",
+          "explain": "递归自我改进，指 AI 参与改进自己的设想，英文缩写 RSI。"
+        },
+        {
+          "term": "开放权重",
+          "explain": "只公开模型参数，不一定公开训练数据和代码。"
+        }
+      ],
+      "content": [
+        "作者写道，他今年写了 73 篇文章，去年是 80 篇。{a:73 posts this year (down from 80 last year)}（§开头）",
+        "作者写道，Interconnects 今年有 380 万次页面浏览，只比去年多 30 万。{a:3.8 million page views}（§开头）",
+        "作者写道，Substack 的工具变更压低了邮件打开率的统计，所以浏览量被低估。{a:The views metric is deflated due to a tooling change on Substack’s side}（§开头）",
+        "作者写道，他今年观点变化的两个例子是更少怀疑中国实验室，以及解释为什么 RSI 会大幅降低模型的规模和价格。{a:explaining why RSI is going to be so impactful on reducing model size/price}（§写作与观点的变化）",
+        "作者写道，他的后训练课程现在有几十万次观看。{a:my post-training course now has a few hundred thousand views}（§全年文章构成）",
+        "文章列出的浏览量最高文章是“Notes from inside China’s AI labs”，87.8K；第二是“Opus 4.6, Codex 5.3, and the post-benchmark era”，82.8K。{a:Opus 4.6, Codex 5.3, and the post-benchmark era — 82.8K}（§Top Posts (by pageviews)）",
+        "作者在 2027 年的计划里写到：正在写关于 AI 权力控制和谁将领跑开放模型的预测文章。{a:control of AI power (in the political sense, not electric)}（§开头）",
+        "作者写道，他打算在 2027 年做更多线下的事，如周边和活动。{a:merch, events, etc.}（§开头）"
+      ],
+      "quotes": [
+        "「Not all readers are equally important, if your goal is to meaningfully shift the trajectory of AI.」（中文：如果你的目标是切实改变 AI 的走向，并非所有读者都同样重要。）{a:Not all readers are equally important}",
+        "「It feels like the number of independent voices in AI continues to go down with each passing year.」（中文：感觉 AI 领域独立的声音每年都在减少。）{a:the number of independent voices in AI continues to go down}"
+      ],
+      "promotion": [
+        {
+          "text": "文章说 2026 年版年度回顾文集现在可以购买。{a:you can now purchase the Interconnects year in review as an anthology}",
+          "kind": "promo"
+        },
+        {
+          "text": "文章提到作者的后训练教科书对付费订阅者有 40% 折扣。{a:my post-training textbook (40% off for paid subs here)}",
+          "kind": "promo"
+        },
+        {
+          "text": "文章希望有更多评论者、付费订阅者和 Discord 成员，并列出带 $ 标记的付费文章；这些在不付费时能否阅读，文章没有说明。{a:It would be great to have more commenters, paid subscribers, Discord members}",
+          "kind": "promo"
+        }
+      ],
+      "provenance": {
+        "value": "不适用",
+        "detail": [
+          "内容是作者回顾自己的写作和数据，没有引用外部来源的论断。"
+        ]
+      },
+      "audience": [
+        "想按主题回看 2026 年开放模型、政策与智能体相关文章的读者；需要对开放权重模型有基本了解。"
+      ],
+      "notes": [
+        "注意：原话后面括号里的中文是 AI 翻译。"
+      ]
+    },
+    {
       "n": "D20261230-1",
       "issue": "2026-12-30",
       "kind": "article",
