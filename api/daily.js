@@ -53,7 +53,7 @@ const WRITE = `你为 Signal 写一条英文视频的中文整理。读者没时
 字段：
 - title：一句中文标题，不超过 28 个字，直接说发生了什么；访谈就说它回答的那个最重要的问题或结论。没听过这些公司的人也要看得懂；不能比视频里说的更夸张；是测试、假设或预测就写出来。
 - lead：2 到 3 句，先说最重要的那件事，再说还讲了什么。
-- duration：整条视频的时长。
+- duration：整条视频的时长，以最后一句话的时间为准，不要估计。长视频常有好几个小时，先确认结尾在哪里再写。
 - sections：按时间顺序。视频短于 10 分钟写 3 到 5 节，10 到 45 分钟写 5 到 7 节，更长写 8 到 12 节，要覆盖到视频结尾。每节：t 是这部分真正开始的时间；h 是小标题，不超过 16 个字，说出内容而不是话题名；text 是 2 到 4 句。
 - start：讲标题那件事的那一节的 t，读者从那里开始看；不懂技术的人也要能从那里听懂。
 - terms：0 到 4 个整理里用到、读者可能不懂的词，term 照整理里的写法，explain 用一句平常话解释。
@@ -127,10 +127,11 @@ async function write(id, ms, from = 0) {
     const left = deadline - Date.now();
     if (left < 20000) break;
     const got = await askStream(model, id, () => {}, true, Math.min(left, 150000), WRITE);
+    const tokens = Object.fromEntries((got.usage?.promptTokensDetails || []).map(d => [d.modality, d.tokenCount]));
     if (got.text) {
       const out = cleanWrite(firstJson(got.text));
       console.log("daily write", id, model, out ? "ok" : "unusable", JSON.stringify(got.usage || {}));
-      if (out) return { id, model, rules: RULES, ...out };
+      if (out) return { id, model, rules: RULES, tokens, ...out };
       why = "unusable reply";
       continue;
     }
@@ -162,7 +163,7 @@ async function step() {
   const out = await write(x.id, 270000, x.tries - 1);
   if (out.fail) { x.fail = out.fail; if (out.busy) x.tries--; await save(); }   // Gemini being busy does not use up a try
   else await redis(["SET", guideKey(x.id), JSON.stringify(out), "EX", KEEP]);
-  return { date: today, id: x.id, ok: !out.fail, why: out.fail, busy: !!out.busy, left: todo.length - (out.fail && x.tries < TRIES ? 0 : 1) };
+  return { date: today, id: x.id, ok: !out.fail, why: out.fail, duration: out.duration, tokens: out.tokens, busy: !!out.busy, left: todo.length - (out.fail && x.tries < TRIES ? 0 : 1) };
 }
 
 async function stream() {
@@ -174,7 +175,7 @@ async function stream() {
   return days.map(d => ({
     date: d.date,
     videos: d.items.filter(x => by.get(x.id)).map(({ id, title, channel, published }) => {
-      const { model, rules, id: _, ...g } = by.get(id);
+      const { model, rules, tokens, id: _, ...g } = by.get(id);
       return { id, original: title, channel, published, ...g };
     }),
   })).filter(d => d.videos.length);
