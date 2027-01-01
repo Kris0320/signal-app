@@ -21,7 +21,7 @@ const KEEP = 90 * 86400; // a saved video keeps its write-up this long
 const MAX = 6, MIN = 3, TRIES = 5;
 const RULES = 2;         // raise it when WRITE changes: the day is written again, old text stays up until then
 // One write-up with a wrong fact: give it a number above RULES and only that one is written again (today's or yesterday's).
-const AGAIN = { mWW3bJCUHug: 3 };   // "this fall" was written as 2023: the model had not been told the publish date
+const AGAIN = { mWW3bJCUHug: 4 };   // 3: "this fall" was written as 2023; 4: the new version only covered the last 20 minutes
 const rulesOf = id => Math.max(RULES, AGAIN[id] || 0);
 const HOUR = 36e5;
 // Gemini sometimes misjudges how long a video is and squeezes the later sections in, at wrong times. What it was
@@ -127,6 +127,9 @@ async function pickDay(date, past) {
   return { date, made: new Date().toISOString(), items, drop: (got.drop || []).slice(0, 25) };
 }
 
+// The longest stretch without a section, as a share of the video. Good write-ups of long videos are at 0.19 to 0.23.
+const gap = (sections, duration) => [...sections.map(s => s.t), duration].reduce(([max, last], t) => [Math.max(max, t - last), t], [0, 0])[0] / duration;
+
 // Gemini's reply, checked: times in order and inside the video, verdict words out. null when it cannot be used.
 export function cleanWrite(c, length = 0) {
   const str = x => String(x ?? "").trim();
@@ -139,6 +142,7 @@ export function cleanWrite(c, length = 0) {
   sections = sections.filter((s, i) => s.t < duration && (!i || s.t > sections[i - 1].t)).slice(0, 14);
   const title = str(c?.title), lead = str(c?.lead);
   if (!title || !lead || sections.length < 2 || VERDICT.test(title + lead)) return null;
+  if (duration >= 600 && (sections.length < 4 || gap(sections, duration) > 0.4)) return null;   // a long stretch left out, or wrong times
   const want = toSec(c.start);
   const start = sections.reduce((best, s) => (Math.abs(s.t - want) < Math.abs(best - want) ? s.t : best), sections[0].t);
   const terms = (Array.isArray(c.terms) ? c.terms : []).map(t => ({ term: str(t?.term), explain: str(t?.explain) })).filter(t => t.term && t.explain).slice(0, 4);
@@ -162,6 +166,7 @@ async function write(id, ms, from = 0, length = 0, published = "") {
       console.log("daily write", id, model, out ? "ok" : "unusable", JSON.stringify(got.usage || {}));
       if (out) return { id, model, rules: rulesOf(id), tokens, told: length > 0, ...out };
       why = "unusable reply";
+      console.log("daily write", id, "times", (firstJson(got.text)?.sections || []).map(s => s?.t).join(" ").slice(0, 300));
       continue;
     }
     why = `${got.status || ""} ${model}: ${got.error || "empty"}`.trim();
