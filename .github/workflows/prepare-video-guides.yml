@@ -25,7 +25,7 @@ jobs:
       - name: Pick and write up today's videos
         run: |
           set -u
-          for n in $(seq 1 9); do
+          for n in $(seq 1 20); do
             out=$(curl -s -m 300 "https://signal.wuqihang.com/api/daily?step=1" | tr -s ' ')
             echo "$out"
             case "$out" in
