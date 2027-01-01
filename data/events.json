@@ -305,6 +305,320 @@
     "image": "data/images/6e65d106c0329965.jpg"
   },
   {
+    "id": "kcl:morning-prayer-online-copy",
+    "sourceEventId": "1be1c46f-1b6b-4634-ab30-6b12cfe33b18",
+    "title": "Morning Prayer - Online",
+    "desc": "A short, simple online prayer service at the start of the week.",
+    "source": "KCL",
+    "date": "2027-02-01T09:30:00",
+    "durationMin": 30,
+    "venue": "Online",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "Student",
+      "International",
+      "University"
+    ],
+    "format": "Online",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/morning-prayer-online-copy",
+    "image": "data/images/51d0f1d6416d1658.jpg"
+  },
+  {
+    "id": "kcl:virtual-campus-tour-strand-bush-house-8-december-2026",
+    "sourceEventId": "fed25ced-59ec-46e9-9d7e-897a1d54857f",
+    "title": "Virtual Campus Tour: Strand & Bush House",
+    "desc": "Take a virtual tour of our Strand & Bush House campus",
+    "source": "KCL",
+    "date": "2027-02-01T11:00:00",
+    "durationMin": 60,
+    "venue": "Online",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "Prospective students",
+      "Student",
+      "University"
+    ],
+    "format": "Online",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/virtual-campus-tour-strand-bush-house-8-december-2026",
+    "image": "data/images/b66b2cdaebc7dbe2.jpg"
+  },
+  {
+    "id": "kcl:morning-prayer-in-the-christian-tradition-at-waterloo-copy",
+    "sourceEventId": "fb0b4ef7-76eb-4293-b7ce-c119167871d2",
+    "title": "Morning Prayer in the Christian Tradition at Waterloo",
+    "desc": "Simple morning prayer to start your day.",
+    "source": "KCL",
+    "date": "2027-02-02T09:30:00",
+    "durationMin": 20,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Student",
+      "International",
+      "University"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/morning-prayer-in-the-christian-tradition-at-waterloo-copy",
+    "image": "data/images/51d0f1d6416d1658.jpg"
+  },
+  {
+    "id": "kcl:international-lunch-at-waterloo-copy-1",
+    "sourceEventId": "1097bc2f-c6f5-409a-b626-80d0eb4c46ad",
+    "title": "International Lunch at Waterloo",
+    "desc": "Meet other members of the King's community and enjoy a (free!) lunch.",
+    "source": "KCL",
+    "date": "2027-02-02T12:00:00",
+    "durationMin": 90,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Student",
+      "International",
+      "University"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/international-lunch-at-waterloo-copy-1",
+    "image": "data/images/3893d758d72ca4c5.jpg"
+  },
+  {
+    "id": "kcl:kcato-winter-shorts-4-from-research-to-innovation-a-cogstack-case-study",
+    "sourceEventId": "61ade80f-b37e-4132-8c18-bcf8d1137b75",
+    "title": "KCATO Winter Shorts #4: From Research to Innovation - A CogStack Case Study",
+    "desc": "Join our snappy, introductory session to CogStack, a healthcare AI company that turns this free text into usable data.",
+    "source": "KCL",
+    "date": "2027-02-02T13:00:00",
+    "durationMin": 60,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Technology & Science",
+      "Health"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/kcato-winter-shorts-4-from-research-to-innovation-a-cogstack-case-study",
+    "image": "data/images/7e672535bfd19358.jpg"
+  },
+  {
+    "id": "kcl:deans-office-book-club-at-waterloo-copy",
+    "sourceEventId": "d9a6e6d9-9eb7-4328-9d48-098cdbde4adf",
+    "title": "Dean's Office Book Club at Waterloo",
+    "desc": "Read & discuss 'When We Were Orphans' by Kazuo Ishiguro.",
+    "source": "KCL",
+    "date": "2027-02-02T13:00:00",
+    "durationMin": 60,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Student",
+      "International",
+      "University"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/deans-office-book-club-at-waterloo-copy",
+    "image": "data/images/691d4e8b1b6a521c.jpg"
+  },
+  {
+    "id": "kcl:choral-evensong-at-the-strand-copy",
+    "sourceEventId": "21a6c68f-2d7e-4f60-9cd9-4f27023db859",
+    "title": "Choral Evensong at the Strand",
+    "desc": "A service of words and music on Tuesdays in term time with the Choir of King's College London.",
+    "source": "KCL",
+    "date": "2027-02-02T17:30:00",
+    "durationMin": 60,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Arts & Culture",
+      "International",
+      "Society"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/choral-evensong-at-the-strand-copy",
+    "image": "data/images/2ff97217fde63bb1.jpg"
+  },
+  {
+    "id": "kcl:praying-the-holy-rosary-at-guys-copy-2",
+    "sourceEventId": "86fb0df3-81d2-4727-b010-62ebf36ac8a8",
+    "title": "Praying the Holy Rosary at Guy's",
+    "desc": "An opportunity to pray the Holy Rosary every Wednesday in term time in the Guy's Chapel.",
+    "source": "KCL",
+    "date": "2027-02-03T12:15:00",
+    "durationMin": 30,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Student",
+      "International",
+      "University"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/praying-the-holy-rosary-at-guys-copy-2",
+    "image": "data/images/7f54eb4162a38a4b.jpg"
+  },
+  {
+    "id": "kcl:sacrament-of-confession-at-guys-copy-3",
+    "sourceEventId": "365e3ac4-edec-46bd-9716-08e89bc7d442",
+    "title": "Sacrament of Confession at Guy's",
+    "desc": "A Catholic priest is available to hear Confessions before the celebration of Holy Mass.",
+    "source": "KCL",
+    "date": "2027-02-03T12:30:00",
+    "durationMin": 30,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "International",
+      "Student",
+      "University"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/sacrament-of-confession-at-guys-copy-3",
+    "image": "data/images/58f3ebd855197b06.jpg"
+  },
+  {
+    "id": "kcl:carbon-literacy-training-3-10-feb-internal-only",
+    "sourceEventId": "ec3fcf1c-65a4-4b2f-8ebe-51325a997ed5",
+    "title": "Carbon Literacy Training (3 & 10 Feb) [internal only]",
+    "desc": "Join us for award-winning Carbon Literacy Training",
+    "source": "KCL",
+    "date": "2027-02-03T13:00:00",
+    "durationMin": 480,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "University",
+      "Faculty of Arts & Humanities",
+      "King’s Business School"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/carbon-literacy-training-3-10-feb-internal-only",
+    "image": "data/images/d91b83a1389370c6.png"
+  },
+  {
+    "id": "kcl:catholic-mass-at-guys-copy-2",
+    "sourceEventId": "a1306498-3276-4db1-9eae-36a3581075b5",
+    "title": "Catholic Mass at Guy's",
+    "desc": "Holy Mass celebrated every Wednesday in term time in the Guy's Chapel.",
+    "source": "KCL",
+    "date": "2027-02-03T13:10:00",
+    "durationMin": 50,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Arts & Culture",
+      "Health",
+      "International"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/catholic-mass-at-guys-copy-2",
+    "image": "data/images/0609100c86a53ac8.jpg"
+  },
+  {
+    "id": "kcl:college-eucharist-at-the-strand-copy",
+    "sourceEventId": "0aa10109-9e35-4b5b-88e2-4458b92cea17",
+    "title": "College Eucharist at the Strand - LGBT+ History Month",
+    "desc": "A lunchtime service in the College Chapel with music by the Choir of King's College London.",
+    "source": "KCL",
+    "date": "2027-02-03T13:10:00",
+    "durationMin": 50,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Arts & Culture",
+      "International",
+      "Society"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/college-eucharist-at-the-strand-copy",
+    "image": "data/images/503a053c78f2f4b2.jpg"
+  },
+  {
+    "id": "kcl:who-sets-the-agents-remit-delegation-uncertainty-and-oversight-in-agentic-ai",
+    "sourceEventId": "11c3afbc-02c4-434b-a91e-11386061a898",
+    "title": "Who sets the agent’s remit? Delegation, uncertainty and oversight in agentic AI",
+    "desc": "A one-day event on what it would take for the people AI agents act to ask what those agents may do, and to change it. Organised by the Centre for Data Futures (King's College London) with the Digital Futures Institute and King's AI Institute.",
+    "source": "KCL",
+    "date": "2027-02-03T13:15:00",
+    "durationMin": 285,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "The Dickson Poon School of Law",
+      "Centre for Data Futures",
+      "King’s Institute for Artificial Intelligence"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/who-sets-the-agents-remit-delegation-uncertainty-and-oversight-in-agentic-ai",
+    "image": "data/images/d43a96348f596f11.png"
+  },
+  {
+    "id": "kcl:inferring-fundamental-physics-of-the-universe-with-ai",
+    "sourceEventId": "111f7f1b-c8b6-4cea-b490-267ef7d63271",
+    "title": "Inferring Fundamental Physics of the Universe with AI",
+    "desc": "Niall Jeffrey on how AI helps uncover the fundamental physics of the Universe in ways that would have been impossible.",
+    "source": "KCL",
+    "date": "2027-02-03T14:00:00",
+    "durationMin": 60,
+    "venue": "Online",
+    "area": "Online",
+    "price": 0,
+    "tags": [
+      "King’s Institute for Artificial Intelligence",
+      "Department of Physics",
+      "Faculty of Natural, Mathematical & Engineering Sciences"
+    ],
+    "format": "Online",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/inferring-fundamental-physics-of-the-universe-with-ai",
+    "image": "data/images/1d960616830650ba.png"
+  },
+  {
+    "id": "kcl:annual-engineering-schools-lecture-the-science-of-sound-copy",
+    "sourceEventId": "7db53cf7-d38f-48f8-a901-ada187b0e478",
+    "title": "STEM Shorts",
+    "desc": "Dive into a range of exciting STEM research at this new event, featuring short talks from a range of King's researchers.",
+    "source": "KCL",
+    "date": "2027-02-03T16:30:00",
+    "durationMin": 90,
+    "venue": "Strand",
+    "area": "Strand",
+    "price": 0,
+    "tags": [
+      "Public lecture",
+      "Technology & Science",
+      "Faculty of Natural, Mathematical & Engineering Sciences"
+    ],
+    "format": "In person",
+    "match": 70,
+    "url": "https://www.kcl.ac.uk/events/annual-engineering-schools-lecture-the-science-of-sound-copy",
+    "image": "data/images/3ce12de42dba496b.png"
+  },
+  {
     "id": "ic:217700",
     "sourceEventId": "217700",
     "title": "Imperial Lates: Staying Connected",
@@ -638,7 +952,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:218128",
@@ -725,7 +1039,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213393/teaching-seminar-prof-ian-jones-loughborough-university/",
-    "image": "data/images/5f47d88be043d445.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:218230",
