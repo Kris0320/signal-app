@@ -77,7 +77,7 @@ const cleanGuide = c => ({
 });
 
 // One model, streamed (server-sent events from Gemini); onText gets the reply so far. { text } or { status, error }.
-export async function askStream(model, id, onText, light = true, timeoutMs = 280000, prompt = PROMPT) {
+export async function askStream(model, id, onText, light = true, timeoutMs = 280000, prompt = PROMPT, clip = null) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), Math.max(1000, timeoutMs));
   try {
@@ -87,11 +87,11 @@ export async function askStream(model, id, onText, light = true, timeoutMs = 280
       headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
       body: JSON.stringify({
         // One frame every 10 s: the guide rests on what is said; fewer frames help hour-long talks finish in time.
-        contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${id}` }, ...(light ? { video_metadata: { fps: 0.1 } } : {}) }, { text: prompt }] }],
+        contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${id}` }, ...(light ? { video_metadata: { fps: 0.1, ...(clip ? { start_offset: `${clip.from}s`, end_offset: `${clip.to}s` } : {}) } } : {}) }, { text: prompt }] }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.2, mediaResolution: "MEDIA_RESOLUTION_LOW", ...(light && prompt !== PROMPT ? { thinkingConfig: { thinkingLevel: "low" } } : {}) },
       }),
     });
-    if (!r.ok && r.status === 400 && light) return askStream(model, id, onText, false, timeoutMs, prompt);   // frame rate refused: ask plainly
+    if (!r.ok && r.status === 400 && light && !clip) return askStream(model, id, onText, false, timeoutMs, prompt);   // frame rate refused: ask plainly
     if (!r.ok) { const j = await r.json().catch(() => ({})); return { status: r.status, error: j?.error?.message || `Gemini ${r.status}` }; }
     const dec = new TextDecoder();
     let buf = "", text = "", usage = null;
