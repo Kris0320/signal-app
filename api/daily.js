@@ -20,6 +20,9 @@ const SHOW_DAYS = 7;     // how many days the stream goes back
 const KEEP = 90 * 86400; // a saved video keeps its write-up this long
 const MAX = 6, MIN = 3, TRIES = 5;
 const RULES = 2;         // raise it when WRITE changes: the day is written again, old text stays up until then
+// One write-up with a wrong fact: give it a number above RULES and only that one is written again (today's or yesterday's).
+const AGAIN = { mWW3bJCUHug: 3 };   // "this fall" was written as 2023: the model had not been told the publish date
+const rulesOf = id => Math.max(RULES, AGAIN[id] || 0);
 const HOUR = 36e5;
 // Gemini sometimes misjudges how long a video is and squeezes the later sections in, at wrong times. What it was
 // charged tells the real length: 25 tokens a second of sound and 6.6 of picture (one low-resolution frame every 10 s).
@@ -65,6 +68,7 @@ const WRITE = `你为 Signal 写一条英文视频的中文整理。读者没时
 - 分清事实和看法：是某个人的判断或预测，写明是谁说的；视频里说还没证实的，写明没有证实；有限制条件的，把条件写出来。
 - 看准是谁说的：主持人说的，不能算到被讨论的人头上；警告和担心不能写成预测；别人宣称的成果，写明是谁宣称的、有没有人核实过。
 - 数字照视频里说的写，没听清就不写。
+- "今年秋天""上个月""明年"这类说法，按视频的发布日期换算；换算不出来就照原话写，不要猜年份。计划和目标的时间照原话写："最早明年下半年开始"不能写成"明年之前完成"。
 - 赞助广告、片头和寒暄不写。
 - 分清已经发生的和计划中的："邀请了 10 个国家的专家"不能写成"10 个国家的专家已经参加"。
 - 读者不是工程师。用平常说话的中文短句，像给朋友讲这件事。技术名词能不用就不用；一定要用时，当场用半句话说明它是干什么的。不要逐字翻译英文，不要"旨在""赋能""助力""范式""构建……体系"这类书面词，不要"本期节目探讨了"这类空话。
@@ -141,8 +145,9 @@ export function cleanWrite(c, length = 0) {
   return { title, lead, duration, start, sections, terms };
 }
 
-async function write(id, ms, from = 0, length = 0) {
-  const prompt = length ? `${WRITE}\n这条视频的真实时长是 ${clock(length)}。时间点要对准视频里真正讲到的时刻，整理要一直写到结尾。` : WRITE;
+async function write(id, ms, from = 0, length = 0, published = "") {
+  const rules = published ? `${WRITE}\n这条视频发布于 ${published.slice(0, 10)}。` : WRITE;
+  const prompt = length ? `${rules}\n这条视频的真实时长是 ${clock(length)}。时间点要对准视频里真正讲到的时刻，整理要一直写到结尾。` : rules;
   const deadline = Date.now() + ms;
   let why = "no model answered";
   const all = await ready(), n = from % (all.length || 1);
@@ -155,7 +160,7 @@ async function write(id, ms, from = 0, length = 0) {
     if (got.text) {
       const out = cleanWrite(firstJson(got.text), length);
       console.log("daily write", id, model, out ? "ok" : "unusable", JSON.stringify(got.usage || {}));
-      if (out) return { id, model, rules: RULES, tokens, told: length > 0, ...out };
+      if (out) return { id, model, rules: rulesOf(id), tokens, told: length > 0, ...out };
       why = "unusable reply";
       continue;
     }
@@ -171,9 +176,9 @@ async function write(id, ms, from = 0, length = 0) {
 async function todoOf(day) {
   if (!day) return { todo: [] };
   const have = await redis(["MGET", ...day.items.map(x => guideKey(x.id))]);
-  for (const x of day.items) if (x.rules !== RULES) { x.rules = RULES; x.tries = 0; }
+  for (const x of day.items) if (x.rules !== rulesOf(x.id)) { x.rules = rulesOf(x.id); x.tries = 0; }
   const old = new Map(day.items.map((x, i) => [x.id, parse(have[i])]));
-  const todo = day.items.filter(x => (old.get(x.id)?.rules !== RULES || wrongLength(old.get(x.id))) && x.tries < TRIES).sort((a, b) => a.tries - b.tries);
+  const todo = day.items.filter(x => (old.get(x.id)?.rules !== rulesOf(x.id) || wrongLength(old.get(x.id))) && x.tries < TRIES).sort((a, b) => a.tries - b.tries);
   return { todo, old };
 }
 
@@ -198,7 +203,7 @@ async function step() {
   x.tries++;
   await save(day);   // counted before the work, so a call that is cut off still counts
   const was = old.get(x.id);
-  const out = await write(x.id, 270000, x.tries - 1, wrongLength(was) ? realLength(was) : 0);
+  const out = await write(x.id, 270000, x.tries - 1, realLength(was), x.published);   // written before: the real length is known
   if (out.fail) { x.fail = out.fail; if (out.busy) x.tries--; await save(day); }   // Gemini being busy does not use up a try
   else await redis(["SET", guideKey(x.id), JSON.stringify(out), "EX", KEEP]);
   return { date: day.date, id: x.id, ok: !out.fail, why: out.fail, duration: out.duration, tokens: out.tokens, busy: !!out.busy, spent: out.spent, note: note?.none, left: todo.length - ((out.fail || wrongLength(out)) && x.tries < TRIES ? 0 : 1) };
