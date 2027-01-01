@@ -1,6 +1,6 @@
 # Daily routine (scheduled cloud run, 08:00 Beijing time)
 
-中文摘要：每天北京时间早上 8 点，云端自动运行一次：从固定来源找前一天新发布的一线 AI 文章，挑 2 到 3 篇，按 PRD 第 6 节的规则写成证据卡，程序逐字核对原话和定位短语，导出后直接发布到网站（负责人 2026-12-02 决定：不经人工审核，自动上线）。没有合适的内容就当天不发。原文正文只在运行时临时使用，绝不提交到仓库。
+中文摘要：每天北京时间早上 8 点，云端自动运行一次：从固定来源找前一天新发布的一线 AI 文章，挑 2 到 3 篇，按 PRD 第 6 节的规则写成证据卡，程序逐字核对原话和定位短语，导出后直接发布到网站（负责人 2026-12-02 决定：不经人工审核，自动上线）。没有合适的内容就当天不发。最后启动当天的视频更新（第 8 节）。原文正文只在运行时临时使用，绝不提交到仓库。
 
 These are the instructions the scheduled run follows. They are kept in the repo so they can be edited without touching the schedule.
 
@@ -114,6 +114,11 @@ The site deploys from `main` within a few minutes. Do not open a PR (the owner c
 
 In `data/events.curated.json`, remove events whose date is more than one day in the past, and commit that with the same push if anything changed. Do not add new events (that stays manual).
 
-## 8. Videos: nothing to do
+## 8. Videos: start the day's stream
 
-Stopped on 2026-12-31 (owner): videos are picked and written up by `api/daily.js`, without review. Do not add candidates to `data/review/queue.json` and do not change it.
+(Owner, 2027-01-01.) Do this last, after the articles are pushed, and also on a day with no article or when today's file already existed. Nothing here may hold up or change the articles.
+
+- Run `bash scripts/daily/videos.sh` with a 10-minute limit. It asks the live site to pick the day's videos and have Gemini write them up (`api/daily.js`); nothing is committed.
+- If the last line is `MORE`, run it again, at most 4 times in all. On `DONE`, `BUSY`, `NO QUOTA` or `UNREACHABLE`, stop: GitHub's job (`prepare-video-guides.yml`) fills in the rest later. Never call the address in a loop of your own: refused calls may use up the free quota.
+- Name the last line, and which videos were written or failed, in the report.
+- The review queue stays stopped (owner, 2026-12-28): do not add candidates to `data/review/queue.json` and do not change it.
