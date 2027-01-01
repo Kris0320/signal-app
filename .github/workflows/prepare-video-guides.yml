@@ -18,7 +18,7 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - name: Pick and write up today's videos
         run: |
@@ -27,7 +27,7 @@ jobs:
             out=$(curl -s -m 300 "https://signal.wuqihang.com/api/daily?step=1" | tr -s ' ')
             echo "$out"
             case "$out" in
-              *'"left":0'*) break ;;
-              *'"busy":true'*|*'"error"'*|'') sleep 60 ;;
+              *'"left":0'*|*'"spent":true'*) break ;;   # done, or no free quota left today
+              *'"busy":true'*|*'"error"'*|'') sleep 240 ;;   # refused calls may count against the quota: do not hurry
             esac
           done
