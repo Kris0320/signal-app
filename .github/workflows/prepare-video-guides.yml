@@ -1,7 +1,7 @@
 # The daily video stream (owner, 2026-12-31): asks the live site to pick the day's videos and write them up, one piece
 # of work per call (api/daily.js). Gemini needs one to several minutes per video. Once the day is done a call costs
 # nothing; a video Gemini was too busy for is tried again the next hour. Nothing is committed.
-# The daily cloud run starts the day at 08:00 Beijing (docs/daily-routine.md §8); this job fills in what is left. GitHub
+# The daily cloud run starts the day at 08:00 Beijing and runs again at 17:00 (docs/daily-routine.md §8); this job fills in what is left. GitHub
 # often skips hourly runs, so it cannot be the only trigger.
 name: Daily video stream
 
