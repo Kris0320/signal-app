@@ -1,24 +1,5 @@
 [
   {
-    "id": "kcl:test-dynamics-form",
-    "sourceEventId": "5f52b3fe-385d-45bb-bed0-faca4bcf5ec0",
-    "title": "Test Event page - CRM EMC",
-    "desc": "Dynamics Form Test",
-    "source": "KCL",
-    "date": "2027-01-01T14:55:00",
-    "durationMin": 480,
-    "venue": "Strand",
-    "area": "Strand",
-    "price": 0,
-    "tags": [
-      "Business & Finance"
-    ],
-    "format": "In person",
-    "match": 70,
-    "url": "https://www.kcl.ac.uk/events/test-dynamics-form",
-    "image": "data/images/dc45e8f3deacfc47.jpg"
-  },
-  {
     "id": "kcl:undergraduate-info-session-ucas-7-january-2027",
     "sourceEventId": "f7c4fe58-7880-4598-859b-26a3bc7c617b",
     "title": "Applying to university through UCAS",
@@ -952,7 +933,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213750/control-and-optimisation-seminar-brendan-ames-southampton/",
-    "image": "data/images/cdec15043aac087d.jpg"
+    "image": "data/images/5378b299790f4be0.jpg"
   },
   {
     "id": "ic:218128",
