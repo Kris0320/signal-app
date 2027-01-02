@@ -598,10 +598,10 @@
     "image": "data/images/1d960616830650ba.png"
   },
   {
-    "id": "kcl:annual-engineering-schools-lecture-the-science-of-sound-copy",
-    "sourceEventId": "7db53cf7-d38f-48f8-a901-ada187b0e478",
-    "title": "STEM Shorts",
-    "desc": "Dive into a range of exciting STEM research at this new event, featuring short talks from a range of King's researchers.",
+    "id": "kcl:ageing-life-history-theory-and-the-extended-synthesis-reconsidering-the-extrinsicintrinsic-dichotomy",
+    "sourceEventId": "699a2c36-30db-4d2c-9a21-6047973e0fab",
+    "title": "Ageing, life history theory, and the extended synthesis: reconsidering the extrinsic/intrinsic dichotomy",
+    "desc": "Dr Jonathan Goodman will be speaking on Ageing, life history theory, and the extended synthesis: reconsidering the extrinsic/intrinsic dichotomy.",
     "source": "KCL",
     "date": "2027-02-03T16:30:00",
     "durationMin": 90,
@@ -609,14 +609,14 @@
     "area": "Strand",
     "price": 0,
     "tags": [
-      "Public lecture",
-      "Technology & Science",
-      "Faculty of Natural, Mathematical & Engineering Sciences"
+      "Arts & Culture",
+      "Health",
+      "The Centre for the Humanities and Health"
     ],
     "format": "In person",
     "match": 70,
-    "url": "https://www.kcl.ac.uk/events/annual-engineering-schools-lecture-the-science-of-sound-copy",
-    "image": "data/images/3ce12de42dba496b.png"
+    "url": "https://www.kcl.ac.uk/events/ageing-life-history-theory-and-the-extended-synthesis-reconsidering-the-extrinsicintrinsic-dichotomy",
+    "image": "data/images/79e1c7dd4f5d35f7.png"
   },
   {
     "id": "ic:217700",
@@ -1039,7 +1039,7 @@
     "format": "In person",
     "match": 72,
     "url": "https://www.imperial.ac.uk/events/213393/teaching-seminar-prof-ian-jones-loughborough-university/",
-    "image": "data/images/5378b299790f4be0.jpg"
+    "image": "data/images/b86d11f01e230b11.jpg"
   },
   {
     "id": "ic:218230",
